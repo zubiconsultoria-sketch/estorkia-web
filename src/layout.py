@@ -8,7 +8,7 @@ ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width
 
 # Navegación principal (rutas con barra final: cada página vive en su carpeta)
 NAV = [('tipos-de-ayuda/', 'Tipos de ayuda'), ('como-funciona/', 'Cómo funciona'), ('contacto/', 'Contacto')]
-LEGAL = []  # textos legales: se añaden en su propio commit
+LEGAL = [('aviso-legal/', 'Aviso legal'), ('privacidad/', 'Privacidad'), ('cookies/', 'Cookies')]
 EXTRA_PAGES = []  # p. ej. ('enlaces/', 'Enlaces')
 
 

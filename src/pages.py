@@ -293,4 +293,5 @@ def thanks():
     return {'gracias/index.html': body}
 
 
-ALL = [home, types_hub, how, contact, thanks]
+import legal  # noqa: E402
+ALL = [home, types_hub, how, contact, thanks] + legal.ALL

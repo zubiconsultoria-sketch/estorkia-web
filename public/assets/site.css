@@ -458,3 +458,10 @@ main > section.surface { background: var(--bg); border-block: 1px solid var(--li
 /* foco visible de 3 px en todos los controles */
 .chip:focus-visible, .phase-btn:focus-visible, .btn:focus-visible, .faq summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .deep .btn:focus-visible { outline-color: var(--deep-fg); }
+
+/* textos legales */
+.legal { display: grid; gap: 28px; max-width: 760px; }
+.legal-block { display: grid; gap: 10px; padding-top: 24px; border-top: 1px solid var(--line); }
+.legal-block p { color: var(--muted); }
+.legal-review { color: var(--danger); font-weight: 700; }
+.legal .ph-marker, .legal-review .ph-marker { white-space: normal; display: inline; -webkit-box-decoration-break: clone; box-decoration-break: clone; overflow-wrap: anywhere; }
