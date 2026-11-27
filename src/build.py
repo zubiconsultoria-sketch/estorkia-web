@@ -2,7 +2,8 @@
 """Builds the Estorkia v2 static site into /home/user/estorkia-v2 (shared header, footer, SEO head, JSON-LD)."""
 import json, html, pathlib
 
-OUT = pathlib.Path('/home/user/estorkia-v2')
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+OUT = ROOT / 'public'
 SITE = 'https://www.estorkia.example'   # canonical domain: replace with the real one before going live
 EMAIL = 'hola@estorkia.example'         # stand-in contact address
 FONTS = 'https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap'
@@ -570,7 +571,9 @@ def extras():
     write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /gracias.html\n\nSitemap: {SITE}/sitemap.xml\n')
     write('_headers', '/assets/*\n  Cache-Control: public, max-age=3600\n/*.html\n  Cache-Control: public, max-age=0, must-revalidate\n')
 
-OUT.mkdir(parents=True, exist_ok=True)
+import shutil
+shutil.rmtree(OUT, ignore_errors=True)
+shutil.copytree(ROOT / 'static', OUT)
 home(); como(); ayudas(); tarifas(); nosotros(); preguntas(); contacto(); gracias(); notfound(); extras()
 for k in TERRITORIES: territory(k)
 print('built', sorted(p.name for p in OUT.iterdir()))
