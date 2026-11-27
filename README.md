@@ -55,3 +55,24 @@ node src/check.js
 
 `netlify.toml` publica `public/` y ejecuta `python3 src/build.py`. El dominio es `estorkia.com`;
 `www` redirige al dominio sin `www`. Las URLs de versiones anteriores redirigen con 301.
+
+## Test «¿Qué ayudas encajan con tu empresa?»
+
+En la portada (`/#buscador`): cinco preguntas de una en una, barra de progreso, botón Atrás y
+resultado por tipo de ayuda. Las preguntas y a qué tipo apunta cada plan están en `src/content.py`
+(`QUIZ`, `PLAN_TO_TYPE`). No usa cookies ni almacenamiento: las respuestas pasan al formulario de
+contacto en el fragmento `#` de la URL (no llega al servidor) y se borran de la URL en cuanto la
+persona empieza a rellenar el formulario.
+
+Prueba con teclado, sin y con consentimiento:
+
+```bash
+node src/test-buscador.js
+```
+
+### Evento de analítica `test_completado`
+
+Se envía solo si el banner de consentimiento ha puesto `window.estorkiaConsent = { analytics: true }`.
+Usa `gtag`, `plausible` o `dataLayer` (el primero que exista) y lleva solo las respuestas del test
+(tipos, forma, personas, zona, cuándo), nunca datos personales. Hoy la web no tiene analítica ni
+banner: hasta que los haya, no se envía nada.

@@ -5,6 +5,10 @@
   const reduced = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; } })();
   const euro = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €';
 
+  /* cross-page transitions: a skipped transition is harmless, do not report it as an error */
+  const quiet = (e) => { const t = e.viewTransition; if (t) ['ready', 'finished', 'updateCallbackDone'].forEach((k) => t[k] && t[k].catch(() => {})); };
+  addEventListener('pageswap', quiet); // pagereveal is handled in <head>, before the first paint
+
   /* header: border once the page scrolls */
   const header = $('.site-header');
   const onScroll = () => header && header.classList.toggle('is-scrolled', scrollY > 8);
@@ -65,26 +69,110 @@
     btns.forEach((b) => b.addEventListener('click', () => { manual = true; clearInterval(timer); show(+b.dataset.phase === 3 ? 4 : +b.dataset.phase); }));
   });
 
-  /* aid finder: what you want to finance + where your company is */
+  /* analytics: only with explicit consent. The consent banner must set
+     window.estorkiaConsent = { analytics: true }. No cookies or storage are written here. */
+  const track = (name, props) => {
+    const c = window.estorkiaConsent;
+    if (!c || c.analytics !== true) return false;
+    if (typeof window.gtag === 'function') window.gtag('event', name, props);
+    else if (typeof window.plausible === 'function') window.plausible(name, { props });
+    else if (Array.isArray(window.dataLayer)) window.dataLayer.push(Object.assign({ event: name }, props));
+    else return false;
+    return true;
+  };
+  window.estorkiaTrack = track;
+
+  /* aid finder: «¿Qué ayudas encajan con tu empresa?», five questions one at a time */
   $$('[data-finder]').forEach((root) => {
-    const AIDS = JSON.parse($('script[type="application/json"]', root).textContent);
-    const TERR = { alava: 'Álava', bizkaia: 'Bizkaia', gipuzkoa: 'Gipuzkoa' };
-    const state = { obj: Object.keys(AIDS)[0], terr: 'alava' };
-    const out = $('.result', root);
-    const draw = () => {
-      const a = AIDS[state.obj];
-      $('[data-r=k]', out).textContent = 'Para tu empresa en ' + TERR[state.terr];
-      $('[data-r=t]', out).textContent = a.t;
-      $('[data-r=list]', out).innerHTML = a.l.map((x) => `<li>${x}</li>`).join('');
-      $('[data-r=more]', out).href = a.u;
-      out.classList.remove('swap'); void out.offsetWidth; out.classList.add('swap');
+    const D = JSON.parse($('script[type="application/json"]', root).textContent);
+    const form = $('.quiz-form', root), out = $('.quiz-result', root);
+    if (!form || !out) return;
+    const steps = $$('.quiz-step', form), total = steps.length;
+    const count = $('.quiz-count', root), bar = $('.quiz-bar', root), fill = $('.quiz-bar span', root);
+    const back = $('[data-back]', form), next = $('[data-next]', form);
+    const state = { step: 0, answers: {} };
+
+    const values = (fs) => $$('input:checked', fs).map((i) => i.value);
+    const show = (n, focus = true) => {
+      state.step = n;
+      steps.forEach((fs, i) => { fs.hidden = i !== n; });
+      count.textContent = `Pregunta ${n + 1} de ${total}`;
+      bar.setAttribute('aria-valuenow', String(n + 1));
+      fill.style.setProperty('--p', ((n + 1) / total) * 100 + '%');
+      back.hidden = n === 0;
+      next.firstChild.textContent = n === total - 1 ? 'Ver resultado' : 'Siguiente';
+      if (focus) $('.quiz-q', steps[n]).focus();
     };
-    $$('[data-pick]', root).forEach((c) => c.addEventListener('click', () => {
-      const [k, v] = c.dataset.pick.split(':'); state[k] = v;
-      $$(`[data-pick^="${k}:"]`, root).forEach((o) => o.setAttribute('aria-pressed', String(o === c)));
-      draw();
-    }));
+    const valid = (fs) => {
+      const ok = values(fs).length > 0;
+      const err = $('.quiz-err', fs);
+      err.hidden = ok;
+      $$('input', fs).forEach((i) => i.setAttribute('aria-invalid', String(!ok)));
+      if (!ok) $('input', fs).focus();
+      return ok;
+    };
+    $$('input', form).forEach((i) => i.addEventListener('change', () => { const fs = i.closest('.quiz-step'); if (values(fs).length) { $('.quiz-err', fs).hidden = true; $$('input', fs).forEach((x) => x.removeAttribute('aria-invalid')); } }));
+
+    const label = (q, v) => D.questions[q].labels[v] || v;
+    const draw = () => {
+      const a = state.answers;
+      const slugs = D.order.filter((s) => (a.planes || []).some((p) => D.planToType[p] === s));
+      $('[data-r=list]', out).innerHTML = slugs.map((s) => {
+        const t = D.types[s];
+        return `<li><a href="${t.url}"><strong>${t.name}</strong><span>${t.result}</span></a></li>`;
+      }).join('');
+      const extra = $('[data-r=extra]', out);
+      extra.hidden = a.cuando[0] !== 'ya';
+      extra.textContent = a.cuando[0] === 'ya' ? D.started : '';
+      // the contact form gets the answers through the URL fragment (never sent to the server)
+      const lines = ['Respuestas del test «¿Qué ayudas encajan con tu empresa?»:']
+        .concat(Object.keys(D.questions).map((q) => `- ${D.questions[q].q} ${(a[q] || []).map((v) => label(q, v)).join(', ')}`))
+        .concat([`- Tipos de ayuda que podrían encajar: ${slugs.map((s) => D.types[s].name).join(', ')}`]);
+      const params = new URLSearchParams({ test: lines.join('\n') });
+      if (a.zona && a.zona[0] !== 'euskadi') params.set('territorio', 'Álava');
+      if (slugs.length === 1) params.set('tipo', D.types[slugs[0]].name);
+      $('[data-r=cta]', out).href = D.contact + '#' + params.toString();
+      form.hidden = true; out.hidden = false;
+      count.textContent = 'Resultado';
+      bar.setAttribute('aria-valuenow', String(total));
+      fill.style.setProperty('--p', '100%');
+      out.classList.remove('swap'); void out.offsetWidth; out.classList.add('swap');
+      out.focus();
+      track('test_completado', { tipos: slugs.join(','), forma: a.forma[0], personas: a.personas[0], zona: a.zona[0], cuando: a.cuando[0] });
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fs = steps[state.step];
+      if (!valid(fs)) return;
+      state.answers[fs.querySelector('input').name] = values(fs);
+      if (state.step < total - 1) show(state.step + 1); else draw();
+    });
+    back.addEventListener('click', () => { if (state.step > 0) show(state.step - 1); });
+    $('[data-restart]', out).addEventListener('click', () => {
+      form.reset(); state.answers = {};
+      $$('.quiz-err', form).forEach((e) => { e.hidden = true; });
+      out.hidden = true; form.hidden = false; show(0);
+    });
+    show(0, false);
   });
+
+  /* contact form: fill the message with the test answers when they come in the URL fragment */
+  (() => {
+    const form = $('form[data-validate]');
+    if (!form || !location.hash.includes('test=')) return;
+    let p; try { p = new URLSearchParams(location.hash.slice(1)); } catch { return; }
+    const msg = form.elements.mensaje, text = p.get('test');
+    if (msg && text && !msg.value.trim()) msg.value = text;
+    const pick = (name, v) => { const sel = form.elements[name]; if (sel && v && [...sel.options].some((o) => o.text === v)) sel.value = [...sel.options].find((o) => o.text === v).value; };
+    pick('territorio', p.get('territorio')); pick('tipo', p.get('tipo'));
+    const note = $('.form-prefill', form);
+    if (note) { note.hidden = false; }
+    // the answers leave the URL as soon as the person starts using the form (not during the page transition)
+    const clean = () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); };
+    form.addEventListener('focusin', clean, { once: true });
+    form.addEventListener('submit', clean, { once: true });
+  })();
 
   /* contact form: checks each field, then really sends (Netlify Forms) before confirming */
   $$('form[data-validate]').forEach((form) => {

@@ -1,6 +1,7 @@
 """Estorkia · páginas. Cada página tiene su carpeta y su HTML con el texto ya escrito."""
 import json
-from content import (SITE, CITY, PHONE, WHATSAPP, EMAIL, GUARANTEE, STEPS, TYPES, TERRITORIES, TEAM, QUOTES, FAQ)
+from content import (SITE, CITY, PHONE, WHATSAPP, EMAIL, GUARANTEE, STEPS, TYPES, TERRITORIES, TEAM, QUOTES, FAQ,
+                     QUIZ, PLAN_TO_TYPE, QUIZ_ORIENTATION, QUIZ_STARTED)
 from layout import (Ctx, E, ARROW, icon, marker, hero_art, stand_stork, FLY, org, jsonld, crumbs_ld, faq_ld,
                     head, header, footer, page_hero, cta_band)
 
@@ -22,14 +23,55 @@ def guarantee_words():
     return ' '.join(f'<span class="mark">{w}</span>' if i >= 4 and w in marks else w for i, w in enumerate(words))
 
 
+# ── test «¿Qué ayudas encajan con tu empresa?» ───────────────────────────
+def quiz(c):
+    """Cinco preguntas de una en una. El HTML lleva todo el texto; el JS las muestra de una en una."""
+    a = c.href
+    steps = []
+    for n, q in enumerate(QUIZ):
+        kind = 'checkbox' if q['multi'] else 'radio'
+        opts = ''.join(f'<label class="opt opt-{kind}"><input type="{kind}" name="{q["id"]}" value="{v}"><span>{label}</span></label>' for v, label in q['options'])
+        hint = f'<p class="quiz-hint" id="hint-{q["id"]}">{q["hint"]}</p>' if q.get('hint') else ''
+        described = f'hint-{q["id"]} err-{q["id"]}' if q.get('hint') else f'err-{q["id"]}'
+        steps.append(f'''<fieldset class="quiz-step" data-step="{n}" aria-describedby="{described}"{' hidden' if n else ''}>
+        <legend class="quiz-q" tabindex="-1"><span class="quiz-n">{n + 1:02d}</span>{q['q']}</legend>{hint}
+        <div class="quiz-options{' quiz-options-multi' if q['multi'] else ''}">{opts}</div>
+        <p class="quiz-err" id="err-{q['id']}" role="alert" hidden>{'Elige al menos una opción para seguir.' if q['multi'] else 'Elige una opción para seguir.'}</p>
+      </fieldset>''')
+    total = len(QUIZ)
+    html = f'''<div class="finder-panel quiz">
+      <noscript><p class="quiz-noscript">Para hacer el test necesitas tener JavaScript activado. También puedes <a class="link" href="{a('contacto/')}">pedir tu estudio de ayudas</a> directamente.</p></noscript>
+      <form class="quiz-form" novalidate aria-labelledby="finder-title">
+        <div class="quiz-top"><p class="quiz-count" id="quiz-count" aria-live="polite">Pregunta 1 de {total}</p>
+          <div class="quiz-bar" role="progressbar" aria-labelledby="quiz-count" aria-valuemin="0" aria-valuemax="{total}" aria-valuenow="1"><span style="--p:{100 / total:.0f}%"></span></div></div>
+        {''.join(steps)}
+        <div class="quiz-nav"><button type="button" class="btn btn-ghost" data-back hidden><span aria-hidden="true">←</span> Atrás</button><button type="submit" class="btn btn-primary" data-next>Siguiente</button></div>
+      </form>
+      <div class="result quiz-result" hidden tabindex="-1" aria-labelledby="quiz-res-title">
+        <p class="k">Tu orientación</p>
+        <h3 class="h3" id="quiz-res-title">Estas ayudas podrían encajar con tu empresa</h3>
+        <ul class="quiz-types" data-r="list"></ul>
+        <p class="quiz-extra" data-r="extra" hidden></p>
+        <p class="quiz-orient">{QUIZ_ORIENTATION}</p>
+        <div class="actions"><a class="btn btn-primary" data-r="cta" href="{a('contacto/')}">Pide tu estudio de ayudas {ARROW}</a><button type="button" class="btn btn-ghost" data-restart>Repetir el test</button></div>
+      </div>
+    </div>'''
+    data = {
+        'types': {t['slug']: {'name': t['name'], 'result': t['result'], 'url': a(f"tipos-de-ayuda/{t['slug']}/")} for t in TYPES},
+        'order': [t['slug'] for t in TYPES],
+        'planToType': PLAN_TO_TYPE,
+        'questions': {q['id']: {'q': q['q'], 'labels': dict(q['options'])} for q in QUIZ},
+        'contact': a('contacto/'),
+        'started': QUIZ_STARTED,
+    }
+    return html, data
+
+
 # ── portada ───────────────────────────────────────────────────────────────
 def home():
     c = Ctx('')
     a = c.href
-    finder = {t['slug']: {'t': t['h1'], 'l': t['covers'][:3], 'u': a(f"tipos-de-ayuda/{t['slug']}/")} for t in TYPES}
-    chips_t = ''.join(f'<button type="button" class="chip" data-pick="obj:{t["slug"]}" aria-pressed="{str(i == 0).lower()}">{t["name"]}</button>' for i, t in enumerate(TYPES))
-    chips_z = ''.join(f'<button type="button" class="chip" data-pick="terr:{k}" aria-pressed="{str(i == 0).lower()}">{n}</button>' for i, (k, n) in enumerate(TERRITORIES))
-    first = TYPES[0]
+    quiz_html, quiz_data = quiz(c)
     steps = ''.join(f'<li><span class="n" aria-hidden="true">{i+1}</span><span class="t">{n}</span></li>' for i, (n, *_ ) in enumerate(STEPS))
     team = ''.join(f'<li class="person"><span class="person-ini" aria-hidden="true">{n[0]}</span><div><h3 class="h3">{n}</h3><p class="role">Consultor de subvenciones</p></div></li>' for n in TEAM)
     quotes = ''.join(f'<figure class="quote"><blockquote>{q}</blockquote><figcaption><span class="avatar" aria-hidden="true">{n[0]}</span><span><strong>{n}</strong> · {r}</span></figcaption></figure>' for q, n, r in QUOTES)
@@ -54,15 +96,9 @@ def home():
 
 <section class="surface" id="buscador" aria-labelledby="finder-title">
   <div class="wrap finder" data-finder>
-    <script type="application/json">{json.dumps(finder, ensure_ascii=False)}</script>
-    <div class="head"><span class="eyebrow">Buscador</span><h2 class="h2" id="finder-title">¿Qué ayudas encajan con tu proyecto?</h2><p class="lead">Elige qué quieres financiar y dónde está tu empresa. En el estudio confirmamos qué ayudas concretas encajan con tu caso.</p><a class="link" href="{a('tipos-de-ayuda/')}">Ver todos los tipos de ayuda {ARROW}</a></div>
-    <div class="finder-panel">
-      <fieldset><legend><span>01</span>¿Qué quieres financiar?</legend><div class="presets">{chips_t}</div></fieldset>
-      <fieldset><legend><span>02</span>¿Dónde está tu empresa?</legend><div class="presets">{chips_z}</div></fieldset>
-      <div class="result" aria-live="polite"><p class="k" data-r="k">Para tu empresa en Álava</p><h3 class="h3" data-r="t">{first['h1']}</h3><ul class="checks" data-r="list">{''.join(f'<li>{x}</li>' for x in first['covers'][:3])}</ul>
-        <div class="actions"><a class="btn btn-primary btn-sm" href="{a('contacto/')}">Pide tu estudio de ayudas {ARROW}</a><a class="link" data-r="more" href="{a('tipos-de-ayuda/inversion/')}">Ver qué financia {ARROW}</a></div>
-      </div>
-    </div>
+    <script type="application/json">{json.dumps(quiz_data, ensure_ascii=False)}</script>
+    <div class="head"><span class="eyebrow">Test · 60 segundos</span><h2 class="h2" id="finder-title">¿Qué ayudas encajan con tu empresa?</h2><p class="lead">Cinco preguntas y en un minuto ves qué tipos de ayuda podrían encajar contigo. Sin registrarte y sin cookies.</p><a class="link" href="{a('tipos-de-ayuda/')}">Ver todos los tipos de ayuda {ARROW}</a></div>
+    {quiz_html}
   </div>
 </section>
 
@@ -252,6 +288,7 @@ def contact():
       <input type="hidden" name="form-name" value="estudio">
       <p hidden><label>No rellenes este campo <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
       <h2 class="h3" id="form-title">Tus datos</h2>
+      <p class="form-prefill" role="status" hidden>Hemos añadido tus respuestas del test al mensaje. Revísalo y completa tus datos.</p>
       <div class="row-2">
         <div class="field"><label for="f-nombre">Nombre y apellidos</label><input id="f-nombre" name="nombre" required autocomplete="name" aria-describedby="e-nombre"><p class="err" id="e-nombre">Escribe tu nombre.</p></div>
         <div class="field"><label for="f-empresa">Empresa</label><input id="f-empresa" name="empresa" required autocomplete="organization" aria-describedby="e-empresa"><p class="err" id="e-empresa">Escribe el nombre de tu empresa.</p></div>
