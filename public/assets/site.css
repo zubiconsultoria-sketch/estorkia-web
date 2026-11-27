@@ -465,3 +465,19 @@ main > section.surface { background: var(--bg); border-block: 1px solid var(--li
 .legal-block p { color: var(--muted); }
 .legal-review { color: var(--danger); font-weight: 700; }
 .legal .ph-marker, .legal-review .ph-marker { white-space: normal; display: inline; -webkit-box-decoration-break: clone; box-decoration-break: clone; overflow-wrap: anywhere; }
+
+/* /enlaces: página para la bio de redes */
+.links-page { min-height: 100svh; display: grid; place-items: center; padding: 40px var(--gutter); }
+.links-card { width: min(520px, 100%); display: grid; gap: 22px; justify-items: center; text-align: center; }
+.links-card img { width: min(300px, 80vw); height: auto; }
+.biglinks { width: 100%; display: grid; gap: 12px; }
+.biglink { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 10px 18px 10px 12px; border: 1.5px solid var(--line-strong); border-radius: var(--r-lg); background: var(--surface); text-decoration: none; font: 700 1.05rem/1.25 var(--font-body); text-align: left; transition: transform .25s var(--ease), border-color .2s, background-color .2s; }
+.biglink .icon { width: 44px; height: 44px; flex: none; }
+.biglink .icon svg { width: 22px; height: 22px; }
+.biglink:hover { transform: translateY(-2px); border-color: var(--fg); }
+.biglink:active { transform: scale(.98); }
+.biglink.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.biglink.primary .icon { background: rgba(255,255,255,.16); color: #fff; }
+.biglink.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.links-legal { font-size: 14px; color: var(--muted); }
+.links-legal a { color: var(--muted); display: inline-flex; min-height: 44px; align-items: center; padding: 0 4px; }

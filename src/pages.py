@@ -295,3 +295,43 @@ def thanks():
 
 import legal  # noqa: E402
 ALL = [home, types_hub, how, contact, thanks] + legal.ALL
+
+
+# ── 404 y enlaces para la bio de redes ────────────────────────────────────
+def not_found():
+    c = Ctx('404.html', absolute=True)  # Netlify la sirve en cualquier ruta: enlaces desde la raíz
+    a = c.href
+    body = head(c, 'Página no encontrada · Estorkia', 'Esta página no existe. Vuelve al inicio o pide tu estudio de ayudas.', noindex=True)
+    body += header(c) + f'''<main id="main"><section class="message"><div class="wrap" data-enter>
+{stand_stork('mini-stork big', 72, 96)}
+<span class="eyebrow" style="--d:1">Error 404</span><h1 class="h1" style="--d:2">Esta página no ha llegado a su destino.</h1>
+<p class="lead" style="--d:3">Puede que el enlace esté mal o que la hayamos movido. Te llevamos de vuelta.</p>
+<div class="actions" style="--d:4"><a class="btn btn-primary" href="{a('')}">Volver al inicio {ARROW}</a><a class="btn btn-ghost" href="{a('tipos-de-ayuda/')}">Ver tipos de ayuda</a></div></div></section></main>''' + footer(c)
+    return {'404.html': body}
+
+
+def links():
+    c = Ctx('enlaces/')
+    a = c.href
+    wa = (f'<a class="biglink" href="https://wa.me/{WHATSAPP}" rel="noopener">{icon("chat")}<span>Escríbenos por WhatsApp</span></a>' if WHATSAPP
+          else f'<a class="biglink" href="{a("contacto/")}">{icon("chat")}<span>Escríbenos por WhatsApp {marker("WHATSAPP")}</span></a>')
+    body = head(c, 'Estorkia · Enlaces', 'Pide tu estudio de ayudas, escríbenos por WhatsApp o descubre qué subvenciones puede pedir tu pyme.', noindex=True)
+    body += f'''<main id="main" class="links-page"><div class="links-card" data-enter>
+  <a href="{a('')}" style="--d:0"><img src="{a('assets/img/estorkia-subvenciones.svg')}" alt="Estorkia, consultoría de subvenciones" width="300" height="96"></a>
+  <h1 class="h3" style="--d:1">Tendemos el puente entre tu empresa y las ayudas.</h1>
+  <nav class="biglinks" aria-label="Enlaces de Estorkia" style="--d:2">
+    <a class="biglink primary" href="{a('contacto/')}">{icon("mail")}<span>Pide tu estudio de ayudas</span></a>
+    {wa}
+    <a class="biglink" href="{a('tipos-de-ayuda/')}">{icon("inversion")}<span>Qué ayudas puede pedir tu empresa</span></a>
+    <a class="biglink" href="{a('como-funciona/')}">{icon("idi")}<span>Cómo funciona</span></a>
+    <a class="biglink" href="{a('')}">{icon("pin")}<span>Visita la web</span></a>
+  </nav>
+  <p class="small muted" style="--d:3">{GUARANTEE}</p>
+  <p class="links-legal" style="--d:4"><a href="{a('aviso-legal/')}">Aviso legal</a> · <a href="{a('privacidad/')}">Privacidad</a> · <a href="{a('cookies/')}">Cookies</a></p>
+</div></main>
+</body>
+</html>'''
+    return {'enlaces/index.html': body}
+
+
+ALL += [not_found, links]
