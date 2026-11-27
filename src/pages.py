@@ -19,7 +19,7 @@ def faq_html(items, open_first=True):
 def guarantee_words():
     words = GUARANTEE.split(' ')
     marks = {'no', 'te', 'cuesta', 'nada.'}
-    return ' '.join(f'<span class="w{" mark" if i >= 4 and w in marks else ""}">{w}</span>' for i, w in enumerate(words))
+    return ' '.join(f'<span class="mark">{w}</span>' if i >= 4 and w in marks else w for i, w in enumerate(words))
 
 
 # ── portada ───────────────────────────────────────────────────────────────
@@ -84,7 +84,7 @@ def home():
   <div class="wrap trust">
     <div class="trust-head">
       <img class="seal" src="{a('assets/img/sello.svg')}" alt="Sello de Estorkia, consultoría de subvenciones" width="150" height="150" loading="lazy">
-      <div class="head"><span class="eyebrow">Confianza</span><h2 class="statement" id="trust-title" data-words>{guarantee_words()}</h2>
+      <div class="head"><span class="eyebrow">Confianza</span><h2 class="statement" id="trust-title">{guarantee_words()}</h2>
         <p class="lead">{marker('Nº DE EXPEDIENTES')} expedientes tramitados para pymes de Álava, Bizkaia y Gipuzkoa.</p>
         <a class="link" href="{a('como-funciona/')}">Ver cómo trabajamos {ARROW}</a></div>
     </div>
@@ -225,7 +225,7 @@ def how():
 <section class="deep" aria-labelledby="g-title">
   <div class="wrap trust-head">
     <img class="seal" src="{a('assets/img/sello.svg')}" alt="Sello de Estorkia, consultoría de subvenciones" width="150" height="150" loading="lazy">
-    <div class="head"><span class="eyebrow">Nuestra garantía</span><h2 class="statement" id="g-title" data-words>{guarantee_words()}</h2><a class="btn btn-primary" href="{a('contacto/')}">Pide tu estudio de ayudas {ARROW}</a></div>
+    <div class="head"><span class="eyebrow">Nuestra garantía</span><h2 class="statement" id="g-title">{guarantee_words()}</h2><a class="btn btn-primary" href="{a('contacto/')}">Pide tu estudio de ayudas {ARROW}</a></div>
   </div>
 </section>
 </main>''' + footer(c)
@@ -315,7 +315,7 @@ def links():
     a = c.href
     wa = (f'<a class="biglink" href="https://wa.me/{WHATSAPP}" rel="noopener">{icon("chat")}<span>Escríbenos por WhatsApp</span></a>' if WHATSAPP
           else f'<a class="biglink" href="{a("contacto/")}">{icon("chat")}<span>Escríbenos por WhatsApp {marker("WHATSAPP")}</span></a>')
-    body = head(c, 'Estorkia · Enlaces', 'Pide tu estudio de ayudas, escríbenos por WhatsApp o descubre qué subvenciones puede pedir tu pyme.', noindex=True)
+    body = head(c, 'Estorkia · Enlaces', 'Pide tu estudio de ayudas, escríbenos por WhatsApp o descubre qué subvenciones puede pedir tu pyme.', jsonld(org()))
     body += f'''<main id="main" class="links-page"><div class="links-card" data-enter>
   <a href="{a('')}" style="--d:0"><img src="{a('assets/img/estorkia-subvenciones.svg')}" alt="Estorkia, consultoría de subvenciones" width="300" height="96"></a>
   <h1 class="h3" style="--d:1">Tendemos el puente entre tu empresa y las ayudas.</h1>

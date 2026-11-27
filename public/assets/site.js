@@ -26,19 +26,6 @@
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('is-open')) { set(false); btn.focus(); } });
   }
 
-  /* opening stork on the home page, once per visit */
-  const splash = $('.splash');
-  if (splash) {
-    let seen = false;
-    try { seen = sessionStorage.getItem('estorkia-splash') === '1'; sessionStorage.setItem('estorkia-splash', '1'); } catch {}
-    if (seen || reduced) { splash.remove(); document.documentElement.classList.remove('has-splash'); }
-    else {
-      const done = () => splash.remove();
-      $('.splash-stork', splash).addEventListener('animationend', (e) => { if (e.animationName === 'splashFly') done(); });
-      setTimeout(done, 4600);
-    }
-  }
-
   /* run something once when an element comes into view */
   const once = (el, fn, threshold = 0.35) => {
     if (!el) return;
@@ -98,22 +85,6 @@
       draw();
     }));
   });
-
-  /* type moment: words light up as the statement crosses the screen */
-  $$('[data-words]').forEach((el) => {
-    const words = $$('.w', el);
-    if (reduced) { words.forEach((w) => w.classList.add('on')); return; }
-    const upd = () => {
-      const r = el.getBoundingClientRect(), vh = innerHeight;
-      const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (vh * 0.55)));
-      const n = Math.round(p * words.length);
-      words.forEach((w, i) => w.classList.toggle('on', i < n));
-    };
-    addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
-  });
-
-  /* the name, put together once in view */
-  $$('.equation').forEach((el) => once(el, () => el.classList.add('is-on'), 0.5));
 
   /* contact form: checks each field, then really sends (Netlify Forms) before confirming */
   $$('form[data-validate]').forEach((form) => {

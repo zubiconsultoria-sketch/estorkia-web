@@ -12,6 +12,18 @@ import pages  # noqa: E402
 
 shutil.rmtree(OUT, ignore_errors=True)
 shutil.copytree(ROOT / 'static', OUT)
+import re
+
+
+def minify_css(css):
+    css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+    css = re.sub(r'\s+', ' ', css)
+    css = re.sub(r'\s*([{};,>])\s*', r'\1', css)
+    return css.replace(';}', '}').strip()
+
+
+css = OUT / 'assets' / 'site.css'
+css.write_text(minify_css(css.read_text()), encoding='utf-8')
 written = []
 for make in pages.ALL:
     for rel, html in make().items():

@@ -140,7 +140,7 @@ def head(c, title, desc, ld='', noindex=False, preload_hero=False):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{a('favicon.svg')}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{FONTS.replace('&', '&amp;')}">
+<link rel="stylesheet" href="{FONTS.replace('&', '&amp;')}" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="{FONTS.replace('&', '&amp;')}"></noscript>
 <link rel="stylesheet" href="{a('assets/site.css')}">
 <script src="{a('assets/site.js')}" defer></script>
 {ld}
