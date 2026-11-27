@@ -82,16 +82,14 @@
   $$('[data-finder]').forEach((root) => {
     const AIDS = JSON.parse($('script[type="application/json"]', root).textContent);
     const TERR = { alava: 'Álava', bizkaia: 'Bizkaia', gipuzkoa: 'Gipuzkoa' };
-    const state = { obj: 'inversion', terr: 'alava' };
+    const state = { obj: Object.keys(AIDS)[0], terr: 'alava' };
     const out = $('.result', root);
     const draw = () => {
       const a = AIDS[state.obj];
       $('[data-r=k]', out).textContent = 'Para tu empresa en ' + TERR[state.terr];
       $('[data-r=t]', out).textContent = a.t;
       $('[data-r=list]', out).innerHTML = a.l.map((x) => `<li>${x}</li>`).join('');
-      $('[data-r=more]', out).href = 'ayudas.html#' + state.obj;
-      $('[data-r=terr]', out).href = 'subvenciones-' + state.terr + '.html';
-      $('[data-r=terr]', out).firstChild.textContent = 'Ayudas en ' + TERR[state.terr] + ' ';
+      $('[data-r=more]', out).href = a.u;
       out.classList.remove('swap'); void out.offsetWidth; out.classList.add('swap');
     };
     $$('[data-pick]', root).forEach((c) => c.addEventListener('click', () => {
@@ -99,7 +97,6 @@
       $$(`[data-pick^="${k}:"]`, root).forEach((o) => o.setAttribute('aria-pressed', String(o === c)));
       draw();
     }));
-    draw();
   });
 
   /* type moment: words light up as the statement crosses the screen */
@@ -127,7 +124,7 @@
       $$(`[data-choose^="${name}:"]`, form).forEach((o) => o.setAttribute('aria-pressed', String(o === c)));
     }));
     const check = (f) => {
-      const wrap = f.closest('.field') || f.closest('.consent'); if (!wrap) return true;
+      const wrap = f.closest('.field, .consent'); if (!wrap) return true;
       const ok = f.type === 'checkbox' ? f.checked : f.checkValidity() && (!f.required || f.value.trim() !== '');
       wrap.classList.toggle('has-err', !ok); f.setAttribute('aria-invalid', String(!ok));
       return ok;
@@ -143,10 +140,10 @@
         const body = new URLSearchParams(new FormData(form)).toString();
         const res = await fetch(form.getAttribute('action') || '/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
         if (!res.ok) throw new Error(String(res.status));
-        location.href = 'gracias.html';
+        location.href = form.dataset.success || '/gracias/';
       } catch {
         status.style.color = 'var(--danger)';
-        status.innerHTML = 'No se ha podido enviar. Escríbenos a <a href="mailto:hola@estorkia.example">hola@estorkia.example</a>.';
+        status.textContent = 'No se ha podido enviar. Inténtalo de nuevo en un momento o llámanos.';
       }
     });
   });

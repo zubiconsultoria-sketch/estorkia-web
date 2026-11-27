@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /gracias.html
-
-Sitemap: https://www.estorkia.example/sitemap.xml

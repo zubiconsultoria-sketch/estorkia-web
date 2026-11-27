@@ -1,0 +1,87 @@
+"""Estorkia · textos de la web. Voz: tuteo, frases cortas, sin jerga.
+Reglas: nunca precios, honorarios, porcentajes ni importes; ayudas solo por tipo
+(nunca convocatorias ni programas); nada de herramientas, automatizaciones ni IA;
+no inventar cifras, clientes ni testimonios (marcadores visibles entre corchetes)."""
+
+SITE = 'https://estorkia.com'
+CITY = 'Vitoria-Gasteiz'
+
+# Datos de contacto: None muestra un marcador visible hasta que se rellenen.
+PHONE = None          # p. ej. '+34 945 000 000'
+WHATSAPP = None       # número en formato internacional sin espacios, p. ej. '34600000000'
+EMAIL = None          # p. ej. 'hola@estorkia.com'
+
+GUARANTEE = 'Si no hay subvención, no te cuesta nada.'
+PRICE_ANSWER = 'Te lo explicamos en el estudio, sin compromiso.'
+
+# Los cuatro pasos. Se explican UNA sola vez, en /como-funciona/.
+STEPS = [
+    ('Estudio', 'Revisamos tu empresa y tu proyecto y buscamos las ayudas que encajan. Te decimos por escrito cuáles son y en qué plazos se piden.',
+     'Nos cuentas el proyecto en una llamada.'),
+    ('Solicitud', 'Preparamos la memoria y la documentación y presentamos la solicitud en tu nombre. Si la administración pide más papeles, respondemos nosotros.',
+     'Nos pasas los datos de la empresa y los presupuestos.'),
+    ('Justificación', 'Cuando el proyecto está hecho, demostramos a la administración lo que has hecho y pagado, como pide cada ayuda.',
+     'Nos envías las facturas y los justificantes de pago.'),
+    ('Cobro', 'Seguimos el expediente hasta que la ayuda llega a tu cuenta. Ese día llegan las buenas noticias.',
+     'Sigues con tu negocio.'),
+]
+
+# Tipos de ayuda: slug, nombre, H1 de su página, frase corta, qué financia, cuándo pedirla, qué te pediremos.
+TYPES = [
+    dict(slug='inversion', name='Inversión', icon='inversion',
+         h1='Subvenciones a la inversión para pymes',
+         short='Maquinaria, equipos, instalaciones y ampliaciones.',
+         lead='Si vas a comprar maquinaria, renovar equipos o ampliar tus instalaciones, puede haber una ayuda que pague parte de la inversión.',
+         covers=['Maquinaria y equipos productivos.', 'Instalaciones y obras de adecuación.', 'Ampliaciones de capacidad o de nave.', 'Equipos para un producto o servicio nuevo.'],
+         when='Antes de comprar o de firmar el pedido. Lo que ya está pagado no suele contar.',
+         need=['Qué vas a comprar y para qué.', 'Los presupuestos de los proveedores.', 'Cuándo quieres hacer la inversión.']),
+    dict(slug='contratacion', name='Contratación', icon='empleo',
+         h1='Subvenciones a la contratación para pymes',
+         short='Nuevas contrataciones y contratos indefinidos.',
+         lead='Si vas a ampliar el equipo, hay ayudas pensadas para que contratar le cueste menos a tu empresa.',
+         covers=['Nuevas contrataciones.', 'Pasar contratos temporales a indefinidos.', 'Incorporar a personas jóvenes o en desempleo.', 'Formación ligada al nuevo puesto.'],
+         when='Normalmente antes de firmar el contrato. Muchas piden mantener el empleo durante un tiempo.',
+         need=['Qué puesto quieres cubrir y cuándo.', 'El tipo de contrato previsto.', 'La plantilla actual de la empresa.']),
+    dict(slug='digitalizacion', name='Digitalización', icon='digital',
+         h1='Subvenciones para digitalizar tu pyme',
+         short='Software de gestión, comercio electrónico y ciberseguridad.',
+         lead='Si quieres ordenar la gestión, vender por internet o proteger tus datos, hay ayudas para la inversión y para quien te ayuda a implantarlo.',
+         covers=['Software de gestión de la empresa.', 'Tienda online y comercio electrónico.', 'Ciberseguridad.', 'Equipos informáticos y la consultoría para ponerlo en marcha.'],
+         when='Antes de contratar al proveedor o de empezar la implantación.',
+         need=['Qué quieres implantar y para qué.', 'Los presupuestos de los proveedores.', 'Cuándo quieres empezar.']),
+    dict(slug='energia', name='Energía', icon='energia',
+         h1='Subvenciones de energía y eficiencia para pymes',
+         short='Autoconsumo, eficiencia y menos emisiones.',
+         lead='Si vas a instalar placas solares o cambiar equipos por otros que gastan menos, puede haber una ayuda para ello.',
+         covers=['Instalaciones de autoconsumo.', 'Mejoras de eficiencia: iluminación, climatización, aislamiento.', 'Renovación de equipos por otros más eficientes.', 'Proyectos que reducen emisiones.'],
+         when='Antes de instalar. Conviene tener ya los presupuestos.',
+         need=['Qué quieres instalar o cambiar.', 'Los presupuestos de los instaladores.', 'Los consumos actuales, si los tienes a mano.']),
+    dict(slug='innovacion', name='Innovación', icon='idi',
+         h1='Subvenciones a la innovación para pymes',
+         short='Nuevos productos, procesos o servicios.',
+         lead='Si estás desarrollando un producto, un proceso o un servicio nuevo, hay ayudas que cubren parte del trabajo y de los equipos.',
+         covers=['Desarrollo de productos o servicios nuevos.', 'Mejora de procesos de producción.', 'Personal técnico dedicado al proyecto.', 'Colaboraciones externas y prototipos.'],
+         when='Antes de arrancar el proyecto, con el plan de trabajo definido.',
+         need=['En qué consiste el proyecto y qué tiene de nuevo.', 'Quién va a trabajar en él.', 'El calendario y los gastos previstos.']),
+]
+TYPE_BY_SLUG = {t['slug']: t for t in TYPES}
+
+TERRITORIES = [('alava', 'Álava'), ('bizkaia', 'Bizkaia'), ('gipuzkoa', 'Gipuzkoa')]
+
+TEAM = ['Nicolás', 'Jorge', 'Andreas']
+
+QUOTES = [
+    ('Lo que más valoro es que se encargaron también de la justificación. Nosotros solo tuvimos que enviar las facturas.', 'David', 'Administración'),
+    ('Nos dijeron con claridad qué ayudas tenían sentido y cuáles no. Sin letra pequeña.', 'Elena', 'Socia'),
+]
+
+FAQ = [
+    ('¿Cuánto cuesta trabajar con Estorkia?', f'{PRICE_ANSWER} Y si no hay subvención, no te cuesta nada.'),
+    ('¿Y si no me conceden la ayuda?', GUARANTEE),
+    ('¿Puedo pedir una ayuda si ya he empezado el proyecto?', 'Depende de cada ayuda. Muchas piden presentar la solicitud antes de empezar a gastar. Por eso conviene que hablemos cuanto antes.'),
+    ('¿Qué ayudas puede pedir mi empresa?', 'Trabajamos con cinco tipos: inversión, contratación, digitalización, energía e innovación. En el estudio te decimos cuáles encajan con tu proyecto.'),
+    ('¿Cuánto se tarda en cobrar una subvención?', 'Depende de cada ayuda. Entre la solicitud y el cobro suelen pasar meses. En el estudio te damos los plazos de tu caso.'),
+    ('¿Qué tengo que aportar yo?', 'Los datos de la empresa, la información del proyecto y los presupuestos. Más adelante, las facturas y los justificantes de pago. El resto lo preparamos nosotros.'),
+    ('¿Trabajáis con empresas fuera de Álava?', f'Sí. Estamos en {CITY} y trabajamos con pymes de Álava, Bizkaia y Gipuzkoa, por videollamada o en tu empresa.'),
+    ('¿El estudio me compromete a algo?', 'No. Revisamos tu caso, te decimos qué ayudas encajan y decides tú.'),
+]

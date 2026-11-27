@@ -1,0 +1,296 @@
+"""Estorkia · páginas. Cada página tiene su carpeta y su HTML con el texto ya escrito."""
+import json
+from content import (SITE, CITY, PHONE, WHATSAPP, EMAIL, GUARANTEE, STEPS, TYPES, TERRITORIES, TEAM, QUOTES, FAQ)
+from layout import (Ctx, E, ARROW, icon, marker, hero_art, stand_stork, FLY, org, jsonld, crumbs_ld, faq_ld,
+                    head, header, footer, page_hero, cta_band)
+
+
+def type_cards(c, exclude=None):
+    return '<div class="grid-types">' + ''.join(
+        f'''<a class="card" href="{c.href(f"tipos-de-ayuda/{t['slug']}/")}">{icon(t['icon'])}<h3 class="h3">{t['name']}</h3><p class="muted">{t['short']}</p><span class="go">Qué financia {ARROW}</span></a>'''
+        for t in TYPES if t['slug'] != exclude) + '</div>'
+
+
+def faq_html(items, open_first=True):
+    return '<div class="faq">' + ''.join(
+        f'<details{" open" if open_first and i == 0 else ""}><summary>{q}</summary><p class="a">{a}</p></details>' for i, (q, a) in enumerate(items)) + '</div>'
+
+
+def guarantee_words():
+    words = GUARANTEE.split(' ')
+    marks = {'no', 'te', 'cuesta', 'nada.'}
+    return ' '.join(f'<span class="w{" mark" if i >= 4 and w in marks else ""}">{w}</span>' for i, w in enumerate(words))
+
+
+# ── portada ───────────────────────────────────────────────────────────────
+def home():
+    c = Ctx('')
+    a = c.href
+    finder = {t['slug']: {'t': t['h1'], 'l': t['covers'][:3], 'u': a(f"tipos-de-ayuda/{t['slug']}/")} for t in TYPES}
+    chips_t = ''.join(f'<button type="button" class="chip" data-pick="obj:{t["slug"]}" aria-pressed="{str(i == 0).lower()}">{t["name"]}</button>' for i, t in enumerate(TYPES))
+    chips_z = ''.join(f'<button type="button" class="chip" data-pick="terr:{k}" aria-pressed="{str(i == 0).lower()}">{n}</button>' for i, (k, n) in enumerate(TERRITORIES))
+    first = TYPES[0]
+    steps = ''.join(f'<li><span class="n" aria-hidden="true">{i+1}</span><span class="t">{n}</span></li>' for i, (n, *_ ) in enumerate(STEPS))
+    team = ''.join(f'<li class="person"><span class="person-ini" aria-hidden="true">{n[0]}</span><div><h3 class="h3">{n}</h3><p class="role">Consultor de subvenciones</p></div></li>' for n in TEAM)
+    quotes = ''.join(f'<figure class="quote"><blockquote>{q}</blockquote><figcaption><span class="avatar" aria-hidden="true">{n[0]}</span><span><strong>{n}</strong> · {r}</span></figcaption></figure>' for q, n, r in QUOTES)
+    ld = jsonld(org(), {'@type': 'WebSite', '@id': SITE + '/#web', 'url': SITE + '/', 'name': 'Estorkia', 'inLanguage': 'es', 'publisher': {'@id': SITE + '/#estorkia'}}, faq_ld(FAQ))
+    body = head(c, 'Estorkia · Subvenciones para pymes en Álava, Bizkaia y Gipuzkoa',
+                'Buscamos las subvenciones que encajan con tu proyecto, las pedimos por ti y hacemos la justificación hasta el cobro. Si no hay subvención, no te cuesta nada.', ld)
+    body += header(c) + f'''
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-copy" data-enter>
+      <img class="hero-logo" src="{a('assets/img/estorkia-subvenciones.svg')}" alt="Estorkia, consultoría de subvenciones" width="300" height="96" style="--d:0">
+      <span class="eyebrow" style="--d:1">Consultoría de subvenciones · {CITY}</span>
+      <h1 class="h1" id="hero-title" style="--d:2">Subvenciones para tu pyme, de la solicitud <span class="bridge-underline">al cobro.</span></h1>
+      <p class="lead" style="--d:3">Buscamos las ayudas que encajan con tu proyecto, las pedimos por ti y hacemos la justificación hasta que el dinero llega a tu cuenta. Tú sigues con tu negocio.</p>
+      <div class="actions" style="--d:4"><a class="btn btn-primary" href="{a('contacto/')}">Pide tu estudio de ayudas {ARROW}</a><a class="btn btn-ghost" href="{a('tipos-de-ayuda/')}">Ver tipos de ayuda</a></div>
+      <p class="hero-fact" style="--d:5"><span class="tick" aria-hidden="true"></span>{GUARANTEE}</p>
+    </div>
+    <div class="hero-art">{hero_art()}</div>
+  </div>
+</section>
+
+<section class="surface" id="buscador" aria-labelledby="finder-title">
+  <div class="wrap finder" data-finder>
+    <script type="application/json">{json.dumps(finder, ensure_ascii=False)}</script>
+    <div class="head"><span class="eyebrow">Buscador</span><h2 class="h2" id="finder-title">¿Qué ayudas encajan con tu proyecto?</h2><p class="lead">Elige qué quieres financiar y dónde está tu empresa. En el estudio confirmamos qué ayudas concretas encajan con tu caso.</p><a class="link" href="{a('tipos-de-ayuda/')}">Ver todos los tipos de ayuda {ARROW}</a></div>
+    <div class="finder-panel">
+      <fieldset><legend><span>01</span>¿Qué quieres financiar?</legend><div class="presets">{chips_t}</div></fieldset>
+      <fieldset><legend><span>02</span>¿Dónde está tu empresa?</legend><div class="presets">{chips_z}</div></fieldset>
+      <div class="result" aria-live="polite"><p class="k" data-r="k">Para tu empresa en Álava</p><h3 class="h3" data-r="t">{first['h1']}</h3><ul class="checks" data-r="list">{''.join(f'<li>{x}</li>' for x in first['covers'][:3])}</ul>
+        <div class="actions"><a class="btn btn-primary btn-sm" href="{a('contacto/')}">Pide tu estudio de ayudas {ARROW}</a><a class="link" data-r="more" href="{a('tipos-de-ayuda/inversion/')}">Ver qué financia {ARROW}</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="head-row"><div class="head"><span class="eyebrow">Cómo trabajamos</span><h2 class="h2" id="how-title">Cuatro pasos, un solo equipo</h2><p class="lead">Nosotros hacemos el trabajo y tú sigues con tu negocio.</p></div><a class="link" href="{a('como-funciona/')}">Ver cómo funciona {ARROW}</a></div>
+    <ol class="step-line">{steps}</ol>
+  </div>
+</section>
+
+<section class="surface" aria-labelledby="team-title">
+  <div class="wrap">
+    <div class="head-row"><div class="head"><span class="eyebrow">Equipo</span><h2 class="h2" id="team-title">Tres personas detrás de tu expediente</h2><p class="lead">Juntos realizamos todo el trabajo, de principio a fin. Quien te atiende conoce tu caso entero.</p></div><a class="link" href="{a('contacto/')}">Habla con nosotros {ARROW}</a></div>
+    <ul class="team">{team}</ul>
+  </div>
+</section>
+
+<section class="deep" aria-labelledby="trust-title">
+  <div class="wrap trust">
+    <div class="trust-head">
+      <img class="seal" src="{a('assets/img/sello.svg')}" alt="Sello de Estorkia, consultoría de subvenciones" width="150" height="150" loading="lazy">
+      <div class="head"><span class="eyebrow">Confianza</span><h2 class="statement" id="trust-title" data-words>{guarantee_words()}</h2>
+        <p class="lead">{marker('Nº DE EXPEDIENTES')} expedientes tramitados para pymes de Álava, Bizkaia y Gipuzkoa.</p>
+        <a class="link" href="{a('como-funciona/')}">Ver cómo trabajamos {ARROW}</a></div>
+    </div>
+    <div class="quotes">{quotes}</div>
+  </div>
+</section>
+
+<section aria-labelledby="faq-title">
+  <div class="wrap narrow">
+    <div class="head"><span class="eyebrow">Preguntas frecuentes</span><h2 class="h2" id="faq-title">Lo que suelen preguntarnos</h2><p class="lead">¿Tienes otra duda? <a class="link" href="{a('contacto/')}">Escríbenos {ARROW}</a></p></div>
+    {faq_html(FAQ)}
+  </div>
+</section>
+</main>
+''' + footer(c)
+    return {'index.html': body}
+
+
+# ── tipos de ayuda ────────────────────────────────────────────────────────
+def types_hub():
+    c = Ctx('tipos-de-ayuda/')
+    services = [{'@type': 'Service', 'name': t['h1'], 'serviceType': 'Gestión de subvenciones', 'url': f"{SITE}/tipos-de-ayuda/{t['slug']}/",
+                 'description': t['lead'], 'provider': {'@id': SITE + '/#estorkia'}} for t in TYPES]
+    ld = jsonld(org(), crumbs_ld([('tipos-de-ayuda/', 'Tipos de ayuda')]), *services)
+    body = head(c, 'Tipos de ayuda y subvenciones para pymes · Estorkia',
+                'Inversión, contratación, digitalización, energía e innovación: qué financia cada tipo de subvención y cuándo conviene pedirla.', ld)
+    body += header(c, 'tipos-de-ayuda/') + '<main id="main">' + page_hero(
+        c, [('tipos-de-ayuda/', 'Tipos de ayuda')], 'Tipos de ayuda', 'Subvenciones para lo que tu empresa quiere hacer',
+        'Trabajamos con cinco tipos de ayuda. Elige el tuyo y te contamos qué suele financiar y cuándo conviene pedirla.') + f'''
+<section aria-labelledby="types-title">
+  <div class="wrap">
+    <h2 class="sr-only" id="types-title">Los cinco tipos de ayuda</h2>
+    {type_cards(c)}
+    <p class="note">Las condiciones exactas dependen de cada convocatoria. En el estudio te decimos cuáles encajan con tu caso.</p>
+  </div>
+</section>
+''' + cta_band(c, '¿No sabes cuál encaja?') + '</main>' + footer(c)
+    out = {'tipos-de-ayuda/index.html': body}
+    for t in TYPES:
+        out.update(type_page(t))
+    return out
+
+
+def type_page(t):
+    route = f"tipos-de-ayuda/{t['slug']}/"
+    c = Ctx(route)
+    a = c.href
+    ld = jsonld(org(), crumbs_ld([('tipos-de-ayuda/', 'Tipos de ayuda'), (route, t['name'])]),
+                {'@type': 'Service', 'name': t['h1'], 'serviceType': 'Gestión de subvenciones', 'url': f'{SITE}/{route}', 'description': t['lead'],
+                 'provider': {'@id': SITE + '/#estorkia'}, 'areaServed': ['Álava', 'Bizkaia', 'Gipuzkoa']})
+    covers = ''.join(f'<li>{x}</li>' for x in t['covers'])
+    need = ''.join(f'<li>{x}</li>' for x in t['need'])
+    body = head(c, f"{t['h1']} · Estorkia", f"{t['h1']}: {t['short'][0].lower()}{t['short'][1:]} Te ayudamos a pedirla y a cobrarla.", ld)
+    body += header(c, 'tipos-de-ayuda/') + '<main id="main">' + page_hero(
+        c, [('tipos-de-ayuda/', 'Tipos de ayuda'), (route, t['name'])], f"Tipos de ayuda · {t['name']}", t['h1'], t['lead'],
+        f'<a class="btn btn-primary" href="{a("contacto/")}">Pide tu estudio de ayudas {ARROW}</a>') + f'''
+<section aria-labelledby="covers-title">
+  <div class="wrap split">
+    <div class="head">{icon(t['icon'], ' icon-lg')}<h2 class="h2" id="covers-title">Qué se puede financiar</h2><p class="lead">Lo habitual en este tipo de ayuda. Cada convocatoria fija sus propias condiciones.</p></div>
+    <ul class="checks card">{covers}</ul>
+  </div>
+</section>
+<section class="surface" aria-labelledby="when-title">
+  <div class="wrap grid-2">
+    <div class="card"><span class="eyebrow">Cuándo pedirla</span><h2 class="h3" id="when-title">Antes de empezar, casi siempre</h2><p class="muted">{t['when']}</p></div>
+    <div class="card"><span class="eyebrow">Lo que te pediremos</span><h2 class="h3">Para empezar el estudio</h2><ul class="checks">{need}</ul></div>
+  </div>
+  <div class="wrap"><p class="note">¿Cómo seguimos después? <a class="link" href="{a('como-funciona/')}">Ver cómo funciona {ARROW}</a></p></div>
+</section>
+<section aria-labelledby="other-title">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">Más tipos de ayuda</span><h2 class="h2" id="other-title">Otras ayudas que gestionamos</h2></div>
+    {type_cards(c, exclude=t['slug'])}
+  </div>
+</section>
+''' + cta_band(c) + '</main>' + footer(c)
+    return {f'{route}index.html': body}
+
+
+# ── cómo funciona ─────────────────────────────────────────────────────────
+def build_svg():
+    ay = lambda x: 150 - 128 * (1 - ((x - 500) / 440) ** 2)
+    arch = lambda a, b: f'M{a} {ay(a):.1f} ' + ' '.join(f'L{x} {ay(x):.1f}' for x in range(a, b + 1, 10))
+    edges = [(60, 250), (250, 500), (500, 750), (750, 940)]
+    segs = []
+    for i, (a, b) in enumerate(edges):
+        p = []
+        if i == 0: p.append('<path class="bank" d="M0 156 H66 L54 232 H0 Z"/><rect class="pier" x="52" y="150" width="16" height="64" rx="3"/>')
+        if i == 3: p.append('<path class="bank" d="M1000 156 H934 L946 232 H1000 Z"/><rect class="pier" x="932" y="150" width="16" height="64" rx="3"/>')
+        if i in (1, 2): p.append(f'<rect class="pier" x="{(a+b)//2-6}" y="150" width="12" height="58" rx="3"/>')
+        p += [f'<line class="hanger" style="--j:{j}" x1="{x}" x2="{x}" y1="{ay(x):.1f}" y2="150"/>' for j, x in enumerate([x for x in range(105, 900, 55) if a <= x < b])]
+        p.append(f'<path class="deck" pathLength="1" d="M{0 if i == 0 else a} 150 H{1000 if i == 3 else b}"/>')
+        p.append(f'<path class="arch" pathLength="1" d="{arch(a, b)}"/>')
+        segs.append(f'<g class="seg">{"".join(p)}</g>')
+    return f'''<svg viewBox="0 -44 1000 284" width="1000" height="284" aria-hidden="true">
+  <path class="water" d="M0 222 {' '.join(['q 25 -6 50 0'] * 20)}"/><path class="ghost" d="{arch(60, 940)}"/><path class="ghost" d="M0 150 H1000"/>
+  {''.join(segs)}
+  <g class="goal"><circle cx="968" cy="126" r="17"/><path d="M960 126.5l6 6 11-12"/></g>
+  <g class="flier is-off"><g transform="scale(1.15)">{FLY}</g></g>
+</svg>'''
+
+
+def how():
+    c = Ctx('como-funciona/')
+    a = c.href
+    ld = jsonld(org(), crumbs_ld([('como-funciona/', 'Cómo funciona')]),
+                {'@type': 'HowTo', 'name': 'Cómo conseguir una subvención con Estorkia', 'step': [{'@type': 'HowToStep', 'position': i + 1, 'name': n, 'text': d} for i, (n, d, _) in enumerate(STEPS)]})
+    phase_btns = ''.join(f'<button type="button" class="phase-btn" data-phase="{i}" aria-pressed="false"><span class="k">Paso {i+1}</span><span class="t">{n}</span></button>' for i, (n, *_ ) in enumerate(STEPS))
+    detail = ''.join(f'''<li class="step-card" id="paso-{i+1}"><span class="n" aria-hidden="true">{i+1}</span><div><h3 class="h3">{n}</h3><p>{d}</p><p class="you"><b>Tú</b> {you}</p></div></li>''' for i, (n, d, you) in enumerate(STEPS))
+    body = head(c, 'Cómo funciona · Estorkia, subvenciones para pymes',
+                'Estudio, solicitud, justificación y cobro: así conseguimos tu subvención, con un solo equipo de principio a fin. Si no hay subvención, no te cuesta nada.', ld)
+    body += header(c, 'como-funciona/') + '<main id="main">' + page_hero(
+        c, [('como-funciona/', 'Cómo funciona')], 'Cómo funciona', 'Del estudio al cobro de tu subvención, en cuatro pasos',
+        'Tendemos el puente entre tu empresa y las ayudas: nosotros hacemos el trabajo y tú sigues con tu negocio.',
+        f'<a class="btn btn-primary" href="{a("contacto/")}">Pide tu estudio de ayudas {ARROW}</a>') + f'''
+<section aria-labelledby="steps-title">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">Los cuatro pasos</span><h2 class="h2" id="steps-title">Qué hacemos nosotros y qué haces tú</h2></div>
+    <div class="build" data-build>{build_svg()}
+      <div class="build-labels"><span>Tu empresa</span><span>Ayuda cobrada</span></div>
+      <div class="phase-list" role="group" aria-label="Ver un paso en el puente">{phase_btns}</div>
+    </div>
+    <ol class="steps-detail">{detail}</ol>
+  </div>
+</section>
+<section class="surface" aria-labelledby="need-title">
+  <div class="wrap split">
+    <div class="head"><span class="eyebrow">Lo que necesitamos</span><h2 class="h2" id="need-title">Lo que te pediremos, sin sorpresas</h2><p class="lead">Poco y en el momento justo. La memoria, los formularios y la justificación los preparamos nosotros.</p></div>
+    <ul class="checks card">
+      <li>Los datos básicos de tu empresa.</li>
+      <li>Qué quieres hacer, cuánto cuesta y cuándo quieres empezar.</li>
+      <li>Los presupuestos de los proveedores.</li>
+      <li>Tu autorización para presentar la solicitud en tu nombre.</li>
+      <li>Al final, las facturas y los justificantes de pago.</li>
+    </ul>
+  </div>
+</section>
+<section class="deep" aria-labelledby="g-title">
+  <div class="wrap trust-head">
+    <img class="seal" src="{a('assets/img/sello.svg')}" alt="Sello de Estorkia, consultoría de subvenciones" width="150" height="150" loading="lazy">
+    <div class="head"><span class="eyebrow">Nuestra garantía</span><h2 class="statement" id="g-title" data-words>{guarantee_words()}</h2><a class="btn btn-primary" href="{a('contacto/')}">Pide tu estudio de ayudas {ARROW}</a></div>
+  </div>
+</section>
+</main>''' + footer(c)
+    return {'como-funciona/index.html': body}
+
+
+# ── contacto ──────────────────────────────────────────────────────────────
+def contact():
+    c = Ctx('contacto/')
+    a = c.href
+    ld = jsonld(org(), crumbs_ld([('contacto/', 'Contacto')]), {'@type': 'ContactPage', 'name': 'Contacto · Estorkia', 'about': {'@id': SITE + '/#estorkia'}})
+    phone = f'<a class="link" href="tel:{PHONE.replace(" ", "")}">{E(PHONE)}</a>' if PHONE else marker('TELÉFONO')
+    wa = f'<a class="link" href="https://wa.me/{WHATSAPP}" rel="noopener">Escríbenos por WhatsApp</a>' if WHATSAPP else marker('WHATSAPP')
+    mail = f'<a class="link" href="mailto:{EMAIL}">{EMAIL}</a>' if EMAIL else marker('EMAIL')
+    types = ''.join(f'<option>{t["name"]}</option>' for t in TYPES) + '<option>Aún no lo sé</option>'
+    body = head(c, 'Contacto · Pide tu estudio de ayudas · Estorkia',
+                f'Pide tu estudio de ayudas sin compromiso: llámanos, escríbenos por WhatsApp o déjanos tus datos. Pymes de Álava, Bizkaia y Gipuzkoa.', ld)
+    body += header(c, 'contacto/') + '<main id="main">' + page_hero(
+        c, [('contacto/', 'Contacto')], 'Contacto', 'Pide tu estudio de ayudas',
+        'Déjanos tus datos y te llamamos. Revisamos tu caso sin compromiso y te decimos qué subvenciones encajan con tu proyecto.') + f'''
+<section aria-labelledby="form-title">
+  <div class="wrap contact-grid">
+    <form class="form" name="estudio" method="POST" action="{a('gracias/')}" data-netlify="true" netlify-honeypot="bot-field" data-validate data-success="{a('gracias/')}" novalidate aria-labelledby="form-title">
+      <input type="hidden" name="form-name" value="estudio">
+      <p hidden><label>No rellenes este campo <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <h2 class="h3" id="form-title">Tus datos</h2>
+      <div class="row-2">
+        <div class="field"><label for="f-nombre">Nombre y apellidos</label><input id="f-nombre" name="nombre" required autocomplete="name" aria-describedby="e-nombre"><p class="err" id="e-nombre">Escribe tu nombre.</p></div>
+        <div class="field"><label for="f-empresa">Empresa</label><input id="f-empresa" name="empresa" required autocomplete="organization" aria-describedby="e-empresa"><p class="err" id="e-empresa">Escribe el nombre de tu empresa.</p></div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label for="f-tel">Teléfono</label><input id="f-tel" type="tel" name="telefono" required autocomplete="tel" inputmode="tel" pattern="[0-9 +()\\-]{{9,}}" aria-describedby="e-tel"><p class="err" id="e-tel">Escribe un teléfono para llamarte.</p></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" name="email" required autocomplete="email" aria-describedby="e-email"><p class="err" id="e-email">Escribe un email válido.</p></div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label for="f-terr">Dónde está tu empresa</label><select id="f-terr" name="territorio" required aria-describedby="e-terr"><option value="">Elige una opción</option><option>Álava</option><option>Bizkaia</option><option>Gipuzkoa</option></select><p class="err" id="e-terr">Elige dónde está tu empresa.</p></div>
+        <div class="field"><label for="f-tipo">Qué quieres financiar</label><select id="f-tipo" name="tipo"><option value="">Elige una opción</option>{types}</select></div>
+      </div>
+      <div class="field"><label for="f-msg">Cuéntanos tu proyecto (opcional)</label><textarea id="f-msg" name="mensaje" rows="4"></textarea></div>
+      <div class="consent"><input id="f-ok" type="checkbox" name="privacidad" required aria-describedby="e-ok"><label for="f-ok">He leído la <a href="{a('privacidad/')}">política de privacidad</a> y acepto que Estorkia use estos datos para responder a mi consulta.</label><p class="err" id="e-ok">Marca la casilla para continuar.</p></div>
+      <button class="btn btn-primary" type="submit">Pide tu estudio de ayudas {ARROW}</button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+    <aside class="contact-side" aria-label="Otras formas de contacto">
+      <div class="contact-item">{icon('phone')}<div><h2 class="h3">Teléfono</h2><p>{phone}</p></div></div>
+      <div class="contact-item">{icon('chat')}<div><h2 class="h3">WhatsApp</h2><p>{wa}</p></div></div>
+      <div class="contact-item">{icon('mail')}<div><h2 class="h3">Email</h2><p>{mail}</p></div></div>
+      <div class="contact-item">{icon('pin')}<div><h2 class="h3">Zona</h2><p>Estamos en {CITY}. Trabajamos con pymes de Álava, Bizkaia y Gipuzkoa, por videollamada o en tu empresa.</p></div></div>
+    </aside>
+  </div>
+</section>
+</main>''' + footer(c)
+    return {'contacto/index.html': body}
+
+
+def thanks():
+    c = Ctx('gracias/')
+    a = c.href
+    body = head(c, 'Solicitud recibida · Estorkia', 'Hemos recibido tu solicitud. Te llamamos pronto.', noindex=True)
+    body += header(c) + f'''<main id="main"><section class="message"><div class="wrap" data-enter>
+{stand_stork('mini-stork big', 72, 96)}
+<span class="eyebrow" style="--d:1">Solicitud recibida</span><h1 class="h1" style="--d:2">Gracias. Te llamamos pronto.</h1>
+<p class="lead" style="--d:3">Mientras tanto, puedes ver qué suele financiar cada tipo de ayuda.</p>
+<div class="actions" style="--d:4"><a class="btn btn-primary" href="{a('tipos-de-ayuda/')}">Ver tipos de ayuda {ARROW}</a><a class="btn btn-ghost" href="{a('')}">Volver al inicio</a></div></div></section></main>''' + footer(c)
+    return {'gracias/index.html': body}
+
+
+ALL = [home, types_hub, how, contact, thanks]
