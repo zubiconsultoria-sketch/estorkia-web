@@ -335,3 +335,24 @@ def links():
 
 
 ALL += [not_found, links]
+
+
+# ── archivos para buscadores y para Netlify ───────────────────────────────
+INDEXABLE = ['', 'tipos-de-ayuda/'] + [f"tipos-de-ayuda/{t['slug']}/" for t in TYPES] + ['como-funciona/', 'contacto/', 'enlaces/', 'aviso-legal/', 'privacidad/', 'cookies/']
+
+
+def seo_files():
+    import datetime
+    today = datetime.date.today().isoformat()
+    sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
+        f'  <url><loc>{SITE}/{r}</loc><lastmod>{today}</lastmod></url>\n' for r in INDEXABLE) + '</urlset>\n'
+    robots = f'User-agent: *\nAllow: /\nDisallow: /gracias/\n\nSitemap: {SITE}/sitemap.xml\n'
+    # 301 desde las URLs de versiones anteriores y del dominio con www
+    old = {'/index.html': '/', '/ayudas.html': '/tipos-de-ayuda/', '/como-trabajamos.html': '/como-funciona/', '/tarifas.html': '/como-funciona/',
+           '/nosotros.html': '/', '/preguntas.html': '/', '/contacto.html': '/contacto/', '/gracias.html': '/gracias/',
+           '/subvenciones-alava.html': '/tipos-de-ayuda/', '/subvenciones-bizkaia.html': '/tipos-de-ayuda/', '/subvenciones-gipuzkoa.html': '/tipos-de-ayuda/'}
+    redirects = 'https://www.estorkia.com/* https://estorkia.com/:splat 301!\n' + ''.join(f'{a} {b} 301\n' for a, b in old.items())
+    return {'sitemap.xml': sitemap, 'robots.txt': robots, '_redirects': redirects}
+
+
+EXTRAS = [seo_files]
