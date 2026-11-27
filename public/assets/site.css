@@ -214,41 +214,12 @@ a.card .go svg { width: 16px; height: 16px; transition: transform .3s var(--ease
 @media (max-width: 900px) { .phase-list { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .phase-list { grid-template-columns: 1fr; } }
 
-/* fees calculator */
-.calc { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(24px, 4vw, 48px); align-items: start; }
-.calc-in { display: grid; gap: 14px; }
-.calc-in label { font: 700 15px/1.3 var(--font-body); }
-.calc .big { font: 800 clamp(2.6rem, 1.6rem + 3vw, 4rem)/1 var(--font-display); letter-spacing: -.03em; color: var(--deep-accent); font-variant-numeric: tabular-nums; }
-.range { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: transparent; cursor: pointer; }
-.range::-webkit-slider-runnable-track { height: 6px; border-radius: 6px; background: linear-gradient(var(--deep-accent), var(--deep-accent)) no-repeat 0 0 / var(--fill, 10%) 100%, var(--deep-line); }
-.range::-moz-range-track { height: 6px; border-radius: 6px; background: var(--deep-line); }
-.range::-moz-range-progress { height: 6px; border-radius: 6px; background: var(--deep-accent); }
-.range::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -11px; border-radius: 50%; background: var(--deep-fg); border: 4px solid var(--deep-accent); box-shadow: 0 4px 14px rgba(0,0,0,.35); transition: transform .2s var(--ease); }
-.range::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--deep-fg); border: 4px solid var(--deep-accent); }
-.range:hover::-webkit-slider-thumb { transform: scale(1.1); }
+/* chips */
 .presets { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: var(--pill); border: 1.5px solid var(--line-strong); background: var(--surface); font: 700 14.5px/1 var(--font-body); cursor: pointer; transition: background-color .2s, border-color .2s, color .2s, transform .25s var(--ease); }
 .chip:hover { transform: translateY(-2px); border-color: var(--fg); }
 .chip:active { transform: scale(.97); }
 .chip[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
-.deep .chip { background: transparent; border-color: var(--deep-line); color: var(--deep-fg); }
-.deep .chip:hover { border-color: var(--deep-fg); }
-.deep .chip[aria-pressed="true"] { background: var(--deep-accent); border-color: var(--deep-accent); color: #14243a; }
-.calc-box { display: grid; gap: 12px; padding: clamp(20px, 2.4vw, 28px); border-radius: var(--r-xl); background: var(--deep-2); border: 1px solid var(--deep-line); }
-.calc-row { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--deep-line); font-variant-numeric: tabular-nums; }
-.calc-row span:first-child { color: var(--deep-muted); }
-.calc-row span:last-child { font-weight: 700; }
-.calc-total { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 4px; font-weight: 700; }
-.pill-signal { display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: var(--pill); background: var(--signal); color: var(--on-signal); font: 700 1.1rem/1 var(--font-body); font-variant-numeric: tabular-nums; }
-.tick-num { display: inline-block; transition: transform .25s var(--ease); }
-.tick-num.bump { transform: translateY(-3px); }
-@media (max-width: 900px) { .calc { grid-template-columns: 1fr; } }
-.tiers { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.tiers th, .tiers td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); }
-.tiers th { font: 500 12.5px/1.2 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.tiers td:last-child { font-weight: 700; }
-.tiers tr.is-on td { background: var(--accent-soft); }
-.table-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
 
 /* finder */
 .finder { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(24px, 4vw, 56px); align-items: start; }

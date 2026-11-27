@@ -78,26 +78,6 @@
     btns.forEach((b) => b.addEventListener('click', () => { manual = true; clearInterval(timer); show(+b.dataset.phase === 3 ? 4 : +b.dataset.phase); }));
   });
 
-  /* fees calculator: 300 € on acceptance (refunded if not granted) + one tier % on the whole grant, paid in two halves */
-  $$('[data-calc]').forEach((root) => {
-    const r = $('input[type=range]', root);
-    const pct = (x) => (x <= 10000 ? 6 : x <= 30000 ? 7 : x <= 60000 ? 6.5 : x <= 100000 ? 6 : x <= 150000 ? 5.5 : 5);
-    const set = (sel, v) => { const el = $(sel, root); if (el && el.textContent !== v) { el.textContent = v; el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); setTimeout(() => el.classList.remove('bump'), 260); } };
-    const rows = $$('[data-tier]');
-    const upd = () => {
-      const x = +r.value, p = pct(x), fee = Math.round((x * p) / 100), h = Math.round(fee / 2);
-      r.style.setProperty('--fill', ((x - +r.min) / (+r.max - +r.min)) * 100 + '%');
-      set('[data-out=grant]', euro(x)); set('[data-out=pct]', String(p).replace('.', ',') + ' %');
-      set('[data-out=h1]', euro(h)); set('[data-out=h2]', euro(fee - h)); set('[data-out=total]', euro(fee + 300));
-      r.setAttribute('aria-valuetext', euro(x));
-      rows.forEach((tr) => tr.classList.toggle('is-on', +tr.dataset.tier === p && x <= +tr.dataset.max && x > +tr.dataset.min));
-      $$('[data-preset]', root).forEach((c) => c.setAttribute('aria-pressed', String(+c.dataset.preset === x)));
-    };
-    r.addEventListener('input', upd);
-    $$('[data-preset]', root).forEach((c) => c.addEventListener('click', () => { r.value = c.dataset.preset; upd(); }));
-    upd();
-  });
-
   /* aid finder: what you want to finance + where your company is */
   $$('[data-finder]').forEach((root) => {
     const AIDS = JSON.parse($('script[type="application/json"]', root).textContent);

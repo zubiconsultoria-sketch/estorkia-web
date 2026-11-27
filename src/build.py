@@ -11,7 +11,7 @@ FONTS = 'https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=Atk
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 E = html.escape
 
-NAV = [('como-trabajamos.html', 'Cómo trabajamos'), ('ayudas.html', 'Ayudas'), ('tarifas.html', 'Tarifas'), ('nosotros.html', 'Nosotros'), ('preguntas.html', 'Preguntas')]
+NAV = [('como-trabajamos.html', 'Cómo trabajamos'), ('ayudas.html', 'Ayudas'), ('nosotros.html', 'Nosotros'), ('preguntas.html', 'Preguntas')]
 
 ICONS = {
   'inversion': '<path d="M3 20h18"/><path d="M5 20V10l5 3V10l5 3V6h4v14"/><path d="M15 9h4"/>',
@@ -39,15 +39,15 @@ AIDS = [
 ]
 
 PHASES = [
-  ('Revisión', 'Buscamos sin coste las ayudas que encajan con tu proyecto y te decimos por escrito importe orientativo y plazos.', 'Nos cuentas el proyecto en una llamada.', 'Nada.'),
-  ('Solicitud', 'Redactamos la memoria técnica, preparamos los anexos y presentamos la solicitud en tu nombre.', 'Nos pasas los datos y los presupuestos.', '300 € al aceptar, que te devolvemos si no se concede.'),
-  ('Resolución', 'Respondemos a los requerimientos de la administración y seguimos el expediente hasta que se resuelve.', 'Sigues con tu negocio.', 'La mitad del porcentaje, solo si se concede.'),
-  ('Cobro', 'Hacemos la justificación: demostramos lo que has hecho y pagado para que la ayuda llegue a tu cuenta.', 'Nos envías las facturas y los justificantes de pago.', 'La otra mitad, sobre lo que cobras.'),
+  ('Revisión', 'Buscamos sin coste las ayudas que encajan con tu proyecto y te decimos por escrito importe orientativo y plazos.', 'Nos cuentas el proyecto en una llamada.', ''),
+  ('Solicitud', 'Redactamos la memoria técnica, preparamos los anexos y presentamos la solicitud en tu nombre.', 'Nos pasas los datos y los presupuestos.', ''),
+  ('Resolución', 'Respondemos a los requerimientos de la administración y seguimos el expediente hasta que se resuelve.', 'Sigues con tu negocio.', ''),
+  ('Cobro', 'Hacemos la justificación: demostramos lo que has hecho y pagado para que la ayuda llegue a tu cuenta.', 'Nos envías las facturas y los justificantes de pago.', ''),
 ]
 
 FAQ = [
-  ('¿Cuánto cuesta trabajar con Estorkia?', 'Pagas 300 € al aceptar el encargo, que te devolvemos si la ayuda no se concede. Después, un porcentaje de la ayuda según su importe (entre el 5 % y el 7 %), en dos mitades: una con la concesión y otra al cobrar. Importes sin IVA.'),
-  ('¿Y si no me conceden la ayuda?', 'Te devolvemos los 300 € y no pagas nada más. Si no hay subvención, nuestro trabajo no te cuesta nada.'),
+  ('¿Cuánto cuesta trabajar con Estorkia?', 'Te lo explicamos en el estudio, sin compromiso. Y si no hay subvención, no te cuesta nada.'),
+  ('¿Y si no me conceden la ayuda?', 'Si no hay subvención, no te cuesta nada.'),
   ('¿Puedo pedir la ayuda si ya he empezado el proyecto?', 'Depende de cada ayuda. Muchas exigen presentar la solicitud antes de empezar a gastar. Por eso conviene que nos llames cuanto antes: lo revisamos en la primera llamada.'),
   ('¿Cuánto se tarda en cobrar una subvención?', 'Depende de cada convocatoria. Entre la solicitud, la resolución y la justificación suelen pasar meses. En la propuesta te damos los plazos orientativos de tu caso.'),
   ('¿Qué tengo que aportar yo?', 'Los datos de la empresa, la información del proyecto y los presupuestos. Más adelante, las facturas y los justificantes de pago. La memoria y los formularios los preparamos nosotros.'),
@@ -198,7 +198,7 @@ def footer():
       <div><h2>Dónde trabajamos</h2><ul>{''.join(f'<li><a href="subvenciones-{k}.html">Subvenciones en {v[0]}</a></li>' for k, v in TERRITORIES.items())}</ul></div>
       <div><h2>Contacto</h2><ul><li><a href="contacto.html">Reservar una llamada</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li style="min-height:44px;display:flex;align-items:center">Vitoria-Gasteiz · Álava</li></ul></div>
     </div>
-    <div class="footer-bottom"><span>© <span data-year>2026</span> Estorkia</span><span>Las condiciones de cada ayuda dependen de su convocatoria oficial. Importes sin IVA.</span></div>
+    <div class="footer-bottom"><span>© <span data-year>2026</span> Estorkia</span><span>Las condiciones de cada ayuda dependen de su convocatoria oficial.</span></div>
   </div>
 </footer>
 </body>
@@ -229,40 +229,19 @@ def steps_html():
 def aid_cards():
     return '<div class="grid-3">' + ''.join(f'''<a class="card" href="ayudas.html#{k}">{icon(k)}<h3 class="h3">{name}</h3><p class="muted">{short}</p><span class="go">Ver qué financia {ARROW}</span></a>''' for k, name, t, short, *_ in AIDS) + '</div>'
 
-def calc_html(head_html=''):
-    presets = [5000, 20000, 50000, 120000]
-    return f'''<div class="calc" data-calc>
-  <div class="calc-in">
-    {head_html}
-    <label for="grant">Ayuda concedida</label>
-    <div class="big"><span class="tick-num" data-out="grant">20.000 €</span></div>
-    <input class="range" id="grant" type="range" min="1000" max="200000" step="1000" value="20000" aria-describedby="calc-note">
-    <div class="presets" role="group" aria-label="Importes de ejemplo">{''.join(f'<button type="button" class="chip" data-preset="{p}" aria-pressed="false">{p:,} €</button>'.replace(',', '.') for p in presets)}</div>
-    <p class="small muted" id="calc-note">Pagas 300 € al aceptar, que te devolvemos si no se concede. El resto, solo si la ayuda llega.</p>
-  </div>
-  <div class="calc-box" aria-live="polite">
-    <div class="calc-row"><span>Porcentaje de tu tramo</span><span class="tick-num" data-out="pct">7 %</span></div>
-    <div class="calc-row"><span>Al aceptar (reembolsable)</span><span>300 €</span></div>
-    <div class="calc-row"><span>Mitad con la concesión</span><span class="tick-num" data-out="h1">700 €</span></div>
-    <div class="calc-row"><span>Mitad al cobrar</span><span class="tick-num" data-out="h2">700 €</span></div>
-    <div class="calc-total"><span>Pagas en total</span><span class="pill-signal tick-num" data-out="total">1.700 €</span></div>
-    <p class="small muted">La segunda mitad se calcula sobre lo que justifiques. Importes sin IVA.</p>
-  </div>
-</div>'''
-
 def quotes_html():
     q = [('Lo que más valoro es que se encargaron también de la justificación. Nosotros solo tuvimos que enviar las facturas.', 'David', 'Administración'),
          ('Nos dijeron con claridad qué ayudas tenían sentido y cuáles no. Sin letra pequeña.', 'Elena', 'Socia')]
     return '<div class="grid-2">' + ''.join(f'''<figure class="quote"><span class="q" aria-hidden="true">“</span><blockquote>{t}</blockquote><figcaption><span class="avatar" aria-hidden="true">{n[0]}</span><span><strong style="color:var(--fg)">{n}</strong> · {r}</span></figcaption></figure>''' for t, n, r in q) + '</div>'
 
 def statement_html():
-    words = 'Si no hay subvención, te devolvemos los 300\u00a0€ y no pagas nada más.'.split(' ')
-    marks = {'devolvemos', 'los', '300\u00a0€'}
+    words = 'Si no hay subvención, no te cuesta nada.'.split(' ')
+    marks = {'no', 'te', 'cuesta', 'nada.'}
     spans = ' '.join(f'<span class="w{" mark" if w in marks else ""}">{w}</span>' for w in words)
     return f'''<section class="deep" aria-labelledby="promise-title">
   <div class="wrap" style="display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,64px);align-items:center">
     <img class="seal" src="assets/img/sello.svg" alt="Sello de Estorkia, consultoría de subvenciones" width="170" height="170">
-    <div style="display:grid;gap:22px"><span class="eyebrow">Nuestra garantía</span><h2 class="statement" id="promise-title" data-words>{spans}</h2><a class="link" href="tarifas.html">Ver cómo funcionan las tarifas {ARROW}</a></div>
+    <div style="display:grid;gap:22px"><span class="eyebrow">Nuestra garantía</span><h2 class="statement" id="promise-title" data-words>{spans}</h2><a class="link" href="como-trabajamos.html">Ver cómo trabajamos {ARROW}</a></div>
   </div>
 </section>'''
 
@@ -275,7 +254,7 @@ def home():
     splash = f'''<div class="splash" aria-hidden="true"><div class="splash-curtain"><img class="splash-logo" src="assets/img/estorkia-subvenciones-negativo.svg" alt=""></div>
 <div class="splash-stork"><svg viewBox="-56 -62 132 84">{fly()}</svg></div></div>'''
     terr = ''.join(f'''<a class="card territory" href="subvenciones-{k}.html"><span class="eyebrow">{v[2].split(',')[0]}</span><h3 class="h3">{v[0]}</h3><p class="muted">{v[3]}</p><span class="go">Subvenciones en {v[0]} {ARROW}</span></a>''' for k, v in TERRITORIES.items())
-    body = head('index.html', 'Estorkia · Subvenciones para pymes de Álava, Bizkaia y Gipuzkoa', 'Buscamos las ayudas que encajan con tu proyecto, las pedimos por ti y hacemos la justificación hasta el cobro. 300 € al empezar, reembolsables si no se concede.', ld, 'has-splash')
+    body = head('index.html', 'Estorkia · Subvenciones para pymes de Álava, Bizkaia y Gipuzkoa', 'Buscamos las ayudas que encajan con tu proyecto, las pedimos por ti y hacemos la justificación hasta el cobro. Si no hay subvención, no te cuesta nada.', ld, 'has-splash')
     body += header('index.html') + splash + f'''
 <main id="main">
 <section class="hero screen" aria-labelledby="hero-title">
@@ -285,7 +264,7 @@ def home():
       <h1 class="h1" id="hero-title" style="--d:1">Subvenciones para pymes vascas, de la solicitud <span class="bridge-underline">al cobro.</span></h1>
       <p class="lead" style="--d:2">Buscamos las ayudas que encajan con tu proyecto, las pedimos por ti y hacemos la justificación hasta que el dinero llega a tu cuenta. Tú sigues con tu negocio.</p>
       <div class="actions" style="--d:3"><a class="btn btn-primary" href="contacto.html">Reservar llamada {ARROW}</a><a class="btn btn-ghost" href="ayudas.html#buscador">Ver qué ayudas encajan</a></div>
-      <p class="hero-fact" style="--d:4"><b>300 €</b>al empezar, y te los devolvemos si no se concede</p>
+      <p class="hero-fact" style="--d:4">Si no hay subvención, no te cuesta nada</p>
     </div>
     <div class="hero-art">{hero_art()}</div>
   </div>
@@ -293,7 +272,7 @@ def home():
 
 <section class="surface" aria-labelledby="how-title">
   <div class="wrap">
-    <div class="head-row"><div class="head"><span class="eyebrow">Cómo trabajamos</span><h2 class="h2" id="how-title">Cuatro fases, un solo equipo de principio a fin</h2><p class="lead">En cada fase sabes qué hacemos nosotros, qué necesitamos de ti y cuándo toca pagar.</p></div><a class="link" href="como-trabajamos.html">Ver las fases en detalle {ARROW}</a></div>
+    <div class="head-row"><div class="head"><span class="eyebrow">Cómo trabajamos</span><h2 class="h2" id="how-title">Cuatro fases, un solo equipo de principio a fin</h2><p class="lead">En cada fase sabes qué hacemos nosotros y qué necesitamos de ti.</p></div><a class="link" href="como-trabajamos.html">Ver las fases en detalle {ARROW}</a></div>
     {steps_html()}
   </div>
 </section>
@@ -305,11 +284,6 @@ def home():
   </div>
 </section>
 
-<section class="deep" aria-labelledby="fees-title">
-  <div class="wrap">
-    {calc_html('<span class="eyebrow">Tarifas</span><h2 class="h2" id="fees-title" style="margin-bottom:8px">Calcula lo que pagarías</h2>')}
-  </div>
-</section>
 
 <section class="surface" aria-labelledby="quotes-title">
   <div class="wrap">
@@ -333,8 +307,8 @@ def home():
 def como():
     ld = jsonld(ORG, crumbs_ld('como-trabajamos.html', 'Cómo trabajamos'), {'@type': 'HowTo', 'name': 'Cómo pedir una subvención con Estorkia', 'step': [{'@type': 'HowToStep', 'position': i + 1, 'name': t, 'text': d} for i, (t, d, *_ ) in enumerate(PHASES)]})
     phases = ''.join(f'''<button type="button" class="phase-btn" data-phase="{i}" aria-pressed="false"><span class="k">Fase {i+1} de 4</span><span class="t">{t}</span><span class="d">{d}</span></button>''' for i, (t, d, *_ ) in enumerate(PHASES))
-    rows = ''.join(f'''<div class="card"><span class="eyebrow">Fase {i+1}</span><h3 class="h3">{t}</h3><p class="muted">{d}</p><ul class="checks small" style="margin-top:6px"><li><span><b>Tú:</b> {you}</span></li><li><span><b>Pagas:</b> {pay}</span></li></ul></div>''' for i, (t, d, you, pay) in enumerate(PHASES))
-    body = head('como-trabajamos.html', 'Cómo trabajamos · Estorkia, subvenciones para pymes', 'Revisión, solicitud, resolución y cobro: así tramitamos tu subvención de principio a fin, con un solo equipo y pagando solo si se concede.', ld)
+    rows = ''.join(f'''<div class="card"><span class="eyebrow">Fase {i+1}</span><h3 class="h3">{t}</h3><p class="muted">{d}</p><ul class="checks small" style="margin-top:6px"><li><span><b>Tú:</b> {you}</span></li></ul></div>''' for i, (t, d, you, pay) in enumerate(PHASES))
+    body = head('como-trabajamos.html', 'Cómo trabajamos · Estorkia, subvenciones para pymes', 'Revisión, solicitud, resolución y cobro: así tramitamos tu subvención de principio a fin, con un solo equipo.', ld)
     body += header('como-trabajamos.html') + '<main id="main">' + page_hero('como-trabajamos.html', 'Cómo trabajamos', 'Cómo trabajamos', 'Del proyecto al cobro, en cuatro fases', 'Tendemos el puente entre tu empresa y las ayudas: nosotros hacemos el trabajo y tú sigues con tu negocio.', f'<a class="btn btn-primary" href="contacto.html">Reservar llamada {ARROW}</a>') + f'''
 <section aria-labelledby="bridge-title">
   <div class="wrap">
@@ -347,7 +321,7 @@ def como():
 </section>
 <section class="surface" aria-labelledby="detail-title">
   <div class="wrap">
-    <div class="head"><span class="eyebrow">Fase a fase</span><h2 class="h2" id="detail-title">Qué hacemos, qué haces tú y cuándo pagas</h2></div>
+    <div class="head"><span class="eyebrow">Fase a fase</span><h2 class="h2" id="detail-title">Qué hacemos y qué haces tú</h2></div>
     <div class="grid-4">{rows}</div>
   </div>
 </section>
@@ -398,32 +372,6 @@ def ayudas():
 ''' + close_band() + '</main>' + footer()
     write('ayudas.html', body)
 
-def tarifas():
-    tiers = [(0, 10000, 6, 'Hasta 10.000 €'), (10000, 30000, 7, 'De 10.000 a 30.000 €'), (30000, 60000, 6.5, 'De 30.000 a 60.000 €'), (60000, 100000, 6, 'De 60.000 a 100.000 €'), (100000, 150000, 5.5, 'De 100.000 a 150.000 €'), (150000, 10**9, 5, 'Más de 150.000 €')]
-    rows = ''.join(f'<tr data-tier="{p}" data-min="{a}" data-max="{b}"><td>{lbl}</td><td>{str(p).replace(".", ",")} %</td></tr>' for a, b, p, lbl in tiers)
-    fq = FAQ[:2] + [FAQ[4]]
-    ld = jsonld(ORG, crumbs_ld('tarifas.html', 'Tarifas'), faq_ld(fq))
-    faqs = ''.join(f'<details><summary>{q}</summary><p class="a">{a}</p></details>' for q, a in fq)
-    body = head('tarifas.html', 'Tarifas · Estorkia: 300 € al empezar y un porcentaje solo si cobras', 'Honorarios claros: 300 € al aceptar, reembolsables si no se concede, y entre el 5 % y el 7 % de la ayuda según tramo. Calcula lo que pagarías.', ld)
-    body += header('tarifas.html') + '<main id="main">' + page_hero('tarifas.html', 'Tarifas', 'Tarifas', 'Tarifas claras: pagas cuando la ayuda llega', '300 € al aceptar el encargo, que te devolvemos si no se concede. Después, un porcentaje de la ayuda según su importe, en dos mitades.') + f'''
-<section class="deep" aria-labelledby="calc-title">
-  <div class="wrap">{calc_html('<span class="eyebrow">Calculadora</span><h2 class="h2" id="calc-title" style="margin-bottom:8px">Mueve el importe y mira lo que pagas</h2>')}</div>
-</section>
-<section aria-labelledby="tiers-title">
-  <div class="wrap grid-2" style="gap:clamp(28px,5vw,64px);align-items:start">
-    <div class="head" style="margin:0"><span class="eyebrow">Tramos</span><h2 class="h2" id="tiers-title">Un solo porcentaje, según el importe de la ayuda</h2><p class="lead">El porcentaje de tu tramo se aplica a toda la ayuda, no por escalones. La mitad se paga con la concesión y la otra mitad al cobrar, sobre lo que justifiques.</p></div>
-    <div class="table-card"><table class="tiers"><caption class="sr-only">Porcentaje según la ayuda concedida</caption><thead><tr><th scope="col">Ayuda concedida</th><th scope="col">Porcentaje</th></tr></thead><tbody>{rows}</tbody></table></div>
-  </div>
-</section>
-<section class="surface" aria-labelledby="fq-title">
-  <div class="wrap" style="max-width:860px">
-    <div class="head"><span class="eyebrow">Dudas sobre las tarifas</span><h2 class="h2" id="fq-title">Lo que suelen preguntarnos del precio</h2></div>
-    <div class="faq">{faqs}</div>
-  </div>
-</section>
-''' + close_band() + '</main>' + footer()
-    write('tarifas.html', body)
-
 def territory(k):
     name, intro, zones, tagline = TERRITORIES[k]
     others = ''.join(f'<a class="card territory" href="subvenciones-{o}.html"><h3 class="h3">{v[0]}</h3><span class="go">Subvenciones en {v[0]} {ARROW}</span></a>' for o, v in TERRITORIES.items() if o != k)
@@ -433,7 +381,7 @@ def territory(k):
     ld = jsonld({**ORG}, crumbs_ld(f'subvenciones-{k}.html', f'Subvenciones en {name}'), faq_ld(fq),
                 {'@type': 'Service', 'name': f'Gestión de subvenciones para pymes de {name}', 'provider': {'@id': SITE + '/#estorkia'}, 'areaServed': {'@type': 'AdministrativeArea', 'name': name}, 'serviceType': 'Consultoría de subvenciones'})
     faqs = ''.join(f'<details><summary>{q}</summary><p class="a">{a}</p></details>' for q, a in fq)
-    body = head(f'subvenciones-{k}.html', f'Subvenciones para pymes en {name} · Estorkia', f'Gestionamos subvenciones para empresas de {name}: inversión, digitalización, energía, innovación, exportación y empleo. Revisión sin coste y 300 € reembolsables.', ld)
+    body = head(f'subvenciones-{k}.html', f'Subvenciones para pymes en {name} · Estorkia', f'Gestionamos subvenciones para empresas de {name}: inversión, digitalización, energía, innovación, exportación y empleo. Revisión sin coste.', ld)
     body += header('') + '<main id="main">' + page_hero(f'subvenciones-{k}.html', f'Subvenciones en {name}', f'Subvenciones · {name}', f'Subvenciones para pymes de {name}', intro, f'<a class="btn btn-primary" href="contacto.html">Reservar llamada {ARROW}</a><a class="btn btn-ghost" href="ayudas.html#buscador">Ver qué ayudas encajan</a>') + f'''
 <section class="surface" aria-labelledby="t-aids">
   <div class="wrap">
@@ -480,7 +428,7 @@ def nosotros():
     <div class="grid-3">
       <div class="card">{icon('digital')}<h3 class="h3">Lenguaje claro</h3><p class="muted">Te explicamos cada paso sin jerga administrativa. Si una ayuda no tiene sentido para ti, te lo decimos.</p></div>
       <div class="card">{icon('inversion')}<h3 class="h3">Hasta el cobro</h3><p class="muted">No te dejamos con la solicitud presentada: hacemos la justificación hasta que el dinero llega.</p></div>
-      <div class="card">{icon('empleo')}<h3 class="h3">Pagas si cobras</h3><p class="muted">300 € al empezar, reembolsables si no se concede, y un porcentaje solo de lo que llega.</p></div>
+      <div class="card">{icon('empleo')}<h3 class="h3">Pagas si cobras</h3><p class="muted">Si no hay subvención, no te cuesta nada.</p></div>
     </div>
   </div>
 </section>
@@ -490,7 +438,7 @@ def nosotros():
 def preguntas():
     ld = jsonld(ORG, crumbs_ld('preguntas.html', 'Preguntas frecuentes'), faq_ld(FAQ))
     faqs = ''.join(f'<details{" open" if i == 0 else ""}><summary>{q}</summary><p class="a">{a}</p></details>' for i, (q, a) in enumerate(FAQ))
-    body = head('preguntas.html', 'Preguntas frecuentes sobre subvenciones · Estorkia', 'Cuánto cuesta, qué pasa si no se concede, cuándo pedir la ayuda, qué es la justificación: respuestas claras sobre subvenciones para pymes.', ld)
+    body = head('preguntas.html', 'Preguntas frecuentes sobre subvenciones · Estorkia', 'Qué pasa si no se concede, cuándo pedir la ayuda, qué es la justificación: respuestas claras sobre subvenciones para pymes.', ld)
     body += header('preguntas.html') + '<main id="main">' + page_hero('preguntas.html', 'Preguntas frecuentes', 'Preguntas frecuentes', 'Lo que suelen preguntarnos', '¿Tienes otra duda? Reserva una llamada y te respondemos sin compromiso.') + f'''
 <section aria-labelledby="faq-title">
   <div class="wrap" style="max-width:860px">
@@ -566,7 +514,7 @@ def notfound():
     write('404.html', body)
 
 def extras():
-    pages = ['', 'como-trabajamos.html', 'ayudas.html', 'tarifas.html', 'nosotros.html', 'preguntas.html', 'contacto.html'] + [f'subvenciones-{k}.html' for k in TERRITORIES]
+    pages = ['', 'como-trabajamos.html', 'ayudas.html', 'nosotros.html', 'preguntas.html', 'contacto.html'] + [f'subvenciones-{k}.html' for k in TERRITORIES]
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}/{p}</loc></url>\n' for p in pages) + '</urlset>\n')
     write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /gracias.html\n\nSitemap: {SITE}/sitemap.xml\n')
     write('_headers', '/assets/*\n  Cache-Control: public, max-age=3600\n/*.html\n  Cache-Control: public, max-age=0, must-revalidate\n')
@@ -574,6 +522,6 @@ def extras():
 import shutil
 shutil.rmtree(OUT, ignore_errors=True)
 shutil.copytree(ROOT / 'static', OUT)
-home(); como(); ayudas(); tarifas(); nosotros(); preguntas(); contacto(); gracias(); notfound(); extras()
+home(); como(); ayudas(); nosotros(); preguntas(); contacto(); gracias(); notfound(); extras()
 for k in TERRITORIES: territory(k)
 print('built', sorted(p.name for p in OUT.iterdir()))
