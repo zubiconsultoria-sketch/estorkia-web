@@ -535,3 +535,5 @@ html:not(.js) .bridge-stork { opacity: 1; transform: translate(-50%, -100%); }
 .social-lg a { width: 52px; height: 52px; border-color: var(--line-strong); color: var(--fg); background: var(--surface); }
 .social-lg a:hover { border-color: var(--fg); }
 .legal-list { display: grid; gap: 8px; margin: 4px 0; padding-left: 1.2em; list-style: disc; color: var(--muted); }
+.footer-grid ul.social { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.footer-grid ul.social a { min-height: 0; }
