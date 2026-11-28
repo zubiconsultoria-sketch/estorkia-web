@@ -76,3 +76,14 @@ Se envía solo si el banner de consentimiento ha puesto `window.estorkiaConsent 
 Usa `gtag`, `plausible` o `dataLayer` (el primero que exista) y lleva solo las respuestas del test
 (tipos, forma, personas, zona, cuándo), nunca datos personales. Hoy la web no tiene analítica ni
 banner: hasta que los haya, no se envía nada.
+
+## Publicación automática en Netlify
+
+```bash
+python3 src/deploy.py            # genera la web y la publica en producción
+python3 src/deploy.py --preview  # enlace de prueba, sin tocar la web publicada
+```
+
+Usa la API de Netlify; la llave la añade el proxy del entorno (no está en el código ni en el
+repositorio). La primera vez crea el sitio y guarda su id en `.netlify-site.json`. Solo sube los
+archivos que han cambiado. Netlify detecta el formulario de contacto en cada despliegue.
