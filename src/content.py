@@ -7,9 +7,17 @@ SITE = 'https://estorkia.com'
 CITY = 'Vitoria-Gasteiz'
 
 # Datos de contacto: None muestra un marcador visible hasta que se rellenen.
-PHONE = None          # p. ej. '+34 945 000 000'
-WHATSAPP = None       # número en formato internacional sin espacios, p. ej. '34600000000'
-EMAIL = None          # p. ej. 'hola@estorkia.com'
+EMAIL = 'estorkia@estorkia.com'
+
+# Datos del titular (aviso legal y privacidad)
+LEGAL_NAME = 'Estorkia, sociedad civil'
+LEGAL_NIF = 'en trámite'
+LEGAL_ADDRESS = 'calle Eduardo Dato 17, 4.º B, 01005 Vitoria-Gasteiz'
+LEGAL_DATE = '28 de noviembre de 2026'
+
+# Llamada: la persona elige cuándo y la llamamos nosotros
+CALL_DAYS = ['Cualquier día', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes']
+CALL_SLOTS = ['Me da igual', 'Mañana · 9–14 h', 'Tarde · 15–18 h']
 
 GUARANTEE = 'Si no hay subvención, no te cuesta nada.'
 PRICE_ANSWER = 'Te lo explicamos en el estudio, sin compromiso.'

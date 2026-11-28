@@ -493,3 +493,11 @@ html.with-splash .art-stand { animation-delay: 4.15s; }
 /* espacio para la etiqueta flotante de Netlify (abajo a la derecha) */
 .site-footer { padding-bottom: 84px; }
 .links-page { padding-bottom: 84px; }
+
+/* contacto: ¿cuándo te llamamos? */
+.call-when { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; min-width: 0; }
+.call-when legend { font: 700 15px/1.3 var(--font-body); margin-bottom: 6px; }
+.call-label { font: 500 12.5px/1.2 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+.call-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.call-options .opt span { min-height: 48px; font-size: 15px; padding: 10px 14px; }
+.legal a { color: var(--accent); font-weight: 700; }

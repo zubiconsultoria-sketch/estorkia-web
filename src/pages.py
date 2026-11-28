@@ -1,6 +1,6 @@
 """Estorkia · páginas. Cada página tiene su carpeta y su HTML con el texto ya escrito."""
 import json
-from content import (SITE, CITY, PHONE, WHATSAPP, EMAIL, GUARANTEE, STEPS, TYPES, TERRITORIES, TEAM, QUOTES, FAQ,
+from content import (SITE, CITY, EMAIL, CALL_DAYS, CALL_SLOTS, GUARANTEE, STEPS, TYPES, TERRITORIES, TEAM, QUOTES, FAQ,
                      QUIZ, PLAN_TO_TYPE, QUIZ_ORIENTATION, QUIZ_STARTED)
 from layout import (Ctx, E, ARROW, icon, marker, hero_art, stand_stork, FLY, org, jsonld, crumbs_ld, faq_ld,
                     head, header, footer, page_hero, cta_band)
@@ -115,20 +115,8 @@ def home():
 
 <section class="surface" aria-labelledby="team-title">
   <div class="wrap">
-    <div class="head-row"><div class="head"><span class="eyebrow">Equipo</span><h2 class="h2" id="team-title">Tres personas detrás de tu expediente</h2><p class="lead">Juntos realizamos todo el trabajo, de principio a fin. Quien te atiende conoce tu caso entero.</p></div><a class="link" href="{a('contacto/')}">Habla con nosotros {ARROW}</a></div>
+    <div class="head-row"><div class="head"><span class="eyebrow">Equipo</span><h2 class="h2" id="team-title">Tres personas detrás de tu expediente</h2><p class="lead">Juntos realizamos todo el trabajo, de principio a fin. Quien te atiende conoce tu caso entero.</p></div><a class="link" href="{a('contacto/')}">Reserva una llamada {ARROW}</a></div>
     <ul class="team">{team}</ul>
-  </div>
-</section>
-
-<section class="deep" aria-labelledby="trust-title">
-  <div class="wrap trust">
-    <div class="trust-head">
-      <img class="seal" src="{a('assets/img/sello.svg')}" alt="Sello de Estorkia, consultoría de subvenciones" width="150" height="150" loading="lazy">
-      <div class="head"><span class="eyebrow">Confianza</span><h2 class="statement" id="trust-title">{guarantee_words()}</h2>
-        <p class="lead">{marker('Nº DE EXPEDIENTES')} expedientes tramitados para pymes de Álava, Bizkaia y Gipuzkoa.</p>
-        <a class="link" href="{a('como-funciona/')}">Ver cómo trabajamos {ARROW}</a></div>
-    </div>
-    <div class="quotes">{quotes}</div>
   </div>
 </section>
 
@@ -277,21 +265,20 @@ def contact():
     c = Ctx('contacto/')
     a = c.href
     ld = jsonld(org(), crumbs_ld([('contacto/', 'Contacto')]), {'@type': 'ContactPage', 'name': 'Contacto · Estorkia', 'about': {'@id': SITE + '/#estorkia'}})
-    phone = f'<a class="link" href="tel:{PHONE.replace(" ", "")}">{E(PHONE)}</a>' if PHONE else marker('TELÉFONO')
-    wa = f'<a class="link" href="https://wa.me/{WHATSAPP}" rel="noopener">Escríbenos por WhatsApp</a>' if WHATSAPP else marker('WHATSAPP')
+    radios = lambda name, opts: ''.join(f'<label class="opt opt-radio"><input type="radio" name="{name}" value="{o}"{" checked" if i == 0 else ""}><span>{o}</span></label>' for i, o in enumerate(opts))
     mail = f'<a class="link" href="mailto:{EMAIL}">{EMAIL}</a>' if EMAIL else marker('EMAIL')
     types = ''.join(f'<option>{t["name"]}</option>' for t in TYPES) + '<option>Aún no lo sé</option>'
     body = head(c, 'Contacto · Pide tu estudio de ayudas · Estorkia',
-                f'Pide tu estudio de ayudas sin compromiso: llámanos, escríbenos por WhatsApp o déjanos tus datos. Pymes de Álava, Bizkaia y Gipuzkoa.', ld)
+                f'Pide tu estudio de ayudas sin compromiso: elige cuándo te viene bien y te llamamos nosotros. Pymes de Álava, Bizkaia y Gipuzkoa.', ld)
     body += header(c, 'contacto/') + '<main id="main">' + page_hero(
         c, [('contacto/', 'Contacto')], 'Contacto', 'Pide tu estudio de ayudas',
-        'Déjanos tus datos y te llamamos. Revisamos tu caso sin compromiso y te decimos qué subvenciones encajan con tu proyecto.') + f'''
+        'Elige cuándo te viene bien y te llamamos nosotros. Revisamos tu caso sin compromiso y te decimos qué subvenciones encajan con tu proyecto.') + f'''
 <section aria-labelledby="form-title">
   <div class="wrap contact-grid">
     <form class="form" name="estudio" method="POST" action="{a('gracias/')}" data-netlify="true" netlify-honeypot="bot-field" data-validate data-success="{a('gracias/')}" novalidate aria-labelledby="form-title">
       <input type="hidden" name="form-name" value="estudio">
       <p hidden><label>No rellenes este campo <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-      <h2 class="h3" id="form-title">Tus datos</h2>
+      <h2 class="h3" id="form-title">Reserva tu llamada</h2>
       <p class="form-prefill" role="status" hidden>Hemos añadido tus respuestas del test al mensaje. Revísalo y completa tus datos.</p>
       <div class="row-2">
         <div class="field"><label for="f-nombre">Nombre y apellidos</label><input id="f-nombre" name="nombre" required autocomplete="name" aria-describedby="e-nombre"><p class="err" id="e-nombre">Escribe tu nombre.</p></div>
@@ -305,14 +292,17 @@ def contact():
         <div class="field"><label for="f-terr">Dónde está tu empresa</label><select id="f-terr" name="territorio" required aria-describedby="e-terr"><option value="">Elige una opción</option><option>Álava</option><option>Bizkaia</option><option>Gipuzkoa</option></select><p class="err" id="e-terr">Elige dónde está tu empresa.</p></div>
         <div class="field"><label for="f-tipo">Qué quieres financiar</label><select id="f-tipo" name="tipo"><option value="">Elige una opción</option>{types}</select></div>
       </div>
+      <fieldset class="call-when"><legend>¿Cuándo te llamamos?</legend>
+        <p class="call-label" id="l-dia">Día</p><div class="call-options" role="radiogroup" aria-labelledby="l-dia">{radios('dia', CALL_DAYS)}</div>
+        <p class="call-label" id="l-franja">Franja</p><div class="call-options" role="radiogroup" aria-labelledby="l-franja">{radios('franja', CALL_SLOTS)}</div>
+      </fieldset>
       <div class="field"><label for="f-msg">Cuéntanos tu proyecto (opcional)</label><textarea id="f-msg" name="mensaje" rows="4"></textarea></div>
       <div class="consent"><input id="f-ok" type="checkbox" name="privacidad" required aria-describedby="e-ok"><label for="f-ok">He leído la <a href="{a('privacidad/')}">política de privacidad</a> y acepto que Estorkia use estos datos para responder a mi consulta.</label><p class="err" id="e-ok">Marca la casilla para continuar.</p></div>
-      <button class="btn btn-primary" type="submit">Pide tu estudio de ayudas {ARROW}</button>
+      <button class="btn btn-primary" type="submit">Reservar llamada {ARROW}</button>
       <p class="form-status" role="status" aria-live="polite"></p>
     </form>
-    <aside class="contact-side" aria-label="Otras formas de contacto">
-      <div class="contact-item">{icon('phone')}<div><h2 class="h3">Teléfono</h2><p>{phone}</p></div></div>
-      <div class="contact-item">{icon('chat')}<div><h2 class="h3">WhatsApp</h2><p>{wa}</p></div></div>
+    <aside class="contact-side" aria-label="Cómo te atendemos">
+      <div class="contact-item">{icon('phone')}<div><h2 class="h3">Te llamamos nosotros</h2><p>Elige el día y la franja que mejor te vengan. Te llamamos para revisar tu caso, sin compromiso.</p></div></div>
       <div class="contact-item">{icon('mail')}<div><h2 class="h3">Email</h2><p>{mail}</p></div></div>
       <div class="contact-item">{icon('pin')}<div><h2 class="h3">Zona</h2><p>Estamos en {CITY}. Trabajamos con pymes de Álava, Bizkaia y Gipuzkoa, por videollamada o en tu empresa.</p></div></div>
     </aside>
@@ -325,10 +315,10 @@ def contact():
 def thanks():
     c = Ctx('gracias/')
     a = c.href
-    body = head(c, 'Solicitud recibida · Estorkia', 'Hemos recibido tu solicitud. Te llamamos pronto.', noindex=True)
+    body = head(c, 'Solicitud recibida · Estorkia', 'Hemos recibido tu solicitud. Te llamamos el día y en la franja que elegiste.', noindex=True)
     body += header(c) + f'''<main id="main"><section class="message"><div class="wrap" data-enter>
 {stand_stork('mini-stork big', 72, 96)}
-<span class="eyebrow" style="--d:1">Solicitud recibida</span><h1 class="h1" style="--d:2">Gracias. Te llamamos pronto.</h1>
+<span class="eyebrow" style="--d:1">Solicitud recibida</span><h1 class="h1" style="--d:2">Gracias. Te llamamos el día y en la franja que elegiste.</h1>
 <p class="lead" style="--d:3">Mientras tanto, puedes ver qué suele financiar cada tipo de ayuda.</p>
 <div class="actions" style="--d:4"><a class="btn btn-primary" href="{a('tipos-de-ayuda/')}">Ver tipos de ayuda {ARROW}</a><a class="btn btn-ghost" href="{a('')}">Volver al inicio</a></div></div></section></main>''' + footer(c)
     return {'gracias/index.html': body}
@@ -354,15 +344,13 @@ def not_found():
 def links():
     c = Ctx('enlaces/')
     a = c.href
-    wa = (f'<a class="biglink" href="https://wa.me/{WHATSAPP}" rel="noopener">{icon("chat")}<span>Escríbenos por WhatsApp</span></a>' if WHATSAPP
-          else f'<a class="biglink" href="{a("contacto/")}">{icon("chat")}<span>Escríbenos por WhatsApp {marker("WHATSAPP")}</span></a>')
-    body = head(c, 'Estorkia · Enlaces', 'Pide tu estudio de ayudas, escríbenos por WhatsApp o descubre qué subvenciones puede pedir tu pyme.', jsonld(org()))
+    body = head(c, 'Estorkia · Enlaces', 'Reserva una llamada, haz el test de 60 segundos o descubre qué subvenciones puede pedir tu pyme.', jsonld(org()))
     body += f'''<main id="main" class="links-page"><div class="links-card" data-enter>
   <a href="{a('')}" style="--d:0"><img src="{a('assets/img/estorkia-subvenciones.svg')}" alt="Estorkia, consultoría de subvenciones" width="300" height="96"></a>
   <h1 class="h3" style="--d:1">Tendemos el puente entre tu empresa y las ayudas.</h1>
   <nav class="biglinks" aria-label="Enlaces de Estorkia" style="--d:2">
-    <a class="biglink primary" href="{a('contacto/')}">{icon("mail")}<span>Pide tu estudio de ayudas</span></a>
-    {wa}
+    <a class="biglink primary" href="{a('contacto/')}">{icon("phone")}<span>Reserva una llamada: te llamamos nosotros</span></a>
+    <a class="biglink" href="{a('')}#buscador">{icon("chat")}<span>¿Qué ayudas encajan con tu empresa? Test de 60 segundos</span></a>
     <a class="biglink" href="{a('tipos-de-ayuda/')}">{icon("inversion")}<span>Qué ayudas puede pedir tu empresa</span></a>
     <a class="biglink" href="{a('como-funciona/')}">{icon("idi")}<span>Cómo funciona</span></a>
     <a class="biglink" href="{a('')}">{icon("pin")}<span>Visita la web</span></a>

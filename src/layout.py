@@ -106,8 +106,6 @@ def org():
          'areaServed': [{'@type': 'AdministrativeArea', 'name': n} for n in ('Álava', 'Bizkaia', 'Gipuzkoa')],
          'knowsAbout': ['Subvenciones a la ' + t['name'].lower() if t['slug'] in ('inversion', 'contratacion', 'digitalizacion', 'innovacion') else 'Subvenciones de energía' for t in TYPES],
          'slogan': 'Tendemos el puente entre tu empresa y las ayudas.'}
-    from content import PHONE
-    if PHONE: o['telephone'] = PHONE
     if EMAIL: o['email'] = EMAIL
     return o
 
