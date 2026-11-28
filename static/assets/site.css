@@ -501,3 +501,28 @@ html.with-splash .art-stand { animation-delay: 4.15s; }
 .call-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
 .call-options .opt span { min-height: 48px; font-size: 15px; padding: 10px 14px; }
 .legal a { color: var(--accent); font-weight: 700; }
+
+/* menú: «Inicio» con su casita */
+.nav-links a .nav-home { width: 16px; height: 16px; margin-right: 6px; flex: none; }
+.mobile-menu a:first-child { color: var(--accent); }
+
+/* garantía bajo el test: más presencia */
+.promise { padding-block: clamp(56px, 7vw, 96px); }
+.promise .actions { margin-top: 6px; align-items: center; }
+
+/* puente con cigüeña entre secciones */
+.bridge-wrap { position: relative; width: min(var(--container), 100% - 2 * var(--gutter)); margin: clamp(12px, 3vw, 28px) auto; padding-top: 58px; }
+.bridge-rule { display: block; width: 100%; height: 80px; overflow: visible; }
+.bridge-rule path, .bridge-rule line { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.bridge-rule .deck { stroke: var(--fg); stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s var(--ease); }
+.bridge-rule .arch { stroke: var(--accent); stroke-width: 3.5; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s var(--ease) .25s; }
+.bridge-rule .hanger { stroke: var(--line-strong); stroke-width: 1.5; transform: scaleY(0); transform-box: fill-box; transform-origin: bottom; transition: transform .5s var(--ease) calc(1s + var(--i) * 60ms); }
+.bridge-wrap.is-on .deck, .bridge-wrap.is-on .arch { stroke-dashoffset: 0; }
+.bridge-wrap.is-on .hanger { transform: none; }
+.bridge-stork { position: absolute; left: 50%; top: 64px; width: 48px; height: 64px; overflow: visible; transform: translate(-50%, -100%) translateY(8px); opacity: 0; transition: opacity .5s, transform .6s cubic-bezier(.34,1.4,.64,1); transition-delay: 1.5s; }
+.bridge-wrap.is-on .bridge-stork { opacity: 1; transform: translate(-50%, -100%); }
+.bridge-stork .stork-leg { stroke: var(--accent); }
+html:not(.js) .bridge-wrap .deck, html:not(.js) .bridge-wrap .arch { stroke-dashoffset: 0; }
+html:not(.js) .bridge-wrap .hanger { transform: none; }
+html:not(.js) .bridge-stork { opacity: 1; transform: translate(-50%, -100%); }
+@media (prefers-reduced-motion: reduce) { .bridge-wrap .deck, .bridge-wrap .arch { stroke-dashoffset: 0; } .bridge-wrap .hanger { transform: none; } .bridge-stork { opacity: 1; transform: translate(-50%, -100%); } }

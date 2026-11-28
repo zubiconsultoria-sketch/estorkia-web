@@ -12,7 +12,8 @@ HEAD_JS = "<style>@view-transition{navigation:auto}</style><script>document.docu
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 
 # Navegación principal (rutas con barra final: cada página vive en su carpeta)
-NAV = [('tipos-de-ayuda/', 'Tipos de ayuda'), ('como-funciona/', 'Cómo funciona'), ('contacto/', 'Contacto')]
+NAV = [('', 'Inicio'), ('como-funciona/', 'Cómo funciona'), ('tipos-de-ayuda/', 'Tipos de ayuda'), ('contacto/', 'Contacto')]
+HOUSE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="nav-home"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.8V20h13V9.8"/></svg>'
 LEGAL = [('aviso-legal/', 'Aviso legal'), ('privacidad/', 'Privacidad'), ('cookies/', 'Cookies')]
 EXTRA_PAGES = [('enlaces/', 'Enlaces')]
 
@@ -154,10 +155,10 @@ def head(c, title, desc, ld='', noindex=False, preload_hero=False, splash=False)
 <a class="skip-link" href="#main">Saltar al contenido</a>'''
 
 
-def header(c, cur=''):
+def header(c, cur=None):
     a = c.href
-    cur_attr = lambda r: ' aria-current="page"' if cur and cur == r else ''
-    links = ''.join(f'<a href="{a(r)}"{cur_attr(r)}>{t}</a>' for r, t in NAV)
+    cur_attr = lambda r: ' aria-current="page"' if cur is not None and cur == r else ''
+    links = ''.join(f'<a href="{a(r)}"{cur_attr(r)}>{HOUSE if r == "" else ""}{t}</a>' for r, t in NAV)
     mlinks = ''.join(f'<a href="{a(r)}"{cur_attr(r)}>{t}<span aria-hidden="true">→</span></a>' for r, t in NAV)
     return f'''<header class="site-header">
   <div class="wrap nav">
@@ -172,7 +173,7 @@ def header(c, cur=''):
 
 def footer(c):
     a = c.href
-    pages = [('', 'Inicio')] + NAV + EXTRA_PAGES
+    pages = NAV + EXTRA_PAGES
     li = lambda items: ''.join(f'<li><a href="{a(r)}">{t}</a></li>' for r, t in items)
     return f'''<footer class="site-footer">
   <div class="wrap">
@@ -213,3 +214,14 @@ def cta_band(c, title='Pide tu estudio de ayudas', text='Revisamos tu caso sin c
     <a class="btn btn-primary" href="{c.href('contacto/')}">Pide tu estudio de ayudas {ARROW}</a>
   </div>
 </section>'''
+
+
+def bridge_rule():
+    """Divisor de marca: el puente coral se dibuja al aparecer y una cigüeña pequeña se posa arriba."""
+    hangers = ''.join(f'<line class="hanger" style="--i:{i}" x1="{x}" x2="{x}" y1="62" y2="{62 - (1 - ((x - 600) / 480) ** 2) * 56 + 4:.1f}"/>' for i, x in enumerate([220, 320, 420, 520, 600, 680, 780, 880, 980]))
+    return f'''<div class="bridge-wrap" data-bridge aria-hidden="true">
+  <svg class="bridge-rule" viewBox="0 0 1200 80" preserveAspectRatio="none" width="1180" height="80">
+    <path class="deck" pathLength="1" d="M0 62 H1200"/><path class="arch" pathLength="1" d="M120 62 C 380 -14, 820 -14, 1080 62"/>{hangers}
+  </svg>
+  <svg class="bridge-stork" viewBox="0 0 60 80" width="48" height="64">{STAND}</svg>
+</div>'''

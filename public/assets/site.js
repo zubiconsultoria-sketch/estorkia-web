@@ -51,6 +51,9 @@
     io.observe(el);
   };
 
+  /* bridge dividers: the bridge draws itself and a small stork lands on top */
+  $$('[data-bridge]').forEach((el) => once(el, () => el.classList.add('is-on'), 0.6));
+
   /* the bridge that builds itself, phase by phase, with a stork flying ahead */
   $$('[data-build]').forEach((root) => {
     const segs = $$('.seg', root), goal = $('.goal', root), flier = $('.flier', root);

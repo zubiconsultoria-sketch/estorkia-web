@@ -2,7 +2,7 @@
 import json
 from content import (SITE, CITY, EMAIL, CALL_DAYS, CALL_SLOTS, GUARANTEE, STEPS, TYPES, TERRITORIES, TEAM, QUOTES, FAQ,
                      QUIZ, PLAN_TO_TYPE, QUIZ_ORIENTATION, QUIZ_STARTED)
-from layout import (Ctx, E, ARROW, icon, marker, hero_art, stand_stork, FLY, org, jsonld, crumbs_ld, faq_ld,
+from layout import (bridge_rule, Ctx, E, ARROW, icon, marker, hero_art, stand_stork, FLY, org, jsonld, crumbs_ld, faq_ld,
                     head, header, footer, page_hero, cta_band)
 
 
@@ -82,7 +82,7 @@ def home():
   <div class="splash-curtain"><img class="splash-logo" src="{a('assets/img/estorkia-subvenciones-negativo.svg')}" alt="" width="380" height="121"></div>
   <div class="splash-stork"><svg viewBox="-56 -62 132 84" width="440" height="280">{FLY}</svg></div>
 </div>'''
-    body += header(c) + splash + f'''
+    body += header(c, '') + splash + f'''
 <main id="main">
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
@@ -106,12 +106,22 @@ def home():
   </div>
 </section>
 
+<section class="deep promise" aria-labelledby="promise-title">
+  <div class="wrap trust-head">
+    <img class="seal" src="{a('assets/img/sello.svg')}" alt="Sello de Estorkia, consultoría de subvenciones" width="150" height="150" loading="lazy">
+    <div class="head"><span class="eyebrow">Nuestra garantía</span><h2 class="statement" id="promise-title">{guarantee_words()}</h2>
+      <p class="lead">Buscamos la ayuda, la pedimos por ti y hacemos la justificación. Si al final no se concede, no pagas nada.</p>
+      <div class="actions"><a class="btn btn-primary" href="{a('contacto/')}">Pide tu estudio de ayudas {ARROW}</a><a class="link" href="{a('como-funciona/')}">Ver cómo funciona {ARROW}</a></div></div>
+  </div>
+</section>
+
 <section aria-labelledby="how-title">
   <div class="wrap">
     <div class="head-row"><div class="head"><span class="eyebrow">Cómo trabajamos</span><h2 class="h2" id="how-title">Cuatro pasos, un solo equipo</h2><p class="lead">Nosotros hacemos el trabajo y tú sigues con tu negocio.</p></div><a class="link" href="{a('como-funciona/')}">Ver cómo funciona {ARROW}</a></div>
     <ol class="step-line">{steps}</ol>
   </div>
 </section>
+{bridge_rule()}
 
 <section class="surface" aria-labelledby="team-title">
   <div class="wrap">
@@ -149,6 +159,7 @@ def types_hub():
     <p class="note">Las condiciones exactas dependen de cada convocatoria. En el estudio te decimos cuáles encajan con tu caso.</p>
   </div>
 </section>
+{bridge_rule()}
 ''' + cta_band(c, '¿No sabes cuál encaja?') + '</main>' + footer(c)
     out = {'tipos-de-ayuda/index.html': body}
     for t in TYPES:
@@ -182,6 +193,7 @@ def type_page(t):
   </div>
   <div class="wrap"><p class="note">¿Cómo seguimos después? <a class="link" href="{a('como-funciona/')}">Ver cómo funciona {ARROW}</a></p></div>
 </section>
+{bridge_rule()}
 <section aria-labelledby="other-title">
   <div class="wrap">
     <div class="head"><span class="eyebrow">Más tipos de ayuda</span><h2 class="h2" id="other-title">Otras ayudas que gestionamos</h2></div>
@@ -238,6 +250,7 @@ def how():
     <ol class="steps-detail">{detail}</ol>
   </div>
 </section>
+{bridge_rule()}
 <section class="surface" aria-labelledby="need-title">
   <div class="wrap split">
     <div class="head"><span class="eyebrow">Lo que necesitamos</span><h2 class="h2" id="need-title">Lo que te pediremos, sin sorpresas</h2><p class="lead">Poco y en el momento justo. La memoria, los formularios y la justificación los preparamos nosotros.</p></div>
@@ -308,6 +321,7 @@ def contact():
     </aside>
   </div>
 </section>
+{bridge_rule()}
 </main>''' + footer(c)
     return {'contacto/index.html': body}
 
