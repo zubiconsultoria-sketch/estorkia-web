@@ -2,7 +2,7 @@
 import json
 from content import (SITE, CITY, EMAIL, CALL_DAYS, CALL_SLOTS, GUARANTEE, STEPS, TYPES, TERRITORIES, TEAM, QUOTES, FAQ,
                      QUIZ, PLAN_TO_TYPE, QUIZ_ORIENTATION, QUIZ_STARTED)
-from layout import (bridge_rule, Ctx, E, ARROW, icon, marker, hero_art, stand_stork, FLY, org, jsonld, crumbs_ld, faq_ld,
+from layout import (social_links, bridge_rule, Ctx, E, ARROW, icon, marker, hero_art, stand_stork, FLY, org, jsonld, crumbs_ld, faq_ld,
                     head, header, footer, page_hero, cta_band)
 
 
@@ -369,6 +369,7 @@ def links():
     <a class="biglink" href="{a('como-funciona/')}">{icon("idi")}<span>Cómo funciona</span></a>
     <a class="biglink" href="{a('')}">{icon("pin")}<span>Visita la web</span></a>
   </nav>
+  {social_links('social social-lg')}
   <p class="small muted" style="--d:3">{GUARANTEE}</p>
   <p class="links-legal" style="--d:4"><a href="{a('aviso-legal/')}">Aviso legal</a> · <a href="{a('privacidad/')}">Privacidad</a> · <a href="{a('cookies/')}">Cookies</a></p>
 </div></main>

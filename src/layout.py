@@ -1,6 +1,6 @@
 """Estorkia · piezas comunes: <head> con SEO, cabecera, pie, iconos, ilustraciones y JSON-LD."""
 import html, json
-from content import SITE, CITY, TYPES, EMAIL
+from content import SITE, CITY, TYPES, EMAIL, SOCIAL
 
 E = html.escape
 FONTS = 'https://fonts.googleapis.com/css2?family=Inter:wght@700;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap'
@@ -107,6 +107,8 @@ def org():
          'areaServed': [{'@type': 'AdministrativeArea', 'name': n} for n in ('Álava', 'Bizkaia', 'Gipuzkoa')],
          'knowsAbout': ['Subvenciones a la ' + t['name'].lower() if t['slug'] in ('inversion', 'contratacion', 'digitalizacion', 'innovacion') else 'Subvenciones de energía' for t in TYPES],
          'slogan': 'Tendemos el puente entre tu empresa y las ayudas.'}
+    same = [u for u in SOCIAL.values() if u]
+    if same: o['sameAs'] = same
     if EMAIL: o['email'] = EMAIL
     return o
 
@@ -178,7 +180,7 @@ def footer(c):
     return f'''<footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
-      <div class="footer-brand"><a href="{a('')}" aria-label="Estorkia, inicio"><img src="{a('assets/img/estorkia-negativo.svg')}" alt="Estorkia" width="128" height="64" loading="lazy"></a><p>Tendemos el puente entre tu empresa y las ayudas. Consultoría de subvenciones en {CITY}.</p></div>
+      <div class="footer-brand"><a href="{a('')}" aria-label="Estorkia, inicio"><img src="{a('assets/img/estorkia-negativo.svg')}" alt="Estorkia" width="128" height="64" loading="lazy"></a><p>Tendemos el puente entre tu empresa y las ayudas. Consultoría de subvenciones en {CITY}.</p>{social_links()}</div>
       <nav aria-labelledby="f-pages"><h2 id="f-pages">Estorkia</h2><ul>{li(pages)}</ul></nav>
       <nav aria-labelledby="f-types"><h2 id="f-types">Tipos de ayuda</h2><ul>{li([(f"tipos-de-ayuda/{t['slug']}/", t['name']) for t in TYPES])}</ul></nav>
       {f'<nav aria-labelledby="f-legal"><h2 id="f-legal">Legal</h2><ul>{li(LEGAL)}</ul></nav>' if LEGAL else ''}
@@ -225,3 +227,23 @@ def bridge_rule():
   </svg>
   <svg class="bridge-stork" viewBox="0 0 60 80" width="48" height="64">{STAND}</svg>
 </div>'''
+
+
+# Redes: icono monocromo de cada marca (se pinta con el color del texto)
+SOCIAL_NAMES = {'linkedin': 'LinkedIn', 'instagram': 'Instagram', 'facebook': 'Facebook', 'x': 'X'}
+SOCIAL_ICONS = {
+    'linkedin': '<path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4V9.5Z"/>',
+    'instagram': '<path d="M12 2.2c3.2 0 3.58 0 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s0 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58 0-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s0-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16Zm0 4.86a4.94 4.94 0 1 0 0 9.88 4.94 4.94 0 0 0 0-9.88Zm0 8.15a3.21 3.21 0 1 1 0-6.42 3.21 3.21 0 0 1 0 6.42Zm5.14-9.5a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Z"/>',
+    'facebook': '<path d="M13.5 21v-7.7h2.6l.4-3h-3V8.4c0-.87.24-1.46 1.49-1.46h1.6V4.25A21.4 21.4 0 0 0 14.27 4.1c-2.3 0-3.87 1.4-3.87 3.98v2.22H7.8v3h2.6V21h3.1Z"/>',
+    'x': '<path d="M17.75 3h3.07l-6.71 7.67L22 21h-6.18l-4.84-6.33L5.44 21H2.37l7.18-8.2L2 3h6.33l4.38 5.79L17.75 3Zm-1.08 16.17h1.7L7.4 4.74H5.58l11.09 14.43Z"/>',
+}
+
+
+def social_links(cls='social'):
+    items = [(k, u) for k, u in SOCIAL.items() if u]
+    if not items:
+        return ''
+    return f'<ul class="{cls}">' + ''.join(
+        f'<li><a href="{u}" rel="noopener me" target="_blank" aria-label="Estorkia en {SOCIAL_NAMES[k]} (se abre en otra pestaña)">'
+        f'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor">{SOCIAL_ICONS[k]}</svg></a></li>'
+        for k, u in items) + '</ul>'

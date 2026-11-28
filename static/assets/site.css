@@ -526,3 +526,12 @@ html:not(.js) .bridge-wrap .deck, html:not(.js) .bridge-wrap .arch { stroke-dash
 html:not(.js) .bridge-wrap .hanger { transform: none; }
 html:not(.js) .bridge-stork { opacity: 1; transform: translate(-50%, -100%); }
 @media (prefers-reduced-motion: reduce) { .bridge-wrap .deck, .bridge-wrap .arch { stroke-dashoffset: 0; } .bridge-wrap .hanger { transform: none; } .bridge-stork { opacity: 1; transform: translate(-50%, -100%); } }
+
+/* redes sociales */
+.social { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.social a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--deep-line); color: var(--deep-fg); transition: border-color .2s, transform .2s var(--ease); }
+.social a:hover { border-color: var(--deep-accent); transform: translateY(-2px); }
+.social-lg { justify-content: center; }
+.social-lg a { width: 52px; height: 52px; border-color: var(--line-strong); color: var(--fg); background: var(--surface); }
+.social-lg a:hover { border-color: var(--fg); }
+.legal-list { display: grid; gap: 8px; margin: 4px 0; padding-left: 1.2em; list-style: disc; color: var(--muted); }
