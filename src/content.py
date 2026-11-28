@@ -118,8 +118,8 @@ QUIZ_STARTED = 'Ojo: muchas ayudas hay que pedirlas antes de empezar. Cuéntanos
 
 # Redes sociales: la dirección completa de cada perfil. Mientras valga None no aparece en la web.
 SOCIAL = {
-    'linkedin': None,   # p. ej. 'https://www.linkedin.com/company/estorkia'
-    'instagram': None,  # p. ej. 'https://www.instagram.com/estorkia'
-    'facebook': None,   # p. ej. 'https://www.facebook.com/estorkia'
-    'x': None,          # p. ej. 'https://x.com/estorkia'
+    'linkedin': 'https://www.linkedin.com/company/estorkia',  # p. ej. 'https://www.linkedin.com/company/estorkia'
+    'instagram': 'https://www.instagram.com/estorkia', # p. ej. 'https://www.instagram.com/estorkia'
+    'facebook': 'https://www.facebook.com/estorkia',  # p. ej. 'https://www.facebook.com/estorkia'
+    'x': 'https://x.com/estorkia',         # p. ej. 'https://x.com/estorkia'
 }
