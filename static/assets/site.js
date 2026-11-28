@@ -9,6 +9,19 @@
   const quiet = (e) => { const t = e.viewTransition; if (t) ['ready', 'finished', 'updateCallbackDone'].forEach((k) => t[k] && t[k].catch(() => {})); };
   addEventListener('pageswap', quiet); // pagereveal is handled in <head>, before the first paint
 
+  /* intro on the home page: remove the curtain when the stork has crossed, or at once with Esc */
+  const splash = $('.splash');
+  if (splash) {
+    const done = () => { splash.remove(); document.documentElement.classList.remove('with-splash'); removeEventListener('keydown', esc); };
+    const esc = (e) => { if (e.key === 'Escape') done(); };
+    if (!document.documentElement.classList.contains('with-splash')) splash.remove();
+    else {
+      $('.splash-stork', splash).addEventListener('animationend', (e) => { if (e.animationName === 'splashFly') done(); });
+      addEventListener('keydown', esc);
+      setTimeout(() => { if (splash.isConnected) done(); }, 4800);
+    }
+  }
+
   /* header: border once the page scrolls */
   const header = $('.site-header');
   const onScroll = () => header && header.classList.toggle('is-scrolled', scrollY > 8);

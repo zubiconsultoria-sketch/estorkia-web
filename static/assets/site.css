@@ -469,3 +469,24 @@ html:not(.js) .quiz-form { display: none; }
 .finder .quiz-q .quiz-n { font: 500 13px/1 var(--font-mono); }
 .quiz-result { padding: 0; border: 0; background: transparent; border-radius: 0; }
 @media (max-width: 560px) { .quiz-options, .quiz-options-multi { grid-template-columns: 1fr; } }
+
+/* intro: la cigüeña cruza la pantalla y abre la portada (solo con html.with-splash) */
+.splash { display: none; }
+html.with-splash .splash { display: block; position: fixed; inset: 0; z-index: 400; pointer-events: none; --beak: #e76f51; }
+.splash-curtain { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(ellipse 80% 70% at 50% 45%, #253f64, var(--deep) 60%, #14243a); animation: splashCurtain 2.1s linear .75s forwards; }
+.splash-logo { width: min(380px, 72vw); height: auto; animation: splashLogoOut .4s ease-in .9s forwards; }
+.splash-stork { position: absolute; top: 50%; left: -35%; width: clamp(200px, 30vw, 440px); transform: translate(-12%, -50%); animation: splashFly 3.6s linear forwards; }
+.splash-stork svg { width: 100%; height: auto; overflow: visible; }
+.splash-stork .stork-body { fill: #fcfaf5; stroke: var(--fg); }
+.splash-stork .w { transform-box: fill-box; transform-origin: 0% 100%; animation: flap .42s ease-in-out infinite alternate; }
+.splash-stork .wf { transform-box: fill-box; transform-origin: 0% 100%; animation: flap .42s ease-in-out infinite alternate-reverse; }
+@keyframes splashCurtain { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 0 100%); } }
+@keyframes splashFly { from { left: -35%; } to { left: 135%; } }
+@keyframes splashLogoOut { to { opacity: 0; transform: translateX(6%); } }
+/* la portada se pinta desde el principio debajo del telón; su entrada se ve cuando el telón se abre */
+html.with-splash { --enter-delay: 1500ms; }
+html.with-splash .art-arch, html.with-splash .art-deck { animation-delay: 1.9s; }
+html.with-splash .art-hanger { animation-delay: calc(2.6s + var(--i) * 55ms); }
+html.with-splash .art-fly { animation-delay: 2.4s; }
+html.with-splash .art-stand { animation-delay: 4.15s; }
+@media (prefers-reduced-motion: reduce) { html.with-splash .splash { display: none; } }

@@ -77,8 +77,12 @@ def home():
     quotes = ''.join(f'<figure class="quote"><blockquote>{q}</blockquote><figcaption><span class="avatar" aria-hidden="true">{n[0]}</span><span><strong>{n}</strong> · {r}</span></figcaption></figure>' for q, n, r in QUOTES)
     ld = jsonld(org(), {'@type': 'WebSite', '@id': SITE + '/#web', 'url': SITE + '/', 'name': 'Estorkia', 'inLanguage': 'es', 'publisher': {'@id': SITE + '/#estorkia'}}, faq_ld(FAQ))
     body = head(c, 'Estorkia · Subvenciones para pymes en Álava, Bizkaia y Gipuzkoa',
-                'Buscamos las subvenciones que encajan con tu proyecto, las pedimos por ti y hacemos la justificación hasta el cobro. Si no hay subvención, no te cuesta nada.', ld)
-    body += header(c) + f'''
+                'Buscamos las subvenciones que encajan con tu proyecto, las pedimos por ti y hacemos la justificación hasta el cobro. Si no hay subvención, no te cuesta nada.', ld, splash=True)
+    splash = f'''<div class="splash" aria-hidden="true">
+  <div class="splash-curtain"><img class="splash-logo" src="{a('assets/img/estorkia-subvenciones-negativo.svg')}" alt="" width="380" height="121"></div>
+  <div class="splash-stork"><svg viewBox="-56 -62 132 84" width="440" height="280">{FLY}</svg></div>
+</div>'''
+    body += header(c) + splash + f'''
 <main id="main">
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
