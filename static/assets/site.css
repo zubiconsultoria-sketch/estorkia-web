@@ -490,3 +490,6 @@ html.with-splash .art-hanger { animation-delay: calc(2.6s + var(--i) * 55ms); }
 html.with-splash .art-fly { animation-delay: 2.4s; }
 html.with-splash .art-stand { animation-delay: 4.15s; }
 @media (prefers-reduced-motion: reduce) { html.with-splash .splash { display: none; } }
+/* espacio para la etiqueta flotante de Netlify (abajo a la derecha) */
+.site-footer { padding-bottom: 84px; }
+.links-page { padding-bottom: 84px; }
