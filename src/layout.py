@@ -5,9 +5,9 @@ from content import SITE, CITY, TYPES, EMAIL
 E = html.escape
 FONTS = 'https://fonts.googleapis.com/css2?family=Inter:wght@700;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap'
 # Inline en <head>, antes del primer pintado: marca que hay JS y silencia transiciones de página canceladas.
-# Intro de la portada: se muestra al llegar desde fuera de la web (no al volver desde otra página
+# Intro de la portada: se muestra al llegar desde fuera de la web o al recargar (no al volver desde otra página
 # de estorkia.com) y nunca con «reducir movimiento». Decide antes del primer pintado; no guarda nada.
-SPLASH_GATE = "<script>try{var r=document.referrer,o=location.origin;if(!(r&&r.indexOf(o)===0)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('with-splash')}catch(e){}</script>"
+SPLASH_GATE = "<script>try{var r=document.referrer,o=location.origin;var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if((!(r&&r.indexOf(o)===0)||(n&&n.type==='reload'))&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('with-splash')}catch(e){}</script>"
 HEAD_JS = "<style>@view-transition{navigation:auto}</style><script>document.documentElement.classList.add('js');addEventListener('pagereveal',function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){t[k]&&t[k].catch(function(){})})})</script>"
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 

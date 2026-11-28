@@ -40,6 +40,10 @@ const visible = (p) => p.evaluate(() => { const s = document.querySelector('.spl
     await p.click('a.brand');
     await p.waitForURL('http://estorkia.test/');
     ok(!(await visible(p)), `${n}: al volver a la portada desde otra página no se repite`);
+    // 2b) al recargar la portada sí vuelve a salir
+    await p.reload({ waitUntil: 'commit' }); await p.waitForSelector('.splash');
+    ok(await visible(p), `${n}: al recargar la portada vuelve a salir`);
+    await p.waitForTimeout(5200);
     // 3) nada guardado
     ok((await ctx.cookies()).length === 0 && (await p.evaluate(() => localStorage.length + sessionStorage.length)) === 0, `${n}: no guarda cookies ni almacenamiento`);
     ok(errs.length === 0, `${n}: sin errores de JavaScript ${errs.join(' | ')}`);
