@@ -213,12 +213,12 @@
       status.textContent = 'Enviando…'; status.style.color = 'var(--muted)';
       try {
         const body = new URLSearchParams(new FormData(form)).toString();
-        const res = await fetch(form.getAttribute('action') || '/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+        const res = await fetch(form.getAttribute('action') || '/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' }, body });
         if (!res.ok) throw new Error(String(res.status));
         location.href = form.dataset.success || '/gracias/';
       } catch {
         status.style.color = 'var(--danger)';
-        status.textContent = 'No se ha podido enviar. Inténtalo de nuevo en un momento o llámanos.';
+        status.textContent = 'No se ha podido enviar. Inténtalo de nuevo en un momento o escríbenos a estorkia@estorkia.com.';
       }
     });
   });

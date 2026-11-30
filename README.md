@@ -12,7 +12,7 @@ Google lo lea.
 | `/tipos-de-ayuda/` | Los cinco tipos de ayuda |
 | `/tipos-de-ayuda/{inversion,contratacion,digitalizacion,energia,innovacion}/` | Una página por tipo |
 | `/como-funciona/` | Los cuatro pasos: estudio, solicitud, justificación y cobro (solo aquí) |
-| `/contacto/` | Formulario (Netlify Forms), teléfono, WhatsApp, email y zona |
+| `/contacto/` | Formulario «Reserva tu llamada» (lo recibe `functions/api/contacto.js`), email y zona |
 | `/gracias/` | Confirmación tras enviar el formulario (no indexada) |
 | `/enlaces/` | Página para la bio de redes |
 | `/aviso-legal/`, `/privacidad/`, `/cookies/` | Textos legales (borradores con marcadores) |
@@ -21,12 +21,13 @@ Google lo lea.
 ## Cómo se trabaja
 
 ```
-src/content.py   textos y datos (teléfono, WhatsApp y email arriba del todo)
+src/content.py   textos y datos (email y datos legales arriba del todo)
 src/layout.py    <head> con SEO, cabecera, pie, iconos, ilustraciones y JSON-LD
 src/pages.py     páginas, sitemap, robots y redirecciones
 src/legal.py     textos legales
-static/          CSS, JS, logos, favicon, imagen para redes y cabeceras de Netlify
-public/          salida generada (lo que se publica)
+static/          CSS, JS, logos, favicon, imagen para redes y cabeceras (_headers)
+functions/       función de Cloudflare que recibe el formulario y lo envía por email
+public/          salida generada (lo que se publica; no se sube al repositorio)
 ```
 
 Para regenerar la web después de cambiar un texto:
@@ -103,6 +104,24 @@ archivos que han cambiado. Netlify detecta el formulario de contacto en cada des
 - `public/` no se sube al repositorio: Cloudflare la genera en cada build.
 - `_headers` y `_redirects` funcionan igual en Cloudflare. La redirección de `www.estorkia.com`
   a `estorkia.com` se configura en el panel de Cloudflare (regla de redirección), no en `_redirects`.
-- El formulario de contacto usa Netlify Forms: en Cloudflare hay que cambiarlo antes de publicar
-  (ver «Formulario» en las notas del cambio).
+- El formulario lo recibe la función `functions/api/contacto.js` (ver abajo).
 - `netlify.toml` y `src/deploy.py` solo sirven para Netlify; Cloudflare los ignora.
+
+### Formulario de contacto en Cloudflare
+
+`functions/api/contacto.js` recibe el formulario en `/api/contacto`, comprueba los datos, descarta
+robots (campo oculto `bot-field`) y lo envía por email con Brevo. Sin JavaScript también funciona:
+redirige a `/gracias/`.
+
+Variables en Cloudflare → Workers & Pages → estorkia → Settings → Variables and Secrets
+(en **Production** y en **Preview**):
+
+| Variable | Tipo | Valor |
+|---|---|---|
+| `BREVO_API_KEY` | Secret (cifrada) | clave de la API de Brevo |
+| `CONTACT_FROM` | Text | remitente verificado en Brevo, p. ej. `web@estorkia.com` |
+| `CONTACT_TO` | Text | `estorkia@estorkia.com` (si no se pone, es esta) |
+
+En Brevo hay que verificar el dominio `estorkia.com` (registros DKIM y DMARC que da Brevo).
+No tocan los registros MX de Google Workspace. Para probar en local: copia `.dev.vars.example`
+como `.dev.vars` y ejecuta `npx wrangler pages dev public`.

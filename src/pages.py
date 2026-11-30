@@ -288,8 +288,7 @@ def contact():
         'Elige cuándo te viene bien y te llamamos nosotros. Revisamos tu caso sin compromiso y te decimos qué subvenciones encajan con tu proyecto.') + f'''
 <section aria-labelledby="form-title">
   <div class="wrap contact-grid">
-    <form class="form" name="estudio" method="POST" action="{a('gracias/')}" data-netlify="true" netlify-honeypot="bot-field" data-validate data-success="{a('gracias/')}" novalidate aria-labelledby="form-title">
-      <input type="hidden" name="form-name" value="estudio">
+    <form class="form" name="estudio" method="POST" action="{a('api/contacto')}" data-validate data-success="{a('gracias/')}" novalidate aria-labelledby="form-title">
       <p hidden><label>No rellenes este campo <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
       <h2 class="h3" id="form-title">Reserva tu llamada</h2>
       <p class="form-prefill" role="status" hidden>Hemos añadido tus respuestas del test al mensaje. Revísalo y completa tus datos.</p>
@@ -344,7 +343,7 @@ ALL = [home, types_hub, how, contact, thanks] + legal.ALL
 
 # ── 404 y enlaces para la bio de redes ────────────────────────────────────
 def not_found():
-    c = Ctx('404.html', absolute=True)  # Netlify la sirve en cualquier ruta: enlaces desde la raíz
+    c = Ctx('404.html', absolute=True)  # se sirve en cualquier ruta: enlaces desde la raíz
     a = c.href
     body = head(c, 'Página no encontrada · Estorkia', 'Esta página no existe. Vuelve al inicio o pide tu estudio de ayudas.', noindex=True)
     body += header(c) + f'''<main id="main"><section class="message"><div class="wrap" data-enter>
@@ -381,7 +380,7 @@ def links():
 ALL += [not_found, links]
 
 
-# ── archivos para buscadores y para Netlify ───────────────────────────────
+# ── archivos para buscadores y redirecciones ───────────────────────────────
 INDEXABLE = ['', 'tipos-de-ayuda/'] + [f"tipos-de-ayuda/{t['slug']}/" for t in TYPES] + ['como-funciona/', 'contacto/', 'enlaces/', 'aviso-legal/', 'privacidad/', 'cookies/']
 
 
