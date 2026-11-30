@@ -87,3 +87,22 @@ python3 src/deploy.py --preview  # enlace de prueba, sin tocar la web publicada
 Usa la API de Netlify; la llave la añade el proxy del entorno (no está en el código ni en el
 repositorio). La primera vez crea el sitio y guarda su id en `.netlify-site.json`. Solo sube los
 archivos que han cambiado. Netlify detecta el formulario de contacto en cada despliegue.
+
+## Publicación en Cloudflare Pages (conectado a GitHub)
+
+| Campo en Cloudflare | Valor |
+|---|---|
+| Framework preset | None |
+| Build command | `python3 src/build.py` |
+| Build output directory | `public` |
+| Root directory | (vacío, la raíz del repositorio) |
+| Python | 3.13 (lo fija `.python-version`; funciona con 3.11 o superior) |
+| Node | No hace falta para el build (no hay `package.json`); solo para las pruebas locales |
+
+- No hay dependencias que instalar: el generador usa solo la biblioteca estándar de Python.
+- `public/` no se sube al repositorio: Cloudflare la genera en cada build.
+- `_headers` y `_redirects` funcionan igual en Cloudflare. La redirección de `www.estorkia.com`
+  a `estorkia.com` se configura en el panel de Cloudflare (regla de redirección), no en `_redirects`.
+- El formulario de contacto usa Netlify Forms: en Cloudflare hay que cambiarlo antes de publicar
+  (ver «Formulario» en las notas del cambio).
+- `netlify.toml` y `src/deploy.py` solo sirven para Netlify; Cloudflare los ignora.
