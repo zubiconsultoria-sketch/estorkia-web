@@ -5,6 +5,8 @@
   "name": "estorkia-web",
   "main": "worker/index.js",
   "compatibility_date": "2025-09-01",
+  // Genera public/ antes de publicar, aunque el panel no tenga comando de build
+  "build": { "command": "python3 src/build.py" },
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
