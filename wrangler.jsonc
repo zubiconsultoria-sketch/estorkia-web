@@ -22,5 +22,7 @@
     "CONTACT_FROM": "estorkia@estorkia.com",
     "CONTACT_TO": "estorkia@estorkia.com"
   },
+  // Cada lunes a las 07:17 UTC: mantiene activa la clave de Brevo (caduca tras 90 días sin uso)
+  "triggers": { "crons": ["17 7 * * 1"] },
   "observability": { "enabled": true }
 }

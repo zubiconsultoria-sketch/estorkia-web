@@ -126,3 +126,9 @@ Variables en Cloudflare → Workers & Pages → estorkia-web → Settings → Va
 En Brevo hay que verificar el dominio `estorkia.com` (registros DKIM y DMARC que da Brevo).
 No tocan los registros MX de Google Workspace. Para probar en local: copia `.dev.vars.example`
 como `.dev.vars` y ejecuta `npx wrangler dev`.
+
+**Comprobación semanal.** Cada lunes a las 07:17 UTC el Worker hace una consulta de solo lectura a
+Brevo (`keepBrevoKeyAlive` en `worker/index.js`). Así la clave no caduca por 90 días sin uso. El
+resultado queda en Cloudflare → estorkia-web → Observability: «la clave de Brevo funciona» o un error.
+La clave caduca igualmente en la fecha que se eligió al crearla en Brevo: antes de esa fecha hay que
+crear otra y cambiar `BREVO_API_KEY` en Cloudflare.
