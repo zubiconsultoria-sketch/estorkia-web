@@ -1,0 +1,16 @@
+// Cloudflare Workers: web estática (public/, la genera «python3 src/build.py») + formulario en /api/contacto.
+// Las claves NO van aquí: BREVO_API_KEY, CONTACT_FROM y CONTACT_TO se ponen en el panel de Cloudflare.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "estorkia-web",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true }
+}

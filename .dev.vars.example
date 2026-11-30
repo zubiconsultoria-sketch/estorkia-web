@@ -1,4 +1,4 @@
-# Copia este archivo como .dev.vars para probar en local con «npx wrangler pages dev public».
+# Copia este archivo como .dev.vars para probar en local con «npx wrangler dev».
 # .dev.vars NO se sube al repositorio. En producción, estas variables van en el panel de Cloudflare.
 BREVO_API_KEY=pon-aqui-la-clave-de-brevo
 CONTACT_FROM=web@estorkia.com

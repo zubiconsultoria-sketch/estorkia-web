@@ -1,8 +1,8 @@
 /**
  * Formulario «Reserva tu llamada» (/contacto/) → email a Estorkia.
- * Cloudflare Pages Function: responde en /api/contacto.
+ * La usa worker/index.js para responder en /api/contacto.
  *
- * Las claves NO van aquí: se ponen en Cloudflare → Pages → estorkia → Settings → Variables and Secrets.
+ * Las claves NO van aquí: se ponen en Cloudflare → Workers & Pages → estorkia-web → Settings → Variables and Secrets.
  *   BREVO_API_KEY  (secreto)  clave de la API de Brevo para enviar el email
  *   CONTACT_FROM   remitente verificado en Brevo, p. ej. web@estorkia.com
  *   CONTACT_TO     quién recibe las solicitudes (por defecto estorkia@estorkia.com)

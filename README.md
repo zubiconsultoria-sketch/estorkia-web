@@ -12,7 +12,7 @@ Google lo lea.
 | `/tipos-de-ayuda/` | Los cinco tipos de ayuda |
 | `/tipos-de-ayuda/{inversion,contratacion,digitalizacion,energia,innovacion}/` | Una página por tipo |
 | `/como-funciona/` | Los cuatro pasos: estudio, solicitud, justificación y cobro (solo aquí) |
-| `/contacto/` | Formulario «Reserva tu llamada» (lo recibe `functions/api/contacto.js`), email y zona |
+| `/contacto/` | Formulario «Reserva tu llamada» (lo recibe `worker/contacto.js`), email y zona |
 | `/gracias/` | Confirmación tras enviar el formulario (no indexada) |
 | `/enlaces/` | Página para la bio de redes |
 | `/aviso-legal/`, `/privacidad/`, `/cookies/` | Textos legales (borradores con marcadores) |
@@ -26,7 +26,8 @@ src/layout.py    <head> con SEO, cabecera, pie, iconos, ilustraciones y JSON-LD
 src/pages.py     páginas, sitemap, robots y redirecciones
 src/legal.py     textos legales
 static/          CSS, JS, logos, favicon, imagen para redes y cabeceras (_headers)
-functions/       función de Cloudflare que recibe el formulario y lo envía por email
+worker/          Worker de Cloudflare: sirve public/ y envía el formulario por email
+wrangler.jsonc   configuración del Worker (sin claves)
 public/          salida generada (lo que se publica; no se sube al repositorio)
 ```
 
@@ -89,13 +90,13 @@ Usa la API de Netlify; la llave la añade el proxy del entorno (no está en el c
 repositorio). La primera vez crea el sitio y guarda su id en `.netlify-site.json`. Solo sube los
 archivos que han cambiado. Netlify detecta el formulario de contacto en cada despliegue.
 
-## Publicación en Cloudflare Pages (conectado a GitHub)
+## Publicación en Cloudflare Workers (conectado a GitHub)
 
 | Campo en Cloudflare | Valor |
 |---|---|
 | Framework preset | None |
 | Build command | `python3 src/build.py` |
-| Build output directory | `public` |
+| Deploy command | `npx wrangler deploy` (lee `wrangler.jsonc`: publica `public/` y el Worker) |
 | Root directory | (vacío, la raíz del repositorio) |
 | Python | 3.13 (lo fija `.python-version`; funciona con 3.11 o superior) |
 | Node | No hace falta para el build (no hay `package.json`); solo para las pruebas locales |
@@ -104,17 +105,17 @@ archivos que han cambiado. Netlify detecta el formulario de contacto en cada des
 - `public/` no se sube al repositorio: Cloudflare la genera en cada build.
 - `_headers` y `_redirects` funcionan igual en Cloudflare. La redirección de `www.estorkia.com`
   a `estorkia.com` se configura en el panel de Cloudflare (regla de redirección), no en `_redirects`.
-- El formulario lo recibe la función `functions/api/contacto.js` (ver abajo).
+- El formulario lo recibe el Worker (`worker/index.js` → `worker/contacto.js`, ver abajo).
 - `netlify.toml` y `src/deploy.py` solo sirven para Netlify; Cloudflare los ignora.
 
 ### Formulario de contacto en Cloudflare
 
-`functions/api/contacto.js` recibe el formulario en `/api/contacto`, comprueba los datos, descarta
+`worker/contacto.js` recibe el formulario en `/api/contacto`, comprueba los datos, descarta
 robots (campo oculto `bot-field`) y lo envía por email con Brevo. Sin JavaScript también funciona:
 redirige a `/gracias/`.
 
-Variables en Cloudflare → Workers & Pages → estorkia → Settings → Variables and Secrets
-(en **Production** y en **Preview**):
+Variables en Cloudflare → Workers & Pages → estorkia-web → Settings → Variables and Secrets
+(tipo **Secret** para la clave):
 
 | Variable | Tipo | Valor |
 |---|---|---|
@@ -124,4 +125,4 @@ Variables en Cloudflare → Workers & Pages → estorkia → Settings → Variab
 
 En Brevo hay que verificar el dominio `estorkia.com` (registros DKIM y DMARC que da Brevo).
 No tocan los registros MX de Google Workspace. Para probar en local: copia `.dev.vars.example`
-como `.dev.vars` y ejecuta `npx wrangler pages dev public`.
+como `.dev.vars` y ejecuta `npx wrangler dev`.
