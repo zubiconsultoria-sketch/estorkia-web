@@ -17,5 +17,10 @@
   // Dirección pública de prueba (*.workers.dev) y enlaces de vista previa por versión
   "workers_dev": true,
   "preview_urls": true,
+  // Datos no secretos del formulario. La clave BREVO_API_KEY va como Secret en el panel (no se borra al publicar).
+  "vars": {
+    "CONTACT_FROM": "estorkia@estorkia.com",
+    "CONTACT_TO": "estorkia@estorkia.com"
+  },
   "observability": { "enabled": true }
 }

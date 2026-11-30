@@ -120,8 +120,8 @@ Variables en Cloudflare → Workers & Pages → estorkia-web → Settings → Va
 | Variable | Tipo | Valor |
 |---|---|---|
 | `BREVO_API_KEY` | Secret (cifrada) | clave de la API de Brevo |
-| `CONTACT_FROM` | Text | remitente verificado en Brevo, p. ej. `web@estorkia.com` |
-| `CONTACT_TO` | Text | `estorkia@estorkia.com` (si no se pone, es esta) |
+| `CONTACT_FROM` | en `wrangler.jsonc` (`vars`) | remitente verificado en Brevo: `estorkia@estorkia.com` |
+| `CONTACT_TO` | en `wrangler.jsonc` (`vars`) | `estorkia@estorkia.com` |
 
 En Brevo hay que verificar el dominio `estorkia.com` (registros DKIM y DMARC que da Brevo).
 No tocan los registros MX de Google Workspace. Para probar en local: copia `.dev.vars.example`
