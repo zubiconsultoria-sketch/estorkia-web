@@ -1,8 +1,9 @@
 """Estorkia · piezas comunes: <head> con SEO, cabecera, pie, iconos, ilustraciones y JSON-LD."""
-import html, json
+import hashlib, html, json, pathlib, re
 from content import SITE, CITY, TYPES, EMAIL, SOCIAL
 
 E = html.escape
+PUBLIC = pathlib.Path(__file__).resolve().parent.parent / 'public'
 FONTS = 'https://fonts.googleapis.com/css2?family=Inter:wght@700;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap'
 # Inline en <head>, antes del primer pintado: marca que hay JS y silencia transiciones de página canceladas.
 # Intro de la portada: se muestra al llegar desde fuera de la web o al recargar (no al volver desde otra página
@@ -18,6 +19,24 @@ LEGAL = [('aviso-legal/', 'Aviso legal'), ('privacidad/', 'Privacidad'), ('cooki
 EXTRA_PAGES = [('enlaces/', 'Enlaces')]
 
 
+STATIC_IMPORT = re.compile(r"""(?:\bfrom\s*|\bimport\s+)(['"])(\.{1,2}/[^'"?]+)(?:\?v=[0-9a-f]+)?\1""")
+_graph = {}
+
+
+def static_module_graph(entry):
+    """Rutas (relativas a public/) de los módulos que `entry` importa de forma estática, sin repetir y sin `entry`."""
+    if entry not in _graph:
+        seen, todo = [], [entry]
+        while todo:
+            f = todo.pop(0)
+            for m in STATIC_IMPORT.finditer((PUBLIC / f).read_text(encoding='utf-8')):
+                dep = (PUBLIC / f).parent.joinpath(m.group(2)).resolve().relative_to(PUBLIC).as_posix()
+                if dep != entry and dep not in seen:
+                    seen.append(dep); todo.append(dep)
+        _graph[entry] = seen
+    return _graph[entry]
+
+
 class Ctx:
     """Una página: su ruta ('' es la portada) y cómo enlazar a otras desde ella."""
     def __init__(self, route, absolute=False):
@@ -30,6 +49,18 @@ class Ctx:
             return '/' + target
         rel = '../' * self.depth + target
         return rel or './'
+
+    def asset(self, target):
+        """Como href(), más ?v= con los 8 primeros caracteres del SHA-1 del archivo ya generado en public/
+        (así el navegador no reutiliza un CSS o JS viejo tras un cambio)."""
+        digest = hashlib.sha1((PUBLIC / target).read_bytes()).hexdigest()[:8]
+        return f'{self.href(target)}?v={digest}'
+
+    def modulepreloads(self):
+        """<link rel="modulepreload"> para todos los módulos que main.js importa de forma estática (directa o
+        indirectamente), con su ?v=. Así el navegador los pide a la vez que main.js en lugar de ir descubriéndolos
+        en cadena. Los import() dinámicos (motor, escenas) no se precargan: solo se piden si hacen falta."""
+        return ''.join(f'<link rel="modulepreload" href="{self.asset(t)}">' for t in static_module_graph('assets/js/main.js'))
 
     @property
     def url(self):
@@ -149,8 +180,8 @@ def head(c, title, desc, ld='', noindex=False, preload_hero=False, splash=False)
 <link rel="stylesheet" href="{FONTS.replace('&', '&amp;')}" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="{FONTS.replace('&', '&amp;')}"></noscript>
 {HEAD_JS}
 {SPLASH_GATE if splash else ''}
-<link rel="stylesheet" href="{a('assets/site.css')}">
-<script src="{a('assets/site.js')}" defer></script>
+<link rel="stylesheet" href="{c.asset('assets/site.css')}">
+<script type="module" src="{c.asset('assets/js/main.js')}"></script>{c.modulepreloads()}
 {ld}
 </head>
 <body>
