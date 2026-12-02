@@ -411,9 +411,19 @@ def muestras():
     moneda = f'<g transform="translate(1135 325.6) scale(1.6)">{il.stork_stand("moneda")}</g>'
     vuelo = f'<g transform="translate(720 150) scale(1.35)">{il.stork_fly("sobre")}</g>'
     grandes = [
-        ('E1 · Hero: la orilla de la empresa, la cigüeña espera con el sobre', il.escena('m-hero', il.rio(), il.orilla('empresa'), sobre)),
+        ('E1 · Hero: la orilla de la empresa, la cigüeña espera con el sobre', il.escena('m-hero', il.rio(), il.orilla('empresa'), sobre, par='xMinYMid slice')),
         ('E2-E3 · El viaje: río de papeles, puente por tramos y la cigüeña en la ruta', il.escena('m-viaje', il.rio(), il.orilla('empresa'), il.orilla('dinero'), il.puente_tramos(), il.papeles(10), vuelo)),
-        ('E10 · Pie: la cigüeña se posa en la orilla del dinero con la moneda', il.escena('m-pie', il.rio(), il.orilla('dinero'), moneda)),
+        ('E10 · Pie: la cigüeña se posa en la orilla del dinero con la moneda', il.escena('m-pie', il.rio(), il.orilla('dinero'), moneda, par='xMaxYMid slice')),
+    ]
+    # Encuadres de móvil (caja de 390 px, como la verán las escenas); la ruta va sin id para no repetirla en la página
+    puente_movil = il.puente_tramos().replace(' id="ruta-cigüeña"', '')
+    moviles = [
+        ('E1 a 390 × 320 (38 vh) · xMinYMid slice', il.escena('m-hero-movil', il.rio(), il.orilla('empresa'), sobre, par='xMinYMid slice'), '390 / 320'),
+        ('E2 a 390 × 240 · viewBox 380 330 680 390, meet', il.escena('m-rio-movil', il.rio(), il.orilla('empresa'), il.orilla('dinero'), il.papeles(6, defs=False),
+                                                                    viewbox='380 330 680 390', par='xMidYMid meet'), '390 / 240'),
+        ('E3 a 390 × 300 · viewBox 340 110 760 520, meet', il.escena('m-puente-movil', il.rio(), il.orilla('empresa'), il.orilla('dinero'), puente_movil, vuelo,
+                                                                     viewbox='340 110 760 520', par='xMidYMid meet'), '390 / 300'),
+        ('E10 a 390 × 320 · xMaxYMid slice', il.escena('m-pie-movil', il.rio(), il.orilla('dinero'), moneda, par='xMaxYMid slice'), '390 / 320'),
     ]
     sueltas = [
         ('Cigüeña en vuelo · sobre · ala arriba', il.escena('m-v1', il.stork_fly('sobre'), viewbox='-60 -70 140 105')),
@@ -427,6 +437,8 @@ def muestras():
                       for j, v in enumerate('ab') for i, m in enumerate(('impreso', 'calendario', 'sello', 'factura', 'carpeta')))
     sueltas.append(('Papeles · 5 modelos × 2 variantes', f'<svg viewBox="0 0 436 192" aria-hidden="true" focusable="false">{rejilla}</svg>'))
     fig = lambda t, svg, cls: f'<figure class="muestra {cls}"><div class="muestra-lienzo">{svg}</div><figcaption><span class="eyebrow">{E(t)}</span><span class="muestra-peso">{kb(svg)}</span></figcaption></figure>'
+    movil = lambda t, svg, ar: (f'<figure class="muestra movil"><div class="muestra-lienzo" style="aspect-ratio:{ar}">{svg}</div>'
+                                f'<figcaption><span class="eyebrow">{E(t)}</span></figcaption></figure>')
     mapa = (f'<figure class="muestra"><div class="muestra-lienzo"><img src="{c.href("assets/img/ilustraciones/euskadi.svg")}" width="600" height="420" '
             f'alt="Mapa de Euskadi con Álava, Bizkaia y Gipuzkoa y Vitoria-Gasteiz marcada"></div><figcaption><span class="eyebrow">E7 · Mapa de Euskadi (archivo)</span></figcaption></figure>')
     body = head(c, 'Muestras de ilustraciones · Estorkia', 'Página interna para revisar las ilustraciones de marca.', noindex=True)
@@ -434,6 +446,9 @@ def muestras():
   <div class="head"><span class="eyebrow">Revisión interna</span><h1 class="h1">Ilustraciones de marca</h1>
   <p class="lead">Las piezas de <code>src/ilustraciones.py</code> tal como las usarán las escenas, sin movimiento.</p></div>
   <div class="muestras-grandes">{''.join(fig(t, s, 'grande') for t, s in grandes)}</div>
+  <h2 class="h3 muestras-sub">Encuadres en móvil</h2>
+  <div class="muestras-moviles">{''.join(movil(t, s, ar) for t, s, ar in moviles)}</div>
+  <h2 class="h3 muestras-sub">Piezas sueltas</h2>
   <div class="muestras-rejilla">{''.join(fig(t, s, '') for t, s in sueltas)}{mapa}</div>
 </div></section></main>''' + footer(c)
     return {'muestras/index.html': body}

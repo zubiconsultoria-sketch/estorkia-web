@@ -90,6 +90,18 @@ ok(s.getAttribute('aria-hidden') == 'true' and s.getAttribute('focusable') == 'f
 ok(s.getAttribute('preserveAspectRatio') == 'xMidYMid slice', 'escena: preserveAspectRatio="xMidYMid slice"')
 ok(s.getAttribute('viewBox') == '0 0 1440 720', 'escena: viewBox por defecto 0 0 1440 720')
 ok(dom(il.escena('x', viewbox='0 0 10 10')).documentElement.getAttribute('viewBox') == '0 0 10 10', 'escena: viewBox a medida')
+ok(dom(il.escena('x', par='xMinYMid slice')).documentElement.getAttribute('preserveAspectRatio') == 'xMinYMid slice', 'escena: par= a medida (xMinYMid slice)')
+
+# ── lo que animan las escenas no lleva transform propio (GSAP lo sustituiría y la pieza saltaría) ──
+TODO = il.escena('t', il.rio(), il.orilla('empresa'), il.orilla('dinero'), il.puente_tramos(), il.papeles(10),
+                 il.stork_fly('sobre'), il.stork_stand('moneda'))
+mapa_txt = (ROOT / 'static/assets/img/ilustraciones/euskadi.svg').read_text(encoding='utf-8') if (ROOT / 'static/assets/img/ilustraciones/euskadi.svg').is_file() else '<svg/>'
+for nombre, svg in (('escenas', TODO), ('puente_mini', il.puente_mini()), ('mapa', mapa_txt)):
+    animados = [e for e in elementos(dom(svg)) if e.hasAttribute('data-depth') or e.hasAttribute('data-tramo')
+                or {'papel', 'w', 'wf', 'carga', 'head', 'stork-fly', 'stork-stand', 'nube', 'moneda'} & set(clases(e))
+                or e.getAttribute('id') in ('chincheta', 'vitoria', 'alava', 'bizkaia', 'gipuzkoa')]
+    con_t = sorted({(e.tagName, e.getAttribute('class') or e.getAttribute('id')) for e in animados if e.hasAttribute('transform')})
+    ok(animados and not con_t, f'{nombre}: ningún nodo animable (data-depth, data-tramo, .papel, .nube, .w, .carga, #chincheta…) con transform=' + (f' (con: {con_t})' if con_t else ''))
 
 # ── cigüeñas ──
 for carry in ('sobre', 'moneda', None):
@@ -157,9 +169,14 @@ simbolos = d.getElementsByTagName('symbol')
 ok(len(simbolos) == 10 and all(s.getAttribute('viewBox') == '0 0 64 80' for s in simbolos), 'papeles: 10 <symbol> (5 modelos × 2) de 64 × 80')
 modelos = {s.getAttribute('id').rsplit('-', 1)[0] for s in simbolos}
 ok(modelos == {f'papel-{m}' for m in ('impreso', 'calendario', 'sello', 'factura', 'carpeta')}, 'papeles: impreso, calendario, sello, factura y carpeta')
-usos = d.getElementsByTagName('use')
-ok(len(usos) == 10 and all('papel' in clases(u) and u.getAttribute('data-depth') in ('0.2', '0.5', '1') for u in usos), 'papeles(10): 10 <use class="papel" data-depth>')
-ok(len(dom(il.papeles(6)).getElementsByTagName('use')) == 6, 'papeles(6): 6 <use>')
+usos = con_clase(d, 'papel')
+ok(len(usos) == 10 and all(u.tagName == 'g' and u.getAttribute('data-depth') in ('0.2', '0.5', '1') and len(u.getElementsByTagName('use')) == 1 for u in usos),
+   'papeles(10): 10 <g class="papel" data-depth> con su <use>')
+ok(len(con_clase(dom(il.papeles(6)), 'papel')) == 6, 'papeles(6): 6 papeles')
+sin = dom(il.papeles(4, defs=False))
+ok(not sin.getElementsByTagName('symbol') and len(con_clase(sin, 'papel')) == 4, 'papeles(defs=False): sin <symbol> (van una vez con papeles_defs())')
+ok(len(dom(il.papeles_defs()).getElementsByTagName('symbol')) == 10 and il.papeles(10) == il.papeles_defs() + il.papeles(10, defs=False),
+   'papeles_defs(): los 10 <symbol>; papeles() = papeles_defs() + papeles(defs=False)')
 ok({u.getAttribute('data-depth') for u in usos} == {'0.2', '0.5', '1'}, 'papeles: las 3 profundidades')
 ok(il.papeles(10) == il.papeles(10) and il.papeles(10, seed=3) != il.papeles(10), 'papeles: posiciones deterministas por semilla')
 anchos = {e.getAttribute('stroke-width') for e in elementos(d) if e.hasAttribute('stroke-width')}

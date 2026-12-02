@@ -131,4 +131,9 @@ main > section.surface { background: var(--bg); border-block: 1px solid var(--li
 .muestra.grande .muestra-lienzo { aspect-ratio: 2 / 1; }
 .muestra figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; }
 .muestra-peso { font: 500 12.5px/1.2 var(--font-mono); color: var(--muted); }
+/* encuadres de móvil: la caja mide como el móvil (390 px de ancho), no como la ficha */
+.muestras-sub { margin: 48px 0 20px; }
+.muestras-moviles { display: flex; flex-wrap: wrap; gap: 20px; }
+.muestra.movil { width: min(100%, 422px); }
+.muestra.movil .muestra-lienzo { width: min(100%, 390px); margin-inline: auto; }
 @media (max-width: 760px) { .muestras { padding-block: 40px 64px; } .muestra.grande .muestra-lienzo { aspect-ratio: 4 / 3; } }

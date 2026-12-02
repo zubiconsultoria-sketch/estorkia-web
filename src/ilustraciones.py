@@ -63,18 +63,18 @@ def hero_art():
 def _sobre(x, y, giro, w=17, h=11.5):
     """Sobre colgado del pico por su borde de arriba; (x, y) es el punto de agarre."""
     m = w / 2
-    return (f'<g class="carga" data-carga="sobre" transform="translate({_f(x)} {_f(y)}) rotate({_f(giro)})">'
+    return (f'<g transform="translate({_f(x)} {_f(y)}) rotate({_f(giro)})"><g class="carga" data-carga="sobre">'
             f'<rect class="sobre-cuerpo" x="{_f(-m)}" y="0" width="{_f(w)}" height="{_f(h)}" rx="1.4" fill="{CREMA}" stroke="{NAVY}" stroke-width="1.1"/>'
             f'<path d="M{_f(-m + .8)} {_f(h - .8)} L-1.5 {_f(h * .5)} M{_f(m - .8)} {_f(h - .8)} L1.5 {_f(h * .5)}" fill="none" stroke="{NAVY}" stroke-width=".7" stroke-linecap="round" stroke-opacity=".45"/>'
-            f'<path class="solapa" d="M{_f(-m)} .4 L0 {_f(h * .58)} L{_f(m)} .4 Z" fill="{CORAL}" stroke="{NAVY}" stroke-width="1.1" stroke-linejoin="round"/></g>')
+            f'<path class="solapa" d="M{_f(-m)} .4 L0 {_f(h * .58)} L{_f(m)} .4 Z" fill="{CORAL}" stroke="{NAVY}" stroke-width="1.1" stroke-linejoin="round"/></g></g>')
 
 
 def _moneda(x, y, r=6.4):
     """Moneda colgada del pico por el canto; (x, y) es el punto de agarre (arriba del todo)."""
-    return (f'<g class="carga" data-carga="moneda" transform="translate({_f(x)} {_f(y + r)})">'
+    return (f'<g transform="translate({_f(x)} {_f(y + r)})"><g class="carga" data-carga="moneda">'
             f'<circle class="moneda-canto" r="{_f(r)}" fill="{CORAL}" stroke="{NAVY}" stroke-width="1.2"/>'
             f'<circle r="{_f(r * .62)}" fill="none" stroke="{CREMA}" stroke-width=".9" stroke-opacity=".9"/>'
-            f'<path d="M{_f(-r * .62)} {_f(-r * .1)}a{_f(r * .62)} {_f(r * .62)} 0 0 1 {_f(r * .5)} {_f(-r * .52)}" fill="none" stroke="{BLANCO}" stroke-width="1.1" stroke-linecap="round"/></g>')
+            f'<path d="M{_f(-r * .62)} {_f(-r * .1)}a{_f(r * .62)} {_f(r * .62)} 0 0 1 {_f(r * .5)} {_f(-r * .52)}" fill="none" stroke="{BLANCO}" stroke-width="1.1" stroke-linecap="round"/></g></g>')
 
 
 def _carga(carry, sobre, moneda):
@@ -114,7 +114,9 @@ _ABAJO = 'matrix(1 0 0 -.72 0 -4.3)'
 def stork_fly(carry: Carga = 'sobre', ala: Literal['arriba', 'abajo'] = 'arriba') -> str:
     """Cigüeña en vuelo hacia la derecha (lienzo -56 -62 132 84, el cuerpo centrado en 0 0). <g class="stork-fly">
     con el ala de delante .w y la del fondo .wf (para el aleteo: transform-origin en el hombro, 0 % 100 % del ala
-    arriba) y la carga <g class="carga" data-carga> colgada del pico. `ala='abajo'` da la otra pose del aleteo."""
+    arriba) y la carga <g class="carga" data-carga> colgada del pico. `ala='abajo'` es la otra pose del aleteo, para dibujos quietos (p. ej. un fotograma o una
+    composición fija): el aleteo animado se hace solo sobre la pose 'arriba' (girando .w y .wf desde el hombro),
+    porque la pose 'abajo' ya lleva un transform interno de reflejo y girarla de nuevo deforma el ala."""
     if ala not in ('arriba', 'abajo'):
         raise ValueError(f'ala desconocida: {ala!r}')
     pose = f' transform="{_ABAJO}"' if ala == 'abajo' else ''
@@ -158,7 +160,7 @@ def _muro(x0, x1, cara):
 
 
 def _empresa():
-    lejos = (f'<path d="M0 404 C70 372 140 352 214 366 C276 378 318 344 392 340 C452 337 500 368 540 410 V470 H0 Z" fill="{CIELO}" fill-opacity=".45"/>'
+    lejos = (f'<path d="M0 404 C70 372 140 352 214 366 C276 378 318 344 392 340 C452 337 500 368 540 410 Q562 432 582 452 H0 Z" fill="{CIELO}" fill-opacity=".45"/>'
              f'<path d="M150 470 V416 h26 v-22 h10 v22 h30 v-14 l20 -10 v24 h34 V470 Z" fill="{CIELO}" fill-opacity=".8"/>'
              f'<path d="M188 394 v-30" stroke="{CIELO}" stroke-width="6" stroke-linecap="round"/>')
     # Nave industrial con cubierta en diente de sierra: 4 dientes con su lucernario
@@ -185,16 +187,16 @@ def _empresa():
 
 
 def _dinero():
-    lejos = (f'<path d="M900 412 C950 376 1012 350 1088 360 C1150 368 1192 336 1262 334 C1336 332 1392 356 1440 384 V470 H900 Z" fill="{CIELO}" fill-opacity=".45"/>'
+    lejos = (f'<path d="M866 452 Q882 432 900 412 C950 376 1012 350 1088 360 C1150 368 1192 336 1262 334 C1336 332 1392 356 1440 384 V452 Z" fill="{CIELO}" fill-opacity=".45"/>'
              f'<path d="M1270 470 V402 l22 -18 l22 18 V470 Z M1330 470 V414 h40 V470 Z" fill="{CIELO}" fill-opacity=".8"/>')
-    casa = (f'<g class="casa" transform="translate(44 0)"><path d="M1180 470 V376 H1352 V470 Z" fill="{BLANCO}" stroke="{NAVY}" stroke-width="2.4" stroke-linejoin="round"/>'
+    casa = (f'<g transform="translate(44 0)"><g class="casa"><path d="M1180 470 V376 H1352 V470 Z" fill="{BLANCO}" stroke="{NAVY}" stroke-width="2.4" stroke-linejoin="round"/>'
             f'<path d="M1308 352 V316 h18 v52" fill="{BLANCO}" stroke="{NAVY}" stroke-width="2.4" stroke-linejoin="round"/>'
             f'<path d="M1166 382 L1266 306 L1366 382 Z" fill="{CORAL}" stroke="{NAVY}" stroke-width="2.4" stroke-linejoin="round"/>'
             f'<path d="M1196 370 L1266 317 L1336 370" fill="none" stroke="{CREMA}" stroke-width="2" stroke-linecap="round" stroke-opacity=".7"/>'
             f'<circle cx="1266" cy="348" r="11" fill="{CIELO}" stroke="{NAVY}" stroke-width="2"/>'
             f'<path d="M1244 470 V420 a22 22 0 0 1 44 0 V470 Z" fill="{NAVY}"/><circle cx="1278" cy="446" r="2.4" fill="{CORAL}"/>'
             f'<g fill="{CIELO}" stroke="{NAVY}" stroke-width="2"><rect x="1196" y="402" width="32" height="34" rx="2"/><rect x="1304" y="402" width="32" height="34" rx="2"/></g>'
-            f'<path d="M1212 402 V436 M1196 419 H1228 M1320 402 V436 M1304 419 H1336" stroke="{NAVY}" stroke-width="2"/></g>')
+            f'<path d="M1212 402 V436 M1196 419 H1228 M1320 402 V436 M1304 419 H1336" stroke="{NAVY}" stroke-width="2"/></g></g>')
     # Alcancía (cerdito) de pie en la orilla, con la moneda entrando por la ranura
     alcancia = (f'<g class="alcancia"><path d="M1086 450 v8 M1132 450 v8" stroke="{NAVY}" stroke-width="9" stroke-linecap="round"/>'
                 f'<ellipse cx="1108" cy="424" rx="36" ry="29" fill="{BLANCO}" stroke="{NAVY}" stroke-width="2.4"/>'
@@ -204,8 +206,8 @@ def _dinero():
                 f'<circle cx="1084" cy="414" r="2.6" fill="{NAVY}"/>'
                 f'<path d="M1144 420 c10 -4 10 8 2 6 c-6 -2 0 -10 6 -8" fill="none" stroke="{NAVY}" stroke-width="2" stroke-linecap="round"/>'
                 f'<path d="M1100 398 h20" stroke="{NAVY}" stroke-width="3.4" stroke-linecap="round"/></g>'
-                f'<g class="moneda" transform="translate(1110 380)"><circle r="12" fill="{CORAL}" stroke="{NAVY}" stroke-width="2.4"/>'
-                f'<circle r="7.4" fill="none" stroke="{CREMA}" stroke-width="1.8"/></g>')
+                f'<g class="moneda"><circle cx="1110" cy="380" r="12" fill="{CORAL}" stroke="{NAVY}" stroke-width="2.4"/>'
+                f'<circle cx="1110" cy="380" r="7.4" fill="none" stroke="{CREMA}" stroke-width="1.8"/></g>')
     medio = casa + _arbol(1428, 452, 20) + alcancia
     peldanos = ''.join(f'M1096 {y}h18' for y in range(474, 600, 14))
     cerca = (_muro(1058, 1440, 1058)
@@ -256,12 +258,10 @@ def puente_tramos() -> str:
         tirantes = ''.join(
             f'<line class="hanger" style="--j:{j}" x1="{x}" x2="{x}" y1="{_f(_ay(x) + 3)}" y2="{SUELO}"/>'
             for j, x in enumerate(x for x in range(A_X0 + 40, A_X1, 40) if a <= x < b))
-        arco = f'<path class="arch" pathLength="1" d="{_arco(a, b)}"/>' if b > A_X0 and a < A_X1 else ''
+        arco = f'<path class="arch" pathLength="1" d="{_arco(a, b)}" stroke="{CORAL}" stroke-width="9"/>' if b > A_X0 and a < A_X1 else ''
         tramos.append(f'<g data-tramo="{i}">{pilar}<g stroke="{NAVY}" stroke-width="2.2" stroke-linecap="round">{tirantes}</g>'
-                      f'<path class="deck" pathLength="1" d="M{a} {SUELO}H{b}"/>{arco}</g>')
-    return (f'<g class="puente" fill="none" stroke-linecap="round">'
-            + ''.join(tramos).replace('class="deck"', f'class="deck" stroke="{NAVY}" stroke-width="9"')
-                              .replace('class="arch"', f'class="arch" stroke="{CORAL}" stroke-width="9"')
+                      f'<path class="deck" pathLength="1" d="M{a} {SUELO}H{b}" stroke="{NAVY}" stroke-width="9"/>{arco}</g>')
+    return (f'<g class="puente" fill="none" stroke-linecap="round">' + ''.join(tramos)
             + f'<path id="ruta-cigüeña" d="M300 404 C410 230 560 150 720 150 C880 150 1030 230 1150 404" fill="none"/></g>')
 
 
@@ -274,9 +274,9 @@ def _olas(y, x0, x1, paso, alto, fase=0):
 def rio() -> str:
     """Cielo y río en el lienzo de 1440 × 720. <g class="cielo"> con .sol y 2 .nube (cada nube con data-depth para
     desplazarlas) y <g class="rio"> con el agua y 3 <g class="olas" data-depth="0.2|0.5|1"> (de lejos a cerca)."""
-    nube = lambda x, y, s, d: (f'<g class="nube" data-depth="{d}" transform="translate({x} {y}) scale({s})">'
+    nube = lambda x, y, s, d: (f'<g transform="translate({x} {y}) scale({s})"><g class="nube" data-depth="{d}">'
                                f'<path d="M-60 20 a22 22 0 0 1 18 -30 a30 30 0 0 1 54 -8 a20 20 0 0 1 34 14 a18 18 0 0 1 14 24 Z" fill="{BLANCO}"/>'
-                               f'<path d="M-50 20 H54" stroke="{CIELO}" stroke-width="3" stroke-linecap="round"/></g>')
+                               f'<path d="M-50 20 H54" stroke="{CIELO}" stroke-width="3" stroke-linecap="round"/></g></g>')
     cielo = (f'<g class="cielo"><circle class="sol" cx="1032" cy="196" r="118" fill="{CORAL}" fill-opacity=".16"/>'
              f'<circle cx="1032" cy="196" r="84" fill="{CORAL}" fill-opacity=".12"/>'
              + nube(292, 168, 1.2, '0.2') + nube(1236, 108, .9, '0.5') + '</g>')
@@ -330,15 +330,18 @@ def _modelos():
             for k, (fondo, trazo) in m.items()}
 
 
-def _papel_simbolos():
+def papeles_defs() -> str:
+    """<defs> con los 10 <symbol id="papel-<modelo>-<a|b>"> (64 × 80). Una vez por página: si varias escenas usan
+    papeles, cada una llama a papeles(n, defs=False)."""
     return '<defs>' + ''.join(f'<symbol id="papel-{k}" viewBox="0 0 64 80">{v}</symbol>' for k, v in _modelos().items()) + '</defs>'
 
 
-def papeles(n: int, seed: int = 7) -> str:
-    """Papeles a la deriva sobre el río (lienzo de 1440 × 720): <defs> con 10 <symbol id="papel-<modelo>-<a|b>">
-    (impreso, calendario, sello, factura y carpeta; 64 × 80) y `n` <use class="papel" data-depth="0.2|0.5|1">
-    con posición, giro y escala deterministas para cada `seed`. Más lejos = más pequeño y más arriba en el agua. En reposo quedan entre las dos orillas (x 430-1010).
-    Las escenas desplazan cada papel en x según su data-depth."""
+def papeles(n: int, seed: int = 7, defs: bool = True) -> str:
+    """Papeles a la deriva sobre el río (lienzo de 1440 × 720): papeles_defs() (si `defs`) y `n` papeles
+    <g transform="translate(x y)"><g class="papel" data-depth="0.2|0.5|1"><use href="#papel-…" transform="rotate scale"/></g></g>.
+    El nodo que se anima es g.papel, que no lleva transform propio (GSAP puede moverlo en x/y sin que salte).
+    Posición, giro y escala deterministas para cada `seed`. Más lejos = más pequeño y más arriba en el agua; en
+    reposo quedan entre las dos orillas (x 430-1010). Las escenas desplazan cada papel en x según su data-depth."""
     rnd = random.Random(seed)
     nombres = list(_modelos())
     rnd.shuffle(nombres)
@@ -350,10 +353,11 @@ def papeles(n: int, seed: int = 7) -> str:
         esc, y0, y1 = hondo[d]
         x = 430 + (i + .5) * 580 / n + rnd.uniform(-20, 20)
         y = rnd.uniform(y0, y1)
-        usos.append((float(d), f'<use class="papel" data-depth="{d}" href="#papel-{nombres[i % len(nombres)]}" x="-32" y="-40" width="64" height="80" '
-                                f'transform="translate({_f(x)} {_f(y)}) rotate({rnd.randint(-28, 28)}) scale({_f(esc * rnd.uniform(.9, 1.08))})"/>'))
+        usos.append((float(d), f'<g transform="translate({_f(x)} {_f(y)})"><g class="papel" data-depth="{d}">'
+                                f'<use href="#papel-{nombres[i % len(nombres)]}" x="-32" y="-40" width="64" height="80" '
+                                f'transform="rotate({rnd.randint(-28, 28)}) scale({_f(esc * rnd.uniform(.9, 1.08))})"/></g></g>'))
     usos.sort(key=lambda u: u[0])  # los de cerca, encima
-    return _papel_simbolos() + '<g class="papeles">' + ''.join(u for _, u in usos) + '</g>'
+    return (papeles_defs() if defs else '') + '<g class="papeles">' + ''.join(u for _, u in usos) + '</g>'
 
 
 # ── puente mini (page-hero de las páginas interiores) ──
@@ -373,9 +377,21 @@ def puente_mini() -> str:
 
 
 # ── envoltorio ──
-def escena(svg_id: str, *partes: str, viewbox: str = '0 0 1440 720') -> str:
-    """Envuelve las piezas en un <svg> decorativo que llena su caja (recorta, no deforma)."""
-    return (f'<svg id="{svg_id}" viewBox="{viewbox}" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice">'
+def escena(svg_id: str, *partes: str, viewbox: str = '0 0 1440 720', par: str = 'xMidYMid slice') -> str:
+    """Envuelve las piezas en un <svg> decorativo (aria-hidden) que llena su caja. `par` es su preserveAspectRatio:
+    con «slice» recorta sin deformar, así que hay que elegir qué lado se conserva cuando la caja es más estrecha
+    que 2:1 (móvil). Encuadres recomendados (lienzo 1440 × 720; río de x 382 a 1058, suelo en y 452):
+
+    · E1 hero (orilla de la empresa + cigüeña con el sobre): par='xMinYMid slice' en todos los anchos. A 390 px con
+      la ilustración a 38 vh (caja ≈ 390 × 320) se ven x 0-880: la nave, el árbol, el muelle y la cigüeña.
+    · E2 río de papeles: escritorio, el valor por defecto. Móvil, viewbox='380 330 680 390' y par='xMidYMid meet'
+      (caja ≈ 390 × 240): solo el río entre las dos orillas, con los papeles; con el encuadre completo y «slice»
+      en una caja casi cuadrada medio dibujo sería cielo vacío.
+    · E3 puente (fijado): escritorio, el valor por defecto; móvil (≤ 900 px, «el puente a todo el ancho arriba»),
+      viewbox='340 110 760 520' y par='xMidYMid meet', que enseña el puente entero y la ruta de la cigüeña.
+    · E10 pie (orilla del dinero + cigüeña con la moneda): par='xMaxYMid slice' (se ven x ≈ 560-1440 a 390 px).
+    · Piezas sueltas (cigüeñas): su propio viewbox (vuelo '-56 -62 132 84', posada '0 0 60 80') con 'xMidYMid meet'."""
+    return (f'<svg id="{svg_id}" viewBox="{viewbox}" aria-hidden="true" focusable="false" preserveAspectRatio="{par}">'
             + ''.join(partes) + '</svg>')
 
 

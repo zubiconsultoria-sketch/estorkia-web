@@ -139,8 +139,8 @@ def generar():
             f'<g class="etiquetas" fill="{GRIS}" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" font-weight="500" letter-spacing="1.6" text-anchor="middle">{etiquetas}</g>'
             f'<g class="vitoria"><circle cx="{num(vx)}" cy="{num(vy)}" r="14" fill="{CORAL}" fill-opacity=".22"/>'
             f'<circle id="vitoria" cx="{num(vx)}" cy="{num(vy)}" r="5.5" fill="{CORAL_A}" stroke="{BLANCO}" stroke-width="2"/>'
-            f'<g id="chincheta" transform="translate({num(vx)} {num(vy - 8)})"><path d="M0 0c-6-8-11-13-11-20a11 11 0 0 1 22 0c0 7-5 12-11 20z" fill="{CORAL_A}" stroke="{NAVY}" stroke-width="1.8" stroke-linejoin="round"/>'
-            f'<circle cy="-20" r="4.2" fill="{BLANCO}"/></g>'
+            f'<g transform="translate({num(vx)} {num(vy - 8)})"><g id="chincheta"><path d="M0 0c-6-8-11-13-11-20a11 11 0 0 1 22 0c0 7-5 12-11 20z" fill="{CORAL_A}" stroke="{NAVY}" stroke-width="1.8" stroke-linejoin="round"/>'
+            f'<circle cy="-20" r="4.2" fill="{BLANCO}"/></g></g>'
             f'<text x="{num(vx + 16)}" y="{num(vy + 20)}" fill="{NAVY}" stroke="#F7F4EE" stroke-width="3" paint-order="stroke" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" font-weight="500" letter-spacing=".6">Vitoria-Gasteiz</text></g>'
             '</svg>\n')
 
