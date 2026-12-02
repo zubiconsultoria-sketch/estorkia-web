@@ -39,6 +39,13 @@
 .hero-art .stork-fly { display: none; }
 html.motion-on .hero-art .stork-fly { display: inline; opacity: 0; }
 @media (max-width: 900px) { .hero-art { width: 100%; max-height: 38vh; aspect-ratio: 1.2; } }
+/* Pantallas de escritorio bajas (1440 × 900, 1280 × 800…): la garantía, que es la promesa, tiene que caber en el
+   primer pantallazo. Se recorta el aire de arriba, el logo y los huecos; el H1 no cambia. */
+@media (min-width: 901px) and (max-height: 960px) {
+  .hero { padding-top: 24px; }
+  .hero-copy { gap: 18px; }
+  .hero .hero-logo { width: 240px; }
+}
 
 /* E0 intro (solo con html.with-splash, que SPLASH_GATE pone antes del primer pintado y ui/intro.js quita al acabar
    o con cualquier gesto). Total 840 ms: el velo marino se abre hacia la derecha (450 ms) mientras la cigüeña llega

@@ -1,7 +1,8 @@
 // Prueba de la intro de la portada (E0): un velo marino sobre la ilustración del hero se abre mientras la cigüeña
 // da un aleteo y se posa en el muelle con el sobre. Total ≤ 900 ms; cualquier gesto la termina; el H1 se ve desde
 // el primer fotograma; con «reducir movimiento» no existe. Solo sale al llegar desde fuera o al recargar.
-// Uso: node src/test-intro.js [carpeta-capturas]   (con carpeta: fotogramas de la intro a 0…900 ms)
+// En móvil la ilustración va debajo del texto: si no está a la vista al arrancar, la intro termina en el acto.
+// Uso: node src/test-intro.js [carpeta-capturas]   (con carpeta: fotogramas de la intro a 0…900 ms, escritorio y tableta)
 const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs');
 const { serve } = require('./test/servidor.js');
@@ -81,7 +82,7 @@ async function endsOn(b, gesto, opts = {}) {
 
 (async () => {
   const b = await chromium.launch();
-  for (const [w, h, n] of [[1440, 900, 'd'], [390, 844, 'm']]) {
+  for (const [w, h, n] of [[1440, 900, 'd'], [1024, 768, 't']]) {
     const { ctx, p, errs } = await abrir(b, { viewport: { width: w, height: h } });
     // 1) llegada desde fuera: sale la intro, corta, sin tapar el H1
     await p.goto(HOME, { waitUntil: 'domcontentloaded' });
@@ -106,15 +107,38 @@ async function endsOn(b, gesto, opts = {}) {
     await p.reload({ waitUntil: 'domcontentloaded' });
     ok(await visible(p), `${n}: al recargar la portada vuelve a salir`);
     await p.waitForTimeout(1200);
+    // 2c) llegar desde un buscador, ir a otra página y volver con «atrás»: no se repite
+    await p.goto(HOME, { waitUntil: 'load', referer: 'https://www.google.com/' });
+    await p.waitForTimeout(1200);
+    await p.click('.site-header a[href="contacto/"]');
+    await p.waitForURL('http://estorkia.test/contacto/');
+    await p.goBack({ waitUntil: 'domcontentloaded' });
+    ok(!(await visible(p)) && await p.evaluate(() => !document.documentElement.classList.contains('with-splash')), `${n}: al volver con «atrás» no se repite`);
     // 3) nada guardado
     ok((await ctx.cookies()).length === 0 && (await p.evaluate(() => localStorage.length + sessionStorage.length)) === 0, `${n}: no guarda cookies ni almacenamiento`);
     ok(errs.length === 0, `${n}: sin errores de JavaScript ${errs.join(' | ')}`);
     await ctx.close();
   }
+  // 1b) móvil: la ilustración va debajo del texto y no se ve al llegar; la intro no tendría público y no sale
+  {
+    const { ctx, p, errs } = await abrir(b, { viewport: { width: 390, height: 844 } });
+    await p.goto(HOME, { waitUntil: 'domcontentloaded' });
+    ok(await p.evaluate(() => document.querySelector('.hero-art').getBoundingClientRect().top > innerHeight * 0.6), 'm: la ilustración empieza por debajo del primer pantallazo');
+    ok(!(await visible(p)), 'm: con la ilustración fuera de la vista la intro termina en el acto (no se ve el velo)');
+    ok(await h1Painted(p), 'm: el H1 está pintado, opaco y sin nada encima en el primer fotograma');
+    const ms = await introMs(p);
+    ok(ms <= 100, `m: with-splash se quita enseguida (${ms} ms tras el primer pintado)`);
+    await p.waitForLoadState('load'); await p.waitForTimeout(300);
+    ok(await finalState(p), 'm: la cigüeña está posada y sin velo');
+    const lcp = await p.evaluate(() => window.__intro.lcp);
+    ok(lcp === 'H1#hero-title', `m: el elemento LCP es el H1 (${lcp})`);
+    ok(errs.length === 0, `m: sin errores de JavaScript ${errs.join(' | ')}`);
+    await ctx.close();
+  }
   // 4) cualquier gesto la termina al instante
   ok(await endsOn(b, 'wheel') && await endsOn(b, 'keydown'), 'cualquier gesto la termina (rueda y tecla)');
   ok(await endsOn(b, 'pointerdown'), 'un clic (pointerdown) la termina');
-  ok(await endsOn(b, 'touchstart', { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }), 'un toque (touchstart) la termina');
+  ok(await endsOn(b, 'touchstart', { viewport: { width: 1024, height: 768 }, hasTouch: true, isMobile: true }), 'un toque (touchstart) la termina');
   // 5) con «reducir movimiento» no hay intro y la cigüeña ya está posada
   {
     const { ctx, p } = await abrir(b, { reducedMotion: 'reduce' });
@@ -135,7 +159,7 @@ async function endsOn(b, gesto, opts = {}) {
   // 7) fotogramas de la intro (animaciones en pausa y saltando en el tiempo)
   if (SHOTS) {
     fs.mkdirSync(SHOTS, { recursive: true });
-    for (const [w, h, n] of [[1440, 900, 'd'], [390, 844, 'm']]) {
+    for (const [w, h, n] of [[1440, 900, 'd'], [1024, 768, 't']]) {
       const { ctx, p } = await abrir(b, { viewport: { width: w, height: h } });
       await p.goto(HOME, { waitUntil: 'domcontentloaded' });
       await p.evaluate(() => document.getAnimations().forEach((a) => a.pause()));
