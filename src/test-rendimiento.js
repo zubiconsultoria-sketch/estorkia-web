@@ -72,6 +72,11 @@ async function medir(b, route) {
 
 (async () => {
   ok(!fs.existsSync(path.join(ROOT, 'assets/site.js')), 'site.js todavía existe');
+  // Todo import relativo de public/assets/js lleva ?v= (si no, la caché de 7 días podría mezclar módulos)
+  const imp = /(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s+)(['"])(\.{1,2}\/[^'"]+)\1/g;
+  const sinHuella = walk(path.join(ROOT, 'assets/js')).filter((f) => f.endsWith('.js'))
+    .flatMap((f) => [...fs.readFileSync(f, 'utf8').matchAll(imp)].filter((m) => !/\?v=[0-9a-f]{8}$/.test(m[2])).map((m) => `${path.relative(ROOT, f)}: ${m[2]}`));
+  ok(!sinHuella.length, `imports de JS con ?v= (${sinHuella.join('; ') || 'todos'})`);
   const b = await chromium.launch();
   for (const r of pages) {
     const [, lim] = budgetOf(r), x = await medir(b, r);
