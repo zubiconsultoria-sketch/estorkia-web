@@ -1,8 +1,9 @@
 """Estorkia · páginas. Cada página tiene su carpeta y su HTML con el texto ya escrito."""
 import json
+import ilustraciones as il
 from content import (SITE, CITY, EMAIL, CALL_DAYS, CALL_SLOTS, GUARANTEE, STEPS, TYPES, TERRITORIES, TEAM, FAQ,
                      QUIZ, PLAN_TO_TYPE, QUIZ_ORIENTATION, QUIZ_STARTED)
-from layout import (social_links, bridge_rule, Ctx, E, ARROW, icon, marker, hero_art, stand_stork, FLY, org, jsonld, crumbs_ld, faq_ld,
+from layout import (social_links, bridge_rule, Ctx, E, ARROW, icon, marker, stand_stork, FLY, org, jsonld, crumbs_ld, faq_ld,
                     head, header, footer, page_hero, cta_band)
 
 
@@ -68,6 +69,19 @@ def quiz(c):
 
 
 # ── portada ───────────────────────────────────────────────────────────────
+def hero_escena():
+    """E0 + E1: la orilla de la empresa con el río y la cigüeña con el sobre en la punta del muelle (lienzo 1440 × 720,
+    encuadre xMinYMid). Lleva las dos cigüeñas en el mismo sitio: la posada (.stork-stand, la que se ve sin motor) y la
+    que vuela (.stork-fly, solo se pinta con html.with-splash, para la llegada de la intro, o con html.motion-on, para
+    el despegue de scenes/hero.js). .hero-suelo se mueve con la capa cercana de la orilla (data-depth="1") y lleva un
+    zócalo marino que tapa el hueco que deja el muro al subir."""
+    suelo = (f'<g class="hero-suelo"><rect x="0" y="716" width="400" height="110" fill="{il.NAVY}"/>'
+             f'<g transform="translate(420 376) scale(2)">{il.stork_stand("sobre")}</g>'
+             f'<g transform="translate(470 456) scale(2)">{il.stork_fly("sobre")}</g></g>')
+    # Encuadre más cerrado que el lienzo entero (sin la franja alta de cielo) para que la cigüeña mande
+    return il.escena('hero-art', il.rio(), il.orilla('empresa'), suelo, viewbox='0 120 880 600', par='xMinYMid slice')
+
+
 def home():
     c = Ctx('')
     a = c.href
@@ -77,13 +91,9 @@ def home():
     ld = jsonld(org(), {'@type': 'WebSite', '@id': SITE + '/#web', 'url': SITE + '/', 'name': 'Estorkia', 'inLanguage': 'es', 'publisher': {'@id': SITE + '/#estorkia'}}, faq_ld(FAQ))
     body = head(c, 'Estorkia · Subvenciones para pymes en Álava, Bizkaia y Gipuzkoa',
                 'Buscamos las subvenciones que encajan con tu proyecto, las pedimos por ti y hacemos la justificación hasta el cobro. Si no hay subvención, no te cuesta nada.', ld, splash=True)
-    splash = f'''<div class="splash" aria-hidden="true">
-  <div class="splash-curtain"><img class="splash-logo" src="{a('assets/img/estorkia-subvenciones-negativo.svg')}" alt="" width="380" height="121"></div>
-  <div class="splash-stork"><svg viewBox="-56 -62 132 84" width="440" height="280">{FLY}</svg></div>
-</div>'''
-    body += header(c, '') + splash + f'''
+    body += header(c, '') + f'''
 <main id="main">
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero" data-scene="hero" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div class="hero-copy" data-enter>
       <img class="hero-logo" src="{a('assets/img/estorkia-subvenciones.svg')}" alt="Estorkia, consultoría de subvenciones" width="300" height="96" style="--d:0">
@@ -93,7 +103,7 @@ def home():
       <div class="actions" style="--d:4"><a class="btn btn-primary" href="{a('contacto/')}">Pide tu estudio de ayudas {ARROW}</a><a class="btn btn-ghost" href="{a('tipos-de-ayuda/')}">Ver tipos de ayuda</a></div>
       <p class="hero-fact" style="--d:5"><span class="tick" aria-hidden="true"></span>{GUARANTEE}</p>
     </div>
-    <div class="hero-art">{hero_art()}</div>
+    <div class="hero-art">{hero_escena()}</div>
   </div>
 </section>
 
@@ -404,7 +414,6 @@ EXTRAS = [seo_files]
 # ── muestras de ilustraciones (solo con build.py --muestras; noindex, fuera del sitemap y de los enlaces) ──
 def muestras():
     import gzip
-    import ilustraciones as il
     c = Ctx('muestras/')
     kb = lambda svg: f'{len(gzip.compress(svg.encode("utf-8"), 9)) / 1024:.1f} KB gzip'
     sobre = f'<g transform="translate(441 407.6) scale(1.6)">{il.stork_stand("sobre")}</g>'

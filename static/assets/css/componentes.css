@@ -51,8 +51,6 @@
 .hero-copy { display: grid; gap: 24px; }
 .hero-fact { display: inline-flex; align-items: center; gap: 12px; padding: 10px 16px 10px 10px; border: 1px solid var(--line); border-radius: var(--pill); background: var(--surface); font-weight: 700; font-size: 15px; width: fit-content; }
 .hero-fact b { display: inline-grid; place-items: center; min-width: 34px; height: 34px; padding: 0 10px; border-radius: var(--pill); background: var(--signal); color: var(--on-signal); font-size: 14px; }
-.hero-art { position: relative; aspect-ratio: 1 / .92; }
-.hero-art svg { width: 100%; height: 100%; overflow: visible; }
 .page-hero { padding-block: clamp(40px, 6vw, 88px) clamp(40px, 5vw, 72px); border-bottom: 1px solid var(--line); overflow: hidden; }
 .page-hero.sin-arte .wrap { grid-template-columns: 1fr; }
 .page-hero .wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 24px clamp(32px, 5vw, 80px); align-items: center; }
@@ -63,7 +61,7 @@
 .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: 500 13px/1 var(--font-mono); color: var(--muted); letter-spacing: .04em; }
 .crumbs a { text-decoration: none; color: var(--muted); display: inline-flex; min-height: 24px; align-items: center; transition: color var(--t-fast); } .crumbs a:hover { color: var(--accent); }
 .crumbs span[aria-hidden] { opacity: .5; }
-@media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } .hero-art { max-width: 520px; width: 100%; justify-self: center; order: -1; aspect-ratio: 1 / .62; } }
+@media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .hero .actions .btn { width: 100%; } }
 
 /* cards */
@@ -168,7 +166,7 @@ a.card .go svg { width: 16px; height: 16px; transition: transform var(--t) var(-
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
   @view-transition { navigation: none; }
 }
-@media print { .site-header, .site-footer, .splash { display: none; } }
+@media print { .site-header, .site-footer { display: none; } }
 figure { margin: 0; }
 .consent .err { display: none; } .consent.has-err .err { display: inline; }
 
