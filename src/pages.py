@@ -399,3 +399,41 @@ def seo_files():
 
 
 EXTRAS = [seo_files]
+
+
+# ── muestras de ilustraciones (solo con build.py --muestras; noindex, fuera del sitemap y de los enlaces) ──
+def muestras():
+    import gzip
+    import ilustraciones as il
+    c = Ctx('muestras/')
+    kb = lambda svg: f'{len(gzip.compress(svg.encode("utf-8"), 9)) / 1024:.1f} KB gzip'
+    sobre = f'<g transform="translate(441 407.6) scale(1.6)">{il.stork_stand("sobre")}</g>'
+    moneda = f'<g transform="translate(1135 325.6) scale(1.6)">{il.stork_stand("moneda")}</g>'
+    vuelo = f'<g transform="translate(720 150) scale(1.35)">{il.stork_fly("sobre")}</g>'
+    grandes = [
+        ('E1 · Hero: la orilla de la empresa, la cigüeña espera con el sobre', il.escena('m-hero', il.rio(), il.orilla('empresa'), sobre)),
+        ('E2-E3 · El viaje: río de papeles, puente por tramos y la cigüeña en la ruta', il.escena('m-viaje', il.rio(), il.orilla('empresa'), il.orilla('dinero'), il.puente_tramos(), il.papeles(10), vuelo)),
+        ('E10 · Pie: la cigüeña se posa en la orilla del dinero con la moneda', il.escena('m-pie', il.rio(), il.orilla('dinero'), moneda)),
+    ]
+    sueltas = [
+        ('Cigüeña en vuelo · sobre · ala arriba', il.escena('m-v1', il.stork_fly('sobre'), viewbox='-60 -70 140 105')),
+        ('Cigüeña en vuelo · sobre · ala abajo', il.escena('m-v2', il.stork_fly('sobre', ala='abajo'), viewbox='-60 -70 140 105')),
+        ('Cigüeña en vuelo · moneda', il.escena('m-v3', il.stork_fly('moneda'), viewbox='-60 -70 140 105')),
+        ('Cigüeña posada · sobre', il.escena('m-p1', il.stork_stand('sobre'), viewbox='-28 -4 120 90')),
+        ('Cigüeña posada · moneda', il.escena('m-p2', il.stork_stand('moneda'), viewbox='-28 -4 120 90')),
+        ('Puente mini (page-hero interior)', il.puente_mini()),
+    ]
+    rejilla = ''.join(f'<use href="#papel-{m}-{v}" x="{12 + 84 * i}" y="{8 + 92 * j}" width="64" height="80"/>'
+                      for j, v in enumerate('ab') for i, m in enumerate(('impreso', 'calendario', 'sello', 'factura', 'carpeta')))
+    sueltas.append(('Papeles · 5 modelos × 2 variantes', f'<svg viewBox="0 0 436 192" aria-hidden="true" focusable="false">{rejilla}</svg>'))
+    fig = lambda t, svg, cls: f'<figure class="muestra {cls}"><div class="muestra-lienzo">{svg}</div><figcaption><span class="eyebrow">{E(t)}</span><span class="muestra-peso">{kb(svg)}</span></figcaption></figure>'
+    mapa = (f'<figure class="muestra"><div class="muestra-lienzo"><img src="{c.href("assets/img/ilustraciones/euskadi.svg")}" width="600" height="420" '
+            f'alt="Mapa de Euskadi con Álava, Bizkaia y Gipuzkoa y Vitoria-Gasteiz marcada"></div><figcaption><span class="eyebrow">E7 · Mapa de Euskadi (archivo)</span></figcaption></figure>')
+    body = head(c, 'Muestras de ilustraciones · Estorkia', 'Página interna para revisar las ilustraciones de marca.', noindex=True)
+    body += header(c) + f'''<main id="main"><section class="muestras"><div class="wrap">
+  <div class="head"><span class="eyebrow">Revisión interna</span><h1 class="h1">Ilustraciones de marca</h1>
+  <p class="lead">Las piezas de <code>src/ilustraciones.py</code> tal como las usarán las escenas, sin movimiento.</p></div>
+  <div class="muestras-grandes">{''.join(fig(t, s, 'grande') for t, s in grandes)}</div>
+  <div class="muestras-rejilla">{''.join(fig(t, s, '') for t, s in sueltas)}{mapa}</div>
+</div></section></main>''' + footer(c)
+    return {'muestras/index.html': body}

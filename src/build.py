@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Genera la web de Estorkia en public/: copia static/, une el CSS en assets/site.css y escribe cada página en su carpeta.
-Uso: python3 src/build.py [--demo]
-  --demo  añade la página /demo-movimiento/ y su escena (solo para src/test-movimiento.js; nunca se publica)"""
+Uso: python3 src/build.py [--demo] [--muestras]
+  --demo      añade la página /demo-movimiento/ y su escena (solo para src/test-movimiento.js; nunca se publica)
+  --muestras  añade la página /muestras/ con las ilustraciones de marca (solo para revisarlas; nunca se publica)"""
 import hashlib, pathlib, re, shutil, sys
 
 SRC = pathlib.Path(__file__).resolve().parent
@@ -12,6 +13,7 @@ sys.path.insert(0, str(SRC))
 import pages  # noqa: E402
 
 DEMO = '--demo' in sys.argv[1:]
+MUESTRAS = '--muestras' in sys.argv[1:]
 
 shutil.rmtree(OUT, ignore_errors=True)
 shutil.copytree(ROOT / 'static', OUT)
@@ -105,6 +107,11 @@ for make in pages.ALL:
         written.append(rel)
 if DEMO:
     for rel, html in demo.page().items():
+        (OUT / rel).parent.mkdir(parents=True, exist_ok=True)
+        (OUT / rel).write_text(html, encoding='utf-8')
+        written.append(rel)
+if MUESTRAS:
+    for rel, html in pages.muestras().items():
         (OUT / rel).parent.mkdir(parents=True, exist_ok=True)
         (OUT / rel).write_text(html, encoding='utf-8')
         written.append(rel)
