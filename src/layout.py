@@ -1,8 +1,10 @@
 """Estorkia · piezas comunes: <head> con SEO, cabecera, pie, iconos, ilustraciones y JSON-LD."""
-import html, json
+import hashlib, html, json, pathlib, re
 from content import SITE, CITY, TYPES, EMAIL, SOCIAL
+from ilustraciones import STAND, FLY, hero_art, puente_mini  # noqa: F401  (pages.py las importa desde aquí)
 
 E = html.escape
+PUBLIC = pathlib.Path(__file__).resolve().parent.parent / 'public'
 FONTS = 'https://fonts.googleapis.com/css2?family=Inter:wght@700;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap'
 # Inline en <head>, antes del primer pintado: marca que hay JS y silencia transiciones de página canceladas.
 # Intro de la portada: se muestra al llegar desde fuera de la web o al recargar (no al volver desde otra página
@@ -18,6 +20,24 @@ LEGAL = [('aviso-legal/', 'Aviso legal'), ('privacidad/', 'Privacidad'), ('cooki
 EXTRA_PAGES = [('enlaces/', 'Enlaces')]
 
 
+STATIC_IMPORT = re.compile(r"""(?:\bfrom\s*|\bimport\s+)(['"])(\.{1,2}/[^'"?]+)(?:\?v=[0-9a-f]+)?\1""")
+_graph = {}
+
+
+def static_module_graph(entry):
+    """Rutas (relativas a public/) de los módulos que `entry` importa de forma estática, sin repetir y sin `entry`."""
+    if entry not in _graph:
+        seen, todo = [], [entry]
+        while todo:
+            f = todo.pop(0)
+            for m in STATIC_IMPORT.finditer((PUBLIC / f).read_text(encoding='utf-8')):
+                dep = (PUBLIC / f).parent.joinpath(m.group(2)).resolve().relative_to(PUBLIC).as_posix()
+                if dep != entry and dep not in seen:
+                    seen.append(dep); todo.append(dep)
+        _graph[entry] = seen
+    return _graph[entry]
+
+
 class Ctx:
     """Una página: su ruta ('' es la portada) y cómo enlazar a otras desde ella."""
     def __init__(self, route, absolute=False):
@@ -30,6 +50,18 @@ class Ctx:
             return '/' + target
         rel = '../' * self.depth + target
         return rel or './'
+
+    def asset(self, target):
+        """Como href(), más ?v= con los 8 primeros caracteres del SHA-1 del archivo ya generado en public/
+        (así el navegador no reutiliza un CSS o JS viejo tras un cambio)."""
+        digest = hashlib.sha1((PUBLIC / target).read_bytes()).hexdigest()[:8]
+        return f'{self.href(target)}?v={digest}'
+
+    def modulepreloads(self):
+        """<link rel="modulepreload"> para todos los módulos que main.js importa de forma estática (directa o
+        indirectamente), con su ?v=. Así el navegador los pide a la vez que main.js en lugar de ir descubriéndolos
+        en cadena. Los import() dinámicos (motor, escenas) no se precargan: solo se piden si hacen falta."""
+        return ''.join(f'<link rel="modulepreload" href="{self.asset(t)}">' for t in static_module_graph('assets/js/main.js'))
 
     @property
     def url(self):
@@ -58,40 +90,7 @@ def marker(text):
     return f'<span class="ph-marker">[{E(text)}]</span>'
 
 
-# ── cigüeñas (ilustración de marca) ───────────────────────────────────────
-STAND = '''<line class="stork-leg" x1="25" y1="46" x2="23" y2="79"/><line class="stork-leg" x1="31" y1="46" x2="33" y2="79"/>
-  <path class="stork-leg" d="M17 79 H29 M27 79 H39"/>
-  <path class="stork-neck-o" d="M37 36 C 42 28, 42 20, 45 13"/>
-  <path class="stork-body" d="M8 46 C 10 34, 24 28, 40 33 C 44 36, 42 44, 34 46 C 26 48, 16 48, 8 46 Z"/>
-  <path class="stork-black" d="M8 46 C 14 41, 22 40, 30 42 C 24 46, 16 47.5, 8 46 Z"/>
-  <path class="stork-neck-i" d="M37 36 C 42 28, 42 20, 45 13"/>
-  <g class="head"><circle class="stork-body" cx="45.5" cy="12" r="4.6"/><circle cx="47" cy="11" r="1" class="stork-eye"/><path class="stork-beak" d="M49 10.2 L63 16.5 L49.3 13.6 Z"/></g>'''
-
-FLY = '''<path class="stork-black wf" d="M-4 -4 C 2 -22, 14 -34, 30 -40 L 22 -30 L 30 -31 L 20 -22 L 26 -22 L 12 -10 Z"/>
-  <line class="stork-leg thin" x1="-14" y1="3" x2="-50" y2="6"/><line class="stork-leg thin" x1="-14" y1="5" x2="-50" y2="9"/>
-  <path class="stork-body" d="M-20 -2 L-34 -5 L-34 3 L-20 3 Z"/>
-  <path class="stork-neck-o fly" d="M14 -2 C 26 -6, 34 -8, 42 -8"/>
-  <ellipse class="stork-body" cx="-1" cy="0" rx="22" ry="8.5"/>
-  <path class="stork-neck-i fly" d="M14 -2 C 26 -6, 34 -8, 42 -8"/>
-  <circle class="stork-body" cx="44" cy="-8" r="5"/><circle cx="45.5" cy="-9" r="1.2" class="stork-eye"/>
-  <path class="stork-beak" d="M48 -9.5 L72 -6 L48 -5.5 Z"/>
-  <g class="w"><path class="stork-body" d="M-8 -3 C -2 -24, 10 -38, 22 -46 L 30 -44 C 20 -30, 12 -16, 10 -2 Z"/><path class="stork-black" d="M22 -46 L 40 -58 L 34 -50 L 44 -55 L 36 -46 L 45 -47 L 34 -40 L 30 -44 Z M -8 -3 L 10 -2 L 4 2 L -6 1 Z"/></g>'''
-
-
-def hero_art():
-    """Puente coral con tirantes y una cigüeña que llega y se posa en lo alto."""
-    ay = lambda x: 400 - 180 * (1 - ((x - 280) / 210) ** 2)
-    hangers = ''.join(f'<line class="art-hanger" style="--i:{i}" x1="{x}" x2="{x}" y1="400" y2="{ay(x)+4:.1f}"/>' for i, x in enumerate(range(110, 460, 30)))
-    water = ''.join(f'<path d="M{20+o} {450+i*16} ' + ' '.join(['q 18 -6 36 0'] * 14) + '"/>' for i, o in enumerate([0, 18, 0]))
-    return f'''<svg viewBox="0 0 560 520" width="560" height="520" role="img" aria-label="Una cigüeña llega y se posa en lo alto de un puente coral">
-  <circle class="art-sun" cx="420" cy="150" r="96"/>
-  <g class="art-water">{water}</g>
-  {hangers}
-  <path class="art-deck" pathLength="1" d="M20 400 H540"/>
-  <path class="art-arch" pathLength="1" d="M70 400 C 150 160, 410 160, 490 400"/>
-  <g transform="translate(150 70) scale(2.3)"><g class="art-fly">{FLY}</g></g>
-  <g transform="translate(212 34) scale(2.4)"><g class="art-stand">{STAND}</g></g>
-</svg>'''
+# ── cigüeñas (ilustración de marca): viven en ilustraciones.py ─────────────
 
 
 def stand_stork(cls='mini-stork', w=48, h=64):
@@ -149,8 +148,8 @@ def head(c, title, desc, ld='', noindex=False, preload_hero=False, splash=False)
 <link rel="stylesheet" href="{FONTS.replace('&', '&amp;')}" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="{FONTS.replace('&', '&amp;')}"></noscript>
 {HEAD_JS}
 {SPLASH_GATE if splash else ''}
-<link rel="stylesheet" href="{a('assets/site.css')}">
-<script src="{a('assets/site.js')}" defer></script>
+<link rel="stylesheet" href="{c.asset('assets/site.css')}">
+<script type="module" src="{c.asset('assets/js/main.js')}"></script>{c.modulepreloads()}
 {ld}
 </head>
 <body>
@@ -161,7 +160,7 @@ def header(c, cur=None):
     a = c.href
     cur_attr = lambda r: ' aria-current="page"' if cur is not None and cur == r else ''
     links = ''.join(f'<a href="{a(r)}"{cur_attr(r)}>{HOUSE if r == "" else ""}{t}</a>' for r, t in NAV)
-    mlinks = ''.join(f'<a href="{a(r)}"{cur_attr(r)}>{t}<span aria-hidden="true">→</span></a>' for r, t in NAV)
+    mlinks = ''.join(f'<a href="{a(r)}"{cur_attr(r)}>{t}{ARROW}</a>' for r, t in NAV)
     return f'''<header class="site-header">
   <div class="wrap nav">
     <a class="brand" href="{a('')}" aria-label="Estorkia, inicio"><img src="{a('assets/img/estorkia.svg')}" alt="Estorkia" width="92" height="46"></a>
@@ -192,19 +191,22 @@ def footer(c):
 </html>'''
 
 
-def page_hero(c, trail, eyebrow, h1, lead, actions=''):
+def page_hero(c, trail, eyebrow, h1, lead, actions='', art=True):
     a = c.href
     crumbs = f'<a href="{a("")}">Inicio</a>'
     for i, (r, n) in enumerate(trail):
         last = i == len(trail) - 1
         crumbs += '<span aria-hidden="true">/</span>' + (f'<span aria-current="page">{n}</span>' if last else f'<a href="{a(r)}">{n}</a>')
-    return f'''<section class="page-hero">
-  <div class="wrap" data-enter>
-    <nav class="crumbs" aria-label="Migas de pan" style="--d:0">{crumbs}</nav>
-    <span class="eyebrow" style="--d:1">{eyebrow}</span>
-    <h1 class="h1" style="--d:2">{h1}</h1>
-    <p class="lead" style="--d:3">{lead}</p>
-    {f'<div class="actions" style="--d:4">{actions}</div>' if actions else ''}
+    return f'''<section class="page-hero{'' if art else ' sin-arte'}">
+  <div class="wrap">
+    <div class="ph-copy"{' data-enter' if art else ''}>
+      <nav class="crumbs" aria-label="Migas de pan" style="--d:0">{crumbs}</nav>
+      <span class="eyebrow" style="--d:1">{eyebrow}</span>
+      <h1 class="h1" style="--d:2">{h1}</h1>
+      <p class="lead" style="--d:3">{lead}</p>
+      {f'<div class="actions" style="--d:4">{actions}</div>' if actions else ''}
+    </div>
+    {f'<div class="ph-art" aria-hidden="true">{puente_mini()}</div>' if art else ''}
   </div>
 </section>'''
 

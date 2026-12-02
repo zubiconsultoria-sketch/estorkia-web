@@ -1,0 +1,60 @@
+/* Motor de movimiento (js/main.js): html.motion-on solo está mientras GSAP y las escenas están montados.
+   Regla: ningún estado inicial que oculte algo (opacity 0, visibility hidden, recortes, desplazamientos fuera de vista)
+   puede aplicarse sin html.motion-on delante. Sin JS, con «reducir movimiento» o si vendor/ no carga, todo se ve.
+   Las escenas fijadas no deben anclar el scroll del navegador a contenido que se mueve con el pin. */
+html.motion-on [data-scene] { overflow-anchor: none; }
+
+/* hero entrance (once, on load) */
+[data-enter] > * { animation: rise .9s var(--ease) both; animation-delay: calc(var(--d, 0) * 90ms + var(--enter-delay, 0ms)); }
+@keyframes rise { from { transform: translateY(18px); } }
+
+/* hero illustration: the bridge draws, the stork flies in and lands */
+.art-arch, .art-deck { fill: none; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.4s var(--ease) forwards; }
+.art-arch { stroke: var(--accent); stroke-width: 7; animation-delay: .35s; }
+.art-deck { stroke: var(--fg); stroke-width: 6; animation-delay: .1s; }
+.art-hanger { stroke: var(--line-strong); stroke-width: 2.5; transform: scaleY(0); transform-box: fill-box; transform-origin: bottom; animation: grow .5s var(--ease) forwards; animation-delay: calc(1s + var(--i) * 55ms); }
+.art-water path { fill: none; stroke: var(--sky); stroke-width: 2.5; stroke-linecap: round; opacity: .7; }
+.art-sun { fill: var(--accent-soft); }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes grow { to { transform: none; } }
+.art-fly { animation: flyIn 1.9s cubic-bezier(.3,.6,.25,1) .6s both; }
+.art-fly .w { transform-box: fill-box; transform-origin: 0% 100%; animation: flap .36s ease-in-out infinite alternate; }
+.art-stand { opacity: 0; animation: landed .45s var(--ease) 2.35s forwards; }
+.art-stand .head { transform-box: fill-box; transform-origin: 20% 90%; animation: nod 5s ease-in-out 3.4s infinite; }
+@keyframes flyIn { 0% { transform: translate(-340px, -200px) scale(.8); opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { transform: translate(0, 0) scale(1); opacity: 0; } }
+@keyframes flap { from { transform: scaleY(1); } to { transform: scaleY(-.55); } }
+@keyframes landed { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+@keyframes nod { 0%, 82%, 100% { transform: rotate(0); } 88% { transform: rotate(9deg); } 94% { transform: rotate(-2deg); } }
+.stork-body { fill: #fcfaf5; stroke: var(--fg); stroke-width: 2; stroke-linejoin: round; }
+.stork-black { fill: var(--fg); }
+.stork-red { fill: #d8401c; }
+.stork-leg { fill: none; stroke: #d8401c; stroke-width: 3.2; stroke-linecap: round; }
+.stork-neck-o { fill: none; stroke: var(--fg); stroke-width: 11; stroke-linecap: round; }
+.stork-neck-i { fill: none; stroke: #fcfaf5; stroke-width: 7; stroke-linecap: round; }
+
+/* type moment: words light up as the section scrolls through */
+.statement { font: 800 clamp(2.25rem, 5.5vw, 5rem)/1.02 var(--font-display); letter-spacing: -.035em; text-wrap: balance; max-width: 18ch; }
+.statement { color: var(--deep-fg); }
+.statement .mark { color: var(--deep-accent); }
+.seal { width: clamp(120px, 14vw, 170px); height: auto; border-radius: 50%; }
+
+/* storks: strokes that used to be inline */
+.stork-body { stroke-width: 1.3; } .stork-neck-o { stroke-width: 6.6; } .stork-neck-i { stroke-width: 4; }
+.stork-neck-o.fly { stroke-width: 7.5; } .stork-neck-i.fly { stroke-width: 5; } .stork-leg.thin { stroke-width: 2; }
+.stork-leg { stroke-width: 2; } .stork-eye { fill: var(--fg); } .stork-beak { fill: var(--beak, #b4462a); }
+.art-fly .stork-body, .flier .stork-body { stroke-width: 1.2; }
+.stork-black.wf { opacity: .8; }
+.mini-stork { width: 48px; height: 64px; overflow: visible; }
+.mini-stork.big { width: 72px; height: 96px; }
+.mini-stork .stork-leg { stroke: var(--beak, #b4462a); }
+.wrap.narrow { max-width: none; } .wrap.narrow > * { max-width: 860px; }
+
+/* puente mini del page-hero: se dibuja una vez al cargar (≤ 900 ms) y la cigüeña se posa.
+   Sin «no-preference» no hay estado inicial: el dibujo se ve completo y quieto. */
+@media (prefers-reduced-motion: no-preference) {
+  .puente-mini .deck, .puente-mini .arch { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .6s var(--ease) forwards; }
+  .puente-mini .arch { animation-delay: .1s; }
+  .puente-mini .hanger { transform: scaleY(0); transform-box: fill-box; transform-origin: bottom; animation: grow .35s var(--ease) forwards; animation-delay: calc(.3s + var(--j, 0) * 20ms); }
+  .puente-mini .pier { transform: scaleY(0); transform-box: fill-box; transform-origin: bottom; animation: grow .4s var(--ease) .1s forwards; }
+  .puente-mini .stork-stand { opacity: 0; animation: landed .4s var(--ease) .5s forwards; }
+}
