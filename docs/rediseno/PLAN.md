@@ -264,7 +264,7 @@ CHROME_PATH=$(node -e "console.log(require('playwright').chromium.executablePath
 
 ---
 
-### Tarea 00: plan (esta rama)
+### Task 0 · Tarea 00: plan (esta rama)
 
 **Archivos:** crear `CLAUDE.md`, `docs/rediseno/DISENO.md` y `docs/rediseno/PLAN.md`.
 
@@ -272,7 +272,7 @@ CHROME_PATH=$(node -e "console.log(require('playwright').chromium.executablePath
 - [x] Documento de diseño aprobado por los socios.
 - [ ] Commit, push y PR `rediseno/00-plan` contra `main`, sin fusionar.
 
-### Tarea 01: cimientos (sin cambio visible)
+### Task 1 · Tarea 01: cimientos (sin cambio visible)
 
 **Archivos:**
 - Crear: `static/assets/css/{tokens,base,componentes,motion,escenas,paginas}.css`, `static/assets/js/main.js`, `static/assets/js/ui/{cabecera,menu,buscador,formulario,anio}.js`, `src/test/servidor.js`, `src/test-rendimiento.js` y `design/LEEME.md`.
@@ -299,7 +299,7 @@ ok(pageTotal('/legal') <= 45, '...'); // una línea por fila de la tabla de pres
 - [ ] **Paso 4:** `python3 src/build.py && node src/test-rendimiento.js && node src/check.js shots/01 && node src/test-buscador.js && node src/test-intro.js`. Esperado: todo «ok» y las capturas idénticas a las de `main` (compararlas por píxeles con `shots/main/`, generada antes desde `main`, con un 0,1 % de tolerancia).
 - [ ] **Paso 5:** cierre de la rama.
 
-### Tarea 02: motor de movimiento
+### Task 2 · Tarea 02: motor de movimiento
 
 **Archivos:**
 - Crear: `static/assets/vendor/gsap-3.15.1/*` y `static/assets/vendor/lenis-1.3.27/*` (copiados de los paquetes npm con su licencia), `static/assets/js/motion/{preferencias,cargar,scroll}.js` y `src/test-movimiento.js`.
@@ -333,7 +333,7 @@ ok(await p.evaluate(() => typeof gsap === 'object' && !!ScrollTrigger), 'con mov
 - [ ] **Paso 4:** `node src/test-movimiento.js`. Esperado: todo «ok». `node src/test-rendimiento.js`. Esperado: la portada sigue ≤ 120 KB de JS (unos 69 KB).
 - [ ] **Paso 5:** cierre de la rama (la demo no se publica: `build.py` sin `--demo`).
 
-### Tarea 03: contenido de las escenas
+### Task 3 · Tarea 03: contenido de las escenas
 
 **Archivos:** modificar `src/content.py` y `src/pages.py`. Crear `src/test-contenido.py`.
 
@@ -356,7 +356,7 @@ for f in public.rglob('*.html'): assert not PROHIBIDO.search(texto_visible(f)), 
 - [ ] **Paso 4:** `python3 src/build.py && python3 src/test-contenido.py`. Esperado: sin errores.
 - [ ] **Paso 5:** cierre de la rama. En el PR va la lista de frases † para que la aprueben los socios.
 
-### Tarea 04: ilustraciones
+### Task 4 · Tarea 04: ilustraciones
 
 **Archivos:**
 - Crear: `src/ilustraciones.py`, `design/svg/` (las mismas ilustraciones como archivos de trabajo), `design/scripts/mapa.py`, `design/fuentes/euskadi-ign.geojson`, `static/assets/img/ilustraciones/euskadi.svg` y `src/test-ilustraciones.py`.
@@ -377,7 +377,7 @@ for f in public.rglob('*.html'): assert not PROHIBIDO.search(texto_visible(f)), 
 - [ ] **Paso 4:** `python3 src/test-ilustraciones.py && python3 src/build.py --muestras && node src/check.js shots/04 /muestras/`. Esperado: sin errores; revisar las capturas.
 - [ ] **Paso 5:** cierre de la rama (la vista previa se hace con `--muestras`).
 
-### Tarea 05: sistema visual común
+### Task 5 · Tarea 05: sistema visual común
 
 **Archivos:** modificar `static/assets/css/{tokens,base,componentes,motion}.css`, `src/layout.py` (`header`, `footer`, `page_hero` con `puente_mini()`, `cta_band`) y `static/assets/js/ui/cabecera.js`. Crear `src/test-sistema.js`.
 
@@ -400,7 +400,7 @@ ok(await sectionPadding(p, 1440) === 120 && await sectionPadding(p, 390) === 64,
 - [ ] **Paso 4:** `node src/test-sistema.js && node src/check.js shots/05`. Esperado: «ok» y sin errores.
 - [ ] **Paso 5:** cierre de la rama.
 
-### Tarea 06: intro y hero (E0 y E1)
+### Task 6 · Tarea 06: intro y hero (E0 y E1)
 
 **Archivos:** modificar `src/pages.py` (`home()`, hero), `src/layout.py` (`SPLASH_GATE` se mantiene) y `static/assets/css/escenas.css`. Crear `static/assets/js/scenes/{intro,hero}.js`. Reescribir `src/test-intro.js`. Crear `src/test-escenas.js` (con un caso por escena).
 
@@ -427,7 +427,7 @@ ok(await textTransform(p, '.hero h1') === 'none', 'hero: el texto no se mueve co
 - [ ] **Paso 4:** las mismas pruebas, más `node src/test-rendimiento.js` (LCP: el H1 sigue siendo el elemento LCP; en Lighthouse se comprueba en «Largest Contentful Paint element»).
 - [ ] **Paso 5:** cierre de la rama. **Primera vista previa visual para los socios.**
 
-### Tarea 07: río de papeles (E2)
+### Task 7 · Tarea 07: río de papeles (E2)
 
 **Archivos:** `src/pages.py` (sección `rio`), `scenes/rio.js` y `escenas.css`. Pruebas en `test-escenas.js`.
 
@@ -445,7 +445,7 @@ ok(!(await isPinned(p, '#rio')), 'río: no se fija');
 - [ ] **Paso 4:** `node src/test-escenas.js`. Esperado: «ok».
 - [ ] **Paso 5:** cierre de la rama.
 
-### Tarea 08: el puente en 4 pasos (E3)
+### Task 8 · Tarea 08: el puente en 4 pasos (E3)
 
 **Archivos:** `src/pages.py` (sección `#puente` con `<ol class="puente-pasos">` de 4 `<li data-paso="i">`), `scenes/puente.js` y `escenas.css`. Pruebas en `test-escenas.js`.
 
@@ -471,7 +471,7 @@ ok(await liCount(pReduced, '#puente li') === 4 && !(await isPinned(pReduced, '#p
 - [ ] **Paso 4:** `node src/test-escenas.js && node src/test-rendimiento.js`. Esperado: «ok»; INP de laboratorio < 200 ms; CLS < 0,05 (el pin-spacer no debe provocar saltos de layout).
 - [ ] **Paso 5:** cierre de la rama.
 
-### Tarea 09: sello de garantía (E4)
+### Task 9 · Tarea 09: sello de garantía (E4)
 
 **Archivos:** `static/assets/img/sello.svg` (precisión de 1 decimal, ≤ 4 KB gzip, mismo aspecto), `scenes/sello.js` y `src/pages.py` (cada palabra de la frase en `<span class="w">`, sin cambiar el texto). Pruebas en `test-escenas.js`.
 
@@ -481,7 +481,7 @@ ok(await liCount(pReduced, '#puente li') === 4 && !(await isPinned(pReduced, '#p
 - [ ] **Paso 4:** las pruebas pasan.
 - [ ] **Paso 5:** cierre de la rama.
 
-### Tarea 10: test de 60 segundos (E5)
+### Task 10 · Tarea 10: test de 60 segundos (E5)
 
 **Archivos:** `static/assets/css/componentes.css` (`.quiz*`) y `src/pages.py` (sección `#buscador` con el nuevo encabezado; misma lógica). No se cambia `js/ui/buscador.js` salvo las clases.
 
@@ -491,7 +491,7 @@ ok(await liCount(pReduced, '#puente li') === 4 && !(await isPinned(pReduced, '#p
 - [ ] **Paso 4:** `node src/test-buscador.js && node src/test-rendimiento.js` (INP de laboratorio al pulsar opciones < 200 ms).
 - [ ] **Paso 5:** cierre de la rama.
 
-### Tarea 11: tipos de ayuda en la portada (E6)
+### Task 11 · Tarea 11: tipos de ayuda en la portada (E6)
 
 **Archivos:** `src/pages.py` (`type_cards()`, compartida con la tarea 16) y `componentes.css`.
 
@@ -503,7 +503,7 @@ ok(await liCount(pReduced, '#puente li') === 4 && !(await isPinned(pReduced, '#p
 - [ ] **Paso 4:** la prueba pasa.
 - [ ] **Paso 5:** cierre de la rama.
 
-### Tarea 12: «De aquí» (E7)
+### Task 12 · Tarea 12: «De aquí» (E7)
 
 **Archivos:** `src/pages.py` (sección `#de-aqui` con el SVG del mapa en línea, leído de `euskadi.svg`), `scenes/mapa.js`, `escenas.css` y `layout.footer()` (atribución «Límites: © Instituto Geográfico Nacional, CC BY 4.0»).
 
@@ -513,7 +513,7 @@ ok(await liCount(pReduced, '#puente li') === 4 && !(await isPinned(pReduced, '#p
 - [ ] **Paso 4:** la prueba pasa.
 - [ ] **Paso 5:** cierre de la rama.
 
-### Tarea 13: equipo, FAQ y pie (E8, E9 y E10)
+### Task 13 · Tarea 13: equipo, FAQ y pie (E8, E9 y E10)
 
 **Archivos:** `src/pages.py`, `src/content.py` (`TEAM` pasa a `list[dict(name, role, foto: str|None)]`), `componentes.css`, `scenes/pie.js` y `layout.cta_band()`.
 
@@ -525,7 +525,7 @@ ok(await liCount(pReduced, '#puente li') === 4 && !(await isPinned(pReduced, '#p
 - [ ] **Paso 4:** la prueba pasa.
 - [ ] **Paso 5:** cierre de la rama.
 
-### Tarea 14: portada completa
+### Task 14 · Tarea 14: portada completa
 
 **Archivos:** todo lo de la portada; sin funciones nuevas.
 
@@ -546,7 +546,7 @@ ok(await p.evaluate(() => scrollY) === await expectedTop(p, '#buscador'), 'ancla
 - [ ] **Paso 4:** todas las pruebas, más Lighthouse de la portada en 3 pasadas; se toma la mediana. Esperado: dentro del presupuesto.
 - [ ] **Paso 5:** cierre de la rama. **Revisión grande de los socios de la portada entera.**
 
-### Tarea 15: /como-funciona/
+### Task 15 · Tarea 15: /como-funciona/
 
 **Archivos:** `src/pages.py` (`how()`, `build_svg()` pasa a `ilustraciones.puente_tramos()`), `scenes/como-funciona.js` y `paginas.css`. Se borra el código de `data-build` (autoplay y botones de fase).
 
@@ -556,7 +556,7 @@ ok(await p.evaluate(() => scrollY) === await expectedTop(p, '#buscador'), 'ancla
 - [ ] **Paso 4:** la prueba pasa, `check.js` y Lighthouse.
 - [ ] **Paso 5:** cierre de la rama.
 
-### Tarea 16: tipos de ayuda (hub y 5 páginas)
+### Task 16 · Tarea 16: tipos de ayuda (hub y 5 páginas)
 
 **Archivos:** `src/pages.py` (`types_hub()` y `type_page()`) y `paginas.css`.
 
@@ -566,7 +566,7 @@ ok(await p.evaluate(() => scrollY) === await expectedTop(p, '#buscador'), 'ancla
 - [ ] **Paso 4:** la prueba pasa, `check.js` y Lighthouse de una página de tipo.
 - [ ] **Paso 5:** cierre de la rama.
 
-### Tarea 17: contacto, gracias, enlaces, legales y 404
+### Task 17 · Tarea 17: contacto, gracias, enlaces, legales y 404
 
 **Archivos:** `src/pages.py` (`contact()`, `thanks()`, `links()` y `not_found()`), `src/legal.py` (`_page` sin ilustración) y `paginas.css`.
 
@@ -576,7 +576,7 @@ ok(await p.evaluate(() => scrollY) === await expectedTop(p, '#buscador'), 'ancla
 - [ ] **Paso 4:** todas las pruebas del repositorio y Lighthouse de contacto y de una legal.
 - [ ] **Paso 5:** cierre de la rama. **Visto bueno final de los socios. Solo entonces se fusiona en `main` (publicación en estorkia.com).**
 
-### Tarea 18 (opcional): puente 3D en escritorio
+### Task 18 · Tarea 18 (opcional): puente 3D en escritorio
 
 Solo se hace si los socios lo aprueban después de ver la 17 publicada en la vista previa.
 
