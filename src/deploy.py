@@ -2,7 +2,7 @@
 """Publica public/ en Netlify (sitio «estorkia») por la API de despliegue por archivos.
 
 Uso:
-  python3 src/deploy.py            # genera la web y la publica en producción
+  python3 src/deploy.py            # pide escribir «publicar»; luego la publica en estorkia.netlify.app
   python3 src/deploy.py --preview  # la publica en un enlace de prueba, sin tocar la web real
 
 La llave de Netlify no va en el código: la añade el proxy del entorno a las peticiones a
@@ -47,6 +47,8 @@ def site_id():
 
 def main():
     preview = '--preview' in sys.argv
+    if not preview and input('Esto publica la web real (no una vista previa). Escribe «publicar» para continuar: ').strip() != 'publicar':
+        raise SystemExit('Cancelado: no se ha publicado nada. Para una vista previa usa --preview.')
     subprocess.run([sys.executable, str(ROOT / 'src' / 'build.py')], check=True, stdout=subprocess.DEVNULL)
     files = {}
     for f in sorted(PUBLIC.rglob('*')):

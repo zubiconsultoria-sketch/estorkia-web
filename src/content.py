@@ -78,10 +78,18 @@ TERRITORIES = [('alava', 'Álava'), ('bizkaia', 'Bizkaia'), ('gipuzkoa', 'Gipuzk
 
 TEAM = ['Nicolás', 'Jorge', 'Andreas']
 
-QUOTES = [
-    ('Lo que más valoro es que se encargaron también de la justificación. Nosotros solo tuvimos que enviar las facturas.', 'David', 'Administración'),
-    ('Nos dijeron con claridad qué ayudas tenían sentido y cuáles no. Sin letra pequeña.', 'Elena', 'Socia'),
-]
+# † Textos propuestos en el guion; pendientes de aprobación de los socios.
+ESCENAS = {
+    'rio': {'h2': 'Entre tu proyecto y la ayuda hay un río de papeles',
+            'texto': 'Memorias, plazos, requisitos, facturas. Las ayudas existen, pero llegar a ellas cuesta. Nosotros tendemos el puente.'},
+    'puente': {'h2': 'Cuatro tramos, un solo equipo',
+               'texto': 'Del estudio al cobro, nosotros hacemos el trabajo y tú sigues con tu negocio.',
+               'pasos': ['Vemos qué ayudas encajan con tu proyecto.', 'La pedimos por ti, con todos los papeles.',
+                         'Demostramos lo que has hecho y pagado.', 'El dinero llega a tu cuenta.']},
+    'de_aqui': {'h2': 'De aquí, para empresas de aquí',
+                'texto': 'Estamos en Vitoria-Gasteiz. Trabajamos con pymes de Álava, Bizkaia y Gipuzkoa, por videollamada o en tu empresa.'},
+}
+TIPOS_H2 = 'Cinco tipos de ayuda para lo que quieres hacer'
 
 FAQ = [
     ('¿Cuánto cuesta trabajar con Estorkia?', f'{PRICE_ANSWER} Y si no hay subvención, no te cuesta nada.'),

@@ -11,7 +11,7 @@ def _page(route, name, title, desc, sections):
     c = Ctx(route)
     body = head(c, f'{title} · Estorkia', desc, jsonld(org(), crumbs_ld([(route, name)])))
     html = ''.join(f'<section class="legal-block"><h2 class="h3">{h}</h2>{t}</section>' for h, t in sections)
-    body += header(c) + '<main id="main">' + page_hero(c, [(route, name)], 'Legal', title, f'Última actualización: {LEGAL_DATE}') + f'''
+    body += header(c) + '<main id="main">' + page_hero(c, [(route, name)], 'Legal', title, f'Última actualización: {LEGAL_DATE}', art=False) + f'''
 <section aria-label="{name}"><div class="wrap legal">{html}</div></section>
 </main>''' + footer(c)
     return {f'{route}index.html': body}
