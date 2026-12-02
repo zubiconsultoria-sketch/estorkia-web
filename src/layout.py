@@ -1,5 +1,5 @@
 """Estorkia · piezas comunes: <head> con SEO, cabecera, pie, iconos, ilustraciones y JSON-LD."""
-import hashlib, html, json, pathlib
+import hashlib, html, json, pathlib, re
 from content import SITE, CITY, TYPES, EMAIL, SOCIAL
 
 E = html.escape
@@ -17,6 +17,24 @@ NAV = [('', 'Inicio'), ('como-funciona/', 'Cómo funciona'), ('tipos-de-ayuda/',
 HOUSE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="nav-home"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.8V20h13V9.8"/></svg>'
 LEGAL = [('aviso-legal/', 'Aviso legal'), ('privacidad/', 'Privacidad'), ('cookies/', 'Cookies')]
 EXTRA_PAGES = [('enlaces/', 'Enlaces')]
+
+
+STATIC_IMPORT = re.compile(r"""(?:\bfrom\s*|\bimport\s+)(['"])(\.{1,2}/[^'"?]+)(?:\?v=[0-9a-f]+)?\1""")
+_graph = {}
+
+
+def static_module_graph(entry):
+    """Rutas (relativas a public/) de los módulos que `entry` importa de forma estática, sin repetir y sin `entry`."""
+    if entry not in _graph:
+        seen, todo = [], [entry]
+        while todo:
+            f = todo.pop(0)
+            for m in STATIC_IMPORT.finditer((PUBLIC / f).read_text(encoding='utf-8')):
+                dep = (PUBLIC / f).parent.joinpath(m.group(2)).resolve().relative_to(PUBLIC).as_posix()
+                if dep != entry and dep not in seen:
+                    seen.append(dep); todo.append(dep)
+        _graph[entry] = seen
+    return _graph[entry]
 
 
 class Ctx:
@@ -37,6 +55,12 @@ class Ctx:
         (así el navegador no reutiliza un CSS o JS viejo tras un cambio)."""
         digest = hashlib.sha1((PUBLIC / target).read_bytes()).hexdigest()[:8]
         return f'{self.href(target)}?v={digest}'
+
+    def modulepreloads(self):
+        """<link rel="modulepreload"> para todos los módulos que main.js importa de forma estática (directa o
+        indirectamente), con su ?v=. Así el navegador los pide a la vez que main.js en lugar de ir descubriéndolos
+        en cadena. Los import() dinámicos (motor, escenas) no se precargan: solo se piden si hacen falta."""
+        return ''.join(f'<link rel="modulepreload" href="{self.asset(t)}">' for t in static_module_graph('assets/js/main.js'))
 
     @property
     def url(self):
@@ -157,7 +181,7 @@ def head(c, title, desc, ld='', noindex=False, preload_hero=False, splash=False)
 {HEAD_JS}
 {SPLASH_GATE if splash else ''}
 <link rel="stylesheet" href="{c.asset('assets/site.css')}">
-<script type="module" src="{c.asset('assets/js/main.js')}"></script>
+<script type="module" src="{c.asset('assets/js/main.js')}"></script>{c.modulepreloads()}
 {ld}
 </head>
 <body>

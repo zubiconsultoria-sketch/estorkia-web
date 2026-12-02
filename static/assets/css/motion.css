@@ -1,3 +1,9 @@
+/* Motor de movimiento (js/main.js): html.motion-on solo está mientras GSAP y las escenas están montados.
+   Regla: ningún estado inicial que oculte algo (opacity 0, visibility hidden, recortes, desplazamientos fuera de vista)
+   puede aplicarse sin html.motion-on delante. Sin JS, con «reducir movimiento» o si vendor/ no carga, todo se ve.
+   Las escenas fijadas no deben anclar el scroll del navegador a contenido que se mueve con el pin. */
+html.motion-on [data-scene] { overflow-anchor: none; }
+
 /* hero entrance (once, on load) */
 [data-enter] > * { animation: rise .9s var(--ease) both; animation-delay: calc(var(--d, 0) * 90ms + var(--enter-delay, 0ms)); }
 @keyframes rise { from { transform: translateY(18px); } }

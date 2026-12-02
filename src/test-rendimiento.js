@@ -18,7 +18,8 @@ const B = {
   menor: { js: 45, css: 16, svg: 4, total: 80 }, // tipos de ayuda, contacto, gracias, enlaces y 404
   legal: { js: 10, css: 16, svg: 0, total: 45 },
 };
-const budgetOf = (r) => r === '/' ? ['home', B.home]
+// La demo del motor (solo con build.py --demo) se mide como la portada: es la página con escenas de referencia
+const budgetOf = (r) => r === '/' || r === '/demo-movimiento/' ? ['home', B.home]
   : r === '/como-funciona/' ? ['como', B.como]
   : /^\/(aviso-legal|privacidad|cookies)\/$/.test(r) ? ['legal', B.legal]
   : ['menor', B.menor];
@@ -58,20 +59,43 @@ async function medir(b, route) {
   // INP: con la CPU a 4×, usar el test de ayudas si la página lo tiene
   const cdp = await ctx.newCDPSession(p);
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  let quiz = null; // pasos del test antes y después de los clics: si no avanza, el INP no ha medido nada
   if (await p.$('[data-finder] .quiz-form')) {
+    const step = () => p.evaluate(() => Number(document.querySelector('[data-finder] .quiz-step:not([hidden])')?.dataset.step ?? -1));
+    quiz = { from: await step() };
     for (let i = 0; i < 4; i++) {
-      await p.locator('[data-finder] .quiz-step:not([hidden]) input').first().check({ force: true }).catch(() => {});
-      await p.locator('[data-finder] [data-next]').click().catch(() => {});
+      await p.locator('[data-finder] .quiz-step:not([hidden]) input').first().check({ force: true });
+      await p.locator('[data-finder] [data-next]').click();
       await p.waitForTimeout(150);
     }
+    quiz.to = await step();
   }
   const m = await p.evaluate(() => ({ cls: window.__cls, inp: window.__inp }));
   await ctx.close();
-  return { js: bytes.js, css: bytes.css, total: bytes.total, svg: zlib.gzipSync(Buffer.from(svg)).length, cls: m.cls, inp: m.inp, page404 };
+  return { js: bytes.js, css: bytes.css, total: bytes.total, svg: zlib.gzipSync(Buffer.from(svg)).length, cls: m.cls, inp: m.inp, quiz, page404 };
+}
+
+// JS (gzip) descargado hasta «load» + 3 s sin «reducir movimiento», a 1440 × 900 con puntero fino: el peor caso,
+// con GSAP, ScrollTrigger, plugins y Lenis si la página tiene escenas (el motor los pide después de «load»).
+async function jsConMovimiento(b, route) {
+  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+  let js = 0;
+  await ctx.route('**/*', (r) => {
+    const u = new URL(r.request().url());
+    if (u.origin !== 'http://estorkia.test') return r.abort();
+    const f = path.join(ROOT, decodeURIComponent(u.pathname.endsWith('/') ? u.pathname + 'index.html' : u.pathname));
+    if (/\.m?js$/.test(f) && fs.existsSync(f)) js += zlib.gzipSync(fs.readFileSync(f)).length;
+    return serve(r);
+  });
+  const p = await ctx.newPage();
+  await p.goto('http://estorkia.test' + route, { waitUntil: 'load' });
+  await p.waitForTimeout(3000);
+  await ctx.close();
+  return js;
 }
 
 (async () => {
-  ok(!fs.existsSync(path.join(ROOT, 'assets/site.js')), 'site.js todavía existe');
+  ok(!fs.existsSync(path.join(ROOT, 'assets/site.js')), 'site.js ya no existe (todo su JS está en js/ui/)');
   // Todo import relativo de public/assets/js lleva ?v= (si no, la caché de 7 días podría mezclar módulos)
   const imp = /(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s+)(['"])(\.{1,2}\/[^'"]+)\1/g;
   const sinHuella = walk(path.join(ROOT, 'assets/js')).filter((f) => f.endsWith('.js'))
@@ -87,6 +111,9 @@ async function medir(b, route) {
     ok(KB(x.total) <= lim.total, `${r}: total sin fuentes ${KB(x.total)} KB ≤ ${lim.total}`);
     ok(cls < 0.05, `${r}: CLS ${cls} < 0,05`);
     ok(x.inp < 200, `${r}: INP de laboratorio ${Math.round(x.inp)} ms < 200`);
+    if (x.quiz) ok(x.quiz.to === x.quiz.from + 4, `${r}: el test avanza con los clics del INP (paso ${x.quiz.from} → ${x.quiz.to})`);
+    const jsMov = await jsConMovimiento(b, r);
+    ok(KB(jsMov) <= lim.js, `${r}: JS inicial con movimiento permitido ${KB(jsMov)} KB ≤ ${lim.js}`);
   }
   await b.close();
   console.log(fails ? `${fails} fallos` : 'todo ok');
