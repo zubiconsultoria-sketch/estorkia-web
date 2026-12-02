@@ -53,6 +53,7 @@ Mandan las «Reglas de Estorkia» de `CLAUDE.md`. Además, el repositorio impone
 - El concepto, la metáfora y el orden de escenas de partida (intro, hero, río de papeles, puente en 4 pasos, sello, test, tipos, «De aquí», equipo, FAQ, pie).
 - La opción A para los cuatro pasos (ver la sección 3).
 - El enfoque 1, con el 3D como rama opcional.
+- **Intro de menos de 1 segundo, dentro del hero.** Sustituye al telón actual de unos 4 s. Con un aleteo, la cigüeña aterriza en la orilla de la empresa con el sobre. Se salta con cualquier tecla, clic o scroll. No sale con «reducir movimiento» y nunca retrasa el titular, que está pintado desde el primer momento. Se mantiene la condición actual de mostrarla solo al llegar desde fuera o al recargar. `src/test-intro.js` se adapta.
 - **Nada se publica en estorkia.com sin su visto bueno.** Cada rama se enseña en una vista previa borrador, se ajusta desde la conversación y solo al final pasa a `main`.
 - GSAP + ScrollTrigger y Lenis auto-alojados; Three.js solo si compensa.
 
