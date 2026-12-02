@@ -2,6 +2,8 @@
    Nunca se llama con «reducir movimiento»: main.js lo importa solo si hay escenas y se permite el movimiento.
    Ritmo: en las escenas con scrub se usa ease: 'none'; las microinteracciones con GSAP usan 'power3.out'
    (lo más parecido a la curva de marca cubic-bezier(.16,1,.3,1), que se usa en CSS). */
+import { reduced } from './preferencias.js';
+
 const VENDOR = new URL('../../vendor/', import.meta.url);
 export const GSAP = new URL('gsap-3.15.1/', VENDOR);
 export const LENIS = new URL('lenis-1.3.27/', VENDOR);
@@ -24,17 +26,22 @@ export function loadScript(src) {
   return scripts.get(src);
 }
 
+/** Error con el que se abandona una carga porque, mientras se esperaba, se activó «reducir movimiento». */
+export const aborted = () => Object.assign(new Error('Movimiento reducido: carga cancelada'), { name: 'AbortError' });
+
 let idle;
-/** Se resuelve después de «load», en el primer momento ocioso (o al siguiente turno si no hay requestIdleCallback). */
+/** Se resuelve después de «load», en el primer momento ocioso (o al siguiente turno si no hay requestIdleCallback).
+    Rechaza con AbortError si entretanto se ha activado «reducir movimiento»: así no se pide nada de vendor/. */
 export function afterLoad() {
-  return idle ||= new Promise((resolve) => {
+  return (idle ||= new Promise((resolve) => {
     const go = () => (window.requestIdleCallback ? requestIdleCallback(() => resolve(), { timeout: 2000 }) : setTimeout(resolve, 1));
     if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
-  });
+  })).then(() => { if (reduced) throw aborted(); });
 }
 
 let motion;
-/** GSAP con ScrollTrigger, DrawSVGPlugin y MotionPathPlugin registrados. */
+/** GSAP con ScrollTrigger, DrawSVGPlugin y MotionPathPlugin registrados. Si falla o se cancela, se olvida
+    la promesa para que un arranque posterior lo reintente. */
 export function loadMotion() {
   return motion ||= afterLoad()
     .then(() => Promise.all(['gsap', 'ScrollTrigger', 'DrawSVGPlugin', 'MotionPathPlugin'].map((n) => loadScript(new URL(`${n}.min.js`, GSAP)))))

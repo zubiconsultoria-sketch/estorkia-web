@@ -1,13 +1,15 @@
 /* Estorkia · scroll suave con Lenis, solo con rueda de ratón: en táctil (puntero grueso) se queda el scroll nativo.
    lenis.css se añade solo cuando Lenis arranca y se retira al destruirlo. */
 import { reduced } from './preferencias.js';
-import { LENIS, afterLoad, loadScript } from './cargar.js';
+import { LENIS, aborted, afterLoad, loadScript } from './cargar.js';
 
 const wanted = () => !reduced && !matchMedia('(pointer: coarse)').matches;
 
-/** Descarga lenis.min.js si se va a usar (después de «load», como GSAP). */
+/** Descarga lenis.min.js si se va a usar (después de «load», como GSAP). La preferencia se vuelve a mirar
+    justo antes de pedirlo: si mientras tanto se activó «reducir movimiento», rechaza con AbortError. */
 export function loadLenis() {
-  return wanted() ? afterLoad().then(() => loadScript(new URL('lenis.min.js', LENIS))) : Promise.resolve();
+  if (!wanted()) return Promise.resolve();
+  return afterLoad().then(() => { if (!wanted()) throw aborted(); return loadScript(new URL('lenis.min.js', LENIS)); });
 }
 
 /** Arranca Lenis sincronizado con ScrollTrigger y con el reloj de GSAP. null si no procede. */

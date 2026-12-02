@@ -14,7 +14,17 @@ const ok = (c, m) => { console.log(`${c ? 'ok  ' : 'FALLA'} ${m}`); if (!c) fail
 
 // Elementos dentro de <main> con opacidad 0 o visibility hidden (lo que el CSS o GSAP hayan escondido)
 const hiddenCount = (p) => p.evaluate(() => [...document.querySelectorAll('main, main *')]
-  .filter((e) => { const s = getComputedStyle(e); return s.opacity === '0' || s.visibility === 'hidden'; }).length);
+  .filter((e) => { const s = getComputedStyle(e); return parseFloat(s.opacity) < 0.05 || s.visibility === 'hidden'; }).length);
+// Estado de la escena demo en la fracción f de su recorrido fijado: trazo (DrawSVG), punto (MotionPath) y 1.ª tarjeta
+async function progreso(p, f) {
+  await p.evaluate((f) => { const s = ScrollTrigger.getAll()[0]; scrollTo(0, s.start + (s.end - s.start) * f); }, f);
+  await p.waitForTimeout(1500); // scrub 0,6 s
+  return p.evaluate(() => {
+    const l = document.querySelector('.demo-line'), d = document.querySelector('.demo-dot');
+    return { dash: l.style.strokeDasharray, dot: d.getAttribute('transform') || d.style.transform, card: getComputedStyle(document.querySelector('.demo-card')).opacity };
+  });
+}
+const avanza = (a, b) => !!a.dash && !!b.dash && a.dash !== b.dash && !!b.dot && a.dot !== b.dot;
 // Recorre la página de arriba abajo y vuelve arriba
 const recorrer = (p) => p.evaluate(async () => {
   for (let y = 0; y < document.documentElement.scrollHeight; y += 300) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); }
@@ -87,12 +97,15 @@ async function abrir(b, opts = {}, preparar) {
     await p.evaluate(() => document.querySelector('[data-scene="demo"]').scrollIntoView());
     await p.waitForFunction(() => !!document.querySelector('[data-scene="demo"]').dataset.mounted, null, { timeout: 5000 }).catch(() => {});
     ok(await p.evaluate(() => document.querySelector('[data-scene="demo"]').dataset.mounted === 'escritorio'), 'escena montada al acercarse, con ctx.mobile = false');
+    await p.waitForTimeout(300);
+    ok(await hiddenCount(p) > 0, 'control positivo: al empezar la escena, las tarjetas están ocultas (hiddenCount las detecta)');
     ok(await p.evaluate(() => !!document.querySelector('.pin-spacer') && ScrollTrigger.getAll().length > 0), 'escena: fijada con ScrollTrigger');
     ok(requested.some((u) => /\/scenes\/demo\.js\?v=[0-9a-f]{8}$/.test(u)), 'escena: demo.js se pide con ?v=');
-    // a mitad del recorrido el trazo se está dibujando (DrawSVG) y el punto sigue la curva (MotionPath)
-    await p.evaluate(() => { const s = ScrollTrigger.getAll()[0]; scrollTo(0, (s.start + s.end) / 2); });
-    await p.waitForTimeout(1500);
-    ok(await p.evaluate(() => { const l = document.querySelector('.demo-line'); const d = document.querySelector('.demo-dot'); return !!l.style.strokeDasharray && !!(d.getAttribute('transform') || d.style.transform); }), 'escena: DrawSVG y MotionPath actúan con el scroll');
+    // al avanzar el scroll, el trazo se dibuja (DrawSVG) y el punto recorre la curva (MotionPath)
+    {
+      const a = await progreso(p, 0.25), z = await progreso(p, 0.75);
+      ok(avanza(a, z), `escena: DrawSVG y MotionPath avanzan con el scroll (${a.dash} → ${z.dash})`);
+    }
 
     // 5) cambio en caliente (punto de revisión 3)
     await p.emulateMedia({ reducedMotion: 'reduce' });
@@ -103,7 +116,28 @@ async function abrir(b, opts = {}, preparar) {
     await p.emulateMedia({ reducedMotion: 'no-preference' });
     await p.waitForFunction(() => document.documentElement.classList.contains('motion-on') && !!document.querySelector('[data-scene="demo"]').dataset.mounted, null, { timeout: 5000 }).catch(() => {});
     ok(await p.evaluate(() => document.documentElement.classList.contains('motion-on') && !!document.querySelector('.pin-spacer')), 'cambio en caliente: al volver a permitir movimiento se monta de nuevo');
+    {
+      const a = await progreso(p, 0.25), z = await progreso(p, 0.75);
+      ok(avanza(a, z), `cambio en caliente: tras volver a montar, el scrub sigue el scroll (${a.dash} → ${z.dash})`);
+    }
     ok(errs.length === 0, `con movimiento: sin errores ${errs.join(' | ')}`);
+    await ctx.close();
+  }
+
+  // 5b) carrera: se activa «reducir movimiento» después de DOMContentLoaded y antes de «load» + ocio.
+  // La carga de la página se retrasa 1,5 s (logotipo de la cabecera) para que el cambio llegue a tiempo.
+  {
+    const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } }); const requested = []; const errs = [];
+    ctx.on('request', (r) => requested.push(r.url()));
+    await ctx.route('http://estorkia.test/**', serve);
+    await ctx.route('**/assets/img/estorkia.svg', async (r) => { await new Promise((z) => setTimeout(z, 1500)); return serve(r); });
+    const p = await ctx.newPage(); p.on('pageerror', (e) => errs.push(e.message));
+    await p.goto(URL, { waitUntil: 'domcontentloaded' });
+    const antesDeLoad = await p.evaluate(() => document.readyState !== 'complete');
+    await p.emulateMedia({ reducedMotion: 'reduce' });
+    await p.waitForLoadState('load'); await p.waitForTimeout(3000);
+    ok(antesDeLoad && !requested.some((u) => /vendor\//.test(u)), 'carrera: reducido antes de «load» + ocio → no se pide nada de vendor/');
+    ok(!(await motionOn(p)) && await hiddenCount(p) === 0 && errs.length === 0, `carrera: sin motion-on, nada oculto y sin errores ${errs.join(' | ')}`);
     await ctx.close();
   }
 
