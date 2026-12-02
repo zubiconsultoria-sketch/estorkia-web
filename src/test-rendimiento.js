@@ -16,7 +16,7 @@ const B = {
   home: { js: 120, css: 16, svg: 25, total: 190 },
   como: { js: 70, css: 16, svg: 8, total: 110 },
   menor: { js: 45, css: 16, svg: 4, total: 80 }, // tipos de ayuda, contacto, gracias, enlaces y 404
-  legal: { js: 10, css: 16, svg: 0, total: 45 },
+  legal: { js: 10, css: 16, svg: 2, total: 45 }, // 2 KB: el puente mini del page-hero común
 };
 // La demo del motor (solo con build.py --demo) se mide como la portada: es la página con escenas de referencia
 const budgetOf = (r) => r === '/' || r === '/demo-movimiento/' ? ['home', B.home]

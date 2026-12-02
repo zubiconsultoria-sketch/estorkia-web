@@ -1,7 +1,7 @@
 """Estorkia · piezas comunes: <head> con SEO, cabecera, pie, iconos, ilustraciones y JSON-LD."""
 import hashlib, html, json, pathlib, re
 from content import SITE, CITY, TYPES, EMAIL, SOCIAL
-from ilustraciones import STAND, FLY, hero_art  # noqa: F401  (pages.py las importa desde aquí)
+from ilustraciones import STAND, FLY, hero_art, puente_mini  # noqa: F401  (pages.py las importa desde aquí)
 
 E = html.escape
 PUBLIC = pathlib.Path(__file__).resolve().parent.parent / 'public'
@@ -160,7 +160,7 @@ def header(c, cur=None):
     a = c.href
     cur_attr = lambda r: ' aria-current="page"' if cur is not None and cur == r else ''
     links = ''.join(f'<a href="{a(r)}"{cur_attr(r)}>{HOUSE if r == "" else ""}{t}</a>' for r, t in NAV)
-    mlinks = ''.join(f'<a href="{a(r)}"{cur_attr(r)}>{t}<span aria-hidden="true">→</span></a>' for r, t in NAV)
+    mlinks = ''.join(f'<a href="{a(r)}"{cur_attr(r)}>{t}{ARROW}</a>' for r, t in NAV)
     return f'''<header class="site-header">
   <div class="wrap nav">
     <a class="brand" href="{a('')}" aria-label="Estorkia, inicio"><img src="{a('assets/img/estorkia.svg')}" alt="Estorkia" width="92" height="46"></a>
@@ -198,12 +198,15 @@ def page_hero(c, trail, eyebrow, h1, lead, actions=''):
         last = i == len(trail) - 1
         crumbs += '<span aria-hidden="true">/</span>' + (f'<span aria-current="page">{n}</span>' if last else f'<a href="{a(r)}">{n}</a>')
     return f'''<section class="page-hero">
-  <div class="wrap" data-enter>
-    <nav class="crumbs" aria-label="Migas de pan" style="--d:0">{crumbs}</nav>
-    <span class="eyebrow" style="--d:1">{eyebrow}</span>
-    <h1 class="h1" style="--d:2">{h1}</h1>
-    <p class="lead" style="--d:3">{lead}</p>
-    {f'<div class="actions" style="--d:4">{actions}</div>' if actions else ''}
+  <div class="wrap">
+    <div class="ph-copy" data-enter>
+      <nav class="crumbs" aria-label="Migas de pan" style="--d:0">{crumbs}</nav>
+      <span class="eyebrow" style="--d:1">{eyebrow}</span>
+      <h1 class="h1" style="--d:2">{h1}</h1>
+      <p class="lead" style="--d:3">{lead}</p>
+      {f'<div class="actions" style="--d:4">{actions}</div>' if actions else ''}
+    </div>
+    <div class="ph-art" aria-hidden="true">{puente_mini()}</div>
   </div>
 </section>'''
 
