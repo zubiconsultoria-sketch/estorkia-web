@@ -66,6 +66,12 @@ const URL = (r) => 'http://estorkia.test' + r;
   const r = await open(1440, 900, '/contacto/', { reducedMotion: 'reduce' });
   const rs = await r.evaluate(() => { const a = document.querySelector('.page-hero .arch'), s = document.querySelector('.page-hero .stork-stand'); return [getComputedStyle(a).strokeDashoffset, getComputedStyle(s || a).opacity, document.querySelector('.puente-mini').getAnimations({ subtree: true }).length]; });
   ok(rs[0] === '0px' && rs[1] === '1' && rs[2] === 0, 'reducir movimiento: puente completo y sin animaciones ' + rs);
+  // páginas legales: sin ilustración ni movimiento
+  const lg = await open(1440, 900, '/aviso-legal/', { reducedMotion: 'no-preference' });
+  ok(await lg.evaluate(() => !document.querySelector('.ph-art, .puente-mini') && document.getAnimations().length === 0), 'legal: sin puente mini y sin animaciones');
+  // foco en el pie: contraste sobre oscuro
+  await lg.focus('.site-footer ul a');
+  ok(await lg.evaluate(() => getComputedStyle(document.activeElement).outlineColor) === 'rgb(231, 111, 81)', 'foco del pie en coral claro #E76F51');
   // logo con nombre de transición
   ok(await d.evaluate(() => getComputedStyle(document.querySelector('.brand')).viewTransitionName) === 'logo', 'el logo lleva view-transition-name: logo');
   ok(![d, m, r, t].some((p) => p.errs.length), 'sin errores de JavaScript');

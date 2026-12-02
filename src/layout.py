@@ -191,22 +191,22 @@ def footer(c):
 </html>'''
 
 
-def page_hero(c, trail, eyebrow, h1, lead, actions=''):
+def page_hero(c, trail, eyebrow, h1, lead, actions='', art=True):
     a = c.href
     crumbs = f'<a href="{a("")}">Inicio</a>'
     for i, (r, n) in enumerate(trail):
         last = i == len(trail) - 1
         crumbs += '<span aria-hidden="true">/</span>' + (f'<span aria-current="page">{n}</span>' if last else f'<a href="{a(r)}">{n}</a>')
-    return f'''<section class="page-hero">
+    return f'''<section class="page-hero{'' if art else ' sin-arte'}">
   <div class="wrap">
-    <div class="ph-copy" data-enter>
+    <div class="ph-copy"{' data-enter' if art else ''}>
       <nav class="crumbs" aria-label="Migas de pan" style="--d:0">{crumbs}</nav>
       <span class="eyebrow" style="--d:1">{eyebrow}</span>
       <h1 class="h1" style="--d:2">{h1}</h1>
       <p class="lead" style="--d:3">{lead}</p>
       {f'<div class="actions" style="--d:4">{actions}</div>' if actions else ''}
     </div>
-    <div class="ph-art" aria-hidden="true">{puente_mini()}</div>
+    {f'<div class="ph-art" aria-hidden="true">{puente_mini()}</div>' if art else ''}
   </div>
 </section>'''
 
