@@ -1,8 +1,9 @@
 """Estorkia · piezas comunes: <head> con SEO, cabecera, pie, iconos, ilustraciones y JSON-LD."""
-import html, json
+import hashlib, html, json, pathlib
 from content import SITE, CITY, TYPES, EMAIL, SOCIAL
 
 E = html.escape
+PUBLIC = pathlib.Path(__file__).resolve().parent.parent / 'public'
 FONTS = 'https://fonts.googleapis.com/css2?family=Inter:wght@700;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap'
 # Inline en <head>, antes del primer pintado: marca que hay JS y silencia transiciones de página canceladas.
 # Intro de la portada: se muestra al llegar desde fuera de la web o al recargar (no al volver desde otra página
@@ -30,6 +31,12 @@ class Ctx:
             return '/' + target
         rel = '../' * self.depth + target
         return rel or './'
+
+    def asset(self, target):
+        """Como href(), más ?v= con los 8 primeros caracteres del SHA-1 del archivo ya generado en public/
+        (así el navegador no reutiliza un CSS o JS viejo tras un cambio)."""
+        digest = hashlib.sha1((PUBLIC / target).read_bytes()).hexdigest()[:8]
+        return f'{self.href(target)}?v={digest}'
 
     @property
     def url(self):
@@ -149,8 +156,8 @@ def head(c, title, desc, ld='', noindex=False, preload_hero=False, splash=False)
 <link rel="stylesheet" href="{FONTS.replace('&', '&amp;')}" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="{FONTS.replace('&', '&amp;')}"></noscript>
 {HEAD_JS}
 {SPLASH_GATE if splash else ''}
-<link rel="stylesheet" href="{a('assets/site.css')}">
-<script src="{a('assets/site.js')}" defer></script>
+<link rel="stylesheet" href="{c.asset('assets/site.css')}">
+<script type="module" src="{c.asset('assets/js/main.js')}"></script>
 {ld}
 </head>
 <body>

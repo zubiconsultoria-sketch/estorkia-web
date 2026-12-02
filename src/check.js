@@ -3,23 +3,17 @@
 // Uso: node src/check.js [carpeta-capturas] [solo-estas-rutas,separadas,por-comas]
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
-const ROOT = path.resolve(__dirname, '..', 'public');
+const { ROOT, serve, resolve } = require('./test/servidor.js');
 const SHOTS = process.argv[2] || path.resolve(__dirname, '..', 'shots');
 const ONLY = process.argv[3] ? process.argv[3].split(',') : null;
-const T = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.xml': 'application/xml', '.txt': 'text/plain', '.jpg': 'image/jpeg', '.webp': 'image/webp' };
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
 const pages = walk(ROOT).filter((f) => f.endsWith('.html')).map((f) => '/' + path.relative(ROOT, f).replace(/index\.html$/, ''));
-const resolve = (p) => { let f = path.join(ROOT, decodeURIComponent(p)); if (p.endsWith('/')) f = path.join(f, 'index.html'); return f; };
 (async () => {
   fs.mkdirSync(SHOTS, { recursive: true });
   const b = await chromium.launch(); const rows = [];
   for (const [w, h, n] of [[1440, 900, 'd'], [390, 844, 'm']]) {
     const ctx = await b.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' });
-    await ctx.route('http://estorkia.test/**', (r) => {
-      const u = new URL(r.request().url()); const f = resolve(u.pathname);
-      if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return r.fulfill({ status: 404, body: 'no existe' });
-      r.fulfill({ status: 200, body: fs.readFileSync(f), contentType: T[path.extname(f)] || 'application/octet-stream' });
-    });
+    await ctx.route('http://estorkia.test/**', serve);
     for (const pg of pages) {
       if (ONLY && !ONLY.includes(pg)) continue;
       const p = await ctx.newPage(); const errs = [];
