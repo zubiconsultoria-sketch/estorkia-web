@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Genera la web de Estorkia en public/: copia static/ y escribe cada página en su carpeta.
+"""Genera la web de Estorkia en public/: copia static/, une el CSS en assets/site.css y escribe cada página en su carpeta.
 Uso: python3 src/build.py"""
-import pathlib, shutil, sys
+import hashlib, pathlib, re, shutil, sys
 
 SRC = pathlib.Path(__file__).resolve().parent
 ROOT = SRC.parent
@@ -12,7 +12,6 @@ import pages  # noqa: E402
 
 shutil.rmtree(OUT, ignore_errors=True)
 shutil.copytree(ROOT / 'static', OUT)
-import re
 
 
 def minify_css(css):
@@ -22,8 +21,51 @@ def minify_css(css):
     return css.replace(';}', '}').strip()
 
 
-css = OUT / 'assets' / 'site.css'
-css.write_text(minify_css(css.read_text()), encoding='utf-8')
+CSS_ORDER = ('tokens', 'base', 'componentes', 'motion', 'escenas', 'paginas')
+
+
+def bundle_css(dir):
+    """Une los CSS de `dir` en el orden de CSS_ORDER, los minifica, escribe site.css junto a `dir`
+    (public/assets/site.css) y borra `dir`. Devuelve el CSS ya minificado."""
+    dir = pathlib.Path(dir)
+    css = minify_css('\n'.join((dir / f'{n}.css').read_text(encoding='utf-8') for n in CSS_ORDER))
+    (dir.parent / 'site.css').write_text(css, encoding='utf-8')
+    shutil.rmtree(dir)
+    return css
+
+
+bundle_css(OUT / 'assets' / 'css')
+
+IMPORT = re.compile(r"""(\bfrom\s*|\bimport\s*\(\s*|\bimport\s+)(['"])(\.{1,2}/[^'"?]+)\2""")
+
+
+def version_imports(js_dir):
+    """Añade ?v=<sha1[:8]> a cada import relativo de los JS de js_dir (estático o dinámico con ruta literal).
+    Se procesan primero las hojas: la huella de un módulo incluye las de sus imports, así que un cambio en
+    una hoja cambia también a quienes la importan y el navegador no mezcla módulos viejos y nuevos."""
+    js_dir = pathlib.Path(js_dir)
+    done, busy = {}, set()
+
+    def visit(f):
+        if f in done:
+            return done[f]
+        if f in busy:  # ciclo (import dinámico hacia atrás): huella del contenido sin reescribir
+            return hashlib.sha1(f.read_bytes()).hexdigest()[:8]
+        busy.add(f)
+
+        def sub(m):
+            dep = (f.parent / m.group(3)).resolve()
+            return f"{m.group(1)}{m.group(2)}{m.group(3)}?v={visit(dep)}{m.group(2)}" if dep.is_file() else m.group(0)
+        f.write_text(IMPORT.sub(sub, f.read_text(encoding='utf-8')), encoding='utf-8')
+        busy.discard(f)
+        done[f] = hashlib.sha1(f.read_bytes()).hexdigest()[:8]
+        return done[f]
+
+    for f in sorted(js_dir.rglob('*.js')):
+        visit(f.resolve())
+
+
+version_imports(OUT / 'assets' / 'js')
 written = []
 for make in pages.ALL:
     for rel, html in make().items():

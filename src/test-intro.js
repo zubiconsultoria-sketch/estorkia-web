@@ -1,13 +1,11 @@
 // Prueba de la intro de la portada (la cigüeña que cruza y abre la página).
 // Uso: node src/test-intro.js [carpeta-capturas]
 const { chromium } = require('playwright');
-const fs = require('fs'), path = require('path');
-const ROOT = path.resolve(__dirname, '..', 'public');
+const path = require('path');
+const { serve } = require('./test/servidor.js');
 const SHOTS = process.argv[2];
-const T = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml' };
 let fails = 0;
 const ok = (c, m) => { console.log(`${c ? 'ok  ' : 'FALLA'} ${m}`); if (!c) fails++; };
-const serve = (r) => { const u = new URL(r.request().url()); let f = path.join(ROOT, decodeURIComponent(u.pathname)); if (u.pathname.endsWith('/')) f = path.join(f, 'index.html'); fs.existsSync(f) ? r.fulfill({ body: fs.readFileSync(f), contentType: T[path.extname(f)] || 'text/plain' }) : r.fulfill({ status: 404, body: '' }); };
 const visible = (p) => p.evaluate(() => { const s = document.querySelector('.splash'); return !!s && getComputedStyle(s).display !== 'none'; });
 
 (async () => {
