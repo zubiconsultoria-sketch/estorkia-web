@@ -1,6 +1,6 @@
 """Estorkia · páginas. Cada página tiene su carpeta y su HTML con el texto ya escrito."""
 import json
-from content import (SITE, CITY, EMAIL, CALL_DAYS, CALL_SLOTS, GUARANTEE, STEPS, TYPES, TERRITORIES, TEAM, QUOTES, FAQ,
+from content import (SITE, CITY, EMAIL, CALL_DAYS, CALL_SLOTS, GUARANTEE, STEPS, TYPES, TERRITORIES, TEAM, FAQ,
                      QUIZ, PLAN_TO_TYPE, QUIZ_ORIENTATION, QUIZ_STARTED)
 from layout import (social_links, bridge_rule, Ctx, E, ARROW, icon, marker, hero_art, stand_stork, FLY, org, jsonld, crumbs_ld, faq_ld,
                     head, header, footer, page_hero, cta_band)
@@ -74,7 +74,6 @@ def home():
     quiz_html, quiz_data = quiz(c)
     steps = ''.join(f'<li><span class="n" aria-hidden="true">{i+1}</span><span class="t">{n}</span></li>' for i, (n, *_ ) in enumerate(STEPS))
     team = ''.join(f'<li class="person"><span class="person-ini" aria-hidden="true">{n[0]}</span><div><h3 class="h3">{n}</h3><p class="role">Consultor de subvenciones</p></div></li>' for n in TEAM)
-    quotes = ''.join(f'<figure class="quote"><blockquote>{q}</blockquote><figcaption><span class="avatar" aria-hidden="true">{n[0]}</span><span><strong>{n}</strong> · {r}</span></figcaption></figure>' for q, n, r in QUOTES)
     ld = jsonld(org(), {'@type': 'WebSite', '@id': SITE + '/#web', 'url': SITE + '/', 'name': 'Estorkia', 'inLanguage': 'es', 'publisher': {'@id': SITE + '/#estorkia'}}, faq_ld(FAQ))
     body = head(c, 'Estorkia · Subvenciones para pymes en Álava, Bizkaia y Gipuzkoa',
                 'Buscamos las subvenciones que encajan con tu proyecto, las pedimos por ti y hacemos la justificación hasta el cobro. Si no hay subvención, no te cuesta nada.', ld, splash=True)
