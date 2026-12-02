@@ -1,6 +1,6 @@
 # Rediseño de estorkia.com · diseño
 
-Fecha: 2 de diciembre de 2026 · Estado: borrador para aprobar por los socios
+Fecha: 2 de diciembre de 2026 · Estado: aprobado por los socios el 2 de diciembre de 2026
 
 ## 1. Intención
 
