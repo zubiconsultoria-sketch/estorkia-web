@@ -1,6 +1,6 @@
 """Estorkia · páginas. Cada página tiene su carpeta y su HTML con el texto ya escrito."""
 import json
-from content import (SITE, CITY, EMAIL, CALL_DAYS, CALL_SLOTS, GUARANTEE, STEPS, TYPES, TERRITORIES, TEAM, QUOTES, FAQ,
+from content import (SITE, CITY, EMAIL, CALL_DAYS, CALL_SLOTS, GUARANTEE, STEPS, TYPES, TERRITORIES, TEAM, FAQ,
                      QUIZ, PLAN_TO_TYPE, QUIZ_ORIENTATION, QUIZ_STARTED)
 from layout import (social_links, bridge_rule, Ctx, E, ARROW, icon, marker, hero_art, stand_stork, FLY, org, jsonld, crumbs_ld, faq_ld,
                     head, header, footer, page_hero, cta_band)
@@ -74,7 +74,6 @@ def home():
     quiz_html, quiz_data = quiz(c)
     steps = ''.join(f'<li><span class="n" aria-hidden="true">{i+1}</span><span class="t">{n}</span></li>' for i, (n, *_ ) in enumerate(STEPS))
     team = ''.join(f'<li class="person"><span class="person-ini" aria-hidden="true">{n[0]}</span><div><h3 class="h3">{n}</h3><p class="role">Consultor de subvenciones</p></div></li>' for n in TEAM)
-    quotes = ''.join(f'<figure class="quote"><blockquote>{q}</blockquote><figcaption><span class="avatar" aria-hidden="true">{n[0]}</span><span><strong>{n}</strong> · {r}</span></figcaption></figure>' for q, n, r in QUOTES)
     ld = jsonld(org(), {'@type': 'WebSite', '@id': SITE + '/#web', 'url': SITE + '/', 'name': 'Estorkia', 'inLanguage': 'es', 'publisher': {'@id': SITE + '/#estorkia'}}, faq_ld(FAQ))
     body = head(c, 'Estorkia · Subvenciones para pymes en Álava, Bizkaia y Gipuzkoa',
                 'Buscamos las subvenciones que encajan con tu proyecto, las pedimos por ti y hacemos la justificación hasta el cobro. Si no hay subvención, no te cuesta nada.', ld, splash=True)
@@ -400,3 +399,56 @@ def seo_files():
 
 
 EXTRAS = [seo_files]
+
+
+# ── muestras de ilustraciones (solo con build.py --muestras; noindex, fuera del sitemap y de los enlaces) ──
+def muestras():
+    import gzip
+    import ilustraciones as il
+    c = Ctx('muestras/')
+    kb = lambda svg: f'{len(gzip.compress(svg.encode("utf-8"), 9)) / 1024:.1f} KB gzip'
+    sobre = f'<g transform="translate(441 407.6) scale(1.6)">{il.stork_stand("sobre")}</g>'
+    moneda = f'<g transform="translate(1135 325.6) scale(1.6)">{il.stork_stand("moneda")}</g>'
+    vuelo = f'<g transform="translate(720 150) scale(1.35)">{il.stork_fly("sobre")}</g>'
+    grandes = [
+        ('E1 · Hero: la orilla de la empresa, la cigüeña espera con el sobre', il.escena('m-hero', il.rio(), il.orilla('empresa'), sobre, par='xMinYMid slice')),
+        ('E2-E3 · El viaje: río de papeles, puente por tramos y la cigüeña en la ruta', il.escena('m-viaje', il.rio(), il.orilla('empresa'), il.orilla('dinero'), il.puente_tramos(), il.papeles(10), vuelo)),
+        ('E10 · Pie: la cigüeña se posa en la orilla del dinero con la moneda', il.escena('m-pie', il.rio(), il.orilla('dinero'), moneda, par='xMaxYMid slice')),
+    ]
+    # Encuadres de móvil (caja de 390 px, como la verán las escenas); la ruta va sin id para no repetirla en la página
+    puente_movil = il.puente_tramos().replace(' id="ruta-cigüeña"', '')
+    moviles = [
+        ('E1 a 390 × 320 (38 vh) · xMinYMid slice', il.escena('m-hero-movil', il.rio(), il.orilla('empresa'), sobre, par='xMinYMid slice'), '390 / 320'),
+        ('E2 a 390 × 240 · viewBox 380 330 680 390, meet', il.escena('m-rio-movil', il.rio(), il.orilla('empresa'), il.orilla('dinero'), il.papeles(6, defs=False),
+                                                                    viewbox='380 330 680 390', par='xMidYMid meet'), '390 / 240'),
+        ('E3 a 390 × 300 · viewBox 340 110 760 520, meet', il.escena('m-puente-movil', il.rio(), il.orilla('empresa'), il.orilla('dinero'), puente_movil, vuelo,
+                                                                     viewbox='340 110 760 520', par='xMidYMid meet'), '390 / 300'),
+        ('E10 a 390 × 320 · xMaxYMid slice', il.escena('m-pie-movil', il.rio(), il.orilla('dinero'), moneda, par='xMaxYMid slice'), '390 / 320'),
+    ]
+    sueltas = [
+        ('Cigüeña en vuelo · sobre · ala arriba', il.escena('m-v1', il.stork_fly('sobre'), viewbox='-60 -70 140 105')),
+        ('Cigüeña en vuelo · sobre · ala abajo', il.escena('m-v2', il.stork_fly('sobre', ala='abajo'), viewbox='-60 -70 140 105')),
+        ('Cigüeña en vuelo · moneda', il.escena('m-v3', il.stork_fly('moneda'), viewbox='-60 -70 140 105')),
+        ('Cigüeña posada · sobre', il.escena('m-p1', il.stork_stand('sobre'), viewbox='-28 -4 120 90')),
+        ('Cigüeña posada · moneda', il.escena('m-p2', il.stork_stand('moneda'), viewbox='-28 -4 120 90')),
+        ('Puente mini (page-hero interior)', il.puente_mini()),
+    ]
+    rejilla = ''.join(f'<use href="#papel-{m}-{v}" x="{12 + 84 * i}" y="{8 + 92 * j}" width="64" height="80"/>'
+                      for j, v in enumerate('ab') for i, m in enumerate(('impreso', 'calendario', 'sello', 'factura', 'carpeta')))
+    sueltas.append(('Papeles · 5 modelos × 2 variantes', f'<svg viewBox="0 0 436 192" aria-hidden="true" focusable="false">{rejilla}</svg>'))
+    fig = lambda t, svg, cls: f'<figure class="muestra {cls}"><div class="muestra-lienzo">{svg}</div><figcaption><span class="eyebrow">{E(t)}</span><span class="muestra-peso">{kb(svg)}</span></figcaption></figure>'
+    movil = lambda t, svg, ar: (f'<figure class="muestra movil"><div class="muestra-lienzo" style="aspect-ratio:{ar}">{svg}</div>'
+                                f'<figcaption><span class="eyebrow">{E(t)}</span></figcaption></figure>')
+    mapa = (f'<figure class="muestra"><div class="muestra-lienzo"><img src="{c.href("assets/img/ilustraciones/euskadi.svg")}" width="600" height="420" '
+            f'alt="Mapa de Euskadi con Álava, Bizkaia y Gipuzkoa y Vitoria-Gasteiz marcada"></div><figcaption><span class="eyebrow">E7 · Mapa de Euskadi (archivo)</span></figcaption></figure>')
+    body = head(c, 'Muestras de ilustraciones · Estorkia', 'Página interna para revisar las ilustraciones de marca.', noindex=True)
+    body += header(c) + f'''<main id="main"><section class="muestras"><div class="wrap">
+  <div class="head"><span class="eyebrow">Revisión interna</span><h1 class="h1">Ilustraciones de marca</h1>
+  <p class="lead">Las piezas de <code>src/ilustraciones.py</code> tal como las usarán las escenas, sin movimiento.</p></div>
+  <div class="muestras-grandes">{''.join(fig(t, s, 'grande') for t, s in grandes)}</div>
+  <h2 class="h3 muestras-sub">Encuadres en móvil</h2>
+  <div class="muestras-moviles">{''.join(movil(t, s, ar) for t, s, ar in moviles)}</div>
+  <h2 class="h3 muestras-sub">Piezas sueltas</h2>
+  <div class="muestras-rejilla">{''.join(fig(t, s, '') for t, s in sueltas)}{mapa}</div>
+</div></section></main>''' + footer(c)
+    return {'muestras/index.html': body}

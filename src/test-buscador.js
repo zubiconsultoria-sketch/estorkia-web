@@ -1,19 +1,13 @@
 // Prueba del test «¿Qué ayudas encajan con tu empresa?» solo con teclado.
 // Uso: node src/test-buscador.js   (sirve public/ por http con Playwright)
 const { chromium } = require('playwright');
-const fs = require('fs'), path = require('path');
-const ROOT = path.resolve(__dirname, '..', 'public');
-const T = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml' };
+const { serve } = require('./test/servidor.js');
 let fails = 0;
 const ok = (cond, msg) => { console.log(`${cond ? 'ok  ' : 'FALLA'} ${msg}`); if (!cond) fails++; };
 
 async function page(b, consent) {
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
-  await ctx.route('http://estorkia.test/**', (r) => {
-    const u = new URL(r.request().url()); let f = path.join(ROOT, decodeURIComponent(u.pathname));
-    if (u.pathname.endsWith('/')) f = path.join(f, 'index.html');
-    fs.existsSync(f) ? r.fulfill({ body: fs.readFileSync(f), contentType: T[path.extname(f)] || 'application/octet-stream' }) : r.fulfill({ status: 404, body: '' });
-  });
+  await ctx.route('http://estorkia.test/**', serve);
   const p = await ctx.newPage();
   const errs = []; p.on('pageerror', (e) => errs.push(e.message + ' @' + p.url().replace('http://estorkia.test', '').slice(0, 30) + ' ' + String(e.stack || '').split('\n').slice(0, 2).join(' ')));
   await p.addInitScript((consent) => {
@@ -108,7 +102,7 @@ async function answer(p, keys) { for (const k of keys) await p.keyboard.press(k)
 
   // 3) sin JavaScript: el test se oculta y se ofrece el contacto
   const ctx3 = await b.newContext({ javaScriptEnabled: false });
-  await ctx3.route('http://estorkia.test/**', (r) => { const u = new URL(r.request().url()); let f = path.join(ROOT, u.pathname); if (u.pathname.endsWith('/')) f = path.join(f, 'index.html'); fs.existsSync(f) ? r.fulfill({ body: fs.readFileSync(f), contentType: T[path.extname(f)] || 'text/plain' }) : r.fulfill({ status: 404, body: '' }); });
+  await ctx3.route('http://estorkia.test/**', serve);
   const p3 = await ctx3.newPage(); await p3.goto('http://estorkia.test/');
   ok(!(await p3.isVisible('.quiz-form')) && (await p3.isVisible('.quiz-noscript')), 'sin JavaScript: aviso y enlace al contacto');
   await ctx3.close();
