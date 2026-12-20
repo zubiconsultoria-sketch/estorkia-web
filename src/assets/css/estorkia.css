@@ -252,6 +252,10 @@ a.tarjeta:hover{transform:translateY(-3px);border-color:var(--muted)}
 .sin-resultados{margin-top:24px;padding:32px;border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface)}
 .sin-resultados .h-caja{margin:0 0 8px;font:700 1.4rem/1.25 var(--font-display);font-stretch:var(--font-display-width)}
 .sin-resultados .botones{margin-top:20px}
+.franja-tipo{padding-bottom:0}
+.caja-convocatorias{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
+.caja-convocatorias .ceja{margin-bottom:10px}
+.caja-convocatorias .h-caja{margin:0}
 .aviso-bases{display:flex;gap:10px;align-items:flex-start}
 .aviso-bases .icono{flex:none;width:20px;height:20px;margin-top:1px}
 

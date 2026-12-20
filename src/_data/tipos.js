@@ -2,7 +2,7 @@
 // Sin importes ni plazos: las condiciones exactas dependen de cada convocatoria.
 export default [
   {
-    slug: "inversion", nombre: "Inversión", icono: "inversion",
+    slug: "inversion", necesidad: "invertir", nombre: "Inversión", icono: "inversion",
     titulo: "Ayudas para comprar maquinaria en Euskadi | Estorkia",
     descripcion: "Subvenciones a la inversión para pymes y autónomos de Álava, Bizkaia y Gipuzkoa: maquinaria, equipos e instalaciones. Te ayudamos a pedirlas.",
     h1: "Subvenciones a la inversión para pymes",
@@ -29,7 +29,7 @@ export default [
     ]
   },
   {
-    slug: "contratacion", nombre: "Contratación", icono: "empleo",
+    slug: "contratacion", necesidad: "contratar", nombre: "Contratación", icono: "empleo",
     titulo: "Subvenciones para contratar personal en Euskadi | Estorkia",
     descripcion: "Ayudas a la contratación para pymes y autónomos de Euskadi: nuevos contratos, indefinidos y personas jóvenes. Te ayudamos a pedirlas y a justificarlas.",
     h1: "Subvenciones a la contratación para pymes",
@@ -56,7 +56,7 @@ export default [
     ]
   },
   {
-    slug: "digitalizacion", nombre: "Digitalización", icono: "digital",
+    slug: "digitalizacion", necesidad: "digitalizar", nombre: "Digitalización", icono: "digital",
     titulo: "Subvenciones para digitalizar tu pyme en Euskadi | Estorkia",
     descripcion: "Ayudas para digitalizar tu pyme o tu negocio de autónomo en Euskadi: software de gestión, venta online y ciberseguridad. Te ayudamos a pedirlas.",
     h1: "Subvenciones para digitalizar tu pyme",
@@ -83,7 +83,7 @@ export default [
     ]
   },
   {
-    slug: "energia", nombre: "Energía", icono: "energia",
+    slug: "energia", necesidad: "energia", nombre: "Energía", icono: "energia",
     titulo: "Subvenciones de energía y renovables para pymes | Estorkia",
     descripcion: "Ayudas de energía para pymes y autónomos de Euskadi: autoconsumo, placas solares, eficiencia y menos emisiones. Te ayudamos a pedirlas y a cobrarlas.",
     h1: "Subvenciones de energía y eficiencia para pymes",
@@ -110,7 +110,7 @@ export default [
     ]
   },
   {
-    slug: "innovacion", nombre: "Innovación", icono: "idi",
+    slug: "innovacion", necesidad: "innovar", nombre: "Innovación", icono: "idi",
     titulo: "Ayudas a la innovación para pymes en Euskadi | Estorkia",
     descripcion: "Ayudas a la innovación y la I+D para pymes de Euskadi: productos, procesos y servicios nuevos. Te ayudamos a preparar la memoria y a pedirlas.",
     h1: "Subvenciones a la innovación para pymes",
