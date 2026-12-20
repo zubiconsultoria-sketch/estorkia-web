@@ -2,7 +2,7 @@
 
 Web pública de Estorkia, consultoría de subvenciones de Vitoria-Gasteiz. Una sola página estática (`index.html`) sin dependencias ni proceso de compilación: HTML, CSS y JavaScript en el mismo archivo. Se publica con **GitHub Pages** desde la rama `main` (carpeta raíz): cada cambio que se sube a `main` sale en https://estorkia.com en uno o dos minutos. `CNAME` fija el dominio y `.nojekyll` evita que GitHub procese los archivos.
 
-La web anterior (varias páginas, generador en Python, Cloudflare Workers y Netlify) se borró el 20/12/2026. Está guardada en la etiqueta git `web-anterior-2026-12` por si hay que recuperar algún texto.
+La web anterior (varias páginas, generador en Python, Cloudflare Workers y Netlify) se borró el 20/12/2026. Está guardada en la rama `web-anterior` por si hay que recuperar algún texto.
 
 ## Estructura
 - `index.html`: toda la web. Secciones en orden: menú, portada con vídeo (`#inicio`), franja de palabras clave, `#que-hacemos`, organismos, `#ayudas` (ayudas abiertas), `#como` (cómo funciona), `#vitoria`, `#noticias`, `#estudio` (formulario), `#preguntas` y pie.
