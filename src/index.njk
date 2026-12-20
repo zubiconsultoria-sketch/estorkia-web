@@ -209,22 +209,19 @@ faqClave: portada
   </div>
 </section>
 
+{%- set ultimas = collections.noticias | batch(3) | first %}
+{%- if ultimas and ultimas.length and (ultimas[0].data.fechas.fecha | diasDesde(entorno.hoy)) <= 45 %}
 <section class="seccion" id="noticias" aria-labelledby="titulo-noticias">
   <div class="contenedor">
     <p class="ceja">Noticias</p>
-    <h2 id="titulo-noticias">Lo que se mueve en el mundo de las subvenciones.</h2>
-    <p class="entradilla">Novedades sacadas de los boletines oficiales y de las webs de cada organismo.</p>
-    <div class="rejilla">
-      {%- for n in portada.noticias %}
-      <article class="noticia">
-        <div class="arriba"><span class="cat">{{ n.cat }}</span><time datetime="{{ n.f }}">{{ n.f | fecha }}</time></div>
-        <div class="cuerpo"><h3>{{ n.t }}</h3><p>{{ n.d }}</p><p class="fuente">{{ n.s }}</p></div>
-      </article>
-      {%- endfor %}
+    <h2 id="titulo-noticias" class="mb-28">Lo que se mueve en el mundo de las subvenciones.</h2>
+    <div class="lista-noticias">
+      {%- for n in ultimas %}{% set nivel = "h3" %}{% set primera = false %}{% include "noticia-tarjeta.njk" %}{% endfor %}
     </div>
     <div class="botones"><a class="boton boton-borde" href="{{ '/noticias/' | url }}">Ver todas las noticias {{ icono("flecha", "icono flecha") }}</a></div>
   </div>
 </section>
+{%- endif %}
 
 <section class="seccion estudio" id="estudio" aria-labelledby="titulo-estudio">
   <div class="contenedor">

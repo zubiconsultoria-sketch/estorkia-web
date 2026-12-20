@@ -288,15 +288,53 @@ a.tarjeta:hover{transform:translateY(-3px);border-color:var(--muted)}
 .aqui-sello p{margin:0;font:800 clamp(1.3rem,1rem + 1vw,1.75rem)/1.2 var(--font-display);font-stretch:var(--font-display-width);max-width:20ch}
 @media(max-width:900px){.aqui{grid-template-columns:minmax(0,1fr)}}
 
-/* ── Noticias ─────────────────────────────────────────── */
-.noticia{display:flex;flex-direction:column;border-radius:var(--radius-lg);overflow:hidden;background:var(--surface);border:1px solid var(--line)}
-.noticia .arriba{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 22px;border-bottom:1px solid var(--line);background:var(--bg)}
-.noticia .cat{padding:5px 10px;border-radius:var(--radius-pill);background:var(--deep);color:var(--deep-fg);font:700 13px/1 var(--font-body)}
-.noticia time{font-size:14px;color:var(--muted)}
-.noticia .cuerpo{display:flex;flex-direction:column;gap:10px;flex:1;padding:20px 22px 24px}
-.noticia h3{font-size:1.2rem;line-height:1.22}
-.noticia p{margin:0;font-size:16px;color:var(--muted)}
-.noticia .fuente{margin-top:auto;font-size:14px}
+/* ── Noticias: rectángulos horizontales ─────────────── */
+.lista-noticias{display:grid;gap:16px}
+.noticia-fila{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px;align-items:center;padding:18px;border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface);transition:transform .25s var(--ease)}
+.noticia-fila:hover,.noticia-fila:focus-within{transform:translateY(-2px)}
+.noticia-imagen img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius-md);background:var(--bg)}
+.noticia-texto{display:flex;flex-direction:column;gap:6px;padding-right:12px}
+.noticia-texto .ceja{margin:0}
+.noticia-texto .cinta-borrador{margin:2px 0}
+.noticia-fecha{margin:0;font-size:15px;color:var(--muted)}
+.noticia-titular{font:700 clamp(1.25rem,1rem + .8vw,1.6rem)/1.2 var(--font-display);font-stretch:var(--font-display-width);letter-spacing:-.01em;margin:2px 0}
+.noticia-titular a{text-decoration:none}
+.noticia-titular a::after{content:"";position:absolute;inset:0;border-radius:var(--radius-lg)}
+.noticia-fila:hover .noticia-titular a,.noticia-titular a:focus-visible{text-decoration:underline;text-decoration-thickness:2px}
+.noticia-titular a:focus-visible{outline:none}
+.noticia-fila:focus-within{outline:3px solid var(--accent);outline-offset:3px}
+.noticia-fila:has(.noticia-titular a:focus:not(:focus-visible)){outline:none}
+.noticia-resumen{margin:4px 0 0;color:var(--muted);font-size:17px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+@media(max-width:760px){
+  .noticia-fila{grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:start;padding:14px}
+  .noticia-imagen img{width:104px;height:104px;aspect-ratio:1}
+  .noticia-texto{padding-right:0}
+  .noticia-titular{font-size:1.1rem}
+  .noticia-resumen{font-size:16px;-webkit-line-clamp:2;line-clamp:2}
+}
+@media(prefers-reduced-motion:reduce){.noticia-fila{transition:none}.noticia-fila:hover,.noticia-fila:focus-within{transform:none}}
+.filtro-ambito{margin-bottom:20px}
+.chip-boton{min-height:44px;padding:0 18px;border:2px solid var(--muted);border-radius:var(--radius-pill);background:var(--surface);color:var(--fg);font:700 15px/1 var(--font-body);cursor:pointer}
+.chip-boton[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:var(--deep-fg)}
+.paginacion{margin-top:32px}
+.paginacion ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.paginacion a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 14px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);font-weight:700;text-decoration:none}
+.paginacion a[aria-current=page]{background:var(--deep);border-color:var(--deep);color:var(--deep-fg)}
+/* Página de una noticia */
+.cabeza-noticia .noticia-fecha{color:var(--deep-muted);margin:0 0 14px}
+.cabeza-noticia .cinta-borrador{margin:0 0 14px}
+.cuerpo-noticia{display:grid;gap:40px;max-width:860px;padding-top:48px;padding-bottom:var(--space-9)}
+.noticia-figura{margin:0}
+.noticia-figura img{width:100%;aspect-ratio:4/3;max-height:520px;object-fit:cover;border-radius:var(--radius-xl)}
+.noticia-figura figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
+.texto-noticia h2{font-size:clamp(1.4rem,1.1rem + 1vw,1.85rem);margin:1.6em 0 .5em}
+.texto-noticia h2:first-child{margin-top:0}
+.texto-noticia ul,.texto-noticia ol{padding-left:1.3em;margin:0 0 1.1em}
+.texto-noticia li{margin-bottom:.4em}
+.fuente-oficial p{margin:0 0 10px}
+.fuente-oficial .enlace{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.fuente-oficial .enlace .icono{width:18px;height:18px}
+@media(max-width:760px){.cuerpo-noticia{padding-top:32px;padding-bottom:64px}}
 
 /* ── Formulario de estudio ────────────────────────────── */
 .estudio{background:var(--deep);color:var(--deep-fg)}

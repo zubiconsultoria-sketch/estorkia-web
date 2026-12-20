@@ -70,9 +70,23 @@ export default function (eleventyConfig) {
     if (fallos.length) throw new Error("\n\nNo se puede publicar todavía:\n  - " + fallos.join("\n  - ") + "\n");
   });
 
+  const isoDe = (v) => (v instanceof Date ? v.toISOString().slice(0, 10) : String(v ?? ""));
+  // Noticias visibles: las publicadas y, solo en local o en la vista previa, también los borradores.
+  const BORRADORES = !!process.env.MOSTRAR_BORRADORES && !PRODUCCION;
+  eleventyConfig.addCollection("noticias", (api) => api.getFilteredByGlob("src/noticias/*.md")
+    .filter((p) => p.data.publicar === true || BORRADORES)
+    .sort((a, b) => isoDe(b.data.fecha).localeCompare(isoDe(a.data.fecha)) || String(a.data.titulo).localeCompare(String(b.data.titulo), "es")));
+  // Fecha de RSS (RFC 822) a partir de AAAA-MM-DD.
+  eleventyConfig.addFilter("fechaRss", (iso) => new Date(iso + "T09:00:00+01:00").toUTCString().replace("GMT", "+0000"));
+  eleventyConfig.addFilter("xml", (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"));
+  eleventyConfig.addFilter("diasDesde", (iso, hoy) => Math.round((Date.parse(hoy) - Date.parse(iso)) / 864e5));
+  eleventyConfig.addFilter("ambitos", (lista) => [...new Map(lista.map((n) => [n.data.ambitoSlug, { slug: n.data.ambitoSlug, nombre: n.data.ambito }])).values()]);
+  eleventyConfig.addFilter("sinNoticia", (lista, url) => lista.filter((n) => n.url !== url));
+
   return {
+    markdownTemplateEngine: false,
     dir: { input: "src", output: "_site", includes: "_includes", data: "_data" },
-    templateFormats: ["njk", "11ty.js"],
+    templateFormats: ["njk", "md", "11ty.js"],
     htmlTemplateEngine: "njk",
   };
 }

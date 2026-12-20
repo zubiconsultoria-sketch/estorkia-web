@@ -1,13 +1,16 @@
 {%- from "iconos.njk" import icono, red, puente -%}
 {%- set urlPagina = page.url -%}
 {%- set canonica = (urlPagina | abs) -%}
+{%- set tituloFinalPagina = tituloPagina or titulo -%}
+{%- set ogImagen = ("https://estorkia.com/assets/img/noticias/" + (imagen + "-og.jpg" if imagen else "og-" + ambitoSlug + ".jpg")) if esNoticia else "https://estorkia.com/assets/img/og-estorkia.jpg" -%}
+{%- set ogAlt = (imagen_alt if imagen else "Ilustración de Estorkia para noticias de " + ambito) if esNoticia else "Sello de Estorkia y el titular: Subvenciones para tu empresa. Te ayudamos a crecer." -%}
 {%- set formAccion = ("https://formspree.io/f/" + sitio.formspree) if sitio.formspree else "https://formspree.io/f/" -%}
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{{ titulo }}</title>
+<title>{{ tituloFinalPagina }}</title>
 {%- if entorno.artefacto %}
 <meta name="claude:search" content="Vista previa privada de la web de Estorkia, consultoría de subvenciones de Vitoria-Gasteiz. Se navega por la portada con la cigüeña, el test de ayudas, las páginas de tipos de ayuda, sobre nosotros y cómo trabajamos. Diseño en marino, crema y coral.">
 {%- endif %}
@@ -29,26 +32,30 @@
 <link rel="icon" href="{{ '/favicon.ico' | url }}" sizes="any">
 <link rel="icon" href="{{ '/favicon.svg' | url }}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | url }}">
+<link rel="alternate" type="application/rss+xml" title="Noticias de Estorkia" href="https://estorkia.com/noticias/feed.xml">
 <link rel="manifest" href="{{ '/site.webmanifest' | url }}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{{ 'article' if esNoticia else 'website' }}">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Estorkia">
-<meta property="og:title" content="{{ titulo }}">
+<meta property="og:title" content="{{ tituloFinalPagina }}">
 <meta property="og:description" content="{{ descripcion }}">
 <meta property="og:url" content="{{ canonica }}">
-<meta property="og:image" content="https://estorkia.com/assets/img/og-estorkia.jpg">
+<meta property="og:image" content="{{ ogImagen }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Sello de Estorkia y el titular: Subvenciones para tu empresa. Te ayudamos a crecer.">
+<meta property="og:image:alt" content="{{ ogAlt }}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{ titulo }}">
+<meta name="twitter:title" content="{{ tituloFinalPagina }}">
 <meta name="twitter:description" content="{{ descripcion }}">
-<meta name="twitter:image" content="https://estorkia.com/assets/img/og-estorkia.jpg">
+<meta name="twitter:image" content="{{ ogImagen }}">
 {%- if portada %}
 <script type="application/ld+json">{{ sitio | ldPortada | json | safe }}</script>
 {%- endif %}
 {%- if migas %}
 <script type="application/ld+json">{{ migas | ldMigas | json | safe }}</script>
+{%- endif %}
+{%- if esNoticia %}
+<script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "NewsArticle", "headline": titulo, "description": subtitulo, "datePublished": fechas.fecha + "T09:00:00+01:00", "dateModified": (fechas.actualizada or fechas.fecha) + "T09:00:00+01:00", "image": [ogImagen], "inLanguage": "es-ES", "mainEntityOfPage": canonica, "author": {"@type": "Organization", "name": "Estorkia", "url": "https://estorkia.com/"}, "publisher": {"@type": "Organization", "name": "Estorkia", "url": "https://estorkia.com/", "logo": {"@type": "ImageObject", "url": "https://estorkia.com/icon-512.png"} } } | json | safe }}</script>
 {%- endif %}
 {%- if ld %}
 <script type="application/ld+json">{{ ld | json | safe }}</script>

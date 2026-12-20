@@ -1,0 +1,59 @@
+---
+layout: base.njk
+pagination:
+  data: collections.noticias
+  size: 10
+  alias: pagina
+  generatePageOnEmptyData: true
+permalink: "/noticias/{% if pagination.pageNumber > 0 %}pagina/{{ pagination.pageNumber + 1 }}/{% endif %}"
+ceja: "Noticias"
+migas: [{ texto: "Noticias", url: "/noticias/" }]
+eleventyComputed:
+  titulo: "{% if pagination.pageNumber > 0 %}Noticias de ayudas en Euskadi, página {{ pagination.pageNumber + 1 }} | Estorkia{% else %}Noticias de ayudas y subvenciones en Euskadi | Estorkia{% endif %}"
+  descripcion: "Novedades de ayudas y subvenciones para pymes y autónomos de Álava, Bizkaia y Gipuzkoa: convocatorias que abren, cambios y plazos, explicados en corto."
+  h1: "{% if pagination.pageNumber > 0 %}Noticias de ayudas y subvenciones, página {{ pagination.pageNumber + 1 }}{% else %}Noticias de ayudas y subvenciones{% endif %}"
+entradilla: "Lo que se mueve en las ayudas para empresas de Euskadi, explicado en corto y con el enlace a la fuente oficial."
+---
+{%- from "iconos.njk" import icono -%}
+{% include "cabeza.njk" %}
+<section class="seccion tablero" aria-labelledby="titulo-lista-noticias">
+  <div class="contenedor">
+    <h2 id="titulo-lista-noticias" class="solo-lectores">Últimas noticias</h2>
+    {%- if pagina.length %}
+    {%- set ambitosPagina = pagina | ambitos %}
+    {%- if ambitosPagina.length > 1 %}
+    <div class="chips filtro-ambito" role="group" aria-label="Filtrar por ámbito" data-filtro-ambito hidden>
+      <button class="chip-boton" type="button" aria-pressed="true" data-ambito="">Todas</button>
+      {%- for a in ambitosPagina %}
+      <button class="chip-boton" type="button" aria-pressed="false" data-ambito="{{ a.slug }}">{{ a.nombre }}</button>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+    <p class="solo-lectores" role="status" data-resultado-noticias></p>
+    <div class="lista-noticias" data-lista-noticias>
+      {%- for n in pagina %}{% set nivel = "h2" %}{% set primera = loop.first %}{% include "noticia-tarjeta.njk" %}{% endfor %}
+    </div>
+    {%- if pagination.pages.length > 1 %}
+    <nav class="paginacion" aria-label="Páginas de noticias">
+      <ul>
+        {%- if pagination.href.previous %}<li><a href="{{ pagination.href.previous | url }}" rel="prev">Más recientes</a></li>{% endif %}
+        {%- for h in pagination.hrefs %}
+        <li><a href="{{ h | url }}"{% if loop.index0 == pagination.pageNumber %} aria-current="page"{% endif %}><span class="solo-lectores">Página </span>{{ loop.index }}</a></li>
+        {%- endfor %}
+        {%- if pagination.href.next %}<li><a href="{{ pagination.href.next | url }}" rel="next">Más antiguas</a></li>{% endif %}
+      </ul>
+    </nav>
+    {%- endif %}
+    {%- else %}
+    <div class="sin-resultados">
+      <p class="h-caja">Pronto encontrarás aquí las novedades</p>
+      <p>Estamos preparando las primeras noticias, siempre con el enlace a la fuente oficial. Mientras tanto, si quieres saber qué ayudas podrían encajar con tu proyecto, te llamamos.</p>
+      <div class="botones">
+        <a class="boton boton-principal" href="{{ '/convocatorias/' | url }}">Ver las convocatorias</a>
+        <a class="boton boton-borde" href="{{ '/contacto/#te-llamamos' | url }}" data-llamada>{{ icono("telefono") }}Te llamamos</a>
+      </div>
+    </div>
+    {%- endif %}
+  </div>
+</section>
+{% include "llamada-final.njk" %}

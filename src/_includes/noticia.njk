@@ -1,0 +1,73 @@
+---
+layout: base.njk
+---
+{%- from "iconos.njk" import icono -%}
+{%- set noticias = collections.noticias %}
+<article class="articulo-noticia" aria-labelledby="titulo-noticia">
+  <header class="cabeza-pagina cabeza-noticia">
+    <div class="contenedor">
+      <nav class="migas" aria-label="Estás aquí">
+        <ol>
+          <li><a href="{{ '/' | url }}">Inicio</a></li>
+          <li><a href="{{ '/noticias/' | url }}">Noticias</a></li>
+          <li><span aria-current="page">{{ titulo }}</span></li>
+        </ol>
+      </nav>
+      <p class="ceja">{{ ambito }}</p>
+      {%- if not publicar %}<p class="cinta-borrador">Borrador sin revisar</p>{% endif %}
+      <p class="noticia-fecha">Publicada el <time datetime="{{ fechas.fecha }}">{{ fechas.fecha | fecha }}</time>{% if fechas.actualizada %} · Actualizada el <time datetime="{{ fechas.actualizada }}">{{ fechas.actualizada | fecha }}</time>{% endif %}</p>
+      <h1 id="titulo-noticia">{{ titulo }}</h1>
+      <p class="entradilla">{{ subtitulo }}</p>
+    </div>
+  </header>
+  <div class="contenedor cuerpo-noticia">
+    <figure class="noticia-figura">
+      {%- if imagen %}
+      <picture>
+        <source type="image/avif" srcset="{{ ('/assets/img/noticias/' + imagen + '-800.avif') | url }} 800w, {{ ('/assets/img/noticias/' + imagen + '-1200.avif') | url }} 1200w" sizes="(max-width: 860px) 100vw, 820px">
+        <source type="image/webp" srcset="{{ ('/assets/img/noticias/' + imagen + '-800.webp') | url }} 800w, {{ ('/assets/img/noticias/' + imagen + '-1200.webp') | url }} 1200w" sizes="(max-width: 860px) 100vw, 820px">
+        <img src="{{ ('/assets/img/noticias/' + imagen + '-1200.webp') | url }}" width="1200" height="900" alt="{{ imagen_alt }}" fetchpriority="high">
+      </picture>
+      <figcaption>{{ credito_imagen }}</figcaption>
+      {%- else %}
+      <img src="{{ ('/assets/img/noticias/ambito-' + ambitoSlug + '.svg') | url }}" width="400" height="300" alt="" fetchpriority="high">
+      <figcaption>Ilustración: Estorkia</figcaption>
+      {%- endif %}
+    </figure>
+    <div class="texto texto-noticia">
+      {{ content | safe }}
+    </div>
+    <aside class="caja fuente-oficial" aria-labelledby="titulo-fuente">
+      <h2 id="titulo-fuente" class="h-caja">Fuente oficial</h2>
+      <p>{{ fuente_nombre }}</p>
+      <p><a class="enlace" href="{{ fuente_url }}" target="_blank" rel="noopener">Leer la fuente oficial{{ icono("externo") }}<span class="solo-lectores"> (se abre en otra pestaña)</span></a></p>
+      {%- if convocatoria %}{% set conv = convocatorias.visibles | selectattr("id", "equalto", convocatoria) | first %}{% if conv %}
+      <p><a class="enlace" href="{{ ('/convocatorias/#conv-' + convocatoria) | url }}">Ver «{{ conv.nombre }}» en Convocatorias</a></p>
+      {%- endif %}{% endif %}
+      <p class="nota">Las condiciones las fija cada organismo y pueden cambiar. Comprueba siempre las bases oficiales.</p>
+    </aside>
+  </div>
+</article>
+<section class="seccion llamada-final fondo-marino" aria-labelledby="titulo-encaja">
+  <div class="contenedor">
+    <img src="{{ '/assets/img/sello-144.png' | url }}" width="72" height="72" alt="" loading="lazy">
+    <h2 id="titulo-encaja">¿Te puede encajar? Pide tu estudio personalizado</h2>
+    <p class="entradilla">Cuéntanos qué quieres hacer y te decimos qué ayudas podrían encajar con tu empresa. Te ayudamos a crecer.</p>
+    <div class="botones">
+      <a class="boton boton-coral" href="{{ '/#estudio' | url }}">Pide tu estudio personalizado</a>
+      <a class="boton boton-borde" href="{{ '/contacto/#te-llamamos' | url }}" data-llamada>{{ icono("telefono") }}Te llamamos</a>
+    </div>
+  </div>
+</section>
+{%- set mas = noticias | sinNoticia(page.url) %}
+{%- if mas.length %}
+<section class="seccion" aria-labelledby="titulo-mas">
+  <div class="contenedor">
+    <h2 id="titulo-mas" class="mb-24">Más noticias</h2>
+    <div class="lista-noticias">
+      {%- for n in mas | batch(3) | first %}{% set nivel = "h3" %}{% set primera = false %}{% include "noticia-tarjeta.njk" %}{% endfor %}
+    </div>
+    <div class="botones"><a class="boton boton-borde" href="{{ '/noticias/' | url }}">Ver todas las noticias {{ icono("flecha", "icono flecha") }}</a></div>
+  </div>
+</section>
+{%- endif %}

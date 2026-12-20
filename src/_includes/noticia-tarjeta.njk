@@ -1,0 +1,22 @@
+{#- Tarjeta horizontal de noticia. Variables: n (la noticia de la colección), nivel ("h2" o "h3"), primera (sin carga diferida). -#}
+{%- set d = n.data %}
+<article class="noticia-fila" data-ambito="{{ d.ambitoSlug }}">
+  <div class="noticia-imagen">
+    {%- if d.imagen %}
+    <picture>
+      <source type="image/avif" srcset="{{ ('/assets/img/noticias/' + d.imagen + '-400.avif') | url }} 400w, {{ ('/assets/img/noticias/' + d.imagen + '-800.avif') | url }} 800w" sizes="(max-width: 760px) 104px, 33vw">
+      <source type="image/webp" srcset="{{ ('/assets/img/noticias/' + d.imagen + '-400.webp') | url }} 400w, {{ ('/assets/img/noticias/' + d.imagen + '-800.webp') | url }} 800w" sizes="(max-width: 760px) 104px, 33vw">
+      <img src="{{ ('/assets/img/noticias/' + d.imagen + '-400.webp') | url }}" width="400" height="300" alt=""{% if not primera %} loading="lazy"{% endif %} decoding="async">
+    </picture>
+    {%- else %}
+    <img src="{{ ('/assets/img/noticias/ambito-' + d.ambitoSlug + '.svg') | url }}" width="400" height="300" alt=""{% if not primera %} loading="lazy"{% endif %} decoding="async">
+    {%- endif %}
+  </div>
+  <div class="noticia-texto">
+    <p class="ceja">{{ d.ambito }}</p>
+    {%- if not d.publicar %}<p class="cinta-borrador">Borrador sin revisar</p>{% endif %}
+    <p class="noticia-fecha"><time datetime="{{ d.fechas.fecha }}">{{ d.fechas.fecha | fecha }}</time></p>
+    <{{ nivel }} class="noticia-titular"><a href="{{ n.url | url }}">{{ d.titulo }}</a></{{ nivel }}>
+    <p class="noticia-resumen">{{ d.subtitulo }}</p>
+  </div>
+</article>

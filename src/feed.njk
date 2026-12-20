@@ -1,0 +1,27 @@
+---
+permalink: /noticias/feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Noticias de ayudas y subvenciones | Estorkia</title>
+  <link>https://estorkia.com/noticias/</link>
+  <atom:link href="https://estorkia.com/noticias/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Novedades de ayudas y subvenciones para pymes y autónomos de Álava, Bizkaia y Gipuzkoa, con el enlace a la fuente oficial.</description>
+  <language>es-ES</language>
+  {%- if collections.noticias.length %}
+  <lastBuildDate>{{ (collections.noticias[0].data.fechas.actualizada or collections.noticias[0].data.fechas.fecha) | fechaRss }}</lastBuildDate>
+  {%- endif %}
+  {%- for n in collections.noticias | batch(20) | first %}
+  <item>
+    <title>{{ n.data.titulo | xml }}</title>
+    <link>https://estorkia.com{{ n.url }}</link>
+    <guid isPermaLink="true">https://estorkia.com{{ n.url }}</guid>
+    <pubDate>{{ n.data.fechas.fecha | fechaRss }}</pubDate>
+    <category>{{ n.data.ambito | xml }}</category>
+    <description>{{ n.data.subtitulo | xml }}</description>
+  </item>
+  {%- endfor %}
+</channel>
+</rss>

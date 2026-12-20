@@ -231,4 +231,17 @@
     dialogo.addEventListener("click", (e) => { if (e.target.closest("[data-cerrar]") || e.target === dialogo) dialogo.close(); });
     dialogo.addEventListener("close", () => { if (origen) origen.focus(); });
   }
+
+  /* ── Noticias: filtro por ámbito (dentro de la página) ── */
+  const filtroAmbito = $("[data-filtro-ambito]"), listaNoticias = $("[data-lista-noticias]");
+  if (filtroAmbito && listaNoticias) {
+    filtroAmbito.hidden = false;
+    const aviso = $("[data-resultado-noticias]");
+    $$("button", filtroAmbito).forEach((b) => b.addEventListener("click", () => {
+      $$("button", filtroAmbito).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      let n = 0;
+      $$(".noticia-fila", listaNoticias).forEach((f) => { const si = !b.dataset.ambito || f.dataset.ambito === b.dataset.ambito; f.hidden = !si; if (si) n++; });
+      if (aviso) aviso.textContent = `${n} ${n === 1 ? "noticia" : "noticias"}${b.dataset.ambito ? " de " + b.textContent : ""}`;
+    }));
+  }
 }

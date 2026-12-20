@@ -8,7 +8,8 @@
     "serve": "eleventy --serve",
     "test": "node tests/run.mjs",
     "ayudas": "node scripts/importar-ayudas.mjs datos/Estorkia_Ayudas_2027_para_revisar.xlsx src/_data/ayudas-2027.json",
-    "noticia": "node scripts/nueva-noticia.mjs"
+    "noticia": "node scripts/nueva-noticia.mjs",
+    "og-noticias": "node scripts/og-noticias.mjs"
   },
   "dependencies": {
     "@11ty/eleventy": "^3.1.8",
