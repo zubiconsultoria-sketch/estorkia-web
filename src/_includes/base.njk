@@ -1,0 +1,143 @@
+{%- from "iconos.njk" import icono, red, puente -%}
+{%- set urlPagina = page.url -%}
+{%- set canonica = (urlPagina | abs) -%}
+{%- set formAccion = ("https://formspree.io/f/" + sitio.formspree) if sitio.formspree else "https://formspree.io/f/" -%}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ titulo }}</title>
+{%- if entorno.artefacto %}
+<meta name="claude:search" content="Vista previa privada de la web de Estorkia, consultoría de subvenciones de Vitoria-Gasteiz. Se navega por la portada con la cigüeña, el test de ayudas, las páginas de tipos de ayuda, sobre nosotros y cómo trabajamos. Diseño en marino, crema y coral.">
+{%- endif %}
+<meta name="description" content="{{ descripcion }}">
+<link rel="canonical" href="{{ canonica }}">
+<meta name="robots" content="{{ 'noindex,follow' if noindex else 'index,follow,max-image-preview:large' }}">
+<meta name="theme-color" content="#1d3557">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preload" href="{{ '/assets/fuentes/archivo-latin-standard-normal.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+{%- if portada %}
+<link rel="preload" as="image" href="{{ '/assets/img/hero-movil-inicio.jpg' | url }}" media="(max-width: 860px) and (prefers-reduced-motion: no-preference)" fetchpriority="high">
+<link rel="preload" as="image" href="{{ '/assets/img/hero-inicio.jpg' | url }}" media="(min-width: 861px) and (prefers-reduced-motion: no-preference)" fetchpriority="high">
+{%- endif %}
+<link rel="stylesheet" href="{{ '/assets/css/tokens.css' | url }}">
+<link rel="stylesheet" href="{{ '/assets/css/fuentes.css' | url }}">
+<link rel="stylesheet" href="{{ '/assets/css/estorkia.css' | url }}">
+<link rel="icon" href="{{ '/favicon.ico' | url }}" sizes="any">
+<link rel="icon" href="{{ '/favicon.svg' | url }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | url }}">
+<link rel="manifest" href="{{ '/site.webmanifest' | url }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Estorkia">
+<meta property="og:title" content="{{ titulo }}">
+<meta property="og:description" content="{{ descripcion }}">
+<meta property="og:url" content="{{ canonica }}">
+<meta property="og:image" content="https://estorkia.com/assets/img/og-estorkia.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sello de Estorkia y el titular: Subvenciones para tu empresa. Te ayudamos a crecer.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ titulo }}">
+<meta name="twitter:description" content="{{ descripcion }}">
+<meta name="twitter:image" content="https://estorkia.com/assets/img/og-estorkia.jpg">
+{%- if portada %}
+<script type="application/ld+json">{{ sitio | ldPortada | json | safe }}</script>
+{%- endif %}
+{%- if migas %}
+<script type="application/ld+json">{{ migas | ldMigas | json | safe }}</script>
+{%- endif %}
+{%- if ld %}
+<script type="application/ld+json">{{ ld | json | safe }}</script>
+{%- endif %}
+{%- set listaFaq = preguntas[faqClave] if faqClave else (tipo.preguntas if tipo else null) %}
+{%- if listaFaq %}
+<script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": listaFaq | faqld} | json | safe }}</script>
+{%- endif %}
+</head>
+<body class="{{ claseBody }}">
+{%- if not sinCabecera %}
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="contenedor">
+    <a class="logo" href="{{ '/' | url }}" aria-label="Estorkia, ir al inicio">{% if portada %}<img src="{{ '/assets/img/estorkia-subvenciones-negativo.svg' | url }}" width="180" height="60" alt="Estorkia, consultoría de subvenciones">{% else %}<img src="{{ '/assets/img/estorkia-negativo.svg' | url }}" width="150" height="52" alt="Estorkia">{% endif %}</a>
+    <button class="boton-menu" type="button" aria-expanded="false" aria-controls="menu" hidden><span class="barras" aria-hidden="true"><span></span><span></span><span></span></span><span class="texto-boton">Menú</span></button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <ul>
+        {%- for m in sitio.menu %}
+        <li><a href="{{ m.url | url }}"{% if urlPagina.startsWith(m.url) %} aria-current="page"{% endif %}>{{ m.texto }}</a></li>
+        {%- endfor %}
+      </ul>
+      <div class="acciones">
+        <a class="boton boton-coral" href="{{ '/#estudio' | url }}">Pide tu estudio personalizado</a>
+        <a class="boton boton-borde" href="{{ '/contacto/#te-llamamos' | url }}" data-llamada>{{ icono("telefono") }}Te llamamos</a>
+      </div>
+    </nav>
+  </div>
+</header>
+{%- endif %}
+<main id="contenido">
+{{ content | safe }}
+</main>
+{%- if not sinCabecera %}
+<footer class="pie">
+  <div class="contenedor">
+    <div class="columnas">
+      <div>
+        <a class="logo" href="{{ '/' | url }}" aria-label="Estorkia, ir al inicio"><img src="{{ '/assets/img/estorkia-negativo.svg' | url }}" width="160" height="56" alt="Estorkia" loading="lazy"></a>
+        <p>Consultoría de subvenciones en Vitoria-Gasteiz para pymes y autónomos de Álava, Bizkaia y Gipuzkoa.</p>
+        <a class="boton boton-borde" href="{{ '/contacto/#te-llamamos' | url }}" data-llamada>{{ icono("telefono") }}Te llamamos</a>
+      </div>
+      <div>
+        <h2>Tipos de ayuda</h2>
+        <ul>
+          <li><a href="{{ '/tipos-de-ayuda/' | url }}">Todos los tipos</a></li>
+          {%- for t in tipos %}
+          <li><a href="{{ ('/tipos-de-ayuda/' + t.slug + '/') | url }}">{{ t.nombre }}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+      <div>
+        <h2>Estorkia</h2>
+        <ul>
+          {%- for m in sitio.menu %}
+          <li><a href="{{ m.url | url }}">{{ m.texto }}</a></li>
+          {%- endfor %}
+          <li><a href="{{ '/contacto/' | url }}">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Escríbenos</h2>
+        <p><a href="mailto:{{ sitio.correo }}">{{ sitio.correo }}</a></p>
+        <p>{{ sitio.direccion.calle | replace("Calle ", "") }}<br>{{ sitio.direccion.cp }} {{ sitio.direccion.localidad }}</p>
+        <h2 class="redes-titulo" style="margin-top:22px">Síguenos</h2>
+        <ul class="redes">
+          {%- for r in sitio.redes %}
+          <li><a href="{{ r.url }}" rel="me noopener" target="_blank" aria-label="Estorkia en {{ r.nombre }} (se abre en otra pestaña)">{{ red(r.icono) }}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="cierre">
+      <img class="sello" src="{{ '/assets/img/sello-144.png' | url }}" width="64" height="64" alt="" loading="lazy">
+      <ul>
+        <li>© {{ entorno.anio }} Estorkia</li>
+        <li><a href="{{ '/aviso-legal/' | url }}">Aviso legal</a></li>
+        <li><a href="{{ '/privacidad/' | url }}">Privacidad</a></li>
+        <li><a href="{{ '/cookies/' | url }}">Cookies</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<div class="barra-movil">
+  <a class="boton boton-coral" href="{{ '/#estudio' | url }}">Pide tu estudio</a>
+  <a class="boton boton-borde" href="{{ '/contacto/#te-llamamos' | url }}" data-llamada>Te llamamos</a>
+</div>
+<dialog class="dialogo" id="dialogo-llamada" aria-labelledby="titulo-llamada">
+  {% set idf = "d" %}{% include "form-llamada.njk" %}
+</dialog>
+{%- endif %}
+<script src="{{ '/assets/js/estorkia.js' | url }}" defer></script>
+</body>
+</html>

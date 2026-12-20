@@ -1,0 +1,74 @@
+---
+layout: base.njk
+titulo: "Cómo trabajamos: de la solicitud al cobro | Estorkia"
+descripcion: "Los cuatro pasos para pedir una subvención con Estorkia: estudio, solicitud, justificación y cobro. Qué hacemos nosotros y qué necesitamos de ti."
+migas: [{ texto: "Cómo trabajamos", url: "/como-trabajamos/" }]
+ceja: "Cómo trabajamos"
+h1: "De la primera llamada al cobro de la ayuda"
+entradilla: "Cuatro pasos. Nosotros preparamos los papeles y hablamos con la administración; tú nos cuentas el proyecto y nos pasas lo que hace falta."
+botonesCabeza: true
+faqClave: trabajo
+---
+{%- from "iconos.njk" import icono, puente -%}
+{% include "cabeza.njk" %}
+<section class="seccion" aria-labelledby="titulo-pasos">
+  <div class="contenedor">
+    <p class="ceja">Los cuatro pasos</p>
+    <h2 id="titulo-pasos">Qué hacemos nosotros y qué haces tú</h2>
+    <ol class="pasos">
+      {%- for p in pasos %}
+      <li><span class="n" aria-hidden="true">{{ loop.index }}</span><h3>{{ p.t }}</h3><p>{{ p.nosotros }}</p><p class="tu"><strong>Tú</strong>{{ p.tu }}</p></li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+<section class="seccion fondo-blanco" aria-labelledby="titulo-necesitamos">
+  <div class="contenedor dos-columnas">
+    <div>
+      <p class="ceja">Qué necesitamos de ti</p>
+      <h2 id="titulo-necesitamos">Poca cosa, y en el momento justo</h2>
+      <p class="entradilla">Te pedimos cada papel cuando hace falta, no todo de golpe. El resto lo preparamos nosotros.</p>
+    </div>
+    <div style="display:grid;gap:18px">
+      <div class="caja">
+        <h3>Para pedir la ayuda</h3>
+        <ul class="lista-checks">
+          <li>Los datos de la empresa.</li>
+          <li>La información del proyecto: qué quieres hacer, para qué y cuándo.</li>
+          <li>Los presupuestos de los proveedores.</li>
+        </ul>
+      </div>
+      <div class="caja">
+        <h3>Para justificarla y cobrarla</h3>
+        <ul class="lista-checks">
+          <li>Las facturas.</li>
+          <li>Los justificantes de pago.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="seccion" aria-labelledby="titulo-tipos">
+  <div class="contenedor">
+    <p class="ceja">Tipos de ayuda</p>
+    <h2 id="titulo-tipos">Las ayudas con las que trabajamos</h2>
+    <div class="rejilla">
+      {%- for t in tipos %}
+      <a class="tarjeta" href="{{ ('/tipos-de-ayuda/' + t.slug + '/') | url }}"><span class="pastilla-icono">{{ icono(t.icono) }}</span><h3>{{ t.nombre }}</h3><p>{{ t.corto }}</p><span class="mas">Ver qué cubre {{ icono("flecha", "icono flecha") }}</span></a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+<div class="contenedor puente-separador">{{ puente() }}</div>
+<section class="seccion" id="preguntas" aria-labelledby="titulo-preguntas">
+  <div class="contenedor">
+    <p class="ceja">Preguntas</p>
+    <h2 id="titulo-preguntas" style="margin-bottom:24px">Preguntas frecuentes</h2>
+    <div class="preguntas">
+      {%- for q in preguntas.trabajo %}
+      <details><summary>{{ q[0] }}<span class="signo" aria-hidden="true">+</span></summary><p>{{ q[1] }}</p></details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{% include "llamada-final.njk" %}

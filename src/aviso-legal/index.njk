@@ -1,0 +1,20 @@
+---
+layout: base.njk
+titulo: "Aviso legal de estorkia.com | Estorkia"
+descripcion: "Aviso legal de estorkia.com: quién es el titular de la web, para qué sirve, cómo se puede usar y a quién pertenecen sus contenidos."
+migas: [{ texto: "Aviso legal", url: "/aviso-legal/" }]
+ceja: "Legal"
+h1: "Aviso legal de estorkia.com"
+---
+{% include "cabeza.njk" %}
+<section class="seccion">
+  <div class="contenedor">
+    <div class="texto legal">
+      <p class="nota" style="margin:0 0 32px">Última actualización: {{ sitio.legal.actualizado }}</p>
+      {%- for s in legal.aviso %}
+      <h2>{{ s[0] }}</h2>
+      {{ s[1] | safe }}
+      {%- endfor %}
+    </div>
+  </div>
+</section>

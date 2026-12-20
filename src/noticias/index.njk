@@ -1,0 +1,23 @@
+---
+layout: base.njk
+titulo: "Noticias de subvenciones para empresas en Euskadi | Estorkia"
+descripcion: "Novedades de subvenciones para pymes y autónomos de Álava, Bizkaia y Gipuzkoa: convocatorias que abren, cambios y plazos, explicados en corto."
+migas: [{ texto: "Noticias", url: "/noticias/" }]
+ceja: "Noticias"
+h1: "Lo que se mueve en el mundo de las subvenciones"
+entradilla: "Estamos preparando esta sección con las novedades de los boletines oficiales, explicadas en corto. Si quieres saber cómo te afectan, te llamamos."
+---
+{%- from "iconos.njk" import icono -%}
+{% include "cabeza.njk" %}
+<section class="seccion" aria-labelledby="titulo-mientras">
+  <div class="contenedor">
+    <div>
+      <h2 id="titulo-mientras">¿Te afecta alguna novedad?</h2>
+      <p class="entradilla">Déjanos tu teléfono y te llamamos en 24 horas laborables. Mientras tanto, tienes las últimas noticias en la portada.</p>
+      <div class="botones">
+        <a class="boton boton-principal" href="{{ '/contacto/#te-llamamos' | url }}" data-llamada>{{ icono("telefono") }}Te llamamos</a>
+        <a class="boton boton-borde" href="{{ '/#noticias' | url }}">Ver las últimas noticias</a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,62 @@
+---
+layout: base.njk
+titulo: "Sobre Estorkia: consultoría de subvenciones en Vitoria"
+descripcion: "Conoce a Andreas, Jorge y Nicolás, los tres socios de Estorkia, la consultoría de subvenciones de Vitoria-Gasteiz que te ayuda a crecer. Así empezamos."
+migas: [{ texto: "Sobre nosotros", url: "/sobre-nosotros/" }]
+ceja: "Sobre nosotros"
+h1: "Tres socios de Vitoria-Gasteiz que te ayudan a crecer"
+---
+{%- from "iconos.njk" import puente -%}
+{% include "cabeza.njk" %}
+<script type="application/ld+json">{{ sobre.socios | ldSobre(titulo) | json | safe }}</script>
+<section class="seccion" aria-labelledby="titulo-empezamos">
+  <div class="contenedor">
+    <div class="texto" data-texto-sobre>
+      <h2 id="titulo-empezamos">Cómo empezamos y por qué</h2>
+      <div style="margin-top:24px">
+      {%- for p in sobre.empezamos %}
+      {%- if p.pendiente %}
+      {%- if not entorno.produccion %}
+      <div class="pendiente" style="margin:28px 0"><span class="cinta">Pendiente de los socios</span><p>{{ p.texto | enlinea | safe }}</p></div>
+      {%- endif %}
+      {%- else %}
+      <p>{{ p.texto | enlinea | safe }}</p>
+      {%- endif %}
+      {%- endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+<div class="contenedor puente-separador">{{ puente() }}</div>
+<section class="seccion" aria-labelledby="titulo-nombre">
+  <div class="contenedor">
+    <div class="nombre-sello">
+      <img src="{{ '/assets/img/sello-300.png' | url }}" width="132" height="132" alt="Sello de Estorkia: la cigüeña sobre el puente" loading="lazy" style="border-radius:50%;background:var(--deep)">
+      <div class="texto" data-texto-sobre>
+        <h2 id="titulo-nombre">De dónde viene el nombre</h2>
+        <div style="margin-top:20px">
+        {%- for p in sobre.nombre %}<p>{{ p.texto | enlinea | safe }}</p>{% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="seccion fondo-blanco" aria-labelledby="titulo-socios">
+  <div class="contenedor">
+    <h2 id="titulo-socios">Los socios</h2>
+    <ul class="socios">
+      {%- for s in sobre.socios %}
+      {%- set datos = sitio.socios[loop.index0] %}
+      <li class="socio">
+        {%- if datos and datos.foto %}<img src="{{ datos.foto | url }}" width="88" height="88" alt="{{ s.nombre }}" loading="lazy">{% else %}<span class="inicial" aria-hidden="true">{{ s.nombre[0] }}</span>{% endif %}
+        <h3>{{ s.nombre }}</h3>
+        <p class="cargo">{{ s.cargo }}</p>
+        {%- set frase = s.frase or (datos and datos.frase) %}
+        {%- if frase %}<blockquote><p>{{ frase }}</p></blockquote>{% endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+    <p class="nota" style="font-size:17px;color:var(--fg)">Te atiende quien lleva tu expediente.</p>
+  </div>
+</section>
+{% include "llamada-final.njk" %}

@@ -1,0 +1,20 @@
+---
+layout: base.njk
+permalink: /404.html
+titulo: "Página no encontrada | Estorkia, subvenciones en Vitoria"
+descripcion: "Esta página no existe o se ha movido. Vuelve al inicio de Estorkia o pide tu estudio personalizado de subvenciones para tu empresa."
+noindex: true
+ceja: "Error 404"
+h1: "Esta página no ha llegado a su destino"
+entradilla: "Puede que el enlace esté mal o que la hayamos movido. Te llevamos de vuelta."
+eleventyExcludeFromCollections: true
+---
+{% include "cabeza.njk" %}
+<section class="seccion">
+  <div class="contenedor">
+    <div class="botones" style="margin-top:0">
+      <a class="boton boton-principal" href="{{ '/' | url }}">Volver al inicio</a>
+      <a class="boton boton-borde" href="{{ '/#estudio' | url }}">Pide tu estudio personalizado</a>
+    </div>
+  </div>
+</section>

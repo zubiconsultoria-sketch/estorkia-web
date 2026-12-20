@@ -1,0 +1,90 @@
+{
+  "nombre": "Estorkia",
+  "url": "https://estorkia.com",
+  "correo": "estorkia@estorkia.com",
+  "ciudad": "Vitoria-Gasteiz",
+  "formspree": null,
+  "reservas": null,
+  "pdf_calendario": null,
+  "google_ads": null,
+  "legal": {
+    "titular": "Estorkia, sociedad civil",
+    "nif": null,
+    "domicilio": "calle Eduardo Dato 17, 4.º B, 01005 Vitoria-Gasteiz",
+    "actualizado": "20 de diciembre de 2026"
+  },
+  "direccion": {
+    "calle": "Calle Eduardo Dato 17, 4.º B",
+    "cp": "01005",
+    "localidad": "Vitoria-Gasteiz",
+    "provincia": "Álava"
+  },
+  "socios": [
+    {
+      "nombre": "Andreas",
+      "foto": null,
+      "frase": null
+    },
+    {
+      "nombre": "Jorge",
+      "foto": null,
+      "frase": null
+    },
+    {
+      "nombre": "Nicolás",
+      "foto": null,
+      "frase": null
+    }
+  ],
+  "redes": [
+    {
+      "nombre": "LinkedIn",
+      "url": "https://www.linkedin.com/company/estorkia",
+      "icono": "linkedin"
+    },
+    {
+      "nombre": "Instagram",
+      "url": "https://www.instagram.com/estorkia",
+      "icono": "instagram"
+    },
+    {
+      "nombre": "Facebook",
+      "url": "https://www.facebook.com/estorkia",
+      "icono": "facebook"
+    },
+    {
+      "nombre": "X",
+      "url": "https://x.com/estorkia",
+      "icono": "x"
+    }
+  ],
+  "organismos": [
+    "Gobierno Vasco",
+    "SPRI",
+    "Diputación Foral de Álava",
+    "Lanbide",
+    "Ayuntamiento de Vitoria-Gasteiz",
+    "EVE",
+    "Emakunde",
+    "CDTI",
+    "Unión Europea"
+  ],
+  "menu": [
+    {
+      "texto": "Sobre nosotros",
+      "url": "/sobre-nosotros/"
+    },
+    {
+      "texto": "Cómo trabajamos",
+      "url": "/como-trabajamos/"
+    },
+    {
+      "texto": "Convocatorias",
+      "url": "/convocatorias/"
+    },
+    {
+      "texto": "Noticias",
+      "url": "/noticias/"
+    }
+  ]
+}

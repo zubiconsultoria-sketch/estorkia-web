@@ -1,0 +1,27 @@
+<section class="cabeza-pagina">
+  <div class="contenedor">
+    {%- if migas %}
+    <nav class="migas" aria-label="Estás aquí">
+      <ol>
+        <li><a href="{{ '/' | url }}">Inicio</a></li>
+        {%- for m in migas %}
+        {%- if loop.last %}
+        <li><span aria-current="page">{{ m.texto }}</span></li>
+        {%- else %}
+        <li><a href="{{ m.url | url }}">{{ m.texto }}</a></li>
+        {%- endif %}
+        {%- endfor %}
+      </ol>
+    </nav>
+    {%- endif %}
+    {%- if ceja %}<p class="ceja">{{ ceja }}</p>{% endif %}
+    <h1>{{ h1 }}</h1>
+    {%- if entradilla %}<p class="entradilla">{{ entradilla }}</p>{% endif %}
+    {%- if botonesCabeza %}
+    <div class="botones">
+      <a class="boton boton-coral" href="{{ '/#estudio' | url }}">Pide tu estudio personalizado</a>
+      <a class="boton boton-borde" href="{{ '/contacto/#te-llamamos' | url }}" data-llamada>Te llamamos</a>
+    </div>
+    {%- endif %}
+  </div>
+</section>

@@ -1,0 +1,23 @@
+---
+layout: base.njk
+titulo: "Tipos de subvenciones para pymes y autónomos | Estorkia"
+descripcion: "Inversión, contratación, digitalización, energía e innovación: qué suele cubrir cada tipo de subvención para pymes de Euskadi y cuándo conviene pedirla."
+migas: [{ texto: "Tipos de ayuda", url: "/tipos-de-ayuda/" }]
+ceja: "Tipos de ayuda"
+h1: "Subvenciones para lo que tu empresa quiere hacer"
+entradilla: "Trabajamos con cinco tipos de ayuda. Elige el tuyo y te contamos qué suele cubrir, qué hay que tener preparado y cuándo conviene pedirla."
+---
+{%- from "iconos.njk" import icono -%}
+{% include "cabeza.njk" %}
+<section class="seccion" aria-labelledby="titulo-cinco">
+  <div class="contenedor">
+    <h2 id="titulo-cinco" class="solo-lectores">Los cinco tipos de ayuda</h2>
+    <div class="rejilla" style="margin-top:0">
+      {%- for t in tipos %}
+      <a class="tarjeta" href="{{ ('/tipos-de-ayuda/' + t.slug + '/') | url }}"><span class="pastilla-icono">{{ icono(t.icono) }}</span><h3>{{ t.nombre }}</h3><p>{{ t.corto }}</p><p>{{ t.cuando }}</p><span class="mas">Ver qué cubre {{ icono("flecha", "icono flecha") }}</span></a>
+      {%- endfor %}
+    </div>
+    <p class="nota">Las condiciones exactas dependen de cada convocatoria. En el estudio te decimos cuáles podrían encajar con tu caso.</p>
+  </div>
+</section>
+{% set tituloFinal = "¿No sabes cuál encaja contigo?" %}{% include "llamada-final.njk" %}

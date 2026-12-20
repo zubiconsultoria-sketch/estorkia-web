@@ -1,0 +1,20 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+# Estorkia
+
+> Consultoría de subvenciones de Vitoria-Gasteiz. Ayuda a pymes y autónomos de Álava, Bizkaia y Gipuzkoa: busca las ayudas que encajan, las pide y hace la justificación hasta el cobro. Socios: Andreas, Jorge y Nicolás.
+
+## Páginas
+
+- [Inicio](https://estorkia.com/): test de ayudas, ayudas abiertas y formulario de estudio personalizado.
+- [Sobre nosotros](https://estorkia.com/sobre-nosotros/)
+- [Cómo trabajamos](https://estorkia.com/como-trabajamos/): estudio, solicitud, justificación y cobro.
+- [Tipos de ayuda](https://estorkia.com/tipos-de-ayuda/)
+{%- for t in tipos %}
+- [{{ t.nombre }}](https://estorkia.com/tipos-de-ayuda/{{ t.slug }}/): {{ t.corto }}
+{%- endfor %}
+- [Contacto](https://estorkia.com/contacto/)
+
+Contacto: {{ sitio.correo }}. Estorkia no publica teléfono: te llama si se lo pides en la web.

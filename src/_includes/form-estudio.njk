@@ -1,0 +1,41 @@
+{%- from "iconos.njk" import icono -%}
+{%- set accion = ("https://formspree.io/f/" + sitio.formspree) if sitio.formspree else "https://formspree.io/f/" -%}
+<form class="formulario" name="estudio" method="POST" action="{{ accion }}" data-formulario="estudio" data-destino="{{ '/gracias/' | url }}"{% if not sitio.formspree %} data-simulado{% endif %} aria-labelledby="titulo-form-{{ idf }}">
+  <h2 id="titulo-form-{{ idf }}" style="font-size:1.6rem">Cuéntanos qué quieres hacer</h2>
+  <input type="hidden" name="formulario" value="estudio">
+  <input type="hidden" name="_subject" value="Estudio personalizado: nueva petición desde estorkia.com">
+  <input type="hidden" name="codigo" value="" data-codigo>
+  <input type="hidden" name="respuestas_test" value="" data-test>
+  <div class="trampa" aria-hidden="true"><label for="{{ idf }}-gotcha">No rellenes este campo</label><input id="{{ idf }}-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+  <p class="precargado" data-precargado role="status" hidden></p>
+  <div class="campo">
+    <label for="{{ idf }}-que">¿Qué quieres hacer?</label>
+    <select id="{{ idf }}-que" name="que_quieres_hacer" required aria-describedby="{{ idf }}-que-error">
+      <option value="">Elige una opción</option>
+      <option value="maquinaria">Comprar maquinaria o equipos</option>
+      <option value="contratar">Contratar</option>
+      <option value="digital">Digitalizarme</option>
+      <option value="energia">Ahorrar energía o instalar renovables</option>
+      <option value="producto">Desarrollar un producto nuevo</option>
+      <option value="negocio">Empezar o ampliar el negocio</option>
+      <option value="nolose">Todavía no lo sé</option>
+    </select>
+    <p class="error" id="{{ idf }}-que-error" hidden>Elige lo que más se parezca a tu proyecto. Si no lo tienes claro, elige «Todavía no lo sé».</p>
+  </div>
+  <div class="dos-campos">
+    <div class="campo">
+      <label for="{{ idf }}-nombre">Nombre</label>
+      <input id="{{ idf }}-nombre" name="nombre" required autocomplete="name" aria-describedby="{{ idf }}-nombre-error">
+      <p class="error" id="{{ idf }}-nombre-error" hidden>Escribe tu nombre para saber por quién preguntar.</p>
+    </div>
+    <div class="campo">
+      <label for="{{ idf }}-tel">Teléfono</label>
+      <input id="{{ idf }}-tel" name="telefono" type="tel" required autocomplete="tel" inputmode="tel" pattern="\s*(\+34|0034)?[\s\-]*[6-9]([\s\-]*[0-9]){8}\s*" aria-describedby="{{ idf }}-tel-pista {{ idf }}-tel-error">
+      <p class="pista" id="{{ idf }}-tel-pista">9 cifras. Puedes poner espacios o el prefijo +34.</p>
+      <p class="error" id="{{ idf }}-tel-error" hidden>Escribe un teléfono de 9 cifras que empiece por 6, 7, 8 o 9, por ejemplo 600 123 456.</p>
+    </div>
+  </div>
+  <button class="boton boton-principal" type="submit">Pide tu estudio personalizado {{ icono("flecha", "icono flecha") }}</button>
+  <p class="privacidad-nota">Usamos tus datos solo para preparar tu estudio y llamarte. Más información en la <a href="{{ '/privacidad/' | url }}">política de privacidad</a>.</p>
+  <p class="mensaje mal" data-fallo role="alert" hidden>No hemos podido enviar tus datos. Lo que has escrito sigue aquí: vuelve a intentarlo o escríbenos a <a href="mailto:{{ sitio.correo }}">{{ sitio.correo }}</a>.</p>
+</form>

@@ -1,0 +1,23 @@
+---
+layout: base.njk
+titulo: "Convocatorias de subvenciones abiertas en Euskadi | Estorkia"
+descripcion: "Calendario y lista de convocatorias de subvenciones para pymes y autónomos de Álava, Bizkaia y Gipuzkoa. Te decimos cuáles podrían encajar contigo."
+migas: [{ texto: "Convocatorias", url: "/convocatorias/" }]
+ceja: "Convocatorias"
+h1: "Convocatorias de ayudas para empresas en Euskadi"
+entradilla: "Estamos preparando el calendario completo y la lista de convocatorias con filtros. Mientras tanto, te contamos por teléfono cuáles podrían encajar con tu proyecto."
+---
+{%- from "iconos.njk" import icono -%}
+{% include "cabeza.njk" %}
+<section class="seccion" aria-labelledby="titulo-mientras">
+  <div class="contenedor">
+    <div>
+      <h2 id="titulo-mientras">Te lo contamos en una llamada</h2>
+      <p class="entradilla">Déjanos tu teléfono y te llamamos en 24 horas laborables. También puedes ver ahora las ayudas con el plazo abierto en la portada.</p>
+      <div class="botones">
+        <a class="boton boton-principal" href="{{ '/contacto/#te-llamamos' | url }}" data-llamada>{{ icono("telefono") }}Te llamamos</a>
+        <a class="boton boton-borde" href="{{ '/#ayudas' | url }}">Ver las ayudas abiertas</a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,22 @@
+---
+pagination:
+  data: redirecciones
+  size: 1
+  alias: r
+permalink: "{{ r.desde if r.desde.endsWith('.html') else r.desde + 'index.html' }}"
+eleventyExcludeFromCollections: true
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Esta página se ha movido | Estorkia</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://estorkia.com{{ r.hacia }}">
+<meta http-equiv="refresh" content="0; url={{ r.hacia | url }}">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body>
+<p>Esta página se ha movido. <a href="{{ r.hacia | url }}">Ir a la nueva página</a>.</p>
+</body>
+</html>

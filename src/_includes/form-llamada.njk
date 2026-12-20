@@ -1,0 +1,45 @@
+{%- from "iconos.njk" import icono -%}
+{%- set accion = ("https://formspree.io/f/" + sitio.formspree) if sitio.formspree else "https://formspree.io/f/" -%}
+<form class="formulario" name="te-llamamos" method="POST" action="{{ accion }}" data-formulario="te-llamamos"{% if not sitio.formspree %} data-simulado{% endif %} aria-labelledby="titulo-llamada{{ '' if idf == 'd' else '-' + idf }}">
+  <div class="cabeza-dialogo">
+    <h2 id="titulo-llamada{{ '' if idf == 'd' else '-' + idf }}">Te llamamos</h2>
+    {%- if idf == "d" %}
+    <button class="cerrar" type="button" data-cerrar aria-label="Cerrar">{{ icono("cerrar") }}</button>
+    {%- endif %}
+  </div>
+  <p class="privacidad-nota" style="font-size:16px">Déjanos tu teléfono y dinos cuándo te viene bien. Te llamamos en 24 horas laborables.</p>
+  <input type="hidden" name="formulario" value="te-llamamos">
+  <input type="hidden" name="_subject" value="Te llamamos: nueva petición desde estorkia.com">
+  <div class="trampa" aria-hidden="true"><label for="{{ idf }}-gotcha">No rellenes este campo</label><input id="{{ idf }}-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+  <div class="campo">
+    <label for="{{ idf }}-nombre">Nombre</label>
+    <input id="{{ idf }}-nombre" name="nombre" required autocomplete="name" aria-describedby="{{ idf }}-nombre-error">
+    <p class="error" id="{{ idf }}-nombre-error" hidden>Escribe tu nombre para saber por quién preguntar.</p>
+  </div>
+  <div class="campo">
+    <label for="{{ idf }}-tel">Teléfono</label>
+    <input id="{{ idf }}-tel" name="telefono" type="tel" required autocomplete="tel" inputmode="tel" pattern="\s*(\+34|0034)?[\s\-]*[6-9]([\s\-]*[0-9]){8}\s*" aria-describedby="{{ idf }}-tel-pista {{ idf }}-tel-error">
+    <p class="pista" id="{{ idf }}-tel-pista">9 cifras. Puedes poner espacios o el prefijo +34.</p>
+    <p class="error" id="{{ idf }}-tel-error" hidden>Escribe un teléfono de 9 cifras que empiece por 6, 7, 8 o 9, por ejemplo 600 123 456.</p>
+  </div>
+  <fieldset class="franjas campo">
+    <legend>¿Cuándo te viene bien?</legend>
+    <div class="opciones">
+      <label class="opcion"><input type="radio" name="franja" value="Mañana" checked> Mañana</label>
+      <label class="opcion"><input type="radio" name="franja" value="Mediodía"> Mediodía</label>
+      <label class="opcion"><input type="radio" name="franja" value="Tarde"> Tarde</label>
+    </div>
+  </fieldset>
+  <button class="boton boton-principal" type="submit">Pedir que me llaméis {{ icono("flecha", "icono flecha") }}</button>
+  <p class="privacidad-nota">Usamos tu nombre y tu teléfono solo para llamarte. Más información en la <a href="{{ '/privacidad/' | url }}">política de privacidad</a>.</p>
+  <p class="mensaje mal" data-fallo role="alert" hidden>No hemos podido enviar tus datos. Vuelve a intentarlo o escríbenos a <a href="mailto:{{ sitio.correo }}">{{ sitio.correo }}</a>.</p>
+</form>
+<div class="formulario confirmacion" data-confirmacion="te-llamamos" tabindex="-1" hidden>
+  <div class="cabeza-dialogo">
+    <h2>Te llamamos en 24 horas laborables</h2>
+    {%- if idf == "d" %}
+    <button class="cerrar" type="button" data-cerrar aria-label="Cerrar">{{ icono("cerrar") }}</button>
+    {%- endif %}
+  </div>
+  <p>Gracias. Hemos recibido tu petición y te llamaremos en la franja que has elegido.</p>
+</div>

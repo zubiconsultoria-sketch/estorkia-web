@@ -1,0 +1,27 @@
+---
+layout: base.njk
+titulo: "Enlaces de Estorkia: estudio, test y tipos de ayuda | Estorkia"
+descripcion: "Los enlaces de Estorkia para tus redes: pide tu estudio personalizado, haz el test de ayudas o mira qué subvenciones puede pedir tu empresa."
+noindex: true
+sinCabecera: true
+---
+{%- from "iconos.njk" import icono, red -%}
+<div class="enlaces-pagina">
+  <div class="enlaces-caja">
+    <a href="{{ '/' | url }}" aria-label="Estorkia, ir al inicio"><img class="logo" src="{{ '/assets/img/estorkia-subvenciones-negativo.svg' | url }}" width="260" height="87" alt="Estorkia, consultoría de subvenciones"></a>
+    <h1>Te ayudamos a crecer con las subvenciones que encajan contigo.</h1>
+    <ul class="enlaces-lista">
+      <li><a class="principal" href="{{ '/#estudio' | url }}">{{ icono("lupa") }}<span>Pide tu estudio personalizado</span></a></li>
+      <li><a href="{{ '/contacto/#te-llamamos' | url }}">{{ icono("telefono") }}<span>Te llamamos</span></a></li>
+      <li><a href="{{ '/#test' | url }}">{{ icono("documento") }}<span>¿Qué ayudas encajan contigo? Test de un minuto</span></a></li>
+      <li><a href="{{ '/tipos-de-ayuda/' | url }}">{{ icono("inversion") }}<span>Tipos de ayuda</span></a></li>
+      <li><a href="{{ '/como-trabajamos/' | url }}">{{ icono("sube") }}<span>Cómo trabajamos</span></a></li>
+    </ul>
+    <ul class="redes">
+      {%- for r in sitio.redes %}
+      <li><a href="{{ r.url }}" rel="me noopener" target="_blank" aria-label="Estorkia en {{ r.nombre }} (se abre en otra pestaña)">{{ red(r.icono) }}</a></li>
+      {%- endfor %}
+    </ul>
+    <p style="font-size:15px"><a href="{{ '/aviso-legal/' | url }}">Aviso legal</a> · <a href="{{ '/privacidad/' | url }}">Privacidad</a> · <a href="{{ '/cookies/' | url }}">Cookies</a></p>
+  </div>
+</div>

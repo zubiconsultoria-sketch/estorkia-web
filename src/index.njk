@@ -1,0 +1,268 @@
+---
+layout: base.njk
+titulo: "Subvenciones para empresas en Vitoria-Gasteiz | Estorkia"
+descripcion: "Consultoría de subvenciones en Vitoria-Gasteiz para pymes y autónomos de Euskadi. Estudio personalizado, solicitud y acompañamiento hasta el cobro."
+portada: true
+claseBody: "es-portada"
+faqClave: portada
+---
+{%- from "iconos.njk" import icono, puente -%}
+<section class="portada" aria-labelledby="titulo-portada" data-portada>
+  <div class="medio" aria-hidden="true">
+    <picture>
+      <source media="(max-width: 860px) and (prefers-reduced-motion: reduce)" srcset="{{ '/assets/img/hero-movil-final.jpg' | url }}" width="720" height="864">
+      <source media="(prefers-reduced-motion: reduce)" srcset="{{ '/assets/img/hero-final.jpg' | url }}" width="1900" height="810">
+      <source media="(max-width: 860px)" srcset="{{ '/assets/img/hero-movil-inicio.jpg' | url }}" width="720" height="864">
+      <img src="{{ '/assets/img/hero-inicio.jpg' | url }}" width="1900" height="810" alt="" fetchpriority="high" data-poster data-final="{{ '/assets/img/hero-final.jpg' | url }}" data-final-movil="{{ '/assets/img/hero-movil-final.jpg' | url }}">
+    </picture>
+    <video muted playsinline preload="none" tabindex="-1" data-video data-escritorio="{{ '/assets/video/hero-escritorio.mp4' | url }}" data-movil="{{ '/assets/video/hero-movil.mp4' | url }}"></video>
+  </div>
+  <div class="velo"></div>
+  <div class="contenedor">
+    <div class="texto-portada">
+      <p class="ceja">Subvenciones · Vitoria-Gasteiz</p>
+      <h1 id="titulo-portada">Subvenciones para tu empresa. <em>Te ayudamos a crecer.</em></h1>
+      <p class="entradilla">Hacemos un estudio personalizado de las ayudas que encajan con tu proyecto, las pedimos por ti y te acompañamos hasta el cobro.</p>
+      <div class="botones">
+        <a class="boton boton-coral" href="#estudio">Pide tu estudio personalizado {{ icono("flecha", "icono flecha") }}</a>
+        <a class="boton boton-borde" href="#ayudas">Ver las ayudas</a>
+      </div>
+    </div>
+  </div>
+  <button class="control-video" type="button" data-control-video hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z"/></svg><span>Pausar vídeo</span></button>
+</section>
+
+<div class="franja">
+  <ul class="contenedor" aria-label="Lo que hacemos">
+    <li>Subvenciones</li><li>Estudio personalizado</li><li>Te ayudamos a crecer</li>
+  </ul>
+</div>
+
+<section class="seccion" id="test" aria-labelledby="titulo-test">
+  <div class="contenedor test">
+    <div>
+      <p class="ceja">Test de un minuto</p>
+      <h2 id="titulo-test">¿Qué ayudas encajan contigo?</h2>
+      <p class="entradilla">Cinco preguntas rápidas, sin registro. Te decimos qué tipos de ayuda podrían encajar con tu proyecto.</p>
+    </div>
+    <div class="test-sinjs">
+      <h3>Cuéntanoslo y lo miramos contigo</h3>
+      <p>Pide tu estudio personalizado y te decimos qué ayudas podrían encajar con tu empresa.</p>
+      <a class="boton boton-principal" href="#estudio">Ir al formulario</a>
+    </div>
+    <div class="test-caja" data-test-caja hidden>
+      <div class="test-progreso" aria-hidden="true"><span data-test-paso>Pregunta 1 de 5</span><span class="barra"><span data-test-barra></span></span></div>
+      <p class="solo-lectores" aria-live="polite" data-test-anuncio></p>
+      <form data-test-form>
+        <fieldset data-paso="1">
+          <legend tabindex="-1">¿Eres autónomo o empresa?</legend>
+          <div class="opciones">
+            <label class="opcion"><input type="radio" name="forma" value="Autónomo"> Autónomo</label>
+            <label class="opcion"><input type="radio" name="forma" value="Empresa"> Empresa</label>
+          </div>
+        </fieldset>
+        <fieldset data-paso="2" hidden>
+          <legend tabindex="-1">¿Cuántas personas sois?</legend>
+          <div class="opciones">
+            <label class="opcion"><input type="radio" name="personas" value="1"> 1</label>
+            <label class="opcion"><input type="radio" name="personas" value="2–9"> 2–9</label>
+            <label class="opcion"><input type="radio" name="personas" value="10–49"> 10–49</label>
+            <label class="opcion"><input type="radio" name="personas" value="50 o más"> 50 o más</label>
+          </div>
+        </fieldset>
+        <fieldset data-paso="3" hidden>
+          <legend tabindex="-1">¿Dónde está tu actividad?</legend>
+          <div class="opciones">
+            <label class="opcion"><input type="radio" name="zona" value="Vitoria-Gasteiz"> Vitoria-Gasteiz</label>
+            <label class="opcion"><input type="radio" name="zona" value="Resto de Álava"> Resto de Álava</label>
+            <label class="opcion"><input type="radio" name="zona" value="Bizkaia"> Bizkaia</label>
+            <label class="opcion"><input type="radio" name="zona" value="Gipuzkoa"> Gipuzkoa</label>
+          </div>
+        </fieldset>
+        <fieldset data-paso="4" hidden>
+          <legend tabindex="-1">¿Qué tienes en mente?</legend>
+          <p class="ayuda">Puedes elegir varias.</p>
+          <div class="opciones">
+            <label class="opcion"><input type="checkbox" name="planes" value="maquinaria" data-tipo="inversion"> Comprar maquinaria o equipos</label>
+            <label class="opcion"><input type="checkbox" name="planes" value="contratar" data-tipo="contratacion"> Contratar</label>
+            <label class="opcion"><input type="checkbox" name="planes" value="digital" data-tipo="digitalizacion"> Digitalizarte</label>
+            <label class="opcion"><input type="checkbox" name="planes" value="energia" data-tipo="energia"> Ahorrar energía o instalar renovables</label>
+            <label class="opcion"><input type="checkbox" name="planes" value="producto" data-tipo="innovacion"> Desarrollar un producto nuevo</label>
+            <label class="opcion"><input type="checkbox" name="planes" value="negocio" data-tipo="inversion"> Empezar o ampliar el negocio</label>
+          </div>
+        </fieldset>
+        <fieldset data-paso="5" hidden>
+          <legend tabindex="-1">¿Cuándo quieres empezar?</legend>
+          <div class="opciones">
+            <label class="opcion"><input type="radio" name="cuando" value="En los próximos 3 meses"> En los próximos 3 meses</label>
+            <label class="opcion"><input type="radio" name="cuando" value="De 3 a 6 meses"> De 3 a 6 meses</label>
+            <label class="opcion"><input type="radio" name="cuando" value="De 6 a 12 meses"> De 6 a 12 meses</label>
+            <label class="opcion"><input type="radio" name="cuando" value="Ya he empezado" data-empezado> Ya he empezado</label>
+          </div>
+        </fieldset>
+        <p class="test-error" data-test-error role="alert" hidden></p>
+        <div class="test-botones">
+          <button class="boton boton-borde" type="button" data-test-atras hidden>Atrás</button>
+          <button class="boton boton-principal" type="submit" data-test-siguiente>Siguiente</button>
+        </div>
+      </form>
+      <div class="test-resultado" data-test-resultado tabindex="-1" hidden>
+        <h3>Estos tipos de ayuda podrían encajar contigo</h3>
+        <ul class="tipos-resultado" data-test-tipos></ul>
+        <p>Esto es una orientación. En el estudio te decimos qué ayudas concretas puedes pedir.</p>
+        <p class="aviso" data-test-empezado hidden>Muchas ayudas hay que pedirlas antes de empezar. Cuéntanoslo cuanto antes.</p>
+        <div class="test-botones">
+          <button class="boton boton-borde" type="button" data-test-reiniciar>Volver a empezar</button>
+          <a class="boton boton-principal" href="#estudio" data-test-ir>Pide tu estudio personalizado</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <template data-tipos-plantilla>
+    {%- for t in tipos %}
+    <li data-tipo="{{ t.slug }}"><a href="{{ ('/tipos-de-ayuda/' + t.slug + '/') | url }}"><span class="pastilla-icono">{{ icono(t.icono) }}</span><span><strong>{{ t.nombre }}</strong><span>{{ t.resultado }}</span></span></a></li>
+    {%- endfor %}
+  </template>
+</section>
+
+<section class="seccion fondo-blanco" id="que-hacemos" aria-labelledby="titulo-que">
+  <div class="contenedor">
+    <p class="ceja">Qué hacemos</p>
+    <h2 id="titulo-que">Buscamos las subvenciones que encajan contigo y te acompañamos de principio a fin.</h2>
+    <p class="entradilla">Somos una consultoría de subvenciones de Vitoria-Gasteiz para pymes y autónomos de Álava, Bizkaia y Gipuzkoa. Tú sigues con tu negocio; nosotros nos ocupamos de los papeles.</p>
+    <div class="rejilla">
+      <article class="tarjeta destacada">
+        <span class="pastilla-icono">{{ icono("lupa") }}</span>
+        <h3>Estudio personalizado</h3>
+        <p>Analizamos tu empresa y tu proyecto y te decimos qué ayudas podrían encajar y cuándo se piden.</p>
+        <span class="etiqueta">El primer paso</span>
+      </article>
+      <article class="tarjeta">
+        <span class="pastilla-icono">{{ icono("documento") }}</span>
+        <h3>Solicitud de subvenciones</h3>
+        <p>Preparamos la memoria y la documentación y presentamos la solicitud en plazo.</p>
+        <span class="etiqueta">Nos ocupamos de los papeles</span>
+      </article>
+      <article class="tarjeta">
+        <span class="pastilla-icono">{{ icono("sube") }}</span>
+        <h3>Hasta el cobro</h3>
+        <p>Hacemos la justificación y el seguimiento hasta que la ayuda llega a tu cuenta. Te ayudamos a crecer.</p>
+        <span class="etiqueta">De principio a fin</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="organismos" aria-labelledby="titulo-organismos">
+  <div class="contenedor">
+    <h2 id="titulo-organismos">Trabajamos con ayudas de estos organismos</h2>
+    <ul>
+      {%- for o in sitio.organismos %}<li>{{ o }}</li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="seccion fondo-marino" id="ayudas" aria-labelledby="titulo-ayudas">
+  <div class="contenedor">
+    <div class="cabeza-fila">
+      <div>
+        <p class="ceja">Ayudas abiertas</p>
+        <h2 id="titulo-ayudas">Subvenciones con el plazo abierto ahora mismo.</h2>
+        <p class="entradilla">Una selección de las convocatorias que vigilamos cada semana. Si alguna te interesa, te decimos en el estudio personalizado si encaja con tu empresa.</p>
+      </div>
+      <div class="filtros" role="group" aria-label="Filtrar ayudas" data-filtros hidden>
+        <button class="filtro" type="button" data-f="todas" aria-pressed="true">Todas</button>
+        <button class="filtro" type="button" data-f="euskadi" aria-pressed="false">Euskadi</button>
+        <button class="filtro" type="button" data-f="europa" aria-pressed="false">Europa</button>
+      </div>
+    </div>
+    {%- set abiertas = portada.ayudas | abiertas(entorno.hoy) %}
+    <div class="rejilla" data-ayudas>
+      {%- for a in abiertas %}
+      <article class="ayuda-tarjeta" data-zona="{{ a.zona }}" data-cierre="{{ a.c }}">
+        <span class="org">{{ a.org }}</span>
+        <h3>{{ a.t }}</h3>
+        <p>{{ a.d }}</p>
+        <div class="pie-ayuda"><span>Cierra el <time datetime="{{ a.c }}">{{ a.c | fecha }}</time></span><span class="dias" data-dias hidden></span></div>
+      </article>
+      {%- endfor %}
+    </div>
+    <p class="nota" data-ayudas-vacio{% if abiertas.length %} hidden{% endif %}>Ahora mismo no hay ayudas abiertas en esta selección. Pide tu estudio y te contamos las próximas.</p>
+    <p class="nota">Plazos revisados en fuente oficial el {{ portada.revisado }}. Comprueba siempre las bases de cada convocatoria antes de presentar.</p>
+    <div class="botones"><a class="boton boton-coral" href="#estudio">Quiero saber cuáles encajan conmigo {{ icono("flecha", "icono flecha") }}</a></div>
+  </div>
+</section>
+
+<section class="seccion" id="como" aria-labelledby="titulo-como">
+  <div class="contenedor">
+    <p class="ceja">Cómo trabajamos</p>
+    <h2 id="titulo-como">Cuatro pasos. Tú solo tienes que contarnos tu proyecto.</h2>
+    <ol class="pasos">
+      {%- for p in pasos %}
+      <li><span class="n" aria-hidden="true">{{ loop.index }}</span><h3>{{ p.t }}</h3><p>{{ p.corto }}</p></li>
+      {%- endfor %}
+    </ol>
+    <div class="botones"><a class="boton boton-borde" href="{{ '/como-trabajamos/' | url }}">Ver cómo trabajamos {{ icono("flecha", "icono flecha") }}</a></div>
+  </div>
+</section>
+
+<section class="seccion fondo-blanco" id="aqui" aria-labelledby="titulo-aqui">
+  <div class="contenedor">
+    <p class="ceja">Somos de aquí</p>
+    <h2 id="titulo-aqui">Desde Vitoria-Gasteiz, para empresas de Álava, Bizkaia y Gipuzkoa.</h2>
+    <div class="aqui">
+      <ul class="aqui-lista">
+        <li><span class="pastilla-icono">{{ icono("lugar") }}</span><div><h3>En Vitoria-Gasteiz</h3><p>Nuestra oficina está en la calle Eduardo Dato. Si te viene mejor, vamos a tu empresa.</p></div></li>
+        <li><span class="pastilla-icono">{{ icono("mapa") }}</span><div><h3>En los tres territorios</h3><p>Trabajamos con pymes y autónomos de Álava, Bizkaia y Gipuzkoa, en persona o por videollamada.</p></div></li>
+        <li><span class="pastilla-icono">{{ icono("apreton") }}</span><div><h3>Con quien lleva tu expediente</h3><p>Te atiende quien lleva tu expediente, de la primera llamada al cobro.</p></div></li>
+      </ul>
+      <div class="aqui-sello">
+        <img src="{{ '/assets/img/sello-300.png' | url }}" width="150" height="150" alt="Sello de Estorkia: la cigüeña sobre el puente" loading="lazy">
+        {{ puente("puente-mini") }}
+        <p>Conocemos las ayudas del Gobierno Vasco, de las diputaciones y de los ayuntamientos porque trabajamos aquí.</p>
+        <a class="boton boton-coral" href="{{ '/sobre-nosotros/' | url }}">Conócenos</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion" id="noticias" aria-labelledby="titulo-noticias">
+  <div class="contenedor">
+    <p class="ceja">Noticias</p>
+    <h2 id="titulo-noticias">Lo que se mueve en el mundo de las subvenciones.</h2>
+    <p class="entradilla">Novedades sacadas de los boletines oficiales y de las webs de cada organismo.</p>
+    <div class="rejilla">
+      {%- for n in portada.noticias %}
+      <article class="noticia">
+        <div class="arriba"><span class="cat">{{ n.cat }}</span><time datetime="{{ n.f }}">{{ n.f | fecha }}</time></div>
+        <div class="cuerpo"><h3>{{ n.t }}</h3><p>{{ n.d }}</p><p class="fuente">{{ n.s }}</p></div>
+      </article>
+      {%- endfor %}
+    </div>
+    <div class="botones"><a class="boton boton-borde" href="{{ '/noticias/' | url }}">Ver todas las noticias {{ icono("flecha", "icono flecha") }}</a></div>
+  </div>
+</section>
+
+<section class="seccion estudio" id="estudio" aria-labelledby="titulo-estudio">
+  <div class="contenedor">
+    <div>
+      <p class="ceja">Estudio personalizado</p>
+      <h2 id="titulo-estudio">Pide tu estudio personalizado de subvenciones.</h2>
+      <p class="entradilla">Tres datos y listo. Te llamamos, hablamos un cuarto de hora y te enviamos por correo las ayudas que podrían encajar con tu proyecto.</p>
+      {% include "despues.njk" %}
+    </div>
+    {% set idf = "e" %}{% include "form-estudio.njk" %}
+  </div>
+</section>
+
+<section class="seccion" id="preguntas" aria-labelledby="titulo-preguntas">
+  <div class="contenedor">
+    <p class="ceja">Preguntas</p>
+    <h2 id="titulo-preguntas" style="margin-bottom:24px">Lo que suelen preguntarnos.</h2>
+    <div class="preguntas">
+      {%- for q in preguntas.portada %}
+      <details><summary>{{ q[0] }}<span class="signo" aria-hidden="true">+</span></summary><p>{{ q[1] }}</p></details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
