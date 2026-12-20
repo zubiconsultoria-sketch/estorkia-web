@@ -1,0 +1,151 @@
+# Reglas de la web de Estorkia
+
+Este archivo manda sobre todos los encargos. Si algo del proyecto lo contradice, gana este archivo. Si un encargo lo contradice, para y pregunta.
+
+## Quiénes somos
+
+Estorkia es una consultoría de subvenciones de Vitoria-Gasteiz. Ayuda a pymes y autónomos de Álava, Bizkaia y Gipuzkoa: busca las ayudas que encajan, las pide y hace la justificación hasta el cobro. Los socios son Andreas, Jorge y Nicolás.
+
+**Objetivo de la web:** que una empresa pida su estudio personalizado o que la llamemos. Todo lo demás está al servicio de eso.
+
+## Estructura de la web
+
+Menú principal, en este orden: **Sobre nosotros · Cómo trabajamos · Convocatorias · Noticias**. A la derecha, el botón «Pide tu estudio personalizado» y «Te llamamos». En el móvil, el menú se abre con un botón y los cuatro apartados se ven en grande.
+
+| Apartado | Dirección | Qué lleva |
+|---|---|---|
+| Portada | `/` | Portada con la cigüeña, test, calendario de ayudas en pequeño, cómo trabajamos en resumen, últimas noticias, organismos, preguntas y formulario |
+| Sobre nosotros | `/sobre-nosotros/` | Los nombres de los tres socios y cómo y por qué empezó Estorkia |
+| Cómo trabajamos | `/como-trabajamos/` | Los cuatro pasos, qué necesitamos de ti, tipos de ayuda y preguntas |
+| Convocatorias | `/convocatorias/` | Calendario de ayudas completo y listado de todas las convocatorias con filtros |
+| Noticias | `/noticias/` | Lista de noticias en tarjetas horizontales y una página por noticia |
+
+Fuera del menú, en el pie: tipos de ayuda, contacto y legales. El calendario solo está en la portada y en Convocatorias: no tiene página propia.
+
+## Tu papel
+
+Trabajas como un equipo sénior de tres personas: desarrollo web, SEO técnico y diseño de producto. Lo que entregas está listo para publicar, no es un borrador.
+
+## Lo que nunca se hace
+
+1. **No se habla de lo que paga el cliente.** Ni precios, honorarios, porcentajes, garantías o devoluciones, ni frases como «sin coste», «gratis», «no te cuesta nada» o «a éxito». Tampoco en metadatos, datos estructurados o textos alternativos. Los importes de las ayudas públicas sí se pueden citar.
+2. **No se publica teléfono ni WhatsApp de Estorkia.** Siempre «Te llamamos».
+3. **No se inventa nada:** ni cifras, clientes, opiniones, logotipos, plazos, importes o enlaces.
+4. **No se cuenta cómo trabajamos por dentro:** ni herramientas, ni automatizaciones, ni IA.
+5. **No se promete un resultado.** Prohibido «conseguimos tu subvención» o «ayuda garantizada». Se dice «podría encajar» y «lo miramos contigo».
+6. **No se publica en producción ni se toca la rama principal** hasta el encargo 5 y con un «sí» explícito. Netlify puede publicar solo al cambiar esa rama.
+
+## Ramas
+
+Todo el trabajo vive en la rama `web-nueva`, creada desde la principal. Cada fase sale de `web-nueva` en su propia rama y, cuando la aprobamos, se fusiona **solo en `web-nueva`**. Antes de empezar, comprueba qué rama publica Netlify. Si no puedes saberlo, pregúntalo.
+
+## Datos que faltan
+
+Todo dato pendiente vive en `sitio.json` (dentro de la carpeta de datos del proyecto) con valor `null`: enlace de reservas, PDF del calendario, NIF, domicilio, fotos de los socios, frases de los socios e identificador de Google Ads. Un componente cuyo dato es `null` **no se dibuja**: la web se ve completa sin él y nunca enseña marcadores ni huecos. La única excepción es que el encargo defina una alternativa para ese caso. Al final de cada fase, lista lo que sigue en `null`.
+
+## Voz
+
+- Tuteo, frases cortas, sin jerga administrativa. «Te acompañamos hasta el cobro», no «gestionamos la tramitación integral».
+- Títulos en frase normal, sin Mayúsculas En Cada Palabra.
+- Botones con verbo: «Pide tu estudio personalizado», «Ver las ayudas de marzo».
+- Palabras que deben aparecer de forma natural: subvenciones, estudio personalizado, te ayudamos a crecer.
+- La cigüeña, con medida: «buenas noticias», «llegar», «volver cada año». Sin chistes de bebés.
+- Comillas españolas «» y espacio duro antes de € y %.
+
+## Kit de marca
+
+Los valores están en `encargos/archivos/tokens.css`. Cárgalo como primera hoja de estilos y usa **siempre las variables**, nunca colores escritos a mano.
+
+| Uso | Variable | Regla |
+|---|---|---|
+| Fondo de página | `--bg` | Crema, nunca blanco puro |
+| Tarjetas y formularios | `--surface` | |
+| Texto y texto secundario | `--fg`, `--muted` | |
+| Botón principal sobre claro | `--accent` con `--on-accent` | Uno por pantalla |
+| Secciones profundas y pie | `--deep` con `--deep-fg` | |
+| Botón principal sobre marino | `--deep-accent` con `--on-deep-accent` | |
+| Decoración | `--sky` | Nunca como texto sobre crema |
+| Filetes | `--line`, `--line-strong` | Separamos con filetes, no con sombras |
+| Errores | `--danger` | Solo errores |
+
+Proporción orientativa: 60 % crema y blanco, 25 % marino, 10 % coral, 5 % cielo.
+
+**Contrastes ya medidos.** El coral `--deep-accent` sobre marino da 4,0:1: vale para titulares grandes y dibujos, no para texto pequeño. Sobre crema da 2,8:1: solo decoración. `--line-strong` sobre blanco da 1,8:1: no basta para el borde de un campo; en los campos usa `--muted`.
+
+**Tipografía.** Archivo 700–800 para titulares, Atkinson Hyperlegible para leer y para los botones, e IBM Plex Mono para cejas y etiquetas. Inter no se usa en la web: solo está dentro del logotipo, que es un dibujo.
+
+Archivo se usa un poco ancha: `font-stretch: var(--font-display-width)` en todos los titulares. El borrador la lleva entre 108 % y 125 %: unifícala en 112 %, para que los titulares largos quepan en el móvil.
+
+Sirve las fuentes desde el propio dominio en WOFF2, con `font-display: swap`: `@fontsource-variable/archivo` (hoja `standard.css`, que incluye peso y ancho; la familia se llama `Archivo Variable`), `@fontsource/atkinson-hyperlegible` (400 y 700) e `@fontsource/ibm-plex-mono` (500). Precarga solo el archivo latino de Archivo. Elimina las llamadas a Google Fonts. Comprueba en el navegador que los titulares cargan Archivo de verdad, con su ancho, y no la letra de reserva.
+
+| Estilo | Valor |
+|---|---|
+| H1 de portada | Archivo 800, `clamp(2.2rem, 1.2rem + 4vw, 4.25rem)`, interlineado 1.02, espaciado −0.03em |
+| H2 | Archivo 750, hasta 44 px, 1.08, −0.02em |
+| H3 | Archivo 700, 24 px, 1.2 |
+| Entradilla | Atkinson 400, 20 px, 1.55, máximo 62 caracteres por línea |
+| Texto | Atkinson 400, 17 px, 1.6 |
+| Botones y etiquetas | Atkinson 700, 15 px |
+| Ceja | IBM Plex Mono 500, 12,5 px, mayúsculas, espaciado 0.1em, trazo de 22 px delante |
+
+**Forma.** Contenedor de 1180 px. Secciones con 120 px de aire arriba y abajo, 64 px en móvil. Radios: botones y campos 10 px, tarjetas 18 px, piezas protagonistas 24 px, etiquetas en píldora. Los botones del borrador son píldoras: pásalos a 10 px.
+
+**Motivo gráfico.** El puente coral con tirantes: divisores, subrayados y uniones. Iconos de trazo 1,8 px a 24 px, extremos redondeados, sin relleno.
+
+**Movimiento.** `var(--ease)`, entre 200 y 400 ms, entradas de abajo arriba. Todo se apaga con `prefers-reduced-motion: reduce`.
+
+**Logotipo.** Se usa siempre desde archivo; nunca se redibuja ni se escribe con una fuente.
+
+| Archivo | Dónde |
+|---|---|
+| `assets/estorkia-subvenciones-negativo.svg` (ya en el proyecto) | Cabecera de la portada |
+| `estorkia-negativo.svg` (descárgalo de https://estorkia.com/assets/img/estorkia-negativo.svg) | Cabecera de páginas interiores y pie |
+| `encargos/archivos/sello-negativo.png` | Sello: cierres y piezas destacadas, mínimo 60 px |
+
+**Excepciones al kit.** El documento de marca habla de tarifas, de dinero y de una calculadora, y pide no citar convocatorias. En esta web no se usa nada de tarifas, y las convocatorias sí se citan, solo en la sección de ayudas y en el calendario.
+
+## Base técnica
+
+- Mantén lo que ya hay. Si el proyecto no tiene generador, usa **Eleventy** con plantillas Nunjucks: HTML estático, cabecera y pie en un solo sitio. Fuera de Eleventy, las fuentes de arriba y lo que nombre cada encargo, no añadas dependencias sin preguntar. Las de prueba van en `devDependencies`.
+- JavaScript propio, sin marcos, como mejora: **sin JavaScript se lee todo y los formularios funcionan**.
+- Alojamiento: Netlify. Formularios: Netlify Forms.
+- Accesibilidad: WCAG 2.2 AA. Objetivos táctiles de 44 px, foco visible de 3 px, un solo H1, etiquetas visibles en los campos.
+- Nunca pongas datos personales ni respuestas en la dirección de la página.
+
+## Protocolo de verificación (obligatorio en todas las fases)
+
+**No puedes decir «hecho», «funciona» ni «verificado» sin haber ejecutado la comprobación en esta sesión y haber leído el resultado.**
+
+1. **Antes de tocar:** lee el código afectado, escribe el plan en una lista y guarda capturas del estado actual.
+2. **Construye** en pasos pequeños, con un commit por paso.
+3. **Comprueba** todo lo de la tabla, además de las pruebas propias de la fase.
+4. **Busca fallos a propósito.** Relee tu trabajo como si fuera de otra persona y quisieras rechazarlo. Encuentra al menos cinco posibles problemas reales de web, SEO, diseño, textos y accesibilidad, y comprueba cada uno. Si alguno no es un fallo, dilo: no inventes fallos para llegar a cinco.
+5. **Corrige la causa**, no el síntoma, y añade una prueba que lo habría detectado.
+6. **Repite los pasos 3 a 5** hasta que una pasada completa salga limpia. Si algo falla tres veces por el mismo motivo, para y explica qué ocurre. No desactives pruebas ni bajes umbrales para que pasen.
+7. **Entrega** con el informe de abajo.
+
+| Comprobación | Cómo | Umbral |
+|---|---|---|
+| Construcción | Compilar desde cero | Sin errores ni avisos nuevos |
+| Aspecto | Playwright: capturas de cada página a 390, 768 y 1440 px. **Ábrelas y míralas una a una** | Nada cortado, solapado ni con desplazamiento horizontal |
+| Consola y red | Playwright | 0 errores, 0 archivos que no cargan |
+| HTML | `html-validate` | 0 errores |
+| Accesibilidad | `@axe-core/playwright` y recorrido completo con teclado | 0 fallos graves o críticos |
+| Enlaces | `linkinator` sobre la web servida en local | 0 rotos |
+| Rendimiento y SEO | Lighthouse en móvil, mediana de 3 pasadas | Rendimiento, accesibilidad, buenas prácticas y SEO ≥ 90 |
+| Sin JavaScript | Playwright con JavaScript desactivado | Todo se lee y los formularios se pueden enviar |
+| Movimiento reducido | Playwright con `reducedMotion: 'reduce'` | Sin animaciones y sin contenido oculto |
+| Palabras vetadas | Buscar en el HTML final: cuesta, coste, pagas, precio, tarifa, honorario, gratis, garantía, garantizad, «a éxito», WhatsApp, pendiente, lorem, TODO | Cada resultado revisado a mano; ninguno incumple las reglas |
+
+Guarda las pruebas en `tests/` con una sola orden: `npm test`. Las páginas con `noindex` no cuentan para la nota de SEO de Lighthouse. Si una herramienta no se puede ejecutar en tu entorno, dilo y explica qué ha quedado sin comprobar.
+
+## Informe de entrega
+
+1. **Qué ha cambiado**, en lenguaje sencillo, para alguien que no programa.
+2. **Tabla de comprobaciones:** qué, resultado real y prueba (número, captura o salida).
+3. **Fallos que encontraste y cómo los arreglaste.**
+4. **Lo que no has podido comprobar.**
+5. **Lo que falta por nuestra parte.**
+6. **Enlace o instrucciones de la vista previa.**
+
+Termina ahí y espera el visto bueno antes de la fase siguiente.
