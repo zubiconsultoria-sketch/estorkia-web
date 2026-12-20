@@ -5,6 +5,7 @@ import path from "node:path";
 import { exec, execSync, spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { servir } from "./servidor.mjs";
+import { fase2 } from "./fase2.mjs";
 
 const require = createRequire(import.meta.url);
 const cargar = (n) => { try { return require(n); } catch (_) { return require(path.join("/opt/node-tools/node_modules", n)); } };
@@ -509,6 +510,9 @@ const nav = await chromium.launch();
   }
   anota("Recorrido completo con teclado: foco visible de 3 px y nunca tapado", !fallos.length, fallos.slice(0, 8).join(" | ") || `${pasos} pulsaciones de Tab en 4 recorridos`);
 }
+
+/* 14b. Fase 2: convocatorias y noticias con datos de prueba ── */
+await fase2({ anota, nav, sh, sha, OUT, servir, texto, RAIZ, base });
 
 /* 15. HTML válido ────────────────────────────────────────── */
 {

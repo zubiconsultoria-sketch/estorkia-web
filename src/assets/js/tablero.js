@@ -35,9 +35,10 @@ if (lista) {
   };
   const ponerControles = ({ territorio, necesidad }) => {
     form.querySelector(`input[name=territorio][value="${territorio}"]`).checked = true;
-    form.elements.necesidad.value = necesidad;
+    form.querySelector('select[name=necesidad]').value = necesidad;
   };
-  const leerControles = () => ({ territorio: form.elements.territorio.value, necesidad: form.elements.necesidad.value });
+  // Filtran al momento: no es un formulario que se envía, sino un grupo de controles.
+  const leerControles = () => ({ territorio: form.querySelector('input[name=territorio]:checked').value, necesidad: form.querySelector('select[name=necesidad]').value });
   const plural = (n) => `${n} ${n === 1 ? 'convocatoria' : 'convocatorias'}`;
 
   const aplicar = ({ territorio, necesidad }) => {
@@ -66,7 +67,6 @@ if (lista) {
       aplicar(f);
     };
     form.addEventListener('change', cambiar);
-    form.addEventListener('submit', (e) => { e.preventDefault(); cambiar(); });
     addEventListener('popstate', () => { const f = leerDireccion(); ponerControles(f); aplicar(f); });
     document.querySelector('[data-quitar-filtros]')?.addEventListener('click', (e) => {
       e.preventDefault();

@@ -15,7 +15,7 @@ entradilla: "Las convocatorias que hemos revisado para empresas y autónomos de 
   <div class="contenedor">
     <h2 id="titulo-tablero" class="solo-lectores">Listado de convocatorias</h2>
     {%- if c.visibles.length %}
-    <form class="filtros-tablero" action="{{ '/convocatorias/' | url }}" method="get" data-filtros-tablero hidden>
+    <div class="filtros-tablero" role="group" aria-label="Filtrar convocatorias" data-filtros-tablero hidden>
       <fieldset class="grupo-chips">
         <legend>Territorio</legend>
         <div class="chips">
@@ -34,7 +34,7 @@ entradilla: "Las convocatorias que hemos revisado para empresas y autónomos de 
           {%- endfor %}
         </select>
       </div>
-    </form>
+    </div>
     <p class="resultado-filtros" role="status" data-resultado>{{ c.visibles.length }} {{ "convocatoria" if c.visibles.length == 1 else "convocatorias" }}</p>
     <ol class="lista-convocatorias" data-tablero data-anio="{{ c.anio }}">
       {%- for a in c.visibles %}

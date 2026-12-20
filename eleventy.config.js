@@ -1,6 +1,8 @@
 // Configuración de Eleventy: genera la web estática en _site/ a partir de src/.
 import fs from "node:fs";
 import path from "node:path";
+import matter from "gray-matter";
+import { validar } from "./lib/noticias.js";
 
 const PRODUCCION = process.env.ENTORNO === "produccion";
 const ARTEFACTO = process.env.VISTA === "artefacto"; // vista previa en enlace privado de Claude
@@ -73,6 +75,13 @@ export default function (eleventyConfig) {
   const isoDe = (v) => (v instanceof Date ? v.toISOString().slice(0, 10) : String(v ?? ""));
   // Noticias visibles: las publicadas y, solo en local o en la vista previa, también los borradores.
   const BORRADORES = !!process.env.MOSTRAR_BORRADORES && !PRODUCCION;
+  // Todas las noticias se validan, también los borradores; las que no se publican no se procesan:
+  // así no generan página ni pasan por las plantillas.
+  for (const f of fs.readdirSync("src/noticias").filter((n) => n.endsWith(".md"))) {
+    const ruta = `src/noticias/${f}`, d = matter(fs.readFileSync(ruta, "utf8")).data;
+    validar(d, ruta);
+    if (!(d.publicar === true || BORRADORES)) eleventyConfig.ignores.add(ruta);
+  }
   eleventyConfig.addCollection("noticias", (api) => api.getFilteredByGlob("src/noticias/*.md")
     .filter((p) => p.data.publicar === true || BORRADORES)
     .sort((a, b) => isoDe(b.data.fecha).localeCompare(isoDe(a.data.fecha)) || String(a.data.titulo).localeCompare(String(b.data.titulo), "es")));
