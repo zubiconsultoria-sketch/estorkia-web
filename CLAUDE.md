@@ -15,6 +15,11 @@ Sustituyen a lo que las reglas dicen de Netlify:
 - **Reconstrucción diaria:** con una GitHub Action programada, no con Netlify.
 - **Fases:** una a una; tras cada fase, vista previa y esperar «aprobada» antes de seguir.
 
+- **Rediseño pendiente (pedido tras la fase 1, se hará más adelante):**
+  - Aspecto más moderno, estilo «bloques de color»: franjas de marino, crema y coral de borde a borde, tarjetas grandes y redondeadas, iconos destacados.
+  - MAYÚSCULAS en el titular de portada, los títulos de sección, los botones y palabras clave sueltas. Esto sustituye a la regla de «títulos en frase normal» en esos sitios.
+  - Vídeo de portada: arreglar el encuadre cortado, la calidad baja, que lo tape el texto y cómo se ve en el móvil.
+
 La web anterior (varias páginas, Python, Cloudflare/Netlify) está en la rama `web-anterior`, solo como consulta.
 
 ## Órdenes
