@@ -19,6 +19,7 @@ Sustituyen a lo que las reglas dicen de Netlify:
   - Aspecto más moderno, estilo «bloques de color»: franjas de marino, crema y coral de borde a borde, tarjetas grandes y redondeadas, iconos destacados.
   - MAYÚSCULAS en el titular de portada, los títulos de sección, los botones y palabras clave sueltas. Esto sustituye a la regla de «títulos en frase normal» en esos sitios.
   - Vídeo de portada: arreglar el encuadre cortado, la calidad baja, que lo tape el texto y cómo se ve en el móvil.
+- **Calendario (fase 2B), decidido el 20/12/2026:** ya con el estilo «bloques de color» y con los títulos, nombres de mes y botones del calendario en MAYÚSCULAS. Las doce escenas son las del encargo. La cigüeña, enero y agosto se enseñan antes de dibujar las otras diez.
 
 La web anterior (varias páginas, Python, Cloudflare/Netlify) está en la rama `web-anterior`, solo como consulta.
 
