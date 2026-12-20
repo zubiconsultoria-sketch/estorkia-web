@@ -496,8 +496,9 @@ a.tarjeta:hover{transform:translateY(-3px);border-color:var(--muted)}
 .sprite{position:absolute;width:0;height:0;overflow:hidden}
 .calendario h2,.franja-calendario h2,.panel-mes h3,.panel-mes h4,.casilla-mes,.cal .boton,.franja-calendario .boton,.panel-cierre .h-caja,.panel-vacio .h-caja{text-transform:uppercase}
 .calendario .filtros-tablero{margin:8px 0 36px}
-/* Con JavaScript los filtros van a aparecer: su hueco se reserva desde el principio (sin saltos). */
-.js:not(.tablero-listo) .filtros-tablero[hidden]{display:flex!important;visibility:hidden}
+/* Con JavaScript los filtros van a aparecer: su hueco se reserva hasta que la página termina de cargar
+   (base.njk pone .js-cargada en DOMContentLoaded, cuando tablero.js ya se ha ejecutado o ha fallado). */
+.js:not(.js-cargada) .filtros-tablero[hidden]{display:flex!important;visibility:hidden}
 .boton-claro{border-color:var(--deep-fg);background:transparent;color:var(--deep-fg)}
 .boton-claro:hover{background:var(--deep-2)}
 .cal-casillas{position:relative}
@@ -544,9 +545,9 @@ a.tarjeta:hover{transform:translateY(-3px);border-color:var(--muted)}
 .cal-paneles{margin-top:30px}
 .panel-mes{scroll-margin-top:96px;padding:clamp(24px,4vw,48px);border-radius:var(--radius-xl);background:var(--deep);color:var(--deep-fg)}
 .panel-mes+.panel-mes{margin-top:24px}
-.js .cal:not(.cal-listo) .cal-paneles:not(:has(.panel-mes:target)) .panel-mes:not([data-inicial]),
-.js .cal:not(.cal-listo) .cal-paneles:has(.panel-mes:target) .panel-mes:not(:target){display:none}
-.js .cal:not(.cal-listo) .lista-panel>li:nth-child(n+7){display:none}
+.js:not(.js-cargada) .cal:not(.cal-listo) .cal-paneles:not(:has(.panel-mes:target)) .panel-mes:not([data-inicial]),
+.js:not(.js-cargada) .cal:not(.cal-listo) .cal-paneles:has(.panel-mes:target) .panel-mes:not(:target){display:none}
+.js:not(.js-cargada) .cal:not(.cal-listo) .lista-panel>li:nth-child(n+7){display:none}
 .panel-mes .ceja{color:var(--deep-muted)}
 .panel-mes h3{margin:0;color:var(--deep-fg);font-size:clamp(1.45rem,1rem + 1.8vw,2.4rem);line-height:1.08}
 .panel-mes h3:focus{outline:none}

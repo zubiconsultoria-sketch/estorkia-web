@@ -89,6 +89,4 @@ if (lista) {
   } else {
     aplicar({ territorio: '', necesidad: '' });
   }
-  // Hasta aquí el CSS reservaba el hueco de los filtros para que nada salte al aparecer.
-  document.documentElement.classList.add('tablero-listo');
 }

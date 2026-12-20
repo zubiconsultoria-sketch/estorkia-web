@@ -280,6 +280,21 @@ export async function fase2b({ anota, nav, sh, OUT, servir, texto, RAIZ, base: b
     await p.goto(base + "/convocatorias/", { waitUntil: "networkidle" }); await p.waitForTimeout(800);
     const cls = await p.evaluate(() => window.__cls); await c.close();
     if (cls >= 0.05) fallos.push(`CLS ${cls.toFixed(3)}`);
+    // Si tablero.js no llega, el hueco reservado para los filtros no se queda en blanco.
+    {
+      const { c, p } = await nuevo(390); await p.route("**/tablero.js", (r) => r.abort());
+      await p.goto(base + "/convocatorias/", { waitUntil: "networkidle" });
+      const alto = await p.evaluate(() => document.querySelector("[data-filtros-tablero]").getBoundingClientRect().height); await c.close();
+      if (alto > 0) fallos.push(`sin tablero.js los filtros dejan un hueco de ${alto} px`);
+    }
+    // Si calendario.js no llega, se ve todo como sin JavaScript: 12 meses y todas sus ayudas.
+    {
+      const { c, p } = await nuevo(390); await p.route("**/calendario.js", (r) => r.abort());
+      await p.goto(base + "/convocatorias/", { waitUntil: "networkidle" });
+      const r = await p.evaluate(() => ({ paneles: [...document.querySelectorAll(".panel-mes")].filter((x) => x.offsetHeight).length,
+        ocultas: [...document.querySelectorAll(".lista-panel>li")].filter((x) => !x.offsetHeight).length })); await c.close();
+      if (r.paneles !== 12 || r.ocultas) fallos.push(`sin calendario.js: ${r.paneles} meses a la vista y ${r.ocultas} ayudas ocultas`);
+    }
     const hv = sh(`npx html-validate --formatter text "${WEB}/convocatorias/index.html" "${WEB}/index.html"`);
     if (hv.status !== 0) fallos.push("html-validate: " + hv.stdout.split("\n").slice(0, 3).join(" | "));
     anota("Calendario: capturas a 360, 390, 768, 1024 y 1440, sin solapes ni cortes, axe, CLS y HTML", !fallos.length, fallos.slice(0, 6).join(" | ") || `${capturas} capturas en tests/out/capturas; CLS ${cls.toFixed(3)}`);

@@ -21,7 +21,7 @@
 {%- endif %}
 <meta name="robots" content="{{ 'noindex,follow' if noindex else 'index,follow,max-image-preview:large' }}">
 <meta name="theme-color" content="#1d3557">
-<script>document.documentElement.classList.add("js")</script>
+<script>document.documentElement.classList.add("js");addEventListener("DOMContentLoaded",function(){document.documentElement.classList.add("js-cargada")})</script>
 <link rel="preload" href="{{ '/assets/fuentes/archivo-latin-standard-normal.woff2' | url }}" as="font" type="font/woff2" crossorigin>
 {%- if portada %}
 <link rel="preload" as="image" href="{{ '/assets/img/hero-movil-inicio.jpg' | url }}" media="(max-width: 860px) and (prefers-reduced-motion: no-preference)" fetchpriority="high">
