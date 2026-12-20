@@ -19,14 +19,14 @@ entradilla: "Hemos recibido tu petición de estudio personalizado. Hablaremos un
     {%- set accion = ("https://formspree.io/f/" + sitio.formspree) if sitio.formspree else "https://formspree.io/f/" %}
     <div>
     <form class="formulario" name="estudio-detalles" method="POST" action="{{ accion }}" data-formulario="estudio-detalles"{% if not sitio.formspree %} data-simulado{% endif %} aria-labelledby="titulo-form-detalles">
-      <h2 id="titulo-form-detalles" style="font-size:1.6rem">Datos de tu empresa</h2>
+      <h2 id="titulo-form-detalles" class="h-form">Datos de tu empresa</h2>
       <input type="hidden" name="formulario" value="estudio-detalles">
       <input type="hidden" name="_subject" value="Estudio personalizado: más datos desde estorkia.com">
       <input type="hidden" name="codigo" value="" data-codigo>
-      <div class="trampa" aria-hidden="true"><label for="g-gotcha">No rellenes este campo</label><input id="g-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+      <div class="trampa" aria-hidden="true"><label for="g-gotcha">No rellenes este campo</label><input type="text" id="g-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div>
       <div class="dos-campos">
-        <div class="campo"><label for="g-empresa">Empresa</label><input id="g-empresa" name="empresa" autocomplete="organization"></div>
-        <div class="campo"><label for="g-municipio">Municipio</label><input id="g-municipio" name="municipio" autocomplete="address-level2"></div>
+        <div class="campo"><label for="g-empresa">Empresa</label><input type="text" id="g-empresa" name="empresa" autocomplete="organization"></div>
+        <div class="campo"><label for="g-municipio">Municipio</label><input type="text" id="g-municipio" name="municipio" autocomplete="address-level2"></div>
       </div>
       <div class="campo">
         <label for="g-correo">Correo</label>
@@ -39,7 +39,7 @@ entradilla: "Hemos recibido tu petición de estudio personalizado. Hablaremos un
       <p class="mensaje mal" data-fallo role="alert" hidden>No hemos podido enviar estos datos. Lo que has escrito sigue aquí: vuelve a intentarlo o escríbenos a <a href="mailto:{{ sitio.correo }}">{{ sitio.correo }}</a>.</p>
     </form>
     <div class="formulario confirmacion" data-confirmacion="estudio-detalles" tabindex="-1" hidden>
-      <h2 style="font-size:1.6rem">Recibido, gracias</h2>
+      <h2 class="h-form">Recibido, gracias</h2>
       <p>Con esto llegamos a la llamada con tu caso ya mirado.</p>
     </div>
     </div>

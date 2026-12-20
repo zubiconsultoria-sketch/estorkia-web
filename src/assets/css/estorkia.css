@@ -27,7 +27,7 @@ h3{font-weight:700;font-size:1.5rem;line-height:1.2}
 @media(max-width:760px){.seccion{padding:64px 0}}
 .fondo-blanco{background:var(--surface);border-block:1px solid var(--line)}
 .fondo-marino{background:var(--deep);color:var(--deep-fg)}
-.fondo-marino a{color:var(--deep-fg)}
+.fondo-marino a:not(.boton){color:var(--deep-fg)}
 
 /* Ceja: IBM Plex Mono 500, 12,5 px, mayúsculas, trazo de 22 px delante */
 .ceja{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;font:500 12.5px/1.3 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
@@ -123,7 +123,7 @@ body.menu-abierto{overflow:hidden}
 .portada .medio video{opacity:0;transition:opacity .6s var(--ease),object-position 2.6s var(--ease)}
 .portada .medio video.listo{opacity:1}
 .portada.final .medio img,.portada.final .medio video{object-position:86% 50%}
-.portada .velo{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,color-mix(in srgb,var(--deep) 30%,transparent) 0%,color-mix(in srgb,var(--deep) 55%,transparent) 30%,color-mix(in srgb,var(--deep) 88%,transparent) 50%,color-mix(in srgb,var(--deep) 90%,transparent) 100%)}
+.portada .velo{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,color-mix(in srgb,var(--deep) 25%,transparent) 0%,color-mix(in srgb,var(--deep) 50%,transparent) 24%,color-mix(in srgb,var(--deep) 93%,transparent) 41%,color-mix(in srgb,var(--deep) 94%,transparent) 100%)}
 .portada .texto-portada{width:min(620px,52%);margin-left:auto;padding:72px 0 96px}
 .portada .ceja{color:var(--deep-muted)}
 .portada h1 em{font-style:normal;color:var(--deep-accent)}
@@ -273,7 +273,7 @@ a.tarjeta:hover{transform:translateY(-3px);border-color:var(--muted)}
 @media(max-width:900px){.estudio .contenedor{grid-template-columns:minmax(0,1fr);gap:32px}}
 
 .formulario{background:var(--surface);color:var(--fg);border-radius:var(--radius-xl);padding:32px;display:grid;gap:18px}
-.formulario a{color:var(--accent)}
+.formulario a:not(.boton){color:var(--accent)}
 .formulario h2,.formulario h3{color:var(--fg)}
 @media(max-width:640px){.formulario{padding:22px}}
 .campo{display:grid;gap:6px;align-content:start}
@@ -318,7 +318,7 @@ a.tarjeta:hover{transform:translateY(-3px);border-color:var(--muted)}
 /* ── Cabeza de página interior ────────────────────────── */
 .cabeza-pagina{background:var(--deep);color:var(--deep-fg);padding:56px 0 72px}
 .cabeza-pagina h1{font-size:clamp(2.1rem,1.3rem + 3vw,3.6rem);max-width:20ch}
-.cabeza-pagina .entradilla{color:var(--deep-muted)}
+.cabeza-pagina .entradilla,.cabeza-pagina .ceja{color:var(--deep-muted)}
 .migas ol{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin-bottom:28px;font-size:15px;color:var(--deep-muted)}
 .migas li+li::before{content:"/";margin-right:6px}
 .migas a{color:var(--deep-fg)}
@@ -384,7 +384,7 @@ a.tarjeta:hover{transform:translateY(-3px);border-color:var(--muted)}
 
 /* ── Pie ──────────────────────────────────────────────── */
 .pie{background:var(--deep);color:var(--deep-fg);padding:72px 0 40px;border-top:1px solid var(--deep-line)}
-.pie a{color:var(--deep-fg)}
+.pie a:not(.boton){color:var(--deep-fg)}
 .pie .columnas{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px}
 .pie .logo img{height:56px;width:auto;margin-bottom:18px}
 .pie h2{font:500 12.5px/1.3 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--deep-muted);margin-bottom:14px}
@@ -412,3 +412,9 @@ a.tarjeta:hover{transform:translateY(-3px);border-color:var(--muted)}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 .puente *,.puente-mini *{vector-effect:non-scaling-stroke}
+
+/* ── Utilidades ───────────────────────────────────────── */
+.mt-0{margin-top:0}.m-0{margin:0}.mt-10{margin-top:10px}.mt-20{margin-top:20px}.mt-22{margin-top:22px}.mt-24{margin-top:24px}.mb-24{margin-bottom:24px}.mb-28{margin-bottom:28px}.my-28{margin:28px 0}
+.nota-legal{margin:0 0 32px}.h-caja{font-size:1.5rem}.h-form{font-size:1.6rem}.pequeno{font-size:15px}.intro-form{font-size:16px}.texto-fg{font-size:17px;color:var(--fg)}
+.pila{display:grid;gap:18px}.sello-redondo{border-radius:50%;background:var(--deep)}
+.rejilla.rejilla-auto{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}

@@ -1,19 +1,19 @@
 {%- from "iconos.njk" import icono -%}
 {%- set accion = ("https://formspree.io/f/" + sitio.formspree) if sitio.formspree else "https://formspree.io/f/" -%}
-<form class="formulario" name="te-llamamos" method="POST" action="{{ accion }}" data-formulario="te-llamamos"{% if not sitio.formspree %} data-simulado{% endif %} aria-labelledby="titulo-llamada{{ '' if idf == 'd' else '-' + idf }}">
+<form class="formulario" name="te-llamamos" method="POST" action="{{ accion }}" data-formulario="te-llamamos"{% if not sitio.formspree %} data-simulado{% endif %}{% if idf != 'd' %} aria-labelledby="titulo-llamada-{{ idf }}"{% endif %}>
   <div class="cabeza-dialogo">
     <h2 id="titulo-llamada{{ '' if idf == 'd' else '-' + idf }}">Te llamamos</h2>
     {%- if idf == "d" %}
     <button class="cerrar" type="button" data-cerrar aria-label="Cerrar">{{ icono("cerrar") }}</button>
     {%- endif %}
   </div>
-  <p class="privacidad-nota" style="font-size:16px">Déjanos tu teléfono y dinos cuándo te viene bien. Te llamamos en 24 horas laborables.</p>
+  <p class="intro-form privacidad-nota">Déjanos tu teléfono y dinos cuándo te viene bien. Te llamamos en 24 horas laborables.</p>
   <input type="hidden" name="formulario" value="te-llamamos">
   <input type="hidden" name="_subject" value="Te llamamos: nueva petición desde estorkia.com">
-  <div class="trampa" aria-hidden="true"><label for="{{ idf }}-gotcha">No rellenes este campo</label><input id="{{ idf }}-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+  <div class="trampa" aria-hidden="true"><label for="{{ idf }}-gotcha">No rellenes este campo</label><input type="text" id="{{ idf }}-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div>
   <div class="campo">
     <label for="{{ idf }}-nombre">Nombre</label>
-    <input id="{{ idf }}-nombre" name="nombre" required autocomplete="name" aria-describedby="{{ idf }}-nombre-error">
+    <input type="text" id="{{ idf }}-nombre" name="nombre" required autocomplete="name" aria-describedby="{{ idf }}-nombre-error">
     <p class="error" id="{{ idf }}-nombre-error" hidden>Escribe tu nombre para saber por quién preguntar.</p>
   </div>
   <div class="campo">

@@ -29,7 +29,7 @@ faqClave: trabajo
       <h2 id="titulo-necesitamos">Poca cosa, y en el momento justo</h2>
       <p class="entradilla">Te pedimos cada papel cuando hace falta, no todo de golpe. El resto lo preparamos nosotros.</p>
     </div>
-    <div style="display:grid;gap:18px">
+    <div class="pila">
       <div class="caja">
         <h3>Para pedir la ayuda</h3>
         <ul class="lista-checks">
@@ -63,7 +63,7 @@ faqClave: trabajo
 <section class="seccion" id="preguntas" aria-labelledby="titulo-preguntas">
   <div class="contenedor">
     <p class="ceja">Preguntas</p>
-    <h2 id="titulo-preguntas" style="margin-bottom:24px">Preguntas frecuentes</h2>
+    <h2 id="titulo-preguntas" class="mb-24">Preguntas frecuentes</h2>
     <div class="preguntas">
       {%- for q in preguntas.trabajo %}
       <details><summary>{{ q[0] }}<span class="signo" aria-hidden="true">+</span></summary><p>{{ q[1] }}</p></details>

@@ -1,16 +1,16 @@
 ---
 layout: base.njk
-titulo: "Política de cookies de estorkia.com | Estorkia"
+titulo: "Política de cookies de Estorkia, subvenciones en Vitoria"
 descripcion: "Esta web no usa cookies de análisis ni de publicidad. Te contamos qué se guarda en tu navegador y qué se carga al visitarla."
 migas: [{ texto: "Cookies", url: "/cookies/" }]
 ceja: "Legal"
-h1: "Política de cookies de estorkia.com"
+h1: "Política de cookies"
 ---
 {% include "cabeza.njk" %}
 <section class="seccion">
   <div class="contenedor">
     <div class="texto legal">
-      <p class="nota" style="margin:0 0 32px">Última actualización: {{ sitio.legal.actualizado }}</p>
+      <p class="nota-legal nota">Última actualización: {{ sitio.legal.actualizado }}</p>
       {%- for s in legal.cookies %}
       <h2>{{ s[0] }}</h2>
       {{ s[1] | safe }}

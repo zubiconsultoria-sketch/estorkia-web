@@ -111,7 +111,7 @@
         <h2>Escríbenos</h2>
         <p><a href="mailto:{{ sitio.correo }}">{{ sitio.correo }}</a></p>
         <p>{{ sitio.direccion.calle | replace("Calle ", "") }}<br>{{ sitio.direccion.cp }} {{ sitio.direccion.localidad }}</p>
-        <h2 class="redes-titulo" style="margin-top:22px">Síguenos</h2>
+        <h2 class="mt-22 redes-titulo">Síguenos</h2>
         <ul class="redes">
           {%- for r in sitio.redes %}
           <li><a href="{{ r.url }}" rel="me noopener" target="_blank" aria-label="Estorkia en {{ r.nombre }} (se abre en otra pestaña)">{{ red(r.icono) }}</a></li>

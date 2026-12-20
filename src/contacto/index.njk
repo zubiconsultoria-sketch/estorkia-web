@@ -14,13 +14,13 @@ entradilla: "Pide tu estudio personalizado o déjanos tu teléfono y te llamamos
     <div id="te-llamamos">
       {% set idf = "c" %}{% include "form-llamada.njk" %}
     </div>
-    <div style="display:grid;gap:18px">
+    <div class="pila">
       <div class="caja">
-        <h2 style="font-size:1.5rem">Escríbenos</h2>
+        <h2 class="h-caja">Escríbenos</h2>
         <p><a class="enlace" href="mailto:{{ sitio.correo }}">{{ sitio.correo }}</a></p>
-        <h2 style="font-size:1.5rem;margin-top:22px">Dónde estamos</h2>
-        <p style="margin:0">{{ sitio.direccion.calle }}<br>{{ sitio.direccion.cp }} {{ sitio.direccion.localidad }} ({{ sitio.direccion.provincia }})</p>
-        <p class="nota" style="margin-top:10px">Trabajamos con pymes y autónomos de Álava, Bizkaia y Gipuzkoa, en persona o por videollamada.</p>
+        <h2 class="h-caja mt-22">Dónde estamos</h2>
+        <p class="m-0">{{ sitio.direccion.calle }}<br>{{ sitio.direccion.cp }} {{ sitio.direccion.localidad }} ({{ sitio.direccion.provincia }})</p>
+        <p class="mt-10 nota">Trabajamos con pymes y autónomos de Álava, Bizkaia y Gipuzkoa, en persona o por videollamada.</p>
       </div>
     </div>
   </div>

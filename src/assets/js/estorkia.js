@@ -184,11 +184,11 @@
 
   const validar = (form) => {
     let primero = null;
-    $$("input[required],select[required],textarea[required]", form).forEach((c) => {
+    $$("input[required],select[required],textarea[required],input[type=email]", form).forEach((c) => {
       const err = document.getElementById(c.id + "-error");
-      let mal = !c.value.trim();
-      if (!mal && c.type === "tel") mal = !telefonoValido(c.value);
-      if (!mal && c.type === "email") mal = !c.checkValidity();
+      let mal = c.required && !c.value.trim();
+      if (!mal && c.value.trim() && c.type === "tel") mal = !telefonoValido(c.value);
+      if (!mal && c.value.trim() && c.type === "email") mal = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c.value.trim());
       c.setAttribute("aria-invalid", String(mal));
       if (err) err.hidden = !mal;
       if (mal && !primero) primero = c;
@@ -201,7 +201,8 @@
     form.noValidate = true;
     $$("input,select,textarea", form).forEach((c) => c.addEventListener("input", () => {
       if (c.getAttribute("aria-invalid") === "true") {
-        let bien = !!c.value.trim(); if (bien && c.type === "tel") bien = telefonoValido(c.value);
+        let bien = !c.required || !!c.value.trim(); if (bien && c.value.trim() && c.type === "tel") bien = telefonoValido(c.value);
+        if (bien && c.value.trim() && c.type === "email") bien = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c.value.trim());
         if (bien) { c.setAttribute("aria-invalid", "false"); const err = document.getElementById(c.id + "-error"); if (err) err.hidden = true; }
       }
     }));

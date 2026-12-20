@@ -21,10 +21,10 @@ botonesCabeza: true
     <div class="texto">
       <p class="ceja">Para quién</p>
       <h2 id="titulo-quien">¿A quién le encaja este tipo de ayuda?</h2>
-      <div style="margin-top:20px">{% for p in tipo.paraQuien %}<p>{{ p }}</p>{% endfor %}</div>
+      <div class="mt-20">{% for p in tipo.paraQuien %}<p>{{ p }}</p>{% endfor %}</div>
     </div>
     <div class="caja">
-      <h2 style="font-size:1.5rem">Qué suele cubrir</h2>
+      <h2 class="h-caja">Qué suele cubrir</h2>
       <ul class="lista-checks">{% for c in tipo.cubre %}<li>{{ c }}</li>{% endfor %}</ul>
       <p class="nota">Cada convocatoria fija sus propias condiciones.</p>
     </div>
@@ -45,8 +45,8 @@ botonesCabeza: true
 <section class="seccion" aria-labelledby="titulo-errores">
   <div class="contenedor">
     <p class="ceja">Errores frecuentes</p>
-    <h2 id="titulo-errores" style="margin-bottom:28px">Lo que hace perder una ayuda</h2>
-    <ul class="errores rejilla dos" style="margin-top:0">
+    <h2 id="titulo-errores" class="mb-28">Lo que hace perder una ayuda</h2>
+    <ul class="mt-0 errores rejilla dos">
       {%- for e in tipo.errores %}
       <li><strong>{{ e[0] }}</strong><p>{{ e[1] }}</p></li>
       {%- endfor %}
@@ -57,7 +57,7 @@ botonesCabeza: true
 <section class="seccion" aria-labelledby="titulo-preguntas">
   <div class="contenedor">
     <p class="ceja">Preguntas</p>
-    <h2 id="titulo-preguntas" style="margin-bottom:24px">Tres preguntas sobre {{ tipo.nombre | lower }}</h2>
+    <h2 id="titulo-preguntas" class="mb-24">Tres preguntas sobre {{ tipo.nombre | lower }}</h2>
     <div class="preguntas">
       {%- for q in tipo.preguntas %}
       <details><summary>{{ q[0] }}<span class="signo" aria-hidden="true">+</span></summary><p>{{ q[1] }}</p></details>
@@ -69,7 +69,7 @@ botonesCabeza: true
   <div class="contenedor">
     <p class="ceja">Más tipos de ayuda</p>
     <h2 id="titulo-otros">Otras ayudas con las que trabajamos</h2>
-    <div class="rejilla dos" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">
+    <div class="rejilla-auto rejilla dos">
       {%- for t in tipos %}{% if t.slug != tipo.slug %}
       <a class="tarjeta" href="{{ ('/tipos-de-ayuda/' + t.slug + '/') | url }}"><span class="pastilla-icono">{{ icono(t.icono) }}</span><h3>{{ t.nombre }}</h3><p>{{ t.corto }}</p></a>
       {%- endif %}{% endfor %}

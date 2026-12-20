@@ -111,7 +111,7 @@ export default [
   },
   {
     slug: "innovacion", nombre: "Innovación", icono: "idi",
-    titulo: "Subvenciones a la innovación para pymes en Euskadi | Estorkia",
+    titulo: "Ayudas a la innovación para pymes en Euskadi | Estorkia",
     descripcion: "Ayudas a la innovación y la I+D para pymes de Euskadi: productos, procesos y servicios nuevos. Te ayudamos a preparar la memoria y a pedirlas.",
     h1: "Subvenciones a la innovación para pymes",
     corto: "Nuevos productos, procesos o servicios.",

@@ -12,7 +12,7 @@ entradilla: "Trabajamos con cinco tipos de ayuda. Elige el tuyo y te contamos qu
 <section class="seccion" aria-labelledby="titulo-cinco">
   <div class="contenedor">
     <h2 id="titulo-cinco" class="solo-lectores">Los cinco tipos de ayuda</h2>
-    <div class="rejilla" style="margin-top:0">
+    <div class="mt-0 rejilla">
       {%- for t in tipos %}
       <a class="tarjeta" href="{{ ('/tipos-de-ayuda/' + t.slug + '/') | url }}"><span class="pastilla-icono">{{ icono(t.icono) }}</span><h3>{{ t.nombre }}</h3><p>{{ t.corto }}</p><p>{{ t.cuando }}</p><span class="mas">Ver qué cubre {{ icono("flecha", "icono flecha") }}</span></a>
       {%- endfor %}

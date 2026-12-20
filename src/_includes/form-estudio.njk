@@ -1,12 +1,12 @@
 {%- from "iconos.njk" import icono -%}
 {%- set accion = ("https://formspree.io/f/" + sitio.formspree) if sitio.formspree else "https://formspree.io/f/" -%}
 <form class="formulario" name="estudio" method="POST" action="{{ accion }}" data-formulario="estudio" data-destino="{{ '/gracias/' | url }}"{% if not sitio.formspree %} data-simulado{% endif %} aria-labelledby="titulo-form-{{ idf }}">
-  <h2 id="titulo-form-{{ idf }}" style="font-size:1.6rem">Cuéntanos qué quieres hacer</h2>
+  <h2 id="titulo-form-{{ idf }}" class="h-form">Cuéntanos qué quieres hacer</h2>
   <input type="hidden" name="formulario" value="estudio">
   <input type="hidden" name="_subject" value="Estudio personalizado: nueva petición desde estorkia.com">
   <input type="hidden" name="codigo" value="" data-codigo>
   <input type="hidden" name="respuestas_test" value="" data-test>
-  <div class="trampa" aria-hidden="true"><label for="{{ idf }}-gotcha">No rellenes este campo</label><input id="{{ idf }}-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+  <div class="trampa" aria-hidden="true"><label for="{{ idf }}-gotcha">No rellenes este campo</label><input type="text" id="{{ idf }}-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div>
   <p class="precargado" data-precargado role="status" hidden></p>
   <div class="campo">
     <label for="{{ idf }}-que">¿Qué quieres hacer?</label>
@@ -25,7 +25,7 @@
   <div class="dos-campos">
     <div class="campo">
       <label for="{{ idf }}-nombre">Nombre</label>
-      <input id="{{ idf }}-nombre" name="nombre" required autocomplete="name" aria-describedby="{{ idf }}-nombre-error">
+      <input type="text" id="{{ idf }}-nombre" name="nombre" required autocomplete="name" aria-describedby="{{ idf }}-nombre-error">
       <p class="error" id="{{ idf }}-nombre-error" hidden>Escribe tu nombre para saber por quién preguntar.</p>
     </div>
     <div class="campo">

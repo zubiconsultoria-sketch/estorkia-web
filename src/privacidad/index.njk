@@ -1,16 +1,16 @@
 ---
 layout: base.njk
-titulo: "Política de privacidad de estorkia.com | Estorkia"
+titulo: "Política de privacidad de Estorkia, subvenciones en Vitoria"
 descripcion: "Qué datos tratamos cuando nos escribes o pides tu estudio, para qué los usamos, cuánto tiempo los guardamos y cuáles son tus derechos."
 migas: [{ texto: "Privacidad", url: "/privacidad/" }]
 ceja: "Legal"
-h1: "Política de privacidad de estorkia.com"
+h1: "Política de privacidad"
 ---
 {% include "cabeza.njk" %}
 <section class="seccion">
   <div class="contenedor">
     <div class="texto legal">
-      <p class="nota" style="margin:0 0 32px">Última actualización: {{ sitio.legal.actualizado }}</p>
+      <p class="nota-legal nota">Última actualización: {{ sitio.legal.actualizado }}</p>
       {%- for s in legal.privacidad %}
       <h2>{{ s[0] }}</h2>
       {{ s[1] | safe }}

@@ -13,11 +13,11 @@ h1: "Tres socios de Vitoria-Gasteiz que te ayudan a crecer"
   <div class="contenedor">
     <div class="texto" data-texto-sobre>
       <h2 id="titulo-empezamos">Cómo empezamos y por qué</h2>
-      <div style="margin-top:24px">
+      <div class="mt-24">
       {%- for p in sobre.empezamos %}
       {%- if p.pendiente %}
       {%- if not entorno.produccion %}
-      <div class="pendiente" style="margin:28px 0"><span class="cinta">Pendiente de los socios</span><p>{{ p.texto | enlinea | safe }}</p></div>
+      <div class="my-28 pendiente"><span class="cinta">Pendiente de los socios</span><p>{{ p.texto | enlinea | safe }}</p></div>
       {%- endif %}
       {%- else %}
       <p>{{ p.texto | enlinea | safe }}</p>
@@ -31,10 +31,10 @@ h1: "Tres socios de Vitoria-Gasteiz que te ayudan a crecer"
 <section class="seccion" aria-labelledby="titulo-nombre">
   <div class="contenedor">
     <div class="nombre-sello">
-      <img src="{{ '/assets/img/sello-300.png' | url }}" width="132" height="132" alt="Sello de Estorkia: la cigüeña sobre el puente" loading="lazy" style="border-radius:50%;background:var(--deep)">
+      <img src="{{ '/assets/img/sello-300.png' | url }}" width="132" height="132" alt="Sello de Estorkia: la cigüeña sobre el puente" loading="lazy" class="sello-redondo">
       <div class="texto" data-texto-sobre>
         <h2 id="titulo-nombre">De dónde viene el nombre</h2>
-        <div style="margin-top:20px">
+        <div class="mt-20">
         {%- for p in sobre.nombre %}<p>{{ p.texto | enlinea | safe }}</p>{% endfor %}
         </div>
       </div>
@@ -56,7 +56,7 @@ h1: "Tres socios de Vitoria-Gasteiz que te ayudan a crecer"
       </li>
       {%- endfor %}
     </ul>
-    <p class="nota" style="font-size:17px;color:var(--fg)">Te atiende quien lleva tu expediente.</p>
+    <p class="texto-fg nota">Te atiende quien lleva tu expediente.</p>
   </div>
 </section>
 {% include "llamada-final.njk" %}
