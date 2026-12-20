@@ -483,6 +483,33 @@ const nav = await chromium.launch();
   anota("«Te llamamos»: diálogo, foco, Escape, barra móvil y confirmación", !fallos.length, fallos.join(" | ") || "correcto a 390 px");
 }
 
+/* 14b. Recorrido completo con teclado ───────────────────── */
+{
+  const fallos = []; let pasos = 0;
+  for (const [r, ancho] of [["/", 1440], ["/", 390], ["/contacto/", 1440], ["/tipos-de-ayuda/energia/", 390]]) {
+    const c = await nav.newContext({ viewport: { width: ancho, height: 900 } }); const p = await c.newPage();
+    await p.goto(base + r, { waitUntil: "networkidle" });
+    const vistos = new Set();
+    for (let i = 0; i < 160; i++) {
+      await p.keyboard.press("Tab"); pasos++;
+      const f = await p.evaluate(() => {
+        const e = document.activeElement; if (!e || e === document.body) return null;
+        const cs = getComputedStyle(e), b = e.getBoundingClientRect();
+        const anillo = parseFloat(cs.outlineWidth) >= 3 && cs.outlineStyle !== "none";
+        const dentroOpcion = e.closest(".opcion") && getComputedStyle(e.closest(".opcion")).outlineStyle !== "none";
+        return { id: e.outerHTML.slice(0, 80), anillo: anillo || dentroOpcion, visible: b.width > 0 && b.height > 0, tapado: (() => { const x = b.left + b.width / 2, y = b.top + b.height / 2; const t = document.elementFromPoint(Math.min(innerWidth - 1, Math.max(0, x)), Math.min(innerHeight - 1, Math.max(0, y))); return t && !e.contains(t) && !t.contains(e) && !(e.labels && [...e.labels].some((l) => l.contains(t))) && t.closest(".cabecera,.barra-movil") ? t.className : null; })() };
+      });
+      if (!f) continue;
+      if (vistos.has(f.id)) break; vistos.add(f.id);
+      if (!f.anillo) fallos.push(`${r} a ${ancho}: sin foco visible en ${f.id}`);
+      if (!f.visible) fallos.push(`${r} a ${ancho}: foco en algo invisible ${f.id}`);
+      if (f.tapado) fallos.push(`${r} a ${ancho}: foco tapado por ${f.tapado} en ${f.id}`);
+    }
+    await c.close();
+  }
+  anota("Recorrido completo con teclado: foco visible de 3 px y nunca tapado", !fallos.length, fallos.slice(0, 8).join(" | ") || `${pasos} pulsaciones de Tab en 4 recorridos`);
+}
+
 /* 15. HTML válido ────────────────────────────────────────── */
 {
   const r = sh(`npx html-validate --formatter text "${RAIZ}/**/*.html"`);

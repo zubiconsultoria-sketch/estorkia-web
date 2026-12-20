@@ -257,10 +257,4 @@
     dialogo.addEventListener("click", (e) => { if (e.target.closest("[data-cerrar]") || e.target === dialogo) dialogo.close(); });
     dialogo.addEventListener("close", () => { if (origen) origen.focus(); });
   }
-
-  /* ── Entradas suaves ────────────────────────────────── */
-  if ("IntersectionObserver" in window && !calma.matches) {
-    const obs = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add("visto"); obs.unobserve(x.target); } }), { rootMargin: "0px 0px -8% 0px" });
-    $$(".aparece").forEach((el) => obs.observe(el));
-  }
 }

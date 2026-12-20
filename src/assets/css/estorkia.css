@@ -113,6 +113,7 @@ body.menu-abierto{overflow:hidden}
   .barra-movil{display:grid;grid-template-columns:1.35fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:35;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--deep);border-top:1px solid var(--deep-line);transition:transform .3s var(--ease)}
   .barra-movil .boton{min-height:48px;padding:10px 12px;font-size:15px}
   body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+  html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom))}
   body.escribiendo .barra-movil,body.menu-abierto .barra-movil{transform:translateY(110%)}
 }
 
@@ -403,11 +404,8 @@ a.tarjeta:hover{transform:translateY(-3px);border-color:var(--muted)}
 @media(max-width:980px){.pie .columnas{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.pie .columnas{grid-template-columns:minmax(0,1fr)}}
 
-/* ── Entradas suaves y movimiento reducido ────────────── */
-@media (prefers-reduced-motion: no-preference){
-  .js .aparece{opacity:0;transform:translateY(18px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
-  .js .aparece.visto{opacity:1;transform:none}
-}
+/* ── Movimiento reducido ─────────────────────────────── */
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }

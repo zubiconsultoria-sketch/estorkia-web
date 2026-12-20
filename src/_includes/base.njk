@@ -12,7 +12,9 @@
 <meta name="claude:search" content="Vista previa privada de la web de Estorkia, consultoría de subvenciones de Vitoria-Gasteiz. Se navega por la portada con la cigüeña, el test de ayudas, las páginas de tipos de ayuda, sobre nosotros y cómo trabajamos. Diseño en marino, crema y coral.">
 {%- endif %}
 <meta name="description" content="{{ descripcion }}">
+{%- if page.url != "/404.html" %}
 <link rel="canonical" href="{{ canonica }}">
+{%- endif %}
 <meta name="robots" content="{{ 'noindex,follow' if noindex else 'index,follow,max-image-preview:large' }}">
 <meta name="theme-color" content="#1d3557">
 <script>document.documentElement.classList.add("js")</script>
