@@ -144,7 +144,10 @@ def head(c, title, desc, ld='', noindex=False, preload_hero=False, splash=False)
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{c.url}">
 <meta property="og:image" content="{SITE}/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{a('favicon.ico')}" sizes="any">
 <link rel="icon" href="{a('favicon.svg')}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{a('apple-touch-icon.png')}">
+<link rel="manifest" href="{a('site.webmanifest')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FONTS.replace('&', '&amp;')}" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="{FONTS.replace('&', '&amp;')}"></noscript>
 {HEAD_JS}
