@@ -16,7 +16,7 @@ if (lista) {
   for (const li of [...lista.children]) {
     const d = li.dataset;
     const a = { tipo: d.tipo, apertura: d.apertura ?? null, cierre: d.cierre ?? null, hasta_agotar: 'hastaAgotar' in d,
-      meses: d.meses ? d.meses.split(',').map(Number) : [], nombre: li.querySelector('h3').textContent };
+      meses: d.meses ? d.meses.split(',').map(Number) : [], nombre: li.querySelector('.titulo-ayuda').textContent };
     a.estado = estado(a, hoy, anio);
     if (!a.estado) { li.remove(); continue; }
     const p = li.querySelector('[data-estado]');
@@ -55,7 +55,13 @@ if (lista) {
     if (sinResultados) sinResultados.hidden = !(vivas.length && n === 0);
     if (vacioTotal) vacioTotal.hidden = vivas.length > 0;
     if (form) form.hidden = vivas.length === 0;
+    // El calendario de la misma página usa los mismos filtros.
+    document.dispatchEvent(new CustomEvent('estorkia:filtros', { detail: { territorio, necesidad } }));
   };
+  // El territorio elegido se recuerda para la próxima visita.
+  const CLAVE = 'estorkia-territorio';
+  const recordar = (t) => { try { if (t) localStorage.setItem(CLAVE, t); else localStorage.removeItem(CLAVE); } catch (_) {} };
+  const recordado = () => { try { const t = localStorage.getItem(CLAVE); return t in TERRITORIOS ? t : ''; } catch (_) { return ''; } };
 
   if (form && vivas.length) {
     const cambiar = () => {
@@ -64,17 +70,20 @@ if (lista) {
       if (f.necesidad) q.set('necesidad', f.necesidad);
       const nueva = location.pathname + (q.size ? `?${q}` : '') + location.hash;
       if (nueva !== location.pathname + location.search + location.hash) history.pushState(f, '', nueva);
+      recordar(f.territorio);
       aplicar(f);
     };
     form.addEventListener('change', cambiar);
     addEventListener('popstate', () => { const f = leerDireccion(); ponerControles(f); aplicar(f); });
-    document.querySelector('[data-quitar-filtros]')?.addEventListener('click', (e) => {
-      e.preventDefault();
+    const quitar = () => {
       ponerControles({ territorio: '', necesidad: '' });
       cambiar();
       form.querySelector('input[name=territorio]').focus();
-    });
+    };
+    document.querySelector('[data-quitar-filtros]')?.addEventListener('click', (e) => { e.preventDefault(); quitar(); });
+    document.addEventListener('estorkia:quitar-filtros', quitar);
     const inicial = leerDireccion();
+    if (!new URLSearchParams(location.search).has('territorio')) inicial.territorio = recordado();
     ponerControles(inicial);
     aplicar(inicial);
   } else {

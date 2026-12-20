@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { validar } from "./lib/noticias.js";
+import { textoNumero, textoRecuento, textoVerMas, VISIBLES_POR_GRUPO } from "./src/assets/js/calendario-textos.js";
 
 const PRODUCCION = process.env.ENTORNO === "produccion";
 const ARTEFACTO = process.env.VISTA === "artefacto"; // vista previa en enlace privado de Claude
@@ -28,6 +29,11 @@ export default function (eleventyConfig) {
   });
   eleventyConfig.addFilter("abs", (r) => "https://estorkia.com" + r);
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v).replace(/</g, "\\u003c"));
+  // Textos del calendario, los mismos que escribe el navegador.
+  eleventyConfig.addFilter("textoNumero", textoNumero);
+  eleventyConfig.addFilter("textoRecuento", textoRecuento);
+  eleventyConfig.addFilter("textoVerMas", textoVerMas);
+  eleventyConfig.addGlobalData("VISIBLES_POR_GRUPO", VISIBLES_POR_GRUPO);
   eleventyConfig.addFilter("fecha", (iso) => {
     const [y, m, d] = iso.split("-").map(Number);
     return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });

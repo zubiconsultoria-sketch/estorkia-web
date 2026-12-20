@@ -5,15 +5,21 @@ descripcion: "Convocatorias de ayudas y subvenciones 2027 para pymes y autónomo
 migas: [{ texto: "Convocatorias", url: "/convocatorias/" }]
 ceja: "Convocatorias"
 h1: "Convocatorias de ayudas y subvenciones 2027"
+faqClave: calendario
+ogImagenPagina: "https://estorkia.com/assets/img/og-calendario.jpg"
 entradilla: "Las convocatorias que hemos revisado para empresas y autónomos de Euskadi, con su plazo al día. Filtra por territorio y por lo que quieres hacer."
 ---
 {%- from "iconos.njk" import icono, iconosEstado -%}
+{%- from "tarjeta-ayuda.njk" import tarjetaAyuda, datosAyuda -%}
 {% include "cabeza.njk" %}
 {{ iconosEstado() }}
 {%- set c = convocatorias %}
-<section class="seccion tablero" id="tablero" aria-labelledby="titulo-tablero">
+<section class="seccion calendario" id="calendario" aria-labelledby="titulo-calendario">
   <div class="contenedor">
-    <h2 id="titulo-tablero" class="solo-lectores">Listado de convocatorias</h2>
+    <p class="ceja">Calendario {{ calendario.anio }}</p>
+    <h2 id="titulo-calendario">Calendario de ayudas {{ calendario.anio }}</h2>
+    <p class="entradilla">Pincha un mes y mira qué ayudas tienen plazo y cuáles se esperan.</p>
+    <div class="cal-impresion" aria-hidden="true"><img src="{{ '/assets/img/estorkia-negativo.svg' | url }}" width="150" height="52" alt=""><span>Lista actualizada el {{ calendario.generado | fecha }}</span></div>
     {%- if c.visibles.length %}
     <div class="filtros-tablero" role="group" aria-label="Filtrar convocatorias" data-filtros-tablero hidden>
       <fieldset class="grupo-chips">
@@ -35,25 +41,21 @@ entradilla: "Las convocatorias que hemos revisado para empresas y autónomos de 
         </select>
       </div>
     </div>
+    {%- endif %}
+    {%- set modo = "completo" %}{% include "calendario.njk" %}
+  </div>
+</section>
+
+<section class="seccion tablero" id="tablero" aria-labelledby="titulo-tablero">
+  <div class="contenedor">
+    <p class="ceja">Listado</p>
+    <h2 id="titulo-tablero">Todas las convocatorias</h2>
+    {%- if c.visibles.length %}
     <p class="resultado-filtros" role="status" data-resultado>{{ c.visibles.length }} {{ "convocatoria" if c.visibles.length == 1 else "convocatorias" }}</p>
     <ol class="lista-convocatorias" data-tablero data-anio="{{ c.anio }}">
       {%- for a in c.visibles %}
-      <li class="convocatoria{% if not a.publicar %} borrador{% endif %}" data-id="{{ a.id }}" data-tipo="{{ a.tipo }}" data-territorios="{{ a.territoriosSlug | join(' ') }}" data-necesidad="{{ a.necesidad }}" data-meses="{{ a.meses | join(',') }}"{% if a.apertura %} data-apertura="{{ a.apertura }}"{% endif %}{% if a.cierre %} data-cierre="{{ a.cierre }}"{% endif %}{% if a.hasta_agotar %} data-hasta-agotar{% endif %}>
-        <article aria-labelledby="conv-{{ a.id }}">
-          {%- if not a.publicar %}<p class="cinta-borrador">Borrador sin revisar</p>{% endif %}
-          <p class="ceja">{{ a.organismo }}</p>
-          <h3 id="conv-{{ a.id }}">{{ a.nombre }}</h3>
-          <p class="estado estado-{{ a.estado.clave }}" data-estado><svg class="icono" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><use href="#estado-{{ a.estado.clave }}"></use></svg><span>{{ a.estado.texto }}</span></p>
-          <dl class="datos-convocatoria">
-            <div><dt>Para qué sirve</dt><dd>{{ a.que_financia }}</dd></div>
-            <div><dt>Quién puede pedirla</dt><dd>{{ a.quien }}</dd></div>
-            <div><dt>Dónde</dt><dd>{{ a.municipio if a.municipio else (a.territorios | join(", ")) }}</dd></div>
-          </dl>
-          <div class="pie-convocatoria">
-            <span class="revisado">{% if a.revisado %}Revisado el <time datetime="{{ a.revisado }}">{{ a.revisado | fecha }}</time>{% else %}Sin fecha de revisión{% endif %}</span>
-            <a href="{{ a.enlace }}" target="_blank" rel="noopener">Ver la fuente oficial{{ icono("externo") }}<span class="solo-lectores"> de «{{ a.nombre }}» (se abre en otra pestaña)</span></a>
-          </div>
-        </article>
+      <li class="convocatoria{% if not a.publicar %} borrador{% endif %}" {{ datosAyuda(a) }}>
+        {{ tarjetaAyuda(a, "conv-" + a.id) }}
       </li>
       {%- endfor %}
     </ol>
@@ -94,5 +96,27 @@ entradilla: "Las convocatorias que hemos revisado para empresas y autónomos de 
     </div>
   </div>
 </section>
+<section class="seccion" id="usar-calendario" aria-labelledby="titulo-usar">
+  <div class="contenedor dos-columnas">
+    <div>
+      <p class="ceja">Cómo usarlo</p>
+      <h2 id="titulo-usar">Cómo usar el calendario de ayudas</h2>
+      <p class="entradilla">Te sirve para ver qué se mueve cada mes y para llegar preparado cuando abra la ayuda que te interesa.</p>
+    </div>
+    <div class="texto">
+      <p>Cada casilla es un mes de {{ calendario.anio }}. El número te dice cuántas ayudas revisadas tienen algo que ver con ese mes: porque están abiertas, porque abren o porque se espera que salgan. Pincha el mes y verás la lista. Si filtras por territorio o por lo que quieres hacer, los números de los doce meses cambian a la vez.</p>
+      <p>En cada mes hay dos grupos. <strong>Con plazo conocido</strong> son ayudas que ya tienen sus fechas publicadas: están abiertas, cierran pronto o tienen día de apertura. <strong>Se esperan</strong> son convocatorias que todavía no han salido; las colocamos en el mes en que salió la edición anterior, así que la fecha puede moverse y a veces la ayuda no vuelve a convocarse.</p>
+      <p>¿Por qué mirar las previstas? Porque cuando una ayuda abre, el plazo suele ser corto y piden papeles que llevan tiempo: presupuestos, datos de la empresa o certificados. En muchas ayudas, además, el proyecto no puede empezar antes de presentar la solicitud. Si sabes que algo se espera para dentro de unos meses, puedes preparar tu proyecto con calma y llegar a tiempo.</p>
+      <p>Las condiciones las fija cada organismo. Antes de pedir nada, lee siempre las bases oficiales; si te surgen dudas, lo miramos contigo.</p>
+      <h3 class="mt-32">Preguntas sobre el calendario</h3>
+      <div class="preguntas">
+        {%- for q in preguntas.calendario %}
+        <details><summary>{{ q[0] }}<span class="signo" aria-hidden="true">+</span></summary><p>{{ q[1] }}</p></details>
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+</section>
 {% include "llamada-final.njk" %}
+<script type="module" src="{{ '/assets/js/calendario.js' | url }}"></script>
 <script type="module" src="{{ '/assets/js/tablero.js' | url }}"></script>

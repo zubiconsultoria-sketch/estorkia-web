@@ -43,19 +43,24 @@ botonesCabeza: true
   </div>
 </section>
 {%- set delTipo = convocatorias.visibles | selectattr("necesidad", "equalto", tipo.necesidad) %}
-{%- if delTipo.length %}
 <section class="seccion junta-abajo franja-tipo" aria-labelledby="titulo-conv-tipo">
   <div class="contenedor">
     <div class="caja caja-convocatorias">
       <div>
         <p class="ceja">Convocatorias {{ convocatorias.anio }}</p>
+        {%- if delTipo.length %}
         <h2 id="titulo-conv-tipo" class="h-caja">{{ delTipo.length }} {{ "convocatoria" if delTipo.length == 1 else "convocatorias" }} para {{ convocatorias.necesidades[tipo.necesidad] | lower }}</h2>
+        {%- else %}
+        <h2 id="titulo-conv-tipo" class="h-caja">Mira mes a mes qué ayudas se esperan en {{ convocatorias.anio }}</h2>
+        {%- endif %}
       </div>
-      <a class="boton boton-marino" href="{{ ('/convocatorias/?necesidad=' + tipo.necesidad) | url }}">Ver las convocatorias {{ icono("flecha", "icono flecha") }}</a>
+      <div class="botones mt-0">
+        {%- if delTipo.length %}<a class="boton boton-marino" href="{{ ('/convocatorias/?necesidad=' + tipo.necesidad) | url }}">Ver las convocatorias {{ icono("flecha", "icono flecha") }}</a>{% endif %}
+        <a class="boton {{ 'boton-borde' if delTipo.length else 'boton-marino' }}" href="{{ '/convocatorias/#calendario' | url }}">Ver el calendario de ayudas</a>
+      </div>
     </div>
   </div>
 </section>
-{%- endif %}
 <section class="seccion" aria-labelledby="titulo-errores">
   <div class="contenedor">
     <p class="ceja">Errores frecuentes</p>

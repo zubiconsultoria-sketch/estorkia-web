@@ -10,7 +10,8 @@
     "ayudas": "node scripts/importar-ayudas.mjs datos/Estorkia_Ayudas_2027_para_revisar.xlsx src/_data/ayudas-2027.json",
     "noticia": "node scripts/nueva-noticia.mjs",
     "og-noticias": "node scripts/og-noticias.mjs",
-    "foto-noticia": "node scripts/foto-noticia.mjs"
+    "foto-noticia": "node scripts/foto-noticia.mjs",
+    "og-calendario": "node scripts/og-calendario.mjs"
   },
   "dependencies": {
     "@11ty/eleventy": "^3.1.8",

@@ -1,0 +1,50 @@
+// Calendario de ayudas: doce meses con sus ayudas, calculados con calendario-logica.js
+// (la misma lógica que usa el navegador). El año sale de los datos, no del código.
+import fs from "node:fs";
+import { ayudasDelMes, mesInicial, MESES } from "../assets/js/calendario-logica.js";
+import { TERRITORIOS } from "../assets/js/tablero-logica.js";
+import entorno from "./entorno.js";
+
+const archivo = process.env.AYUDAS_ARCHIVO || "src/_data/ayudas-2027.json";
+const datos = JSON.parse(fs.readFileSync(archivo, "utf8"));
+const slugTerritorio = (t) => Object.keys(TERRITORIOS).find((k) => TERRITORIOS[k] === t);
+const CON_PLAZO = ["ultimo-mes", "abierta", "proxima"];
+// Color de cada casilla mientras no haya foto: bloques del kit, con la luz de la estación.
+const COLORES = ["marino", "marino-2", "niebla", "marino", "cielo", "niebla", "coral", "coral", "teja", "marino-2", "teja", "marino"];
+const ANCHOS = [400, 800];
+const hayFoto = (slug) => ANCHOS.every((w) => ["avif", "webp"].every((f) => fs.existsSync(`src/assets/img/calendario/${slug}-${w}.${f}`)));
+const creditos = fs.existsSync("src/assets/img/calendario/creditos.json")
+  ? JSON.parse(fs.readFileSync("src/assets/img/calendario/creditos.json", "utf8")) : {};
+
+const hoy = entorno.hoy, anio = datos.anio;
+const inicial = mesInicial(hoy, anio);
+const [aHoy, mHoy] = hoy.split("-").map(Number);
+
+const meses = MESES.map((nombre, i) => {
+  const num = i + 1, slug = nombre;
+  const ayudas = ayudasDelMes(datos, num, { hoy, incluirBorradores: entorno.borradores })
+    .map((a) => ({ ...a, territoriosSlug: a.territorios.map(slugTerritorio) }));
+  const publicadasDelMes = datos.ayudas.filter((a) => (a.publicar || entorno.borradores) && a.meses.includes(num)).length;
+  return {
+    num, slug, numTexto: String(num).padStart(2, "0"),
+    nombre: nombre[0].toUpperCase() + nombre.slice(1),
+    color: COLORES[i],
+    foto: hayFoto(slug) ? slug : null,
+    credito: creditos[slug] || null,
+    conPlazo: ayudas.filter((a) => CON_PLAZO.includes(a.estado.clave)),
+    seEsperan: ayudas.filter((a) => !CON_PLAZO.includes(a.estado.clave)),
+    total: ayudas.length,
+    enRevision: publicadasDelMes === 0,
+    actual: aHoy === anio && mHoy === num,
+    pasado: aHoy > anio || (aHoy === anio && num < mHoy),
+    elegido: num === inicial,
+  };
+});
+
+// Lo mínimo que necesita el navegador para recalcular plazos y filtros con la fecha del día.
+const ayudasCliente = datos.ayudas.filter((a) => a.publicar || entorno.borradores).map((a) => ({
+  id: a.id, nombre: a.nombre, tipo: a.tipo, apertura: a.apertura, cierre: a.cierre, hasta_agotar: a.hasta_agotar,
+  meses: a.meses, territorios: a.territorios, necesidad: a.necesidad, publicar: true,
+}));
+
+export default { anio, generado: datos.generado, meses, inicial, conPlazo: CON_PLAZO, cliente: { anio, ayudas: ayudasCliente } };

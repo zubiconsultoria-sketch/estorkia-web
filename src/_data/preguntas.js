@@ -1,5 +1,10 @@
 // Preguntas frecuentes. Ninguna habla de lo que paga el cliente.
 export default {
+  calendario: [
+    ["¿Qué significa «se espera para»?", "Que la convocatoria todavía no se ha publicado. La colocamos en el mes en que salió la edición anterior, así que es una previsión: el organismo puede adelantarla, retrasarla o no volver a convocarla. Cuando se publica, pasa a tener sus fechas reales."],
+    ["¿Cada cuánto se revisa?", "Cada ayuda la comprobamos a mano en su fuente oficial, y en la tarjeta verás el día en que la revisamos por última vez. Los plazos se recalculan solos con la fecha de hoy: lo que ya ha cerrado desaparece del calendario."],
+    ["¿Qué preparo antes de que abra?", "Una descripción corta del proyecto, lo que vas a invertir o contratar con presupuestos si los tienes, y los datos básicos de tu empresa. Suelen pedir estar al corriente con Hacienda y la Seguridad Social. Y no empieces el proyecto antes de pedir la ayuda sin mirar las bases: en muchas no se puede. Si nos cuentas tu proyecto, lo miramos contigo."],
+  ],
   portada: [
     ["¿Qué es el estudio personalizado?", "Es un análisis de tu empresa y de tu proyecto en el que te decimos qué subvenciones podrían encajar y en qué plazos se piden. Te lo enviamos por correo después de una llamada o una visita corta."],
     ["¿Trabajáis con autónomos?", "Sí. Trabajamos con autónomos, pymes y empresas medianas. Hay muchas ayudas pensadas para autónomos y para quien empieza."],

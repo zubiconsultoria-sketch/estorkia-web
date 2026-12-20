@@ -3,6 +3,7 @@
 {%- set canonica = (urlPagina | abs) -%}
 {%- set tituloFinalPagina = tituloPagina or titulo -%}
 {%- set ogImagen = ("https://estorkia.com/assets/img/noticias/" + (imagen + "-og.jpg" if imagen else "og-" + ambitoSlug + ".jpg")) if esNoticia else "https://estorkia.com/assets/img/og-estorkia.jpg" -%}
+{%- if ogImagenPagina %}{% set ogImagen = ogImagenPagina %}{% endif -%}
 {%- set ogAlt = (imagen_alt if imagen else "Ilustración de Estorkia para noticias de " + ambito) if esNoticia else "Sello de Estorkia y el titular: Subvenciones para tu empresa. Te ayudamos a crecer." -%}
 {%- set formAccion = ("https://formspree.io/f/" + sitio.formspree) if sitio.formspree else "https://formspree.io/f/" -%}
 <!DOCTYPE html>

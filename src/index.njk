@@ -125,6 +125,23 @@ faqClave: portada
   </template>
 </section>
 
+<section class="seccion fondo-marino franja-calendario" id="calendario" aria-labelledby="titulo-calendario">
+  <div class="contenedor">
+    <div class="franja-calendario-cabeza">
+      <div>
+        <p class="ceja">Convocatorias {{ calendario.anio }}</p>
+        <h2 id="titulo-calendario">Calendario de ayudas {{ calendario.anio }}</h2>
+        <p class="entradilla">Mes a mes, las ayudas para empresas y autónomos de Álava, Bizkaia y Gipuzkoa: las que tienen plazo y las que se esperan.</p>
+      </div>
+      <div class="botones">
+        <a class="boton boton-coral" href="{{ '/convocatorias/#calendario' | url }}">Ver el calendario completo {{ icono("flecha", "icono flecha") }}</a>
+        <a class="boton boton-claro" href="#estudio">Quiero saber cuáles encajan conmigo</a>
+      </div>
+    </div>
+    {%- set modo = "portada" %}{% include "calendario.njk" %}
+  </div>
+</section>
+
 <section class="seccion fondo-blanco" id="que-hacemos" aria-labelledby="titulo-que">
   <div class="contenedor">
     <p class="ceja">Qué hacemos</p>
@@ -159,20 +176,6 @@ faqClave: portada
     <ul>
       {%- for o in sitio.organismos %}<li>{{ o }}</li>{% endfor %}
     </ul>
-  </div>
-</section>
-
-<section class="seccion fondo-marino franja-convocatorias" id="ayudas" aria-labelledby="titulo-ayudas">
-  <div class="contenedor">
-    <div>
-      <p class="ceja">Convocatorias {{ convocatorias.anio }}</p>
-      <h2 id="titulo-ayudas">Las convocatorias del año, con el plazo al día.</h2>
-      <p class="entradilla">Para empresas y autónomos de Álava, Bizkaia y Gipuzkoa: para qué sirve cada ayuda, quién puede pedirla y hasta cuándo.</p>
-    </div>
-    <div class="botones">
-      <a class="boton boton-coral" href="{{ '/convocatorias/' | url }}">Ver las convocatorias {{ icono("flecha", "icono flecha") }}</a>
-      <a class="boton boton-borde" href="#estudio">Quiero saber cuáles encajan conmigo</a>
-    </div>
   </div>
 </section>
 
@@ -246,3 +249,4 @@ faqClave: portada
     </div>
   </div>
 </section>
+<script type="module" src="{{ '/assets/js/calendario.js' | url }}"></script>

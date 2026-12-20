@@ -1,0 +1,40 @@
+{#- Tarjeta de una ayuda. La usan el listado de convocatorias (completa) y el calendario (compacta, con «Más información»).
+    a: la ayuda con su estado · idTitulo: id único del título · nivel: etiqueta del título · compacta: true en el calendario -#}
+{%- from "iconos.njk" import icono -%}
+{%- macro tarjetaAyuda(a, idTitulo, nivel="h3", compacta=false) -%}
+<article class="tarjeta-ayuda{% if compacta %} compacta{% endif %}" aria-labelledby="{{ idTitulo }}">
+  {%- if not a.publicar %}<p class="cinta-borrador">Borrador sin revisar</p>{% endif %}
+  <p class="ceja">{{ a.organismo }}</p>
+  <{{ nivel }} class="titulo-ayuda" id="{{ idTitulo }}">{{ a.nombre }}</{{ nivel }}>
+  <p class="estado estado-{{ a.estado.clave }}" data-estado><svg class="icono" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><use href="#estado-{{ a.estado.clave }}"></use></svg><span>{{ a.estado.texto }}</span></p>
+  {%- if compacta %}
+  <p class="para-que">{{ a.que_financia }}</p>
+  <details class="mas-info">
+    <summary>Más información<span class="solo-lectores"> sobre «{{ a.nombre }}»</span></summary>
+    <dl class="datos-convocatoria">
+      <div><dt>Quién puede pedirla</dt><dd>{{ a.quien }}</dd></div>
+      <div><dt>Dónde</dt><dd>{{ a.municipio if a.municipio else (a.territorios | join(", ")) }}</dd></div>
+    </dl>
+    <div class="pie-convocatoria">
+      <span class="revisado">{% if a.revisado %}Revisado el <time datetime="{{ a.revisado }}">{{ a.revisado | fecha }}</time>{% else %}Sin fecha de revisión{% endif %}</span>
+      <a href="{{ a.enlace }}" target="_blank" rel="noopener">Ver la fuente oficial{{ icono("externo") }}<span class="solo-lectores"> de «{{ a.nombre }}» (se abre en otra pestaña)</span></a>
+    </div>
+  </details>
+  {%- else %}
+  <dl class="datos-convocatoria">
+    <div><dt>Para qué sirve</dt><dd>{{ a.que_financia }}</dd></div>
+    <div><dt>Quién puede pedirla</dt><dd>{{ a.quien }}</dd></div>
+    <div><dt>Dónde</dt><dd>{{ a.municipio if a.municipio else (a.territorios | join(", ")) }}</dd></div>
+  </dl>
+  <div class="pie-convocatoria">
+    <span class="revisado">{% if a.revisado %}Revisado el <time datetime="{{ a.revisado }}">{{ a.revisado | fecha }}</time>{% else %}Sin fecha de revisión{% endif %}</span>
+    <a href="{{ a.enlace }}" target="_blank" rel="noopener">Ver la fuente oficial{{ icono("externo") }}<span class="solo-lectores"> de «{{ a.nombre }}» (se abre en otra pestaña)</span></a>
+  </div>
+  {%- endif %}
+</article>
+{%- endmacro -%}
+
+{#- Datos que el navegador necesita para recalcular el plazo y filtrar. -#}
+{%- macro datosAyuda(a) -%}
+data-id="{{ a.id }}" data-tipo="{{ a.tipo }}" data-territorios="{{ a.territoriosSlug | join(' ') }}" data-necesidad="{{ a.necesidad }}" data-meses="{{ a.meses | join(',') }}"{% if a.apertura %} data-apertura="{{ a.apertura }}"{% endif %}{% if a.cierre %} data-cierre="{{ a.cierre }}"{% endif %}{% if a.hasta_agotar %} data-hasta-agotar{% endif %}
+{%- endmacro -%}
