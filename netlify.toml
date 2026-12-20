@@ -1,4 +1,0 @@
-# Netlify: el sitio ya va generado en public/ (python3 src/build.py lo regenera).
-[build]
-  publish = "public"
-  command = "python3 src/build.py"
