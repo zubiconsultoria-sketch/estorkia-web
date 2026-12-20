@@ -18,10 +18,11 @@ export default function (eleventyConfig) {
     if (!destino || /^(https?:|mailto:|tel:|#)/.test(destino)) return destino;
     if (!ARTEFACTO) return destino;
     const desde = (this.page && this.page.url) || "/";
-    const [ruta, ancla] = destino.split("#");
+    const [rutaConsulta, ancla] = destino.split("#");
+    const [ruta, consulta] = rutaConsulta.split("?");
     let rel = path.posix.relative(desde.endsWith("/") ? desde : path.posix.dirname(desde), ruta) || ".";
     if (ruta.endsWith("/")) rel = (rel === "." ? "" : rel + "/") + "index.html";
-    return rel + (ancla !== undefined ? "#" + ancla : "");
+    return rel + (consulta !== undefined ? "?" + consulta : "") + (ancla !== undefined ? "#" + ancla : "");
   });
   eleventyConfig.addFilter("abs", (r) => "https://estorkia.com" + r);
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v).replace(/</g, "\\u003c"));
@@ -30,7 +31,6 @@ export default function (eleventyConfig) {
     return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   });
   eleventyConfig.addFilter("faqld", (lista) => lista.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })));
-  eleventyConfig.addFilter("abiertas", (lista, hoy) => lista.filter((a) => a.c >= hoy).sort((a, b) => a.c.localeCompare(b.c)));
   const empresa = (sitio) => ({
     "@type": "ProfessionalService", "@id": "https://estorkia.com/#empresa", name: "Estorkia",
     description: "Consultoría de subvenciones en Vitoria-Gasteiz para pymes y autónomos de Euskadi. Estudio personalizado, solicitud y acompañamiento hasta el cobro.",
@@ -60,6 +60,8 @@ export default function (eleventyConfig) {
     const fallos = [];
     if (process.env.MOSTRAR_BORRADORES && PRODUCCION) fallos.push("MOSTRAR_BORRADORES está puesto: los borradores no se publican.");
     if (!PRODUCCION) return;
+    if (process.env.HOY) fallos.push("HOY está puesto: solo sirve para las pruebas.");
+    if (process.env.AYUDAS_ARCHIVO) fallos.push("AYUDAS_ARCHIVO está puesto: en producción solo valen las ayudas del Excel.");
     if (!sitio.formspree) fallos.push("Falta el código de Formspree (sitio.json → formspree).");
     if (!sitio.legal.nif) fallos.push("Falta el NIF (sitio.json → legal.nif).");
     if (!sitio.legal.domicilio) fallos.push("Falta el domicilio (sitio.json → legal.domicilio).");

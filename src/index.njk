@@ -25,7 +25,7 @@ faqClave: portada
       <p class="entradilla">Hacemos un estudio personalizado de las ayudas que encajan con tu proyecto, las pedimos por ti y te acompañamos hasta el cobro.</p>
       <div class="botones">
         <a class="boton boton-coral" href="#estudio">Pide tu estudio personalizado {{ icono("flecha", "icono flecha") }}</a>
-        <a class="boton boton-borde" href="#ayudas">Ver las ayudas</a>
+        <a class="boton boton-borde" href="{{ '/convocatorias/' | url }}">Ver las convocatorias</a>
       </div>
     </div>
   </div>
@@ -162,34 +162,17 @@ faqClave: portada
   </div>
 </section>
 
-<section class="seccion fondo-marino" id="ayudas" aria-labelledby="titulo-ayudas">
+<section class="seccion fondo-marino franja-convocatorias" id="ayudas" aria-labelledby="titulo-ayudas">
   <div class="contenedor">
-    <div class="cabeza-fila">
-      <div>
-        <p class="ceja">Ayudas abiertas</p>
-        <h2 id="titulo-ayudas">Subvenciones con el plazo abierto ahora mismo.</h2>
-        <p class="entradilla">Una selección de las convocatorias que vigilamos cada semana. Si alguna te interesa, te decimos en el estudio personalizado si encaja con tu empresa.</p>
-      </div>
-      <div class="filtros" role="group" aria-label="Filtrar ayudas" data-filtros hidden>
-        <button class="filtro" type="button" data-f="todas" aria-pressed="true">Todas</button>
-        <button class="filtro" type="button" data-f="euskadi" aria-pressed="false">Euskadi</button>
-        <button class="filtro" type="button" data-f="europa" aria-pressed="false">Europa</button>
-      </div>
+    <div>
+      <p class="ceja">Convocatorias {{ convocatorias.anio }}</p>
+      <h2 id="titulo-ayudas">Las convocatorias del año, con el plazo al día.</h2>
+      <p class="entradilla">Para empresas y autónomos de Álava, Bizkaia y Gipuzkoa: para qué sirve cada ayuda, quién puede pedirla y hasta cuándo.</p>
     </div>
-    {%- set abiertas = portada.ayudas | abiertas(entorno.hoy) %}
-    <div class="rejilla" data-ayudas>
-      {%- for a in abiertas %}
-      <article class="ayuda-tarjeta" data-zona="{{ a.zona }}" data-cierre="{{ a.c }}">
-        <span class="org">{{ a.org }}</span>
-        <h3>{{ a.t }}</h3>
-        <p>{{ a.d }}</p>
-        <div class="pie-ayuda"><span>Cierra el <time datetime="{{ a.c }}">{{ a.c | fecha }}</time></span><span class="dias" data-dias hidden></span></div>
-      </article>
-      {%- endfor %}
+    <div class="botones">
+      <a class="boton boton-coral" href="{{ '/convocatorias/' | url }}">Ver las convocatorias {{ icono("flecha", "icono flecha") }}</a>
+      <a class="boton boton-borde" href="#estudio">Quiero saber cuáles encajan conmigo</a>
     </div>
-    <p class="nota" data-ayudas-vacio{% if abiertas.length %} hidden{% endif %}>Ahora mismo no hay ayudas abiertas en esta selección. Pide tu estudio y te contamos las próximas.</p>
-    <p class="nota">Plazos revisados en fuente oficial el {{ portada.revisado }}. Comprueba siempre las bases de cada convocatoria antes de presentar.</p>
-    <div class="botones"><a class="boton boton-coral" href="#estudio">Quiero saber cuáles encajan conmigo {{ icono("flecha", "icono flecha") }}</a></div>
   </div>
 </section>
 

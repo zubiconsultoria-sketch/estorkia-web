@@ -6,7 +6,9 @@
     "build": "eleventy",
     "build:prod": "cross-env ENTORNO=produccion eleventy",
     "serve": "eleventy --serve",
-    "test": "node tests/run.mjs"
+    "test": "node tests/run.mjs",
+    "ayudas": "node scripts/importar-ayudas.mjs datos/Estorkia_Ayudas_2027_para_revisar.xlsx src/_data/ayudas-2027.json",
+    "noticia": "node scripts/nueva-noticia.mjs"
   },
   "dependencies": {
     "@11ty/eleventy": "^3.1.8",
@@ -17,6 +19,7 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "cross-env": "^10.1.0",
+    "exceljs": "^4.4.0",
     "html-validate": "^11.29.0",
     "lighthouse": "^13.9.1",
     "linkinator": "^8.1.0"

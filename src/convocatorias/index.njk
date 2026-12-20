@@ -1,23 +1,98 @@
 ---
 layout: base.njk
-titulo: "Convocatorias de subvenciones abiertas en Euskadi | Estorkia"
-descripcion: "Calendario y lista de convocatorias de subvenciones para pymes y autónomos de Álava, Bizkaia y Gipuzkoa. Te decimos cuáles podrían encajar contigo."
+titulo: "Convocatorias de subvenciones 2027 en Euskadi | Estorkia"
+descripcion: "Convocatorias de ayudas y subvenciones 2027 para pymes y autónomos de Álava, Bizkaia y Gipuzkoa: plazos, para qué sirven y quién puede pedirlas."
 migas: [{ texto: "Convocatorias", url: "/convocatorias/" }]
 ceja: "Convocatorias"
-h1: "Convocatorias de ayudas para empresas en Euskadi"
-entradilla: "Estamos preparando el calendario completo y la lista de convocatorias con filtros. Mientras tanto, te contamos por teléfono cuáles podrían encajar con tu proyecto."
+h1: "Convocatorias de ayudas y subvenciones 2027"
+entradilla: "Las convocatorias que hemos revisado para empresas y autónomos de Euskadi, con su plazo al día. Filtra por territorio y por lo que quieres hacer."
 ---
-{%- from "iconos.njk" import icono -%}
+{%- from "iconos.njk" import icono, iconosEstado -%}
 {% include "cabeza.njk" %}
-<section class="seccion" aria-labelledby="titulo-mientras">
+{{ iconosEstado() }}
+{%- set c = convocatorias %}
+<section class="seccion tablero" id="tablero" aria-labelledby="titulo-tablero">
   <div class="contenedor">
-    <div>
-      <h2 id="titulo-mientras">Te lo contamos en una llamada</h2>
-      <p class="entradilla">Déjanos tu teléfono y te llamamos en 24 horas laborables. También puedes ver ahora las ayudas con el plazo abierto en la portada.</p>
-      <div class="botones">
-        <a class="boton boton-principal" href="{{ '/contacto/#te-llamamos' | url }}" data-llamada>{{ icono("telefono") }}Te llamamos</a>
-        <a class="boton boton-borde" href="{{ '/#ayudas' | url }}">Ver las ayudas abiertas</a>
+    <h2 id="titulo-tablero" class="solo-lectores">Listado de convocatorias</h2>
+    {%- if c.visibles.length %}
+    <form class="filtros-tablero" action="{{ '/convocatorias/' | url }}" method="get" data-filtros-tablero hidden>
+      <fieldset class="grupo-chips">
+        <legend>Territorio</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="territorio" value="" checked><span>Todos</span></label>
+          {%- for clave, nombre in c.territorios %}
+          <label class="chip"><input type="radio" name="territorio" value="{{ clave }}"><span>{{ nombre }}</span></label>
+          {%- endfor %}
+        </div>
+      </fieldset>
+      <div class="campo campo-necesidad">
+        <label for="f-necesidad">Qué quieres hacer</label>
+        <select id="f-necesidad" name="necesidad">
+          <option value="">Todo</option>
+          {%- for clave, nombre in c.necesidades %}
+          <option value="{{ clave }}">{{ nombre }}</option>
+          {%- endfor %}
+        </select>
       </div>
+    </form>
+    <p class="resultado-filtros" role="status" data-resultado>{{ c.visibles.length }} {{ "convocatoria" if c.visibles.length == 1 else "convocatorias" }}</p>
+    <ol class="lista-convocatorias" data-tablero data-anio="{{ c.anio }}">
+      {%- for a in c.visibles %}
+      <li class="convocatoria{% if not a.publicar %} borrador{% endif %}" data-id="{{ a.id }}" data-tipo="{{ a.tipo }}" data-territorios="{{ a.territoriosSlug | join(' ') }}" data-necesidad="{{ a.necesidad }}" data-meses="{{ a.meses | join(',') }}"{% if a.apertura %} data-apertura="{{ a.apertura }}"{% endif %}{% if a.cierre %} data-cierre="{{ a.cierre }}"{% endif %}{% if a.hasta_agotar %} data-hasta-agotar{% endif %}>
+        <article aria-labelledby="conv-{{ a.id }}">
+          {%- if not a.publicar %}<p class="cinta-borrador">Borrador sin revisar</p>{% endif %}
+          <p class="ceja">{{ a.organismo }}</p>
+          <h3 id="conv-{{ a.id }}">{{ a.nombre }}</h3>
+          <p class="estado estado-{{ a.estado.clave }}" data-estado><svg class="icono" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><use href="#estado-{{ a.estado.clave }}"></use></svg><span>{{ a.estado.texto }}</span></p>
+          <dl class="datos-convocatoria">
+            <div><dt>Para qué sirve</dt><dd>{{ a.que_financia }}</dd></div>
+            <div><dt>Quién puede pedirla</dt><dd>{{ a.quien }}</dd></div>
+            <div><dt>Dónde</dt><dd>{{ a.municipio if a.municipio else (a.territorios | join(", ")) }}</dd></div>
+          </dl>
+          <div class="pie-convocatoria">
+            <span class="revisado">{% if a.revisado %}Revisado el <time datetime="{{ a.revisado }}">{{ a.revisado | fecha }}</time>{% else %}Sin fecha de revisión{% endif %}</span>
+            <a href="{{ a.enlace }}" target="_blank" rel="noopener">Ver la fuente oficial{{ icono("externo") }}<span class="solo-lectores"> de «{{ a.nombre }}» (se abre en otra pestaña)</span></a>
+          </div>
+        </article>
+      </li>
+      {%- endfor %}
+    </ol>
+    <div class="sin-resultados" data-sin-resultados hidden>
+      <p class="h-caja">Ahora mismo no tenemos ayudas revisadas con ese filtro</p>
+      <p>Prueba con otro territorio o con otra necesidad. O cuéntanos tu proyecto y lo miramos contigo.</p>
+      <div class="botones">
+        <a class="boton boton-principal" href="{{ '/convocatorias/' | url }}" data-quitar-filtros>Quitar el filtro</a>
+        <a class="boton boton-borde" href="{{ '/contacto/#te-llamamos' | url }}" data-llamada>{{ icono("telefono") }}Te llamamos</a>
+      </div>
+    </div>
+    {%- endif %}
+    <div class="sin-resultados" data-vacio-total{% if c.visibles.length %} hidden{% endif %}>
+      <p class="h-caja">Estamos revisando una a una las convocatorias de {{ c.anio }}</p>
+      <p>Solo publicamos una convocatoria cuando la hemos comprobado en su fuente oficial. Mientras terminamos, te contamos por teléfono qué ayudas podrían encajar con tu proyecto.</p>
+      <div class="botones">
+        <a class="boton boton-principal" href="{{ '/#estudio' | url }}">Pide tu estudio personalizado</a>
+        <a class="boton boton-borde" href="{{ '/contacto/#te-llamamos' | url }}" data-llamada>{{ icono("telefono") }}Te llamamos</a>
+      </div>
+    </div>
+    <p class="nota aviso-bases">{{ icono("aviso") }}Las condiciones las fija cada organismo y pueden cambiar. Comprueba siempre las bases oficiales.</p>
+  </div>
+</section>
+
+<section class="seccion fondo-blanco" aria-labelledby="titulo-plazo">
+  <div class="contenedor dos-columnas">
+    <div>
+      <p class="ceja">Antes de pedir</p>
+      <h2 id="titulo-plazo">Cómo leer un plazo</h2>
+      <p class="entradilla">Cada tarjeta te dice en qué punto está la convocatoria. Esto es lo que significa cada aviso.</p>
+    </div>
+    <div class="texto">
+      <p><strong>Abierta hasta el…</strong> es el último día para presentar la solicitud. Revisa en las bases si hay una hora de cierre y no lo dejes para el final.</p>
+      <p><strong>Quedan… días</strong> aparece cuando falta menos de un mes. Si añade «o hasta agotar fondos», la ayuda puede cerrarse antes si se acaba el dinero: en esas, pedirla pronto cuenta.</p>
+      <p><strong>Abre el…</strong> quiere decir que la fecha de apertura ya está publicada, pero todavía no se puede pedir.</p>
+      <p><strong>Se espera para…</strong> es una previsión: el organismo aún no ha publicado la convocatoria y el mes puede cambiar. <strong>Fecha por confirmar</strong> indica que ese mes ya ha empezado y la convocatoria no ha salido.</p>
+      <p>Un detalle importante: en muchas ayudas el proyecto no puede empezar antes de presentar la solicitud. Si vas a invertir o a contratar pronto, cuéntanoslo antes y lo miramos contigo.</p>
     </div>
   </div>
 </section>
+{% include "llamada-final.njk" %}
+<script type="module" src="{{ '/assets/js/tablero.js' | url }}"></script>

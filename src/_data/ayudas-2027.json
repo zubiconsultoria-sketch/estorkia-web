@@ -1,0 +1,1523 @@
+{
+  "anio": 2027,
+  "generado": "2026-12-15",
+  "fuente": "Catálogo de ayudas de Estorkia, actualizado el 12/12/2026",
+  "ayudas": [
+    {
+      "id": "fomento-de-la-contratacion-laboral-en-vitoria-gasteiz",
+      "nombre": "Fomento de la contratación laboral en Vitoria-Gasteiz",
+      "organismo": "Ayuntamiento de Vitoria-Gasteiz",
+      "territorios": [
+        "Álava"
+      ],
+      "municipio": "Vitoria-Gasteiz",
+      "necesidad": "contratar",
+      "que_financia": "Contratación de personas desempleadas",
+      "quien": "Pymes y autónomos con centro de trabajo en Vitoria-Gasteiz",
+      "tipo": "abierta",
+      "apertura": "2026-08-17",
+      "cierre": "2027-02-15",
+      "hasta_agotar": false,
+      "meses": [
+        1,
+        2
+      ],
+      "enlace": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/924199",
+      "revisado": "2026-11-03",
+      "publicar": false
+    },
+    {
+      "id": "hazitek-1-convocatoria-transformadores-estrategicos-y-compet",
+      "nombre": "Hazitek (1.ª convocatoria: Transformadores, Estratégicos y Competitivos)",
+      "organismo": "SPRI / Dpto. Industria",
+      "territorios": [
+        "Álava",
+        "Bizkaia",
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "innovar",
+      "que_financia": "Investigación industrial y desarrollo experimental",
+      "quien": "Pymes, grandes empresas y asociaciones empresariales con instalación productiva en Euskadi",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        1,
+        2
+      ],
+      "enlace": "https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2025/12/2505528a.shtml",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "ecoinnovacion-circular",
+      "nombre": "Ecoinnovación Circular",
+      "organismo": "Gobierno Vasco – Medio Ambiente (gestiona Ihobe)",
+      "territorios": [
+        "Álava",
+        "Bizkaia",
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "energia",
+      "que_financia": "L1 ecodiseño y demostración; L2 ecoinnovación estratégica; L3 pyme circular (agrupaciones)",
+      "quien": "L1–L2: empresas y agrupaciones; L3: agrupaciones con agente intermedio y pymes de sectores prioritarios",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        1,
+        2,
+        3
+      ],
+      "enlace": "https://www.euskadi.eus/bopv2/datos/2025/12/2505471a.pdf",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "emprender-en-alava",
+      "nombre": "Emprender en Álava",
+      "organismo": "Diputación Foral de Álava",
+      "territorios": [
+        "Álava"
+      ],
+      "municipio": null,
+      "necesidad": "emprender",
+      "que_financia": "Creación de nuevas empresas y consolidación de las apoyadas en años anteriores",
+      "quien": "Creación: personas con proyecto nuevo, empresas que diversifican, que se trasladan a Álava o de menos de 2 años. Consolidación: beneficiarias 2022–2025 con 1–10 empleos",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        1,
+        2,
+        3
+      ],
+      "enlace": "https://www.araba.eus/botha/Boletines/2025/145/2025_145_03603_C.pdf",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "informes-de-calificacion-fiscal-de-innovacion",
+      "nombre": "Informes de calificación fiscal de innovación",
+      "organismo": "Diputación Foral de Álava",
+      "territorios": [
+        "Álava"
+      ],
+      "municipio": null,
+      "necesidad": "innovar",
+      "que_financia": "Certificar proyectos de innovación para aplicar deducciones fiscales (no es subvención)",
+      "quien": "Empresas con proyectos de innovación en Álava",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        1,
+        2,
+        3
+      ],
+      "enlace": "https://investin.araba.eus/documents/d/investin/presentacionayudasparquetecnologico2026-pdf",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "alava-innova-descarboniza",
+      "nombre": "Álava Innova – Descarboniza",
+      "organismo": "Diputación Foral de Álava",
+      "territorios": [
+        "Álava"
+      ],
+      "municipio": null,
+      "necesidad": "innovar",
+      "que_financia": "Proyectos de innovación y descarbonización",
+      "quien": "Empresas con domicilio en Álava y al menos 1 año de antigüedad, autónomos, centros tecnológicos, universidades, fundaciones y asociaciones empresariales",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        1,
+        2,
+        3
+      ],
+      "enlace": "https://www.araba.eus/botha/Boletines/2025/145/2025_145_03623_C.pdf",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "contratacion-plan-de-empleo-sectores-emergentes",
+      "nombre": "Contratación – Plan de empleo sectores emergentes",
+      "organismo": "Ayuntamiento de Vitoria-Gasteiz",
+      "territorios": [
+        "Álava"
+      ],
+      "municipio": "Vitoria-Gasteiz",
+      "necesidad": "contratar",
+      "que_financia": "Contratar desempleados formados en construcción, diseño gráfico/informática o logística (centros Ignacio Ellacuria y CETIC)",
+      "quien": "Empresas de cualquier forma jurídica con sede o centro de trabajo en Vitoria-Gasteiz",
+      "tipo": "abierta",
+      "apertura": null,
+      "cierre": "2027-05-08",
+      "hasta_agotar": true,
+      "meses": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "enlace": "https://www.araba.eus/botha/Boletines/2026/091/2026_091_02385_C.pdf",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "eficiencia-energetica-en-la-industria",
+      "nombre": "Eficiencia energética en la industria",
+      "organismo": "EVE",
+      "territorios": [
+        "Álava",
+        "Bizkaia",
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "energia",
+      "que_financia": "Mejora de equipos, calor renovable (bombas de calor), sistemas de gestión energética, nuevas líneas, descarbonización",
+      "quien": "Grandes empresas y pymes industriales (CNAE 07–39 con exclusiones) en Euskadi",
+      "tipo": "abierta",
+      "apertura": "2026-05-19",
+      "cierre": "2027-06-30",
+      "hasta_agotar": true,
+      "meses": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "enlace": "https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2026/05/2602070a.shtml",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "morrokotudak-contratacion-tras-formacion-con-compromiso-de-c",
+      "nombre": "Morrokotudak – contratación tras formación con compromiso de contratación",
+      "organismo": "Lanbide",
+      "territorios": [
+        "Álava",
+        "Bizkaia",
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "contratar",
+      "que_financia": "Contratar a alumnado desempleado de cursos con compromiso de contratación en sectores masculinizados o feminizados",
+      "quien": "Empresas privadas con centro en Euskadi (excluidas ETT, outsourcing y multiservicios)",
+      "tipo": "abierta",
+      "apertura": "2026-06-05",
+      "cierre": "2027-09-30",
+      "hasta_agotar": true,
+      "meses": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "enlace": "https://www.euskadi.eus/bopv2/datos/2026/06/2602404a.pdf",
+      "revisado": "2026-10-22",
+      "publicar": false
+    },
+    {
+      "id": "contratacion-para-la-conciliacion",
+      "nombre": "Contratación para la conciliación",
+      "organismo": "Lanbide",
+      "territorios": [
+        "Álava",
+        "Bizkaia",
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "contratar",
+      "que_financia": "Contratar a una persona que sustituya a otra en excedencia o reducción de jornada por cuidado de hijos o familiares",
+      "quien": "Autónomos y empresas privadas (y cooperativas) con centro de trabajo en Euskadi",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "enlace": "https://www.euskadi.eus/bopv2/datos/2026/08/2603500a.pdf",
+      "revisado": "2026-10-22",
+      "publicar": false
+    },
+    {
+      "id": "eguzki-hotz-autoconsumo-y-electrificacion-termica-con-renova",
+      "nombre": "Eguzki Hotz – autoconsumo y electrificación térmica con renovables",
+      "organismo": "EVE",
+      "territorios": [
+        "Álava",
+        "Bizkaia",
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "energia",
+      "que_financia": "Instalaciones de autoconsumo renovable, ampliaciones, baterías y climatización renovable ligada a generación propia",
+      "quien": "Hogares, industria, comercio, servicios y otros sectores",
+      "tipo": "abierta",
+      "apertura": "2026-11-05",
+      "cierre": "2028-09-29",
+      "hasta_agotar": true,
+      "meses": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "enlace": "https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2026/11/2604653a.shtml",
+      "revisado": "2026-11-05",
+      "publicar": false
+    },
+    {
+      "id": "fomento-del-empleo-de-personas-con-discapacidad-en-el-mercad",
+      "nombre": "Fomento del empleo de personas con discapacidad en el mercado ordinario",
+      "organismo": "Lanbide",
+      "territorios": [
+        "Álava",
+        "Bizkaia",
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "contratar",
+      "que_financia": "Contratar a personas con discapacidad (y adaptar puestos o eliminar barreras, en línea aparte)",
+      "quien": "Empresas, cooperativas de trabajo asociado y sociedades laborales",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "enlace": "https://www.euskadi.eus/bopv2/datos/2026/06/2602399a.pdf",
+      "revisado": "2026-10-22",
+      "publicar": false
+    },
+    {
+      "id": "dibertsifika",
+      "nombre": "Dibertsifika",
+      "organismo": "SPRI",
+      "territorios": [
+        "Álava",
+        "Bizkaia",
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "invertir",
+      "que_financia": "Nuevas instalaciones productivas, maquinaria y tecnología para diversificar o crecer",
+      "quien": "Empresas industriales y de servicios conexos con centro en Euskadi; inversión mín. 200.000 € (pyme) o 1,5 M€ (grande, solo en Margen Izquierda Ampliada); 25 % con recursos propios",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        1,
+        6,
+        7
+      ],
+      "enlace": "https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2026/06/2602867a.shtml",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "promocion-de-la-actividad-en-el-sector-comercial-alaves",
+      "nombre": "Promoción de la actividad en el sector comercial alavés",
+      "organismo": "Diputación Foral de Álava",
+      "territorios": [
+        "Álava"
+      ],
+      "municipio": null,
+      "necesidad": "comercio",
+      "que_financia": "Gastos de actividad del pequeño comercio alavés",
+      "quien": "Pequeño comercio de Álava (también comunidades de bienes)",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        2,
+        3
+      ],
+      "enlace": "https://egoitza.araba.eus/es/-/ayudas-gastos-actividad-comercio-alaves",
+      "revisado": "2026-10-26",
+      "publicar": false
+    },
+    {
+      "id": "txekin-emekin-planes-de-viabilidad-ayuda-en-especie",
+      "nombre": "Txekin / Emekin – planes de viabilidad (ayuda en especie)",
+      "organismo": "Diputación Foral de Gipuzkoa",
+      "territorios": [
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "gestion",
+      "que_financia": "Asesoramiento para elaborar el plan de viabilidad con proveedores homologados",
+      "quien": "Personas que van a crear empresa en Gipuzkoa (Emekin: mujeres emprendedoras)",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        2,
+        3
+      ],
+      "enlace": "https://egoitza.gipuzkoa.eus/es/subvenciones/-/laguntza/2026/10/EKKAS8",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "gipuzkoa-digitala-datekin-valorizacion-de-datos",
+      "nombre": "Gipuzkoa Digitala – Datekin (valorización de datos)",
+      "organismo": "Diputación Foral de Gipuzkoa",
+      "territorios": [
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "digitalizar",
+      "que_financia": "Proyectos de valorización de datos (3.1.a) y diagnóstico o gobernanza del dato (3.1.b)",
+      "quien": "Empresas de Gipuzkoa",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        3,
+        4
+      ],
+      "enlace": "https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/03/13/c2601254.htm",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "renove-smart-industry",
+      "nombre": "Renove Smart Industry",
+      "organismo": "SPRI",
+      "territorios": [
+        "Álava",
+        "Bizkaia",
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "invertir",
+      "que_financia": "Maquinaria y equipamiento avanzado (hardware y software) para Industria 4.0",
+      "quien": "Pymes industriales o de servicios conexos con centro de actividad en Euskadi",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        3,
+        4
+      ],
+      "enlace": "https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2026/03/2600994a.shtml",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "hazten",
+      "nombre": "Hazten+",
+      "organismo": "SPRI",
+      "territorios": [
+        "Álava",
+        "Bizkaia",
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "emprender",
+      "que_financia": "Puesta en marcha de startups innovadoras o de base tecnológica",
+      "quien": "Pequeñas empresas creadas desde 01/01/2023 (biotec desde 2021) con plan revisado por un BIC; deben crear 3 empleos en 3 años; no beneficiarias previas de Ekintzaile+",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        3,
+        4,
+        5
+      ],
+      "enlace": "https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2026/03/2601266a.shtml",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "igarobide-tek-formacion-tecnologico-digital",
+      "nombre": "Igarobide.Tek (formación tecnológico-digital)",
+      "organismo": "Diputación Foral de Gipuzkoa",
+      "territorios": [
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "digitalizar",
+      "que_financia": "Formación de la plantilla en competencias tecnológico-digitales",
+      "quien": "Pymes industriales de Gipuzkoa (< 250 trabajadores)",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "enlace": "https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/03/18/c2601371.htm",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "innobideak-kudeabide-alava",
+      "nombre": "Innobideak-Kudeabide (Álava)",
+      "organismo": "Diputación Foral de Álava",
+      "territorios": [
+        "Álava"
+      ],
+      "municipio": null,
+      "necesidad": "gestion",
+      "que_financia": "Proyectos de mejora de la gestión según el Modelo de Gestión Avanzada",
+      "quien": "Empresas alavesas de 5 a 49 empleos con contraste inicial de Euskalit vigente y plan de acción",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "enlace": "https://www.araba.eus/botha/Boletines/2026/032/2026_032_00675_C.pdf",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "inteligencia-artificial",
+      "nombre": "Inteligencia Artificial",
+      "organismo": "SPRI",
+      "territorios": [
+        "Álava",
+        "Bizkaia",
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "digitalizar",
+      "que_financia": "Adopción de soluciones de IA y proyectos de estrategia del dato",
+      "quien": "Empresas industriales o de servicios conexos de cualquier tamaño con centro de actividad en Euskadi (excluidas entidades públicas, RVCTI y sector primario)",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "enlace": "https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2026/03/2601265a.shtml",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "ekintzaile",
+      "nombre": "Ekintzaile",
+      "organismo": "SPRI",
+      "territorios": [
+        "Álava",
+        "Bizkaia",
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "emprender",
+      "que_financia": "Maduración y lanzamiento de proyectos innovadores o industriales tutelados por un BIC",
+      "quien": "L1: personas residentes en Euskadi o empresas creadas desde 01/01/2024; L2: empresas vascas que crean una nueva actividad (intraemprendimiento)",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "enlace": "https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2026/03/2601174a.shtml",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "enpresak-sendotzen",
+      "nombre": "Enpresak Sendotzen",
+      "organismo": "Diputación Foral de Gipuzkoa",
+      "territorios": [
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "invertir",
+      "que_financia": "Modernización de maquinaria y equipos en talleres de fabricación o reparación",
+      "quien": "Talleres industriales de Gipuzkoa de hasta 30 empleos (pequeña empresa)",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        4
+      ],
+      "enlace": "https://egoitza.gipuzkoa.eus/es/subvenciones/-/laguntza/2026/10/EKENSE",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "bizkaia-creativa",
+      "nombre": "Bizkaia Creativa",
+      "organismo": "Diputación Foral de Bizkaia",
+      "territorios": [
+        "Bizkaia"
+      ],
+      "municipio": null,
+      "necesidad": "gestion",
+      "que_financia": "Proyectos de audiovisual, música, videojuegos, moda y diseño",
+      "quien": "Empresas creativas, asociaciones, colegios profesionales y clústeres de estos sectores",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        4,
+        5
+      ],
+      "enlace": "https://www.bizkaia.eus/es/tema-detalle/-/edukia/dt/9759",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "implantacion-modernizacion-y-transformacion-digital-de-peque",
+      "nombre": "Implantación, modernización y transformación digital de pequeñas empresas de comercio, servicios personales y hostelería",
+      "organismo": "Ayuntamiento de Vitoria-Gasteiz",
+      "territorios": [
+        "Álava"
+      ],
+      "municipio": "Vitoria-Gasteiz",
+      "necesidad": "comercio",
+      "que_financia": "Reforma del local, equipamiento, terraza, equipos informáticos, software, web y marketing digital",
+      "quien": "Pequeñas empresas (< 50 empleos) de comercio minorista, servicios personales y hostelería con local en Vitoria",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        4,
+        5
+      ],
+      "enlace": "https://www.araba.eus/botha/Busquedas/Resultado.aspx?File=Boletines/2026/043/2026_043_00983_C.xml&hl=",
+      "revisado": "2026-10-22",
+      "publicar": false
+    },
+    {
+      "id": "contratacion-de-personas-mayores-de-50-anos-dem50",
+      "nombre": "Contratación de personas mayores de 50 años (DEM50)",
+      "organismo": "Lanbide",
+      "territorios": [
+        "Álava",
+        "Bizkaia",
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "contratar",
+      "que_financia": "Contratación de desempleados de 50 años o más (contratos desde 01/01/2026)",
+      "quien": "Empresas con sede o centro de trabajo en Euskadi (no administraciones públicas)",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "enlace": "https://www.euskadi.eus/bopv2/datos/2026/04/2601789a.pdf",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "ayudas-al-contrato-de-relevo",
+      "nombre": "Ayudas al contrato de relevo",
+      "organismo": "Lanbide",
+      "territorios": [
+        "Álava",
+        "Bizkaia",
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "contratar",
+      "que_financia": "Contratos de relevo ligados a jubilaciones parciales",
+      "quien": "Empresas con centro de trabajo en Euskadi que firman un contrato de relevo",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "enlace": "https://www.euskadi.eus/ayuda_subvencion/2026/relevo/web01-tramite/es/",
+      "revisado": "2026-10-26",
+      "publicar": false
+    },
+    {
+      "id": "lehen-aukera-contratacion-de-jovenes",
+      "nombre": "Lehen Aukera (contratación de jóvenes)",
+      "organismo": "Lanbide",
+      "territorios": [
+        "Álava",
+        "Bizkaia",
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "contratar",
+      "que_financia": "Contratación de jóvenes desempleados (contratos del 01/01 al 15/10/2026)",
+      "quien": "Entidades privadas y asociaciones con centro en Euskadi",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "enlace": "https://www.euskadi.eus/bopv2/datos/2026/04/2601790a.pdf",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "creacion-y-consolidacion-de-empresas",
+      "nombre": "Creación y consolidación de empresas",
+      "organismo": "Ayuntamiento de Vitoria-Gasteiz",
+      "territorios": [
+        "Álava"
+      ],
+      "municipio": "Vitoria-Gasteiz",
+      "necesidad": "emprender",
+      "que_financia": "Inversiones de empresas de reciente creación",
+      "quien": "Empresas con alta en IAE posterior a 01/07/2021 y domicilio en Vitoria (excluye comercio minorista, hostelería, peluquería y otras)",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        5,
+        6
+      ],
+      "enlace": "https://www.araba.eus/botha/Boletines/2026/054/2026_054_01278_C.pdf",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "proyectos-de-economia-circular",
+      "nombre": "Proyectos de economía circular",
+      "organismo": "Ayuntamiento de Vitoria-Gasteiz",
+      "territorios": [
+        "Álava"
+      ],
+      "municipio": "Vitoria-Gasteiz",
+      "necesidad": "energia",
+      "que_financia": "Proyectos de economía circular, reparación y reacondicionamiento",
+      "quien": "Pymes con domicilio o actividad en Vitoria-Gasteiz",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        5,
+        6
+      ],
+      "enlace": "https://www.araba.eus/botha/Boletines/2026/050/2026_050_01177_C.pdf",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "transicion-verde",
+      "nombre": "Transición Verde",
+      "organismo": "Diputación Foral de Bizkaia",
+      "territorios": [
+        "Bizkaia"
+      ],
+      "municipio": null,
+      "necesidad": "energia",
+      "que_financia": "L1 medición de impacto ambiental; L2 inversiones verdes; L3 innovación ambiental y economía circular",
+      "quien": "Empresas de Bizkaia de 5 a 250 empleos (industria, transporte, construcción, servicios conexos, comercio mayorista)",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        5,
+        6
+      ],
+      "enlace": "https://www.bizkaia.eus/es/tema-detalle/-/edukia/dt/12712",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "alava-interkoop",
+      "nombre": "Álava InterKOOP",
+      "organismo": "Diputación Foral de Álava",
+      "territorios": [
+        "Álava"
+      ],
+      "municipio": null,
+      "necesidad": "exportar",
+      "que_financia": "Internacionalización de pymes alavesas, en cooperación o individual",
+      "quien": "Pymes alavesas (< 250 empleos), entidades tractoras y entidades sin ánimo de lucro con 3 años de experiencia en promoción internacional",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        5,
+        6
+      ],
+      "enlace": "http://www.araba.eus/Botha/Boletines/2026/058/2026_058_01458_C.pdf",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "innobideak-kudeabide-gipuzkoa",
+      "nombre": "Innobideak-Kudeabide (Gipuzkoa)",
+      "organismo": "Diputación Foral de Gipuzkoa",
+      "territorios": [
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "gestion",
+      "que_financia": "Proyectos de consolidación (2B) del Modelo de Gestión Avanzada",
+      "quien": "Empresas industriales de Gipuzkoa de 5 a 49 empleos con informe de contraste de Euskalit",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "enlace": "https://egoitza.gipuzkoa.eus/es/subvenciones/-/laguntza/2026/10/EKKAS7",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "ciberseguridad-industrial",
+      "nombre": "Ciberseguridad Industrial",
+      "organismo": "SPRI",
+      "territorios": [
+        "Álava",
+        "Bizkaia",
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "digitalizar",
+      "que_financia": "Proyectos que aumenten la ciberseguridad y la resiliencia operativa",
+      "quien": "Empresas industriales o de servicios conexos de cualquier tamaño con centro de actividad en Euskadi (excluidas sector primario, entidades públicas y RVCTI)",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "enlace": "https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2026/05/2602071a.shtml",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "bikaintek-doctores-y-doctorados-industriales",
+      "nombre": "BIKAINTEK – doctores y doctorados industriales",
+      "organismo": "Gobierno Vasco – Industria",
+      "territorios": [
+        "Álava",
+        "Bizkaia",
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "innovar",
+      "que_financia": "Contratación de personas doctoras y doctorados industriales en empresas",
+      "quien": "Empresas con actividad de I+D en Euskadi (ver bases)",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        6,
+        7
+      ],
+      "enlace": "https://www.euskadi.eus/ayuda_subvencion/2026/bikaintek-2026/web01-tramite/es/",
+      "revisado": "2026-10-26",
+      "publicar": false
+    },
+    {
+      "id": "enpresak-hazten",
+      "nombre": "Enpresak Hazten",
+      "organismo": "Diputación Foral de Gipuzkoa",
+      "territorios": [
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "invertir",
+      "que_financia": "Nuevas líneas de negocio; fusiones y adquisiciones",
+      "quien": "Empresas en Gipuzkoa con más de 10 empleos (nuevas líneas)",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        6,
+        7
+      ],
+      "enlace": "https://egoitza.gipuzkoa.eus/es/subvenciones/-/laguntza/2026/10/EKHA01",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "hazitek-2-convocatoria-proyectos-transformadores",
+      "nombre": "Hazitek – 2.ª convocatoria Proyectos Transformadores",
+      "organismo": "Dpto. Industria (Gobierno Vasco)",
+      "territorios": [
+        "Álava",
+        "Bizkaia",
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "innovar",
+      "que_financia": "Grandes proyectos transformadores de I+D e infraestructuras de ensayo (Plan de Industria 2030)",
+      "quien": "Grandes empresas, pymes y agrupaciones (mín. 3 empresas en cooperación) con instalación productiva en Euskadi",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "enlace": "https://www.euskadi.eus/bopv2/datos/2026/07/2603224a.shtml",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "ikerlan-jovenes-en-i-d-i",
+      "nombre": "Ikerlan (jóvenes en I+D+i)",
+      "organismo": "Lanbide",
+      "territorios": [
+        "Álava",
+        "Bizkaia",
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "contratar",
+      "que_financia": "Contratación de jóvenes desempleados (16–30) como investigadores o técnicos en I+D+i",
+      "quien": "Empresas privadas, asociaciones y fundaciones de la CAPV (sanidad, transición ecológica, economía verde, digitalización)",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "enlace": "https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2026/06/2602398a.shtml",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "mec-modernizacion-de-establecimientos-comerciales",
+      "nombre": "MEC – Modernización de establecimientos comerciales",
+      "organismo": "Gobierno Vasco – Turismo, Comercio y Consumo",
+      "territorios": [
+        "Álava",
+        "Bizkaia",
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "comercio",
+      "que_financia": "Reforma y equipamiento del local; tecnología e innovación (TPV, comercio electrónico, software)",
+      "quien": "Autónomos y pymes de comercio minorista y servicios relacionados (según epígrafes IAE) con local a pie de calle abierto al público en Euskadi",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "enlace": "https://www.euskadi.eus/ayuda_subvencion/2026/mec_2026/web01-tramite/es/",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "compliance-en-materia-de-competencia",
+      "nombre": "Compliance en materia de competencia",
+      "organismo": "Autoridad Vasca de la Competencia",
+      "territorios": [
+        "Álava",
+        "Bizkaia",
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "gestion",
+      "que_financia": "Diseñar e implantar por primera vez un programa de compliance de competencia",
+      "quien": "Empresas y autónomos dados de alta en IAE en Euskadi sin programa previo",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "enlace": "https://www.euskadi.eus/bopv2/datos/2026/06/2602606a.pdf",
+      "revisado": "2026-10-22",
+      "publicar": false
+    },
+    {
+      "id": "nuevas-tecnologias-y-seguridad-en-el-transporte-por-carreter",
+      "nombre": "Nuevas tecnologías y seguridad en el transporte por carretera",
+      "organismo": "Gobierno Vasco – Movilidad Sostenible",
+      "territorios": [
+        "Álava",
+        "Bizkaia",
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "invertir",
+      "que_financia": "Gestión de flotas, elementos de seguridad, conducción eficiente y tacógrafo inteligente de 2.ª generación",
+      "quien": "Transportistas domiciliados en Euskadi con autorización de mercancías (pesados) o viajeros (> 9 plazas)",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        7
+      ],
+      "enlace": "https://www.euskadi.eus/bopv2/datos/2026/07/2603341a.shtml",
+      "revisado": "2026-10-22",
+      "publicar": false
+    },
+    {
+      "id": "zabaldu",
+      "nombre": "Zabaldu+",
+      "organismo": "SPRI",
+      "territorios": [
+        "Álava",
+        "Bizkaia",
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "exportar",
+      "que_financia": "Estrategia de entrada en mercados, certificaciones, promoción, ferias, implantaciones y proyectos piloto",
+      "quien": "Pymes y startups con instalaciones productivas en la CAPV, asociaciones y consorcios de exportación (excluidos agricultura, pesca, inmobiliario, turismo y servicios financieros)",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        7,
+        8,
+        9
+      ],
+      "enlace": "https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2026/07/2603064a.shtml",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "lortu-berria",
+      "nombre": "Lortu Berria",
+      "organismo": "SPRI",
+      "territorios": [
+        "Álava",
+        "Bizkaia",
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "contratar",
+      "que_financia": "Acompañamiento experto: reestructuración económico-financiera, gobernanza, sucesión, fusiones y adquisiciones",
+      "quien": "Empresas industriales y de servicios conexos con centro en Euskadi con riesgo para su viabilidad o señales de alerta",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "enlace": "https://www.euskadi.eus/bopv2/datos/2026/07/2603174a.shtml",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "euskalgintza-promocion-del-euskera",
+      "nombre": "Euskalgintza (promoción del euskera)",
+      "organismo": "Gobierno Vasco – Política Lingüística",
+      "territorios": [
+        "Álava",
+        "Bizkaia",
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "gestion",
+      "que_financia": "Proyectos de promoción, difusión y normalización del euskera",
+      "quien": "Personas físicas o jurídicas privadas (UE/EEE)",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        8,
+        9
+      ],
+      "enlace": "https://www.euskadi.eus/bopv2/datos/2026/07/2603428a.pdf",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "intercooperacion-de-cooperativas-y-sociedades-laborales",
+      "nombre": "Intercooperación de cooperativas y sociedades laborales",
+      "organismo": "Gobierno Vasco – Economía Social",
+      "territorios": [
+        "Álava",
+        "Bizkaia",
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "emprender",
+      "que_financia": "Proyectos de intercooperación entre cooperativas y sociedades laborales, incluidas fusiones",
+      "quien": "Cooperativas y sociedades laborales de Euskadi",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        9,
+        10
+      ],
+      "enlace": "https://www.euskadi.eus/bopv2/datos/2026/09/2603830a.pdf",
+      "revisado": "2026-10-26",
+      "publicar": false
+    },
+    {
+      "id": "contratacion-de-personas-jovenes-desempleadas-en-llodio",
+      "nombre": "Contratación de personas jóvenes desempleadas en Llodio",
+      "organismo": "Ayuntamiento de Laudio/Llodio",
+      "territorios": [
+        "Álava"
+      ],
+      "municipio": "Laudio/Llodio",
+      "necesidad": "contratar",
+      "que_financia": "Contratación de jóvenes desempleados",
+      "quien": "Pymes y autónomos con centro de trabajo y actividad en Llodio (no administraciones ni centros especiales de empleo)",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        9,
+        10,
+        11
+      ],
+      "enlace": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/931954",
+      "revisado": "2026-11-03",
+      "publicar": false
+    },
+    {
+      "id": "apes-ayudas-al-establecimiento-del-proyecto-personas-emprend",
+      "nombre": "APES – Ayudas al establecimiento del proyecto (personas emprendedoras)",
+      "organismo": "Lanbide",
+      "territorios": [
+        "Álava",
+        "Bizkaia",
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "emprender",
+      "que_financia": "Inversión en activos fijos para poner en marcha una actividad por cuenta propia",
+      "quien": "Personas que estaban inscritas como demandantes de empleo y se dan de alta como autónomas; también socios de CB y SC a título individual",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        10
+      ],
+      "enlace": "https://www.euskadi.eus/bopv2/datos/2026/09/2604054a.pdf",
+      "revisado": "2026-10-22",
+      "publicar": false
+    },
+    {
+      "id": "asistencia-tecnica-en-la-economia-social",
+      "nombre": "Asistencia técnica en la Economía Social",
+      "organismo": "Gobierno Vasco – Economía, Trabajo y Empleo",
+      "territorios": [
+        "Álava",
+        "Bizkaia",
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "emprender",
+      "que_financia": "Consultoría para cooperativas y sociedades laborales: plan de gestión, comercial, digitalización y ciberseguridad, medio ambiente, reactivación, viabilidad",
+      "quien": "Cooperativas y sociedades laborales; entidades sin ánimo de lucro de promoción",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        10,
+        11
+      ],
+      "enlace": "https://www.euskadi.eus/bopv2/datos/2026/10/2604098a.pdf",
+      "revisado": "2026-10-22",
+      "publicar": false
+    },
+    {
+      "id": "conversion-de-contratos-a-tiempo-parcial-en-jornada-completa",
+      "nombre": "Conversión de contratos a tiempo parcial en jornada completa",
+      "organismo": "Lanbide",
+      "territorios": [
+        "Álava",
+        "Bizkaia",
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "contratar",
+      "que_financia": "Pasar contratos indefinidos a tiempo parcial (≤ 70 %) a jornada completa",
+      "quien": "Empresas, autónomos, CB, SC, asociaciones y fundaciones con centro de trabajo en Euskadi",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        10,
+        11
+      ],
+      "enlace": "https://www.euskadi.eus/bopv2/datos/2026/09/2604056a.pdf",
+      "revisado": "2026-10-22",
+      "publicar": false
+    },
+    {
+      "id": "emprender-en-economia-social-constitucion-e-incorporacion-de",
+      "nombre": "Emprender en Economía Social – constitución e incorporación de socios",
+      "organismo": "Gobierno Vasco – Economía, Trabajo y Empleo",
+      "territorios": [
+        "Álava",
+        "Bizkaia",
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "emprender",
+      "que_financia": "L4: crear cooperativas o sociedades laborales (también transformar una empresa existente). L7: que una persona se incorpore como socia",
+      "quien": "L4: cooperativas y sociedades laborales inscritas entre 18/11/2025 y 05/10/2026. L7: personas que se hacen socias (desempleadas, asalariadas, con discapacidad o agricultoras)",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        10,
+        11
+      ],
+      "enlace": "https://www.euskadi.eus/bopv2/datos/2026/10/2604099a.pdf",
+      "revisado": "2026-10-22",
+      "publicar": false
+    },
+    {
+      "id": "gauzatu-internacional-basque-landing",
+      "nombre": "Gauzatu Internacional (Basque Landing)",
+      "organismo": "SPRI",
+      "territorios": [
+        "Álava",
+        "Bizkaia",
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "exportar",
+      "que_financia": "Implantar, ampliar o renovar una planta, oficina técnica o servicio productivo en el extranjero, o comprar una empresa extranjera (participación mayoritaria)",
+      "quien": "Pymes y grandes empresas con instalación productiva en Euskadi (excluidos construcción, inmobiliario, financiero, seguros, defensa, pesca y sector primario)",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        10,
+        11
+      ],
+      "enlace": "https://www.euskadi.eus/bopv2/datos/2026/10/2604372a.shtml",
+      "revisado": "2026-10-22",
+      "publicar": false
+    },
+    {
+      "id": "emakunde-diagnostico-y-plan-de-igualdad-l1",
+      "nombre": "Emakunde – Diagnóstico y plan de igualdad (L1)",
+      "organismo": "Emakunde",
+      "territorios": [
+        "Álava",
+        "Bizkaia",
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "gestion",
+      "que_financia": "Contratar consultora homologada para diagnóstico y plan de igualdad",
+      "quien": "Empresas, cooperativas y entidades de 10 a 150 personas trabajadoras domiciliadas en Euskadi",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        11,
+        12
+      ],
+      "enlace": "https://www.euskadi.eus/bopv2/datos/2026/06/2602816a.pdf",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "emakunde-implantacion-de-medidas-de-igualdad-l2",
+      "nombre": "Emakunde – Implantación de medidas de igualdad (L2)",
+      "organismo": "Emakunde",
+      "territorios": [
+        "Álava",
+        "Bizkaia",
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "gestion",
+      "que_financia": "Implantar medidas del plan de igualdad con consultora homologada",
+      "quien": "Empresas, cooperativas y entidades de 10 a 150 personas trabajadoras domiciliadas en Euskadi",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [
+        11,
+        12
+      ],
+      "enlace": "https://www.euskadi.eus/bopv2/datos/2026/06/2602816a.pdf",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "apec-consolidacion-de-personas-emprendedoras",
+      "nombre": "APEC – Consolidación de personas emprendedoras",
+      "organismo": "Lanbide",
+      "territorios": [
+        "Álava",
+        "Bizkaia",
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "emprender",
+      "que_financia": "Consolidación de una actividad por cuenta propia recién iniciada",
+      "quien": "Personas emprendedoras que estaban desempleadas y se dieron de alta desde el 01/11/2025; incluye socios de comunidades de bienes y sociedades civiles (cada uno a título individual)",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [],
+      "enlace": "https://www.euskadi.eus/ayuda_subvencion/2026/apec-2026/web01-tramite/es/",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "auditorias-energeticas-en-pymes",
+      "nombre": "Auditorías energéticas en pymes",
+      "organismo": "EVE",
+      "territorios": [
+        "Álava",
+        "Bizkaia",
+        "Gipuzkoa"
+      ],
+      "municipio": null,
+      "necesidad": "energia",
+      "que_financia": "Auditorías energéticas integrales",
+      "quien": "Pymes industriales y del sector terciario",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [],
+      "enlace": "https://www.euskadi.eus/bopv2/datos/2026/07/2603269a.shtml",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "dinamizacion-de-locales-comerciales",
+      "nombre": "Dinamización de locales comerciales",
+      "organismo": "Ayuntamiento de Vitoria-Gasteiz",
+      "territorios": [
+        "Álava"
+      ],
+      "municipio": "Vitoria-Gasteiz",
+      "necesidad": "comercio",
+      "que_financia": "Alquiler de locales vacíos que se abren como comercio",
+      "quien": "Titulares de nuevos establecimientos a pie de calle (< 50 empleos)",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [],
+      "enlace": "https://www.araba.eus/botha/Boletines/2026/058/2026_058_01408_C.pdf",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "empleo-en-produccion-ecologica-agraria",
+      "nombre": "Empleo en producción ecológica agraria",
+      "organismo": "Ayuntamiento de Vitoria-Gasteiz",
+      "territorios": [
+        "Álava"
+      ],
+      "municipio": "Vitoria-Gasteiz",
+      "necesidad": "contratar",
+      "que_financia": "Empleo e inversión en producción y distribución de producto ecológico",
+      "quien": "Pequeñas empresas y asociaciones agroecológicas inscritas en REA/REGA",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [],
+      "enlace": "https://www.araba.eus/botha/Boletines/2026/064/2026_064_01581_C.pdf",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "premios-pacto-verde-x-edicion",
+      "nombre": "Premios Pacto Verde (X edición)",
+      "organismo": "Ayuntamiento de Vitoria-Gasteiz",
+      "territorios": [
+        "Álava"
+      ],
+      "municipio": "Vitoria-Gasteiz",
+      "necesidad": "energia",
+      "que_financia": "Premio a buenas prácticas ambientales",
+      "quien": "Organizaciones adheridas a Pacto Verde ubicadas en Vitoria-Gasteiz",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [],
+      "enlace": "https://www.araba.eus/botha/Boletines/2026/081/2026_081_01944_C.pdf",
+      "revisado": "2026-10-07",
+      "publicar": false
+    },
+    {
+      "id": "relevo-generacional-en-comercio-minorista",
+      "nombre": "Relevo generacional en comercio minorista",
+      "organismo": "Ayuntamiento de Vitoria-Gasteiz",
+      "territorios": [
+        "Álava"
+      ],
+      "municipio": "Vitoria-Gasteiz",
+      "necesidad": "comercio",
+      "que_financia": "Compra de comercios con ≥ 6 años por jubilación, incapacidad o fallecimiento del titular",
+      "quien": "Personas físicas o jurídicas (pequeña empresa) que adquieren el negocio",
+      "tipo": "prevista",
+      "apertura": null,
+      "cierre": null,
+      "hasta_agotar": false,
+      "meses": [],
+      "enlace": "https://www.araba.eus/botha/Boletines/2026/074/2026_074_01890_C.pdf",
+      "revisado": "2026-10-07",
+      "publicar": false
+    }
+  ]
+}

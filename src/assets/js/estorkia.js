@@ -77,32 +77,6 @@
     }
   }
 
-  /* ── Ayudas abiertas: días que quedan y filtros ─────── */
-  const ayudas = $("[data-ayudas]");
-  if (ayudas) {
-    const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
-    const dia = (iso) => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d); };
-    const tarjetas = $$("[data-cierre]", ayudas);
-    tarjetas.forEach((t) => {
-      const n = Math.round((dia(t.dataset.cierre) - hoy) / 864e5), etiqueta = $("[data-dias]", t);
-      if (n < 0) { t.remove(); return; }
-      etiqueta.textContent = n === 0 ? "Último día" : n === 1 ? "Queda 1 día" : `Quedan ${n} días`;
-      if (n > 30) etiqueta.classList.add("calma");
-      etiqueta.hidden = false;
-    });
-    const filtros = $("[data-filtros]"), vacio = $("[data-ayudas-vacio]");
-    if (filtros) {
-      filtros.hidden = false;
-      $$("button", filtros).forEach((b) => b.addEventListener("click", () => {
-        $$("button", filtros).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-        let vistas = 0;
-        $$("[data-cierre]", ayudas).forEach((t) => { const si = b.dataset.f === "todas" || t.dataset.zona === b.dataset.f; t.hidden = !si; if (si) vistas++; });
-        vacio.hidden = vistas > 0;
-      }));
-    }
-    vacio.hidden = $$("[data-cierre]", ayudas).length > 0;
-  }
-
   /* ── Test «¿Qué ayudas encajan contigo?» ────────────── */
   const caja = $("[data-test-caja]");
   if (caja) {
