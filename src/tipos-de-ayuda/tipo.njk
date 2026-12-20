@@ -4,6 +4,7 @@ pagination:
   data: tipos
   size: 1
   alias: tipo
+  addAllPagesToCollections: true
 permalink: "/tipos-de-ayuda/{{ tipo.slug }}/"
 eleventyComputed:
   titulo: "{{ tipo.titulo }}"
@@ -11,11 +12,6 @@ eleventyComputed:
   h1: "{{ tipo.h1 }}"
   entradilla: "{{ tipo.entradilla }}"
   ceja: "Tipos de ayuda · {{ tipo.nombre }}"
-  migas:
-    - texto: "Tipos de ayuda"
-      url: "/tipos-de-ayuda/"
-    - texto: "{{ tipo.nombre }}"
-      url: "/tipos-de-ayuda/{{ tipo.slug }}/"
 botonesCabeza: true
 ---
 {%- from "iconos.njk" import icono, puente -%}

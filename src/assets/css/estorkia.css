@@ -15,7 +15,7 @@ h1{font-weight:800;font-size:clamp(2.2rem,1.2rem + 4vw,4.25rem);line-height:1.02
 h2{font-weight:750;font-size:clamp(1.85rem,1.2rem + 2.2vw,2.75rem);line-height:1.08;letter-spacing:-.02em}
 h3{font-weight:700;font-size:1.5rem;line-height:1.2}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
-.fondo-marino :focus-visible,.cabecera :focus-visible,.pie :focus-visible,.barra-movil :focus-visible,.portada :focus-visible{outline-color:var(--deep-accent)}
+.fondo-marino :focus-visible,.cabeza-pagina :focus-visible,.estudio>.contenedor>div:first-child :focus-visible,.cabecera :focus-visible,.pie :focus-visible,.barra-movil :focus-visible,.portada :focus-visible{outline-color:var(--deep-accent)}
 [hidden]{display:none!important}
 .solo-lectores{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .saltar{position:absolute;left:16px;top:-100px;z-index:100;padding:12px 18px;border-radius:var(--radius-sm);background:var(--surface);color:var(--fg);font-weight:700}
@@ -51,8 +51,8 @@ h3{font-weight:700;font-size:1.5rem;line-height:1.2}
 .boton-coral:hover{background:var(--deep-fg)}
 .boton-borde{border-color:currentColor;background:transparent;color:var(--fg)}
 .boton-borde:hover{background:var(--accent-soft)}
-.fondo-marino .boton-borde,.cabecera .boton-borde,.barra-movil .boton-borde,.portada .boton-borde,.pie .boton-borde{color:var(--deep-fg)}
-.fondo-marino .boton-borde:hover,.cabecera .boton-borde:hover,.barra-movil .boton-borde:hover,.portada .boton-borde:hover,.pie .boton-borde:hover{background:var(--deep-2)}
+.fondo-marino .boton-borde,.cabeza-pagina .boton-borde,.cabecera .boton-borde,.barra-movil .boton-borde,.portada .boton-borde,.pie .boton-borde{color:var(--deep-fg)}
+.fondo-marino .boton-borde:hover,.cabeza-pagina .boton-borde:hover,.cabecera .boton-borde:hover,.barra-movil .boton-borde:hover,.portada .boton-borde:hover,.pie .boton-borde:hover{background:var(--deep-2)}
 .boton-marino{background:var(--deep);color:var(--deep-fg)}
 .boton-marino:hover{background:var(--deep-2)}
 .botones{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:32px}
@@ -279,7 +279,7 @@ a.tarjeta:hover{transform:translateY(-3px);border-color:var(--muted)}
 .campo{display:grid;gap:6px;align-content:start}
 .campo label,.campo legend{font:700 15px/1.3 var(--font-body);color:var(--fg)}
 .campo .pista{font-size:14px;color:var(--muted);margin:0}
-.campo input,.campo select,.campo textarea{width:100%;font:400 16px/1.4 var(--font-body);min-height:48px;padding:11px 14px;border-radius:var(--radius-sm);border:2px solid var(--muted);background:var(--surface);color:var(--fg)}
+.campo input:not([type=radio]):not([type=checkbox]),.campo select,.campo textarea{width:100%;font:400 16px/1.4 var(--font-body);min-height:48px;padding:11px 14px;border-radius:var(--radius-sm);border:2px solid var(--muted);background:var(--surface);color:var(--fg)}
 .campo textarea{min-height:110px;resize:vertical}
 .campo input:focus-visible,.campo select:focus-visible,.campo textarea:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
 .campo [aria-invalid=true]{border-color:var(--danger)}
