@@ -496,6 +496,8 @@ a.tarjeta:hover{transform:translateY(-3px);border-color:var(--muted)}
 .sprite{position:absolute;width:0;height:0;overflow:hidden}
 .calendario h2,.franja-calendario h2,.panel-mes h3,.panel-mes h4,.casilla-mes,.cal .boton,.franja-calendario .boton,.panel-cierre .h-caja,.panel-vacio .h-caja{text-transform:uppercase}
 .calendario .filtros-tablero{margin:8px 0 36px}
+/* Con JavaScript los filtros van a aparecer: su hueco se reserva desde el principio (sin saltos). */
+.js:not(.tablero-listo) .filtros-tablero[hidden]{display:flex!important;visibility:hidden}
 .boton-claro{border-color:var(--deep-fg);background:transparent;color:var(--deep-fg)}
 .boton-claro:hover{background:var(--deep-2)}
 .cal-casillas{position:relative}
@@ -519,9 +521,11 @@ a.tarjeta:hover{transform:translateY(-3px);border-color:var(--muted)}
 .casilla-imagen img{object-fit:cover;transition:transform .4s var(--ease)}
 .casilla-enlace:hover .casilla-imagen img{transform:scale(1.05)}
 .casilla-numero{position:absolute;left:10px;bottom:-.14em;font:800 clamp(3.2rem,1.6rem + 5vw,6rem)/1 var(--font-display);font-stretch:var(--font-display-width);letter-spacing:-.04em;color:var(--c-num);transition:transform .4s var(--ease)}
+/* El número grande es decoración: se dibuja con CSS y no forma parte del nombre del enlace. */
+.casilla-numero::before{content:attr(data-n);content:attr(data-n) / ""}
 .casilla-enlace:hover .casilla-numero{transform:translateY(-4px)}
-.casilla-texto{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:12px 14px 14px}
-.casilla-mes{flex:1 0 100%;font:750 clamp(1rem,.9rem + .45vw,1.25rem)/1.1 var(--font-display);font-stretch:var(--font-display-width);letter-spacing:.02em}
+.casilla-texto{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:12px 14px 14px;container-type:inline-size}
+.casilla-mes{flex:1 0 100%;font:750 min(clamp(1rem,.9rem + .45vw,1.25rem),calc(100cqi / 8.4))/1.1 var(--font-display);font-stretch:var(--font-display-width);letter-spacing:.02em}
 .casilla-num{font:500 12.5px/1.3 var(--font-mono);letter-spacing:.04em;color:var(--muted)}
 .casilla-etiqueta{font:700 12px/1 var(--font-body)}
 .actual .casilla-etiqueta{padding:5px 9px;border-radius:var(--radius-pill);background:var(--deep);color:var(--deep-fg)}
@@ -581,12 +585,13 @@ a.tarjeta:hover{transform:translateY(-3px);border-color:var(--muted)}
 .franja-calendario-cabeza{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 40px;margin-bottom:40px}
 .franja-calendario-cabeza .botones{margin-top:0}
 .cal-portada .cal-rejilla{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 10px}
+@media(max-width:359px){.cal-portada .cal-rejilla{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:700px){.cal-portada .cal-rejilla{grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 14px}}
 @media(min-width:1024px){.cal-portada .cal-rejilla{grid-template-columns:repeat(6,minmax(0,1fr));gap:36px 16px}}
 .cal-portada .casilla-enlace{border-color:var(--deep-line)}
 .cal-portada .casilla-numero{font-size:clamp(2.4rem,1.4rem + 3vw,3.6rem)}
 .cal-portada .casilla-texto{padding:9px 10px 11px}
-.cal-portada .casilla-mes{font-size:clamp(.82rem,.75rem + .35vw,1rem);letter-spacing:.01em}
+.cal-portada .casilla-mes{font-size:min(clamp(.82rem,.75rem + .35vw,1rem),calc(100cqi / 8.2));letter-spacing:.01em}
 .cal-portada .casilla-num{font-size:11.5px}
 .cal-portada .cal-ciguena{width:40px;height:58px}@media(min-width:1024px){.cal-portada .cal-ciguena{width:48px;height:69px}}
 
@@ -622,4 +627,4 @@ a.tarjeta:hover{transform:translateY(-3px);border-color:var(--muted)}
 .mas-info summary::after{content:"+";display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--deep);font:400 20px/1 var(--font-body);transition:transform .25s var(--ease)}
 .mas-info[open] summary::after{transform:rotate(45deg)}
 .fondo-marino a.casilla-enlace{color:var(--fg)}
-@media(max-width:699px){.cal-portada .casilla-mes{font-size:12px;font-stretch:100%;letter-spacing:0}.cal-portada .casilla-numero{left:8px}}
+@media(max-width:699px){.cal-portada .casilla-mes{font-size:min(12px,calc(100cqi / 6.9));font-stretch:100%;letter-spacing:0}.cal-portada .casilla-numero{left:8px}}

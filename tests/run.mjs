@@ -6,6 +6,7 @@ import { exec, execSync, spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { servir } from "./servidor.mjs";
 import { fase2 } from "./fase2.mjs";
+import { fase2b } from "./fase2b.mjs";
 
 const require = createRequire(import.meta.url);
 const cargar = (n) => { try { return require(n); } catch (_) { return require(path.join("/opt/node-tools/node_modules", n)); } };
@@ -513,6 +514,7 @@ const nav = await chromium.launch();
 
 /* 14b. Fase 2: convocatorias y noticias con datos de prueba ── */
 await fase2({ anota, nav, sh, sha, OUT, servir, texto, RAIZ, base });
+await fase2b({ anota, nav, sh, OUT, servir, texto, RAIZ, base });
 
 /* 15. HTML válido ────────────────────────────────────────── */
 {

@@ -9,10 +9,10 @@
   <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">{% include "calendario/ciguena.svg" %}</svg>
   <script type="application/json" data-ayudas-calendario>{{ cal.cliente | json | safe }}</script>
   <div class="cal-casillas">
-    <ol class="cal-rejilla" role="list">
+    <ol class="cal-rejilla">
       {%- for m in cal.meses %}
       <li class="casilla color-{{ m.color }}{% if m.actual %} actual{% endif %}{% if m.pasado %} pasado{% endif %}" data-mes="{{ m.num }}" style="--i:{{ loop.index0 }}">
-        <a class="casilla-enlace" href="{{ ('#' + m.slug) if completo else (('/convocatorias/#' + m.slug) | url) }}" data-casilla="{{ m.slug }}">
+        <a class="casilla-enlace" href="{{ ('#' + m.slug) if completo else (('/convocatorias/#' + m.slug) | url) }}" data-casilla="{{ m.slug }}" aria-label="{{ m.nombre }}, {{ m.total | textoNumero(m.enRevision) }}{% if m.actual %}, Este mes{% elif m.pasado %}, Pasado{% endif %}">
           <span class="casilla-imagen">
             {%- if m.foto %}
             <picture>
@@ -20,14 +20,10 @@
               <img src="{{ ('/assets/img/calendario/' + m.foto + '-400.webp') | url }}" srcset="{{ ('/assets/img/calendario/' + m.foto + '-400.webp') | url }} 400w, {{ ('/assets/img/calendario/' + m.foto + '-800.webp') | url }} 800w" sizes="(max-width: 700px) 46vw, (max-width: 1023px) 31vw, 280px" width="400" height="275" alt="" loading="lazy" decoding="async">
             </picture>
             {%- else %}
-            <span class="casilla-numero" aria-hidden="true">{{ m.numTexto }}</span>
+            <span class="casilla-numero" aria-hidden="true" data-n="{{ m.numTexto }}"></span>
             {%- endif %}
           </span>
-          <span class="casilla-texto">
-            <span class="casilla-mes">{{ m.nombre }}</span><span class="solo-lectores">, </span>
-            <span class="casilla-num" data-num>{{ m.total | textoNumero(m.enRevision) }}</span>
-            <span class="casilla-etiqueta" data-etiqueta>{% if m.actual %}<span class="solo-lectores">, </span>Este mes{% elif m.pasado %}<span class="solo-lectores">, </span>Pasado{% endif %}</span>
-          </span>
+          <span class="casilla-texto"><span class="casilla-mes">{{ m.nombre }}</span> <span class="casilla-num" data-num>{{ m.total | textoNumero(m.enRevision) }}</span> <span class="casilla-etiqueta" data-etiqueta>{% if m.actual %}Este mes{% elif m.pasado %}Pasado{% endif %}</span></span>
         </a>
       </li>
       {%- endfor %}
@@ -50,7 +46,7 @@
       <div class="grupo-panel" data-grupo="{{ grupo[0] }}"{% if not grupo[2].length %} hidden{% endif %}>
         <h4>{{ grupo[1] }}</h4>
         {%- if grupo[0] == "esperan" %}<p class="nota">Fechas estimadas por la edición anterior. Pueden cambiar.</p>{% endif %}
-        <ul class="lista-panel" role="list">
+        <ul class="lista-panel">
           {%- for a in grupo[2] %}
           <li {{ datosAyuda(a) }}>{{ tarjetaAyuda(a, "c-" + m.slug + "-" + a.id, "h5", true) }}</li>
           {%- endfor %}
@@ -78,9 +74,9 @@
           <a class="boton boton-claro" href="{{ '/contacto/#te-llamamos' | url }}" data-llamada>{{ icono("telefono") }}Te llamamos</a>
         </div>
       </div>
-      <nav class="panel-nav" aria-label="Otros meses de {{ cal.anio }}">
-        {%- if anterior %}<a class="boton boton-claro" href="#{{ anterior.slug }}" data-ir-mes="{{ anterior.num }}"><span aria-hidden="true">←</span> Mes anterior<span class="solo-lectores">: {{ anterior.slug }}</span></a>{% endif %}
-        {%- if siguiente %}<a class="boton boton-claro nav-sig" href="#{{ siguiente.slug }}" data-ir-mes="{{ siguiente.num }}">Mes siguiente<span class="solo-lectores">: {{ siguiente.slug }}</span> <span aria-hidden="true">→</span></a>{% endif %}
+      <nav class="panel-nav" aria-label="Meses junto a {{ m.slug }}">
+        {%- if anterior %}<a class="boton boton-claro" href="#{{ anterior.slug }}" data-ir-mes="{{ anterior.num }}" aria-label="Mes anterior: {{ anterior.slug }}"><span aria-hidden="true">←</span> Mes anterior</a>{% endif %}
+        {%- if siguiente %}<a class="boton boton-claro nav-sig" href="#{{ siguiente.slug }}" data-ir-mes="{{ siguiente.num }}" aria-label="Mes siguiente: {{ siguiente.slug }}">Mes siguiente <span aria-hidden="true">→</span></a>{% endif %}
       </nav>
     </section>
     {%- endfor %}

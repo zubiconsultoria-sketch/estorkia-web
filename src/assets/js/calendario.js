@@ -35,9 +35,12 @@ if (raiz) {
       const m = i + 1, actual = aHoy === anio && mHoy === m, pasado = aHoy > anio || (aHoy === anio && m < mHoy);
       li.classList.toggle('actual', actual);
       li.classList.toggle('pasado', pasado);
-      li.querySelector('[data-etiqueta]').innerHTML = actual ? '<span class="solo-lectores">, </span>Este mes'
-        : pasado ? '<span class="solo-lectores">, </span>Pasado' : '';
-      li.querySelector('[data-num]').textContent = textoNumero(ayudasMes(m).length, !conAyudas.has(m));
+      const etiqueta = actual ? 'Este mes' : pasado ? 'Pasado' : '', num = textoNumero(ayudasMes(m).length, !conAyudas.has(m));
+      li.querySelector('[data-etiqueta]').textContent = etiqueta;
+      li.querySelector('[data-num]').textContent = num;
+      // Lo que oye un lector de pantalla: «Enero, 13 ayudas, Este mes» (el número grande es decorativo).
+      const a = li.querySelector('[data-casilla]');
+      a.setAttribute('aria-label', [li.querySelector('.casilla-mes').textContent, num, etiqueta].filter(Boolean).join(', '));
     });
   };
 

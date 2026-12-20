@@ -20,6 +20,7 @@ Sustituyen a lo que las reglas dicen de Netlify:
   - MAYÚSCULAS en el titular de portada, los títulos de sección, los botones y palabras clave sueltas. Esto sustituye a la regla de «títulos en frase normal» en esos sitios.
   - Vídeo de portada: arreglar el encuadre cortado, la calidad baja, que lo tape el texto y cómo se ve en el móvil.
 - **Calendario (fase 2B), decidido el 20/12/2026:** ya con el estilo «bloques de color» y con los títulos, nombres de mes y botones del calendario en MAYÚSCULAS. Las doce escenas son las del encargo. La cigüeña, enero y agosto se enseñan antes de dibujar las otras diez.
+  - **Cambio del 20/12/2026, tras ver la muestra:** las casillas llevan **fotos reales**, no escenas dibujadas. Las fotos las busca el cliente (propias o con licencia, horizontales de 1600 px o más, sin caras ni logotipos, `enero.jpg`…) y se guardan en `src/assets/img/calendario/` con su crédito en `creditos.json`. Mientras falte la foto de un mes, su casilla se ve como bloque de color con el número del mes. La cigüeña dibujada se mantiene como hilo conductor: vuela de un mes a otro.
 
 La web anterior (varias páginas, Python, Cloudflare/Netlify) está en la rama `web-anterior`, solo como consulta.
 

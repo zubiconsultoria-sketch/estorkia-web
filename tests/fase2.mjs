@@ -158,6 +158,8 @@ export async function fase2({ anota, nav, sh, sha, OUT, servir, texto, RAIZ, bas
     if (await contar() !== esperado("alava", "contratar")) fallos.push("Álava + contratar: número de tarjetas");
     if (!(await aviso()).startsWith(`${esperado("alava", "contratar")} `)) fallos.push(`aviso «${await aviso()}»`);
     // Solo necesidad, cada una; y combinaciones con cada territorio.
+    // El territorio elegido con el teclado queda recordado: se borra para probar cada combinación desde la dirección.
+    await p.evaluate(() => localStorage.clear());
     let combinaciones = 0;
     for (const t of ["", ...Object.keys(TERRITORIOS)]) for (const n of ["", ...Object.keys(NECESIDADES)]) {
       await p.goto(`${base}/convocatorias/?${new URLSearchParams({ ...(t && { territorio: t }), ...(n && { necesidad: n }) })}`);
