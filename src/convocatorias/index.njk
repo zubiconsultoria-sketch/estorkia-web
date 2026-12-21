@@ -17,8 +17,8 @@ entradilla: "Las convocatorias que hemos revisado para empresas y autónomos de 
 <section class="seccion calendario" id="calendario" aria-labelledby="titulo-calendario">
   <div class="contenedor">
     <p class="ceja">Calendario {{ calendario.anio }}</p>
-    <h2 id="titulo-calendario">Calendario de ayudas {{ calendario.anio }}</h2>
-    <p class="entradilla">Pincha un mes y mira qué ayudas tienen plazo y cuáles se esperan.</p>
+    <h2 id="titulo-calendario">Calendario de subvenciones {{ calendario.anio }}</h2>
+    <p class="entradilla">Pasa las hojas mes a mes: qué días abren o terminan las ayudas, cuáles se esperan y, debajo, todo lo que tienes que saber de las que están abiertas.</p>
     <div class="cal-impresion" aria-hidden="true"><img src="{{ '/assets/img/estorkia-negativo.svg' | url }}" width="150" height="52" alt=""><span>Lista actualizada el {{ calendario.generado | fecha }}</span></div>
     {%- if c.visibles.length %}
     <div class="filtros-tablero" role="group" aria-label="Filtrar convocatorias" data-filtros-tablero hidden>
@@ -42,7 +42,7 @@ entradilla: "Las convocatorias que hemos revisado para empresas y autónomos de 
       </div>
     </div>
     {%- endif %}
-    {%- set modo = "completo" %}{% include "calendario.njk" %}
+    {%- include "calendario.njk" %}
   </div>
 </section>
 
@@ -104,9 +104,9 @@ entradilla: "Las convocatorias que hemos revisado para empresas y autónomos de 
       <p class="entradilla">Te sirve para ver qué se mueve cada mes y para llegar preparado cuando abra la ayuda que te interesa.</p>
     </div>
     <div class="texto">
-      <p>Cada casilla es un mes de {{ calendario.anio }}. El número te dice cuántas ayudas revisadas tienen algo que ver con ese mes: porque están abiertas, porque abren o porque se espera que salgan. Pincha el mes y verás la lista. Si filtras por territorio o por lo que quieres hacer, los números de los doce meses cambian a la vez.</p>
-      <p>En cada mes hay dos grupos. <strong>Con plazo conocido</strong> son ayudas que ya tienen sus fechas publicadas: están abiertas, cierran pronto o tienen día de apertura. <strong>Se esperan</strong> son convocatorias que todavía no han salido; las colocamos en el mes en que salió la edición anterior, así que la fecha puede moverse y a veces la ayuda no vuelve a convocarse.</p>
-      <p>¿Por qué mirar las previstas? Porque cuando una ayuda abre, el plazo suele ser corto y piden papeles que llevan tiempo: presupuestos, datos de la empresa o certificados. En muchas ayudas, además, el proyecto no puede empezar antes de presentar la solicitud. Si sabes que algo se espera para dentro de unos meses, puedes preparar tu proyecto con calma y llegar a tiempo.</p>
+      <p>Cada hoja es un mes de {{ calendario.anio }}. Cambia de mes con los botones que llevan el nombre del mes anterior y del siguiente. Hoy sale marcado en marino, y los días en que una ayuda abre o termina su plazo llevan su nombre. Pincha cualquier nombre y bajarás directamente a su explicación completa. Si filtras por territorio o por lo que quieres hacer, la hoja cambia a la vez.</p>
+      <p>La franja <strong>Se esperan</strong> reúne las convocatorias que aún no han salido. Las colocamos en el mes en que salió la edición anterior, así que la fecha puede moverse. Debajo de la hoja tienes <strong>las ayudas abiertas ese mes</strong>: para qué sirven, quién puede pedirlas, dónde y su fuente oficial.</p>
+      <p>¿Por qué mirar las previstas? Porque cuando una ayuda abre, el plazo suele ser corto y piden papeles que llevan tiempo: presupuestos, datos de la empresa o certificados de estar al corriente. En muchas, además, el proyecto no puede empezar antes de pedirla. Si sabes que algo se espera para dentro de unos meses, puedes prepararlo con calma y llegar a tiempo.</p>
       <p>Las condiciones las fija cada organismo. Antes de pedir nada, lee siempre las bases oficiales; si te surgen dudas, lo miramos contigo.</p>
       <h3 class="mt-32">Preguntas sobre el calendario</h3>
       <div class="preguntas">

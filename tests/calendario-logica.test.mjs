@@ -57,3 +57,37 @@ test('datos bien formados', () => {
     if (a.publicar) assert.ok(a.meses.length && a.nombre && a.que_financia && a.quien);
   }
 });
+
+test('semanas de lunes a domingo', () => {
+  const marzo = L.semanasDelMes(2027, 3); // el 1 de marzo de 2027 es lunes
+  assert.equal(marzo[0][0].dia, 1);
+  assert.equal(marzo[0][6].fecha, '2027-03-07');
+  assert.equal(marzo[0][6].finde, true);
+  const febrero = L.semanasDelMes(2027, 2); // el 1 de febrero de 2027 es lunes y tiene 28 días
+  assert.equal(febrero.length, 4);
+  const enero = L.semanasDelMes(2027, 1); // el 1 de enero de 2027 es viernes
+  assert.deepEqual(enero[0].slice(0, 4).map((c) => c.fuera), [28, 29, 30, 31]);
+  assert.equal(enero[0][4].dia, 1);
+  for (let m = 1; m <= 12; m++) {
+    const dias = L.semanasDelMes(2027, m).flat().filter((c) => c.dia);
+    assert.equal(dias.length, new Date(Date.UTC(2027, m, 0)).getUTCDate());
+    assert.ok(L.semanasDelMes(2027, m).every((s) => s.length === 7));
+  }
+});
+
+test('días señalados: apertura y último día, con filtros', () => {
+  const d = { anio: 2027, ayudas: [
+    { ...base, id: 'a', nombre: 'A', apertura: '2027-03-10', cierre: '2027-04-20', meses: [3, 4], territorios: ['Álava'], necesidad: 'contratar', publicar: true },
+    { ...base, id: 'b', nombre: 'B', apertura: null, cierre: '2027-03-31', meses: [3], territorios: ['Bizkaia'], necesidad: 'invertir', publicar: true },
+    { ...base, id: 'c', nombre: 'C', apertura: '2027-03-10', cierre: '2027-03-12', meses: [3], territorios: ['Álava'], necesidad: 'invertir', publicar: false },
+  ] };
+  const f = L.fechasDelMes(d, 3, { hoy: '2027-03-01' });
+  assert.deepEqual(Object.keys(f).sort(), ['2027-03-10', '2027-03-31']);
+  assert.deepEqual(f['2027-03-10'], [{ id: 'a', nombre: 'A', clase: 'abre' }]);
+  assert.equal(f['2027-03-31'][0].clase, 'cierra');
+  assert.deepEqual(Object.keys(L.fechasDelMes(d, 4, { hoy: '2027-03-01' })), ['2027-04-20']);
+  assert.deepEqual(Object.keys(L.fechasDelMes(d, 3, { hoy: '2027-03-01', territorio: 'Álava' })), ['2027-03-10']);
+  assert.equal(L.fechasDelMes(d, 3, { hoy: '2027-03-01', incluirBorradores: true })['2027-03-10'].length, 2);
+  // Una ayuda cerrada ya no señala ningún día.
+  assert.deepEqual(L.fechasDelMes(d, 3, { hoy: '2027-04-21' }), {});
+});

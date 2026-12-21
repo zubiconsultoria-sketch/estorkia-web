@@ -1,0 +1,27 @@
+{#- Portada: un cartel grande que lleva al calendario de Convocatorias (abre en el mes actual).
+    Todo el cartel es un único enlace; la foto de fondo es la de Vitoria del cliente cuando la haya. -#}
+{%- from "iconos.njk" import icono -%}
+{%- set cal = calendario %}
+<section class="seccion portada-calendario" id="calendario" aria-labelledby="titulo-calendario">
+  <div class="contenedor">
+    <a class="cartel-calendario" href="{{ '/convocatorias/#calendario' | url }}">
+      <picture class="cartel-fondo">
+        {%- if cal.fotoPortada %}
+        <source type="image/avif" srcset="{{ ('/assets/img/' + cal.fotoPortada + '-800.avif') | url }} 800w, {{ ('/assets/img/' + cal.fotoPortada + '-1600.avif') | url }} 1600w" sizes="(min-width: 1180px) 1180px, 100vw">
+        <img src="{{ ('/assets/img/' + cal.fotoPortada + '-1600.webp') | url }}" srcset="{{ ('/assets/img/' + cal.fotoPortada + '-800.webp') | url }} 800w, {{ ('/assets/img/' + cal.fotoPortada + '-1600.webp') | url }} 1600w" sizes="(min-width: 1180px) 1180px, 100vw" width="1600" height="900" alt="" loading="lazy" decoding="async">
+        {%- else %}
+        <source media="(max-width: 699px)" srcset="{{ '/assets/img/hero-movil-final.jpg' | url }}" width="720" height="864">
+        <img src="{{ '/assets/img/hero-final.jpg' | url }}" width="1900" height="810" alt="" loading="lazy" decoding="async">
+        {%- endif %}
+      </picture>
+      <span class="cartel-velo" aria-hidden="true"></span>
+      <div class="cartel-contenido">
+        <img class="cartel-sello" src="{{ '/assets/img/sello-300.png' | url }}" width="120" height="120" alt="" loading="lazy" decoding="async">
+        <span class="ceja">Convocatorias {{ cal.anio }}</span>
+        <h2 id="titulo-calendario">Calendario de subvenciones {{ cal.anio }}</h2>
+        <span class="cartel-texto">Mes a mes, qué ayudas abren, cuáles terminan y cuáles se esperan en Álava, Bizkaia y Gipuzkoa.</span>
+        <span class="boton boton-coral cartel-boton">Abrir el calendario {{ icono("flecha", "icono flecha") }}</span>
+      </div>
+    </a>
+  </div>
+</section>

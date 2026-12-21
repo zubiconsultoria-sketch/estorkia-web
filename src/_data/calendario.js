@@ -1,7 +1,7 @@
 // Calendario de ayudas: doce meses con sus ayudas, calculados con calendario-logica.js
 // (la misma lógica que usa el navegador). El año sale de los datos, no del código.
 import fs from "node:fs";
-import { ayudasDelMes, mesInicial, MESES } from "../assets/js/calendario-logica.js";
+import { ayudasDelMes, mesInicial, semanasDelMes, fechasDelMes, MESES } from "../assets/js/calendario-logica.js";
 import { TERRITORIOS } from "../assets/js/tablero-logica.js";
 import entorno from "./entorno.js";
 
@@ -9,9 +9,9 @@ const archivo = process.env.AYUDAS_ARCHIVO || "src/_data/ayudas-2027.json";
 const datos = JSON.parse(fs.readFileSync(archivo, "utf8"));
 const slugTerritorio = (t) => Object.keys(TERRITORIOS).find((k) => TERRITORIOS[k] === t);
 const CON_PLAZO = ["ultimo-mes", "abierta", "proxima"];
-// Color de cada casilla mientras no haya foto: bloques del kit, con la luz de la estación.
+// Color de la hoja de cada mes mientras no haya foto: bloques del kit, con la luz de la estación.
 const COLORES = ["marino", "marino-2", "niebla", "marino", "cielo", "niebla", "coral", "coral", "teja", "marino-2", "teja", "marino"];
-const ANCHOS = [400, 800];
+const ANCHOS = [800, 1600];
 const hayFoto = (slug) => ANCHOS.every((w) => ["avif", "webp"].every((f) => fs.existsSync(`src/assets/img/calendario/${slug}-${w}.${f}`)));
 const creditos = fs.existsSync("src/assets/img/calendario/creditos.json")
   ? JSON.parse(fs.readFileSync("src/assets/img/calendario/creditos.json", "utf8")) : {};
@@ -25,8 +25,16 @@ const meses = MESES.map((nombre, i) => {
   const ayudas = ayudasDelMes(datos, num, { hoy, incluirBorradores: entorno.borradores })
     .map((a) => ({ ...a, territoriosSlug: a.territorios.map(slugTerritorio) }));
   const publicadasDelMes = datos.ayudas.filter((a) => (a.publicar || entorno.borradores) && a.meses.includes(num)).length;
+  // Días de la hoja: hoy marcado, y las aperturas y últimos días de las ayudas que se ven.
+  const fechas = fechasDelMes(datos, num, { hoy, incluirBorradores: entorno.borradores });
+  const idsDelMes = new Set(ayudas.map((a) => a.id));
+  const semanas = semanasDelMes(anio, num).map((s) => s.map((c) => c.dia ? {
+    ...c, hoy: c.fecha === hoy,
+    eventos: (fechas[c.fecha] || []).map((e) => ({ ...e, ancla: idsDelMes.has(e.id) ? `c-${slug}-${e.id}` : `conv-${e.id}` })),
+  } : c));
   return {
-    num, slug, numTexto: String(num).padStart(2, "0"),
+    num, slug, numTexto: String(num).padStart(2, "0"), semanas, abrev: slug.slice(0, 3),
+    agenda: semanas.flat().filter((c) => c.dia && c.eventos.length),
     nombre: nombre[0].toUpperCase() + nombre.slice(1),
     color: COLORES[i],
     foto: hayFoto(slug) ? slug : null,
@@ -47,4 +55,7 @@ const ayudasCliente = datos.ayudas.filter((a) => a.publicar || entorno.borradore
   meses: a.meses, territorios: a.territorios, necesidad: a.necesidad, publicar: true,
 }));
 
-export default { anio, generado: datos.generado, meses, inicial, conPlazo: CON_PLAZO, cliente: { anio, ayudas: ayudasCliente } };
+// Fondo del rectángulo de la portada: la foto de Vitoria del cliente si ya está; si no, la de la portada.
+const fotoPortada = [800, 1600].every((w) => ["avif", "webp"].every((f) => fs.existsSync(`src/assets/img/calendario/portada-${w}.${f}`))) ? "calendario/portada" : null;
+
+export default { anio, fotoPortada, generado: datos.generado, meses, inicial, conPlazo: CON_PLAZO, cliente: { anio, ayudas: ayudasCliente } };

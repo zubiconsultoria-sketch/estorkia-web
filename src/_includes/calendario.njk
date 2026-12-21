@@ -1,85 +1,135 @@
-{#- Calendario de ayudas: el mismo componente en dos tamaños.
-    modo "completo" (Convocatorias): casillas + doce secciones de mes, una debajo de otra sin JavaScript;
-    con JavaScript, un único panel. modo "portada": las doce casillas en pequeño, que llevan a /convocatorias/#mes. -#}
+{#- Calendario de subvenciones de Convocatorias: una hoja por mes, como un calendario de pared.
+    Cada hoja: foto de Vitoria (o bloque de color mientras no la haya), mes y año, botones con el nombre
+    del mes anterior y del siguiente, franja «Se esperan», cuadrícula de lunes a domingo con hoy marcado
+    y los días en que una ayuda abre o termina su plazo. Debajo, la explicación completa de las ayudas del mes.
+    Sin JavaScript se ven los doce meses uno debajo de otro; con JavaScript, uno solo y se pasa la hoja. -#}
 {%- from "iconos.njk" import icono -%}
 {%- from "tarjeta-ayuda.njk" import tarjetaAyuda, datosAyuda -%}
 {%- set cal = calendario %}
-{%- set completo = (modo == "completo") %}
-<div class="cal cal-{{ modo }}" data-calendario data-modo="{{ modo }}" data-anio="{{ cal.anio }}">
-  <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">{% include "calendario/ciguena.svg" %}</svg>
+{%- set DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"] %}
+<div class="cal" data-calendario data-anio="{{ cal.anio }}">
   <script type="application/json" data-ayudas-calendario>{{ cal.cliente | json | safe }}</script>
-  <div class="cal-casillas">
-    <ol class="cal-rejilla">
-      {%- for m in cal.meses %}
-      <li class="casilla color-{{ m.color }}{% if m.actual %} actual{% endif %}{% if m.pasado %} pasado{% endif %}" data-mes="{{ m.num }}" style="--i:{{ loop.index0 }}">
-        <a class="casilla-enlace" href="{{ ('#' + m.slug) if completo else (('/convocatorias/#' + m.slug) | url) }}" data-casilla="{{ m.slug }}" aria-label="{{ m.nombre }}, {{ m.total | textoNumero(m.enRevision) }}{% if m.actual %}, Este mes{% elif m.pasado %}, Pasado{% endif %}">
-          <span class="casilla-imagen">
-            {%- if m.foto %}
-            <picture>
-              <source type="image/avif" srcset="{{ ('/assets/img/calendario/' + m.foto + '-400.avif') | url }} 400w, {{ ('/assets/img/calendario/' + m.foto + '-800.avif') | url }} 800w" sizes="(max-width: 700px) 46vw, (max-width: 1023px) 31vw, 280px">
-              <img src="{{ ('/assets/img/calendario/' + m.foto + '-400.webp') | url }}" srcset="{{ ('/assets/img/calendario/' + m.foto + '-400.webp') | url }} 400w, {{ ('/assets/img/calendario/' + m.foto + '-800.webp') | url }} 800w" sizes="(max-width: 700px) 46vw, (max-width: 1023px) 31vw, 280px" width="400" height="275" alt="" loading="lazy" decoding="async">
-            </picture>
-            {%- else %}
-            <span class="casilla-numero" aria-hidden="true" data-n="{{ m.numTexto }}"></span>
-            {%- endif %}
-          </span>
-          <span class="casilla-texto"><span class="casilla-mes">{{ m.nombre }}</span> <span class="casilla-num" data-num>{{ m.total | textoNumero(m.enRevision) }}</span> <span class="casilla-etiqueta" data-etiqueta>{% if m.actual %}Este mes{% elif m.pasado %}Pasado{% endif %}</span></span>
-        </a>
-      </li>
-      {%- endfor %}
-    </ol>
-    <svg class="cal-ciguena" viewBox="0 0 64 92" width="56" height="80" aria-hidden="true" focusable="false" hidden><use href="#cig"></use></svg>
-  </div>
-  {%- if completo %}
   <p class="solo-lectores" role="status" data-cal-anuncio></p>
   <div class="cal-paneles" data-paneles>
     {%- for m in cal.meses %}
     {%- set anterior = cal.meses[loop.index0 - 1] if not loop.first else null %}
     {%- set siguiente = cal.meses[loop.index0 + 1] if not loop.last else null %}
-    <section class="panel-mes" id="{{ m.slug }}" aria-labelledby="titulo-{{ m.slug }}" data-panel="{{ m.num }}"{% if m.elegido %} data-inicial{% endif %}>
-      <div class="panel-cabeza">
-        <p class="ceja">{{ m.nombre }} {{ cal.anio }}</p>
-        <h3 id="titulo-{{ m.slug }}" tabindex="-1">Ayudas de {{ m.slug }} de {{ cal.anio }} en Euskadi</h3>
+    <section class="panel-mes color-{{ m.color }}" id="{{ m.slug }}" aria-labelledby="titulo-{{ m.slug }}" data-panel="{{ m.num }}"{% if m.elegido %} data-inicial{% endif %}>
+      <div class="hoja" data-hoja>
+        <div class="hoja-anillas" aria-hidden="true"></div>
+        <div class="hoja-papel">
+          <div class="hoja-foto">
+            {%- if m.foto %}
+            <picture>
+              <source type="image/avif" srcset="{{ ('/assets/img/calendario/' + m.foto + '-800.avif') | url }} 800w, {{ ('/assets/img/calendario/' + m.foto + '-1600.avif') | url }} 1600w" sizes="(min-width: 1024px) 420px, 100vw">
+              <img src="{{ ('/assets/img/calendario/' + m.foto + '-800.webp') | url }}" srcset="{{ ('/assets/img/calendario/' + m.foto + '-800.webp') | url }} 800w, {{ ('/assets/img/calendario/' + m.foto + '-1600.webp') | url }} 1600w" sizes="(min-width: 1024px) 420px, 100vw" width="800" height="1000" alt="" loading="lazy" decoding="async">
+            </picture>
+            {%- if m.credito %}<p class="hoja-credito">Foto: {{ m.credito }}</p>{% endif %}
+            {%- else %}
+            <span class="hoja-numero" aria-hidden="true" data-n="{{ m.numTexto }}"></span>
+            {%- endif %}
+          </div>
+          <div class="hoja-pagina">
+            <div class="hoja-cabeza">
+              {%- if anterior %}
+              <a class="hoja-ir hoja-ant" href="#{{ anterior.slug }}" data-ir-mes="{{ anterior.num }}" aria-label="Mes anterior: {{ anterior.slug }}">{{ icono("flecha", "icono flecha flecha-atras") }}<span>{{ anterior.nombre }}</span></a>
+              {%- else %}<span class="hoja-ir-hueco"></span>{% endif %}
+              <h3 id="titulo-{{ m.slug }}" tabindex="-1"><span class="hoja-nombre">{{ m.nombre }}</span> <span class="hoja-anio">{{ cal.anio }}</span></h3>
+              {%- if siguiente %}
+              <a class="hoja-ir hoja-sig" href="#{{ siguiente.slug }}" data-ir-mes="{{ siguiente.num }}" aria-label="Mes siguiente: {{ siguiente.slug }}"><span>{{ siguiente.nombre }}</span>{{ icono("flecha", "icono flecha") }}</a>
+              {%- else %}<span class="hoja-ir-hueco"></span>{% endif %}
+            </div>
+            <div class="hoja-esperan" data-esperan{% if not m.seEsperan.length %} hidden{% endif %}>
+              <p class="hoja-esperan-titulo">Se esperan en {{ m.slug }}</p>
+              <ul>
+                {%- for a in m.seEsperan %}
+                <li data-id="{{ a.id }}"><a href="#c-{{ m.slug }}-{{ a.id }}">{{ a.nombre }}</a></li>
+                {%- endfor %}
+              </ul>
+            </div>
+            <table class="dias">
+              <caption class="solo-lectores">Días de {{ m.slug }} de {{ cal.anio }}: hoy, aperturas y últimos días de plazo</caption>
+              <thead>
+                <tr>{% for d in DIAS %}<th scope="col"{% if loop.index > 5 %} class="finde"{% endif %}><span class="d-largo">{{ d }}</span><span class="d-corto" aria-hidden="true">{{ d | first }}</span></th>{% endfor %}</tr>
+              </thead>
+              <tbody>
+                {%- for semana in m.semanas %}
+                <tr>
+                  {%- for c in semana %}
+                  {%- if c.dia %}
+                  <td class="dia{% if c.finde %} finde{% endif %}{% if c.hoy %} hoy{% endif %}{% for e in c.eventos %} tiene-{{ e.clase }}{% endfor %}" data-fecha="{{ c.fecha }}"{% if c.hoy %} aria-current="date"{% endif %}>
+                    <span class="dia-num">{{ c.dia }}</span>{% if c.hoy %}<span class="dia-hoy">Hoy</span>{% endif %}
+                    {%- if c.eventos.length %}
+                    <ul class="dia-eventos">
+                      {%- for e in c.eventos %}
+                      <li class="ev ev-{{ e.clase }}"><a href="#{{ e.ancla }}"><span class="ev-tipo">{{ "Abre" if e.clase == "abre" else "Último día" }}</span> <span class="ev-nombre">{{ e.nombre }}</span></a></li>
+                      {%- endfor %}
+                    </ul>
+                    {%- endif %}
+                  </td>
+                  {%- else %}
+                  <td class="dia fuera"><span class="dia-num" aria-hidden="true">{{ c.fuera }}</span></td>
+                  {%- endif %}
+                  {%- endfor %}
+                </tr>
+                {%- endfor %}
+              </tbody>
+            </table>
+            <div class="agenda" data-agenda{% if not m.agenda.length %} hidden{% endif %}>
+              <p class="agenda-titulo">Fechas de {{ m.slug }}</p>
+              <ul>
+                {%- for c in m.agenda %}{% for e in c.eventos %}
+                <li class="ev-{{ e.clase }}"><a href="#{{ e.ancla }}"><span class="agenda-fecha">{{ c.dia }} {{ m.abrev }}</span><span class="ev-tipo">{{ "Abre" if e.clase == "abre" else "Último día" }}</span><span class="ev-nombre">{{ e.nombre }}</span></a></li>
+                {%- endfor %}{% endfor %}
+              </ul>
+            </div>
+            <p class="hoja-leyenda" aria-hidden="true"><span class="ley ley-hoy">Hoy</span><span class="ley ley-abre">Abre</span><span class="ley ley-cierra">Último día</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hoja-detalle">
         <p class="panel-recuento" data-recuento>{{ m.conPlazo.length | textoRecuento(m.seEsperan.length) }}</p>
-      </div>
-      {%- for grupo in [["plazo", "Con plazo conocido", m.conPlazo], ["esperan", "Se esperan", m.seEsperan]] %}
-      <div class="grupo-panel" data-grupo="{{ grupo[0] }}"{% if not grupo[2].length %} hidden{% endif %}>
-        <h4>{{ grupo[1] }}</h4>
-        {%- if grupo[0] == "esperan" %}<p class="nota">Fechas estimadas por la edición anterior. Pueden cambiar.</p>{% endif %}
-        <ul class="lista-panel">
-          {%- for a in grupo[2] %}
-          <li {{ datosAyuda(a) }}>{{ tarjetaAyuda(a, "c-" + m.slug + "-" + a.id, "h5", true) }}</li>
-          {%- endfor %}
-        </ul>
-        <button class="boton boton-claro ver-mas" type="button" data-ver-mas hidden>{{ (grupo[2].length - VISIBLES_POR_GRUPO) | textoVerMas }}</button>
-      </div>
-      {%- endfor %}
-      <div class="panel-vacio" data-panel-revision{% if m.total %} hidden{% endif %}>
-        <p class="h-caja">Estamos revisando las ayudas de este mes</p>
-        <p>Solo publicamos una ayuda cuando la hemos comprobado en su fuente oficial. Mientras tanto, te contamos qué podría encajar con tu proyecto.</p>
-        <a class="boton boton-coral" href="{{ '/contacto/#te-llamamos' | url }}" data-llamada>{{ icono("telefono") }}Te llamamos</a>
-      </div>
-      <div class="panel-vacio" data-panel-filtro hidden>
-        <p class="h-caja">Con este filtro no hay ayudas en {{ m.slug }}</p>
-        <p>Prueba con otro territorio o con otra necesidad, o mira otro mes.</p>
-        <div class="botones">
-          <a class="boton boton-coral" href="{{ '/convocatorias/' | url }}" data-cal-quitar>Quitar el filtro</a>
-          <a class="boton boton-claro" href="{{ '/contacto/#te-llamamos' | url }}" data-llamada>{{ icono("telefono") }}Te llamamos</a>
+        {%- for grupo in [["plazo", "Abiertas en " + m.slug + ": todo lo que tienes que saber", m.conPlazo], ["esperan", "Se esperan en " + m.slug, m.seEsperan]] %}
+        <div class="grupo-panel grupo-{{ grupo[0] }}" data-grupo="{{ grupo[0] }}"{% if not grupo[2].length %} hidden{% endif %}>
+          <h4>{{ grupo[1] }}</h4>
+          {%- if grupo[0] == "esperan" %}<p class="nota">Fechas estimadas por la edición anterior. Pueden cambiar.</p>{% endif %}
+          <ul class="lista-panel">
+            {%- for a in grupo[2] %}
+            <li {{ datosAyuda(a) }}>{{ tarjetaAyuda(a, "c-" + m.slug + "-" + a.id, "h5", grupo[0] == "esperan") }}</li>
+            {%- endfor %}
+          </ul>
+          {%- if grupo[0] == "esperan" %}
+          <button class="boton boton-claro ver-mas" type="button" data-ver-mas hidden>{{ (grupo[2].length - VISIBLES_POR_GRUPO) | textoVerMas }}</button>
+          {%- endif %}
         </div>
-      </div>
-      <div class="panel-cierre" data-panel-cierre{% if not m.total %} hidden{% endif %}>
-        <p class="h-caja">¿Alguna encaja contigo? Pide tu estudio personalizado</p>
-        <div class="botones">
-          <a class="boton boton-coral" href="{{ '/#estudio' | url }}">Pide tu estudio personalizado</a>
-          <a class="boton boton-claro" href="{{ '/contacto/#te-llamamos' | url }}" data-llamada>{{ icono("telefono") }}Te llamamos</a>
+        {%- endfor %}
+        <div class="panel-vacio" data-panel-revision{% if m.total %} hidden{% endif %}>
+          <p class="h-caja">Estamos revisando las ayudas de este mes</p>
+          <p>Solo publicamos una ayuda cuando la hemos comprobado en su fuente oficial. Mientras tanto, te contamos qué podría encajar con tu proyecto.</p>
+          <a class="boton boton-coral" href="{{ '/contacto/#te-llamamos' | url }}" data-llamada>{{ icono("telefono") }}Te llamamos</a>
         </div>
+        <div class="panel-vacio" data-panel-filtro hidden>
+          <p class="h-caja">Con este filtro no hay ayudas en {{ m.slug }}</p>
+          <p>Prueba con otro territorio o con otra necesidad, o mira otro mes.</p>
+          <div class="botones">
+            <a class="boton boton-coral" href="{{ '/convocatorias/' | url }}" data-cal-quitar>Quitar el filtro</a>
+            <a class="boton boton-claro" href="{{ '/contacto/#te-llamamos' | url }}" data-llamada>{{ icono("telefono") }}Te llamamos</a>
+          </div>
+        </div>
+        <div class="panel-cierre" data-panel-cierre{% if not m.total %} hidden{% endif %}>
+          <p class="h-caja">¿Alguna encaja contigo? Pide tu estudio personalizado</p>
+          <div class="botones">
+            <a class="boton boton-coral" href="{{ '/#estudio' | url }}">Pide tu estudio personalizado</a>
+            <a class="boton boton-claro" href="{{ '/contacto/#te-llamamos' | url }}" data-llamada>{{ icono("telefono") }}Te llamamos</a>
+          </div>
+        </div>
+        <nav class="panel-nav" aria-label="Meses junto a {{ m.slug }}">
+          {%- if anterior %}<a class="boton boton-claro" href="#{{ anterior.slug }}" data-ir-mes="{{ anterior.num }}" aria-label="Ir a {{ anterior.slug }}">{{ icono("flecha", "icono flecha flecha-atras") }}{{ anterior.nombre }}</a>{% endif %}
+          {%- if siguiente %}<a class="boton boton-claro nav-sig" href="#{{ siguiente.slug }}" data-ir-mes="{{ siguiente.num }}" aria-label="Ir a {{ siguiente.slug }}">{{ siguiente.nombre }}{{ icono("flecha", "icono flecha") }}</a>{% endif %}
+        </nav>
       </div>
-      <nav class="panel-nav" aria-label="Meses junto a {{ m.slug }}">
-        {%- if anterior %}<a class="boton boton-claro" href="#{{ anterior.slug }}" data-ir-mes="{{ anterior.num }}" aria-label="Mes anterior: {{ anterior.slug }}"><span aria-hidden="true">←</span> Mes anterior</a>{% endif %}
-        {%- if siguiente %}<a class="boton boton-claro nav-sig" href="#{{ siguiente.slug }}" data-ir-mes="{{ siguiente.num }}" aria-label="Mes siguiente: {{ siguiente.slug }}">Mes siguiente <span aria-hidden="true">→</span></a>{% endif %}
-      </nav>
     </section>
     {%- endfor %}
   </div>
-  {%- endif %}
 </div>

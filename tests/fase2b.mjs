@@ -1,137 +1,179 @@
-// Pruebas propias de la fase 2B: calendario de ayudas.
+// Pruebas propias de la fase 2B: calendario de subvenciones (hojas de calendario de pared) y cartel de la portada.
 // Se construye una web aparte con los borradores visibles (como la vista previa), sin tocar _site.
 import fs from "node:fs";
 import path from "node:path";
-import { ayudasDelMes, mesInicial, estado, MESES } from "../src/assets/js/calendario-logica.js";
+import { ayudasDelMes, fechasDelMes, mesInicial, estado, MESES } from "../src/assets/js/calendario-logica.js";
 import { TERRITORIOS, NECESIDADES } from "../src/assets/js/tablero-logica.js";
-import { textoNumero } from "../src/assets/js/calendario-textos.js";
+import { textoRecuento } from "../src/assets/js/calendario-textos.js";
 import { AxeBuilder } from "@axe-core/playwright";
 
 const WEB = "/tmp/estorkia-2b";
+const CON_PLAZO = ["ultimo-mes", "abierta", "proxima"];
 const fijar = async (p, dia) => p.clock.setFixedTime(new Date(`${dia}T11:00:00+01:00`));
+const Mes = (m) => MESES[m - 1][0].toUpperCase() + MESES[m - 1].slice(1);
 
-export async function fase2b({ anota, nav, sh, OUT, servir, texto, RAIZ, base: baseReal }) {
+export async function fase2b({ anota, nav, sh, OUT, servir, texto, base: baseReal }) {
   const r = sh(`npx @11ty/eleventy --output=${WEB}`, { MOSTRAR_BORRADORES: "1" });
   if (r.status !== 0) { anota("Calendario: web de prueba", false, (r.stdout + r.stderr).slice(-300)); return; }
   const datosReales = JSON.parse(fs.readFileSync("src/_data/ayudas-2027.json", "utf8"));
   // Con los borradores visibles, el navegador trabaja con todas las ayudas.
   const datos = { ...datosReales, ayudas: datosReales.ayudas.map((a) => ({ ...a, publicar: true })) };
-  const conAyudas = new Set(datos.ayudas.flatMap((a) => a.meses));
   const { srv, base } = await servir(WEB, 0);
   const leer = (ruta) => fs.readFileSync(path.join(WEB, ruta), "utf8");
   const nuevo = async (ancho = 1280, opciones = {}) => { const c = await nav.newContext({ viewport: { width: ancho, height: 900 }, ...opciones }); const p = await c.newPage(); return { c, p }; };
-  const numeros = (p) => p.$$eval(".cal-completo [data-num]", (xs) => xs.map((x) => x.textContent.trim()));
-  const elegido = (p) => p.evaluate(() => {
-    const a = document.querySelector('.cal-completo [data-casilla][aria-current="true"]');
-    const visibles = [...document.querySelectorAll("[data-panel]")].filter((x) => !x.hidden && getComputedStyle(x).display !== "none");
-    return { casilla: a?.dataset.casilla || null, paneles: visibles.map((x) => x.id) };
-  });
+  const filtros = (t, n) => ({ territorio: t ? TERRITORIOS[t] : null, necesidad: n || null });
+  // Lo que debería decir cada hoja según la lógica.
+  const esperado = (mes, hoy, t = "", n = "") => {
+    const l = ayudasDelMes(datos, mes, { hoy, ...filtros(t, n) }), cp = l.filter((a) => CON_PLAZO.includes(a.estado.clave)).length;
+    return { recuento: textoRecuento(cp, l.length - cp), fechas: Object.keys(fechasDelMes(datos, mes, { hoy, ...filtros(t, n) })).sort().join(), chips: l.length - cp, total: l.length };
+  };
+  // Lo que dice cada hoja en la página.
+  const hojas = (p) => p.$$eval("[data-panel]", (ps) => ps.map((x) => ({
+    id: x.id,
+    recuento: x.querySelector("[data-recuento]").textContent.trim(),
+    fechas: [...x.querySelectorAll("td.tiene-abre, td.tiene-cierra")].map((t) => t.dataset.fecha).sort().join(),
+    eventos: x.querySelectorAll(".dia-eventos li").length,
+    agenda: x.querySelectorAll("[data-agenda] li").length,
+    chips: x.querySelector("[data-esperan]").hidden ? 0 : [...x.querySelectorAll("[data-esperan] li")].filter((l) => !l.hidden).length,
+  })));
+  const elegido = (p) => p.evaluate(() => [...document.querySelectorAll("[data-panel]")].filter((x) => !x.hidden && getComputedStyle(x).display !== "none").map((x) => x.id).join());
 
-  /* 1 y 2. Números de las doce casillas = ayudasDelMes, para todas las combinaciones de filtros */
+  /* 1 y 2. Cada hoja = la lógica, para todas las combinaciones de filtros */
   {
     const fallos = []; let combinaciones = 0; const hoy = "2027-01-02";
     const { c, p } = await nuevo(); await fijar(p, hoy);
     for (const t of ["", ...Object.keys(TERRITORIOS)]) for (const n of ["", ...Object.keys(NECESIDADES)]) {
       await p.goto(`${base}/convocatorias/?${new URLSearchParams({ ...(t && { territorio: t }), ...(n && { necesidad: n }) })}`);
       await p.evaluate(() => localStorage.clear());
-      const vistos = await numeros(p); combinaciones++;
-      MESES.forEach((_, i) => {
-        const esperado = textoNumero(ayudasDelMes(datos, i + 1, { hoy, territorio: t ? TERRITORIOS[t] : null, necesidad: n || null }).length, !conAyudas.has(i + 1));
-        if (vistos[i] !== esperado) fallos.push(`${t || "todos"}/${n || "todo"}/${MESES[i]}: «${vistos[i]}» y debería ser «${esperado}»`);
+      const vistas = await hojas(p); combinaciones++;
+      vistas.forEach((v, i) => {
+        const e = esperado(i + 1, hoy, t, n), donde = `${t || "todos"}/${n || "todo"}/${MESES[i]}`;
+        if (v.recuento !== e.recuento) fallos.push(`${donde}: «${v.recuento}» y debería «${e.recuento}»`);
+        if (v.fechas !== e.fechas) fallos.push(`${donde}: días ${v.fechas || "ninguno"} y deberían ${e.fechas || "ninguno"}`);
+        if (v.chips !== e.chips) fallos.push(`${donde}: ${v.chips} en «Se esperan» y deberían ${e.chips}`);
+        if (v.eventos !== v.agenda) fallos.push(`${donde}: ${v.eventos} en los días y ${v.agenda} en la lista de fechas`);
       });
     }
     const valores = {};
     for (const t of Object.keys(TERRITORIOS)) {
-      await p.goto(`${base}/convocatorias/?territorio=${t}`); const v = await numeros(p);
-      valores[t] = [parseInt(v[0]), parseInt(v[11])];
+      await p.goto(`${base}/convocatorias/?territorio=${t}`); const v = await hojas(p);
+      const suma = (x) => (x.recuento.match(/\d+/g) || []).map(Number).reduce((a, b) => a + b, 0);
+      valores[t] = [suma(v[0]), suma(v[11])];
     }
     await c.close();
     const okEncargo = valores.alava.join() === "13,6" && valores.bizkaia.join() === "8,6" && valores.gipuzkoa.join() === "8,6";
-    anota("Calendario: números de las 12 casillas = ayudasDelMes en todas las combinaciones de filtros", !fallos.length, fallos.slice(0, 5).join(" | ") || `${combinaciones} combinaciones × 12 meses`);
+    anota("Calendario: recuento, días señalados y «Se esperan» de las 12 hojas = la lógica, en todas las combinaciones de filtros", !fallos.length, fallos.slice(0, 5).join(" | ") || `${combinaciones} combinaciones × 12 meses`);
     anota("Calendario: valores del encargo el 02/01/2027 (Álava 13 y 6, Bizkaia 8 y 6, Gipuzkoa 8 y 6)", okEncargo,
       `Álava ${valores.alava.join(" y ")}, Bizkaia ${valores.bizkaia.join(" y ")}, Gipuzkoa ${valores.gipuzkoa.join(" y ")}`);
   }
 
-  /* 3. Reloj fijado: mes inicial, «Este mes», «Pasado» y estados */
+  /* 3. Reloj fijado: mes inicial, «hoy» marcado y estados */
   {
     const fallos = [], resumen = [];
-    for (const dia of ["2026-12-28", "2027-01-02", "2027-02-16", "2027-07-01", "2028-01-01"]) {
+    for (const dia of ["2026-12-28", "2027-01-02", "2027-02-15", "2027-02-16", "2027-07-01", "2028-01-01"]) {
       const { c, p } = await nuevo(); await fijar(p, dia);
       await p.goto(base + "/convocatorias/");
       const m = mesInicial(dia, datos.anio), e = await elegido(p);
-      if (e.casilla !== MESES[m - 1] || e.paneles.join() !== MESES[m - 1]) fallos.push(`${dia}: abre ${e.casilla}/${e.paneles} y debería ${MESES[m - 1]}`);
-      const etiquetas = await p.$$eval(".cal-completo [data-etiqueta]", (xs) => xs.map((x) => x.textContent.replace(/^,\s*/, "").trim()));
-      const [a, mm] = dia.split("-").map(Number);
-      etiquetas.forEach((et, i) => {
-        const esperada = a === datos.anio && mm === i + 1 ? "Este mes" : a > datos.anio || (a === datos.anio && i + 1 < mm) ? "Pasado" : "";
-        if (et !== esperada) fallos.push(`${dia}: ${MESES[i]} dice «${et}» y debería «${esperada}»`);
-      });
-      const tarjetas = await p.$$eval(`#${MESES[m - 1]} [data-id]:not([hidden])`, (ls) => ls.map((l) => ({ id: l.dataset.id, txt: l.querySelector("[data-estado] span").textContent })));
+      if (e !== MESES[m - 1]) fallos.push(`${dia}: abre ${e} y debería ${MESES[m - 1]}`);
+      const hoyes = await p.$$eval("td.hoy", (ts) => ts.map((t) => ({ f: t.dataset.fecha, actual: t.getAttribute("aria-current"), etiqueta: t.querySelector(".dia-hoy")?.textContent })));
+      const dentro = dia.startsWith(String(datos.anio));
+      if (dentro && (hoyes.length !== 1 || hoyes[0].f !== dia || hoyes[0].actual !== "date" || hoyes[0].etiqueta !== "Hoy")) fallos.push(`${dia}: hoy marcado ${JSON.stringify(hoyes)}`);
+      if (!dentro && hoyes.length) fallos.push(`${dia}: marca un día fuera del año`);
+      const tarjetas = await p.$$eval(`#${MESES[m - 1]} [data-id]:not([hidden]) [data-estado]`, (ls) => ls.map((l) => ({ id: l.closest("[data-id]").dataset.id, txt: l.querySelector("span").textContent })));
       for (const t of tarjetas) {
         const es = estado(datos.ayudas.find((x) => x.id === t.id), dia, datos.anio);
         if (!es) fallos.push(`${dia}: «${t.id}» cerrada y visible`); else if (es.texto !== t.txt) fallos.push(`${dia}: «${t.id}» dice «${t.txt}»`);
       }
-      resumen.push(`${dia.split("-").reverse().join("/")} → ${MESES[m - 1]}`);
+      if (dia === "2027-02-15" && !(await p.locator('td.hoy.tiene-cierra[data-fecha="2027-02-15"] .ev-cierra').count())) fallos.push("el 15/02 no se ve a la vez como hoy y último día");
+      if (dia === "2027-02-16" && await p.locator('td[data-fecha="2027-02-15"].tiene-cierra').count()) fallos.push("el 16/02 sigue marcando el último día de una ayuda cerrada");
+      resumen.push(`${dia.split("-").reverse().join("/")} → ${MESES[m - 1]}${dentro ? ", hoy marcado" : ""}`);
       await c.close();
     }
-    anota("Calendario con el reloj fijado: mes inicial, «Este mes», «Pasado» y plazos", !fallos.length, fallos.slice(0, 5).join(" | ") || resumen.join(", "));
+    anota("Calendario con el reloj fijado: mes inicial, «hoy» marcado, último día y plazos", !fallos.length, fallos.slice(0, 5).join(" | ") || resumen.join(" · "));
   }
 
-  /* 4, 5, 6 y 13. Dirección por mes, «atrás», dirección inventada, clics rápidos y anclas únicas */
+  /* 4, 5, 6 y 13. Botones con el nombre del mes, dirección, «atrás», dirección inventada, clics rápidos y anclas */
   {
     const fallos = [];
     const { c, p } = await nuevo(); await fijar(p, "2027-01-02");
     const errores = []; p.on("pageerror", (e) => errores.push(e.message)); p.on("console", (m) => m.type() === "error" && errores.push(m.text()));
     await p.goto(base + "/convocatorias/#marzo");
-    let e = await elegido(p); if (e.casilla !== "marzo" || e.paneles.join() !== "marzo") fallos.push(`entrar por #marzo: ${JSON.stringify(e)}`);
-    await p.locator('.cal-completo [data-casilla="mayo"]').click();
-    e = await elegido(p); if (e.casilla !== "mayo" || !p.url().endsWith("#mayo")) fallos.push("pulsar mayo");
-    if (!(await p.evaluate(() => document.activeElement?.id === "titulo-mayo"))) fallos.push("el foco no va al título del panel");
+    if (await elegido(p) !== "marzo") fallos.push(`entrar por #marzo: ${await elegido(p)}`);
+    const nombres = [await p.locator("#marzo .hoja-ant").textContent(), await p.locator("#marzo .hoja-sig").textContent()].map((x) => x.trim());
+    if (nombres.join() !== "Febrero,Abril") fallos.push(`botones de marzo: ${nombres.join(" / ")}`);
+    await p.locator("#marzo .hoja-sig").click(); await p.waitForTimeout(50);
+    if (await elegido(p) !== "abril" || !p.url().endsWith("#abril")) fallos.push("«Abril» no pasa a abril");
+    if (!(await p.evaluate(() => document.activeElement?.id === "titulo-abril"))) fallos.push("el foco no va al título de la hoja");
     await p.goBack(); await p.waitForTimeout(150);
-    e = await elegido(p); if (e.casilla !== "marzo" || e.paneles.join() !== "marzo") fallos.push(`«atrás» no vuelve a marzo: ${JSON.stringify(e)}`);
+    if (await elegido(p) !== "marzo") fallos.push("«atrás» no vuelve a marzo");
     await p.goForward(); await p.waitForTimeout(150);
-    e = await elegido(p); if (e.casilla !== "mayo") fallos.push("«adelante» no vuelve a mayo");
-    // Botones del panel: sin dar la vuelta al año.
-    await p.goto(base + "/convocatorias/#enero");
-    if (await p.locator("#enero [data-ir-mes]").count() !== 1 || await p.locator("#diciembre [data-ir-mes]").count() !== 1) fallos.push("enero o diciembre dan la vuelta al año");
-    await p.locator("#enero .nav-sig").click(); e = await elegido(p); if (e.casilla !== "febrero") fallos.push("«Mes siguiente» desde enero");
-    // Dirección inventada.
-    // Carga nueva (no un simple cambio de ancla en la misma página).
+    if (await elegido(p) !== "abril") fallos.push("«adelante» no vuelve a abril");
+    await p.locator("#abril .hoja-ant").click(); await p.waitForTimeout(50);
+    if (await elegido(p) !== "marzo") fallos.push("«Marzo» desde abril");
+    // Sin dar la vuelta al año.
+    if (await p.locator("#enero .hoja-ant").count() || await p.locator("#diciembre .hoja-sig").count()) fallos.push("enero o diciembre dan la vuelta al año");
+    // Dirección inventada, en una carga nueva.
+    // Enlace directo a una ayuda de una hoja (no la del mes de hoy): abre su mes y la enseña con su información.
+    await p.goto("about:blank"); await p.goto(base + "/convocatorias/#c-junio-alava-interkoop"); await p.waitForTimeout(300);
+    const directo = await p.evaluate(() => { const t = document.getElementById("c-junio-alava-interkoop"); const li = t?.closest("li"); return { vis: !!t?.offsetParent, abierta: !!li?.querySelector(".mas-info")?.open, arriba: Math.round(t?.getBoundingClientRect().top ?? -1) }; });
+    if (await elegido(p) !== "junio" || !directo.vis || !directo.abierta || directo.arriba < 0 || directo.arriba > 400) fallos.push(`enlace directo a una ayuda de junio: ${await elegido(p)} ${JSON.stringify(directo)}`);
     await p.goto("about:blank"); await p.goto(base + "/convocatorias/#mesfalso"); await p.waitForTimeout(100);
-    e = await elegido(p); if (e.casilla !== "enero" || e.paneles.join() !== "enero") fallos.push(`#mesfalso abre ${e.casilla}`);
-    // Diez meses muy rápido.
-    await p.goto(base + "/convocatorias/");
-    const orden = ["junio", "febrero", "noviembre", "abril", "diciembre", "marzo", "septiembre", "enero", "julio", "octubre"];
-    for (const m of orden) await p.locator(`.cal-completo [data-casilla="${m}"]`).dispatchEvent("click");
+    if (await elegido(p) !== "enero") fallos.push(`#mesfalso abre ${await elegido(p)}`);
+    // Diez pasos muy rápidos, sin esperar a la animación.
+    await p.goto(base + "/convocatorias/#enero");
+    for (let i = 0; i < 10; i++) await p.evaluate(() => [...document.querySelectorAll("[data-panel]")].find((x) => !x.hidden).querySelector(".hoja-sig").click());
     await p.waitForTimeout(900);
-    e = await elegido(p); if (e.casilla !== "octubre" || e.paneles.join() !== "octubre") fallos.push(`tras 10 clics: ${JSON.stringify(e)}`);
-    const pos = await p.evaluate(() => { const s = document.querySelector(".cal-completo .cal-ciguena").getBoundingClientRect(), t = document.querySelector('.cal-completo [data-mes="10"]').getBoundingClientRect(); return { dx: Math.abs(s.right - t.right), dy: Math.abs(s.bottom - t.top) }; });
-    if (pos.dx > 12 || pos.dy > 40) fallos.push(`la cigüeña no acaba en octubre (${Math.round(pos.dx)}, ${Math.round(pos.dy)})`);
+    const fin = await p.evaluate(() => ({ copias: document.querySelectorAll(".hoja-copia").length, url: location.hash }));
+    if (await elegido(p) !== "noviembre" || fin.copias || fin.url !== "#noviembre") fallos.push(`tras 10 pasos: ${await elegido(p)} ${JSON.stringify(fin)}`);
     if (errores.length) fallos.push("errores: " + errores.slice(0, 2).join(" | "));
     await c.close();
-    // Anclas: sin repetidas y los meses no chocan con #calendario ni con el listado.
-    const ids = [...leer("convocatorias/index.html").matchAll(/\sid="([^"]+)"/g)].map((x) => x[1]);
+    // Anclas: sin repetidas, los meses no chocan con #calendario y todo enlace interno del calendario lleva a algo.
+    const h = leer("convocatorias/index.html");
+    const ids = [...h.matchAll(/\sid="([^"]+)"/g)].map((x) => x[1]);
     const repetidos = ids.filter((x, i) => ids.indexOf(x) !== i);
     if (repetidos.length) fallos.push(`anclas repetidas: ${[...new Set(repetidos)].slice(0, 4).join(", ")}`);
     if (!ids.includes("calendario") || MESES.some((m) => !ids.includes(m))) fallos.push("faltan #calendario o algún mes");
-    anota("Calendario: dirección por mes, «atrás» y «adelante», #mesfalso, 10 clics rápidos y anclas únicas", !fallos.length, fallos.slice(0, 5).join(" | ") || `${ids.length} anclas únicas; la cigüeña y el panel acaban en octubre`);
+    const cal = h.split("data-calendario")[1].split('id="tablero"')[0];
+    const rotos = [...new Set([...cal.matchAll(/href="#([^"]+)"/g)].map((x) => x[1]))].filter((x) => !ids.includes(x));
+    if (rotos.length) fallos.push(`enlaces a anclas que no existen: ${rotos.slice(0, 3).join(", ")}`);
+    anota("Calendario: botones con el nombre del mes, dirección, «atrás» y «adelante», #mesfalso, 10 pasos rápidos y anclas", !fallos.length, fallos.slice(0, 5).join(" | ") || `«Febrero» y «Abril» en marzo; ${ids.length} anclas únicas; acaba en noviembre sin restos`);
   }
 
-  /* Filtros: los mismos que el listado, anuncio y territorio recordado */
+  /* Pasar la hoja: hacia arriba al ir adelante, desde arriba al volver; nunca más de 400 ms */
+  {
+    const fallos = [];
+    const { c, p } = await nuevo(); await fijar(p, "2027-01-02");
+    await p.goto(base + "/convocatorias/#marzo");
+    await p.locator("#marzo .hoja-sig").click();
+    const ida = await p.evaluate(() => {
+      const copia = document.querySelector(".cal-paneles > .hoja-copia");
+      const a = copia?.getAnimations()[0];
+      return { copia: !!copia, oculta: copia?.getAttribute("aria-hidden"), ids: copia ? copia.querySelectorAll("[id]").length : -1, duracion: a?.effect.getTiming().duration, final: a?.effect.getKeyframes().at(-1).transform };
+    });
+    if (!ida.copia || ida.oculta !== "true" || ida.ids !== 0) fallos.push(`hoja que se va: ${JSON.stringify(ida)}`);
+    if (!(ida.duracion <= 400) || !/rotateX\(8\d/.test(ida.final || "")) fallos.push(`animación de ida: ${ida.duracion} ms, ${ida.final}`);
+    await p.waitForTimeout(600);
+    if (await p.locator(".hoja-copia").count()) fallos.push("la hoja que se va no desaparece");
+    await p.locator("#abril .hoja-ant").click();
+    const vuelta = await p.evaluate(() => { const a = document.querySelector("#marzo [data-hoja]").getAnimations()[0]; return { duracion: a?.effect.getTiming().duration, inicio: a?.effect.getKeyframes()[0].transform }; });
+    if (!(vuelta.duracion <= 400) || !/rotateX\(8\d/.test(vuelta.inicio || "")) fallos.push(`animación de vuelta: ${JSON.stringify(vuelta)}`);
+    await c.close();
+    anota("Calendario: al cambiar de mes la hoja se pasa hacia arriba (y vuelve desde arriba), en 400 ms y sin restos", !fallos.length, fallos.join(" | ") || `ida y vuelta de ${ida.duracion} ms; la copia que se va está oculta a lectores y sin ids`);
+  }
+
+  /* Filtros: los mismos que el listado, anuncio, territorio recordado, «Ver las … restantes» y la franja */
   {
     const fallos = [];
     const { c, p } = await nuevo(); await fijar(p, "2027-01-02");
     await p.goto(base + "/convocatorias/"); await p.evaluate(() => localStorage.clear()); await p.reload();
     await p.locator('label.chip:has-text("Gipuzkoa")').click(); await p.waitForTimeout(100);
-    const n = parseInt((await numeros(p))[0]);
-    const esperado = ayudasDelMes(datos, 1, { hoy: "2027-01-02", territorio: "Gipuzkoa" }).length;
-    if (n !== esperado) fallos.push(`casilla de enero ${n} y debería ${esperado}`);
-    const visiblesPanel = await p.locator("#enero [data-id]:not([hidden])").count();
-    if (visiblesPanel !== Math.min(esperado, 12)) fallos.push(`panel con ${visiblesPanel} tarjetas`);
+    const e = esperado(1, "2027-01-02", "gipuzkoa");
+    const v = (await hojas(p))[0];
+    if (v.recuento !== e.recuento) fallos.push(`enero «${v.recuento}» y debería «${e.recuento}»`);
     const aviso = await p.locator("[data-cal-anuncio]").textContent();
-    if (!/Gipuzkoa/.test(aviso) || !/enero/.test(aviso)) fallos.push(`anuncio «${aviso}»`);
+    if (!/Gipuzkoa/.test(aviso) || !/Enero/.test(aviso)) fallos.push(`anuncio «${aviso}»`);
     await p.goto(base + "/convocatorias/");
-    if (!(await p.locator('input[name=territorio][value="gipuzkoa"]').isChecked()) || parseInt((await numeros(p))[0]) !== esperado) fallos.push("el territorio no se recuerda al volver");
+    if (!(await p.locator('input[name=territorio][value="gipuzkoa"]').isChecked()) || (await hojas(p))[0].recuento !== e.recuento) fallos.push("el territorio no se recuerda al volver");
     await p.evaluate(() => localStorage.clear());
     // «Ver las … restantes»: el foco va a la primera nueva.
     await p.goto(base + "/convocatorias/#junio");
@@ -143,34 +185,37 @@ export async function fase2b({ anota, nav, sh, OUT, servir, texto, RAIZ, base: b
     const despues = await grupo.locator("li:not([hidden])").count();
     if (textoBoton.trim() !== `Ver las ${despues - 6} restantes`) fallos.push(`botón «${textoBoton.trim()}» con ${despues} en total`);
     if (!(await p.evaluate(() => document.activeElement?.tagName === "SUMMARY"))) fallos.push("el foco no pasa a las nuevas");
+    // Un nombre de la franja lleva a su explicación, aunque estuviera entre las ocultas, y la abre.
+    await p.goto("about:blank"); await p.goto(base + "/convocatorias/#junio");
+    const ultimo = p.locator("#junio [data-esperan] li:not([hidden]) a").last();
+    const destino = (await ultimo.getAttribute("href")).slice(1);
+    await ultimo.click(); await p.waitForTimeout(150);
+    const llega = await p.evaluate((id) => { const t = document.getElementById(id), li = t.closest("li"); return { visible: !li.hidden, abierta: li.querySelector(".mas-info")?.open, url: location.hash }; }, destino);
+    if (!llega.visible || !llega.abierta || await elegido(p) !== "junio") fallos.push(`pinchar en la franja: ${JSON.stringify(llega)}`);
     await c.close();
-    anota("Calendario: filtros compartidos con el listado, anuncio, territorio recordado y «Ver las … restantes»", !fallos.length, fallos.join(" | ") || `Gipuzkoa en enero: ${esperado}; recordado al volver; junio pasa de 6 a ${despues}`);
+    anota("Calendario: filtros compartidos con el listado, anuncio, territorio recordado, «Ver las … restantes» y la franja «Se esperan»", !fallos.length, fallos.join(" | ") || `Gipuzkoa en enero: ${e.recuento}; recordado al volver; junio pasa de 6 a ${despues}; la franja abre la explicación`);
   }
 
   /* 7. Teclado y nombres accesibles */
   {
     const fallos = [];
-    const { c, p } = await nuevo(); await fijar(p, "2027-01-02");
-    await p.goto(base + "/convocatorias/");
-    // Nombres accesibles reales (los que lee un lector de pantalla), no el texto del HTML.
-    const nombres = [...(await p.locator(".cal-completo .cal-casillas").ariaSnapshot()).matchAll(/link "([^"]+)"/g)].map((x) => x[1]);
-    if (!/^Enero, \d+ ayudas, Este mes$/.test(nombres[0])) fallos.push(`enero se llama «${nombres[0]}»`);
-    if (!/^Marzo, \d+ ayudas$/.test(nombres[2])) fallos.push(`marzo se llama «${nombres[2]}»`);
-    const link = p.getByRole("link", { name: /^Febrero, \d+ ayudas$/ });
-    if (await link.count() !== 1) fallos.push("febrero no se encuentra por su nombre accesible");
-    if (await p.locator("#enero").getByRole("link", { name: "Mes siguiente: febrero", exact: true, includeHidden: true }).count() !== 1) fallos.push("«Mes siguiente» de enero no se llama «Mes siguiente: febrero»");
-    await p.locator('.cal-completo [data-casilla="enero"]').focus();
-    await p.keyboard.press("Tab"); await p.keyboard.press("Tab");
-    if (!(await p.evaluate(() => document.activeElement?.dataset.casilla === "marzo"))) fallos.push("Tab no recorre las casillas en orden");
+    const { c, p } = await nuevo(); await fijar(p, "2027-02-10");
+    await p.goto(base + "/convocatorias/#febrero");
+    const arbol = await p.locator("#febrero").ariaSnapshot();
+    if (!/heading "Febrero 2027" \[level=3\]/.test(arbol)) fallos.push("título «Febrero 2027»");
+    if (!/link "Mes anterior: enero"/.test(arbol) || !/link "Mes siguiente: marzo"/.test(arbol)) fallos.push("nombres de los botones de mes");
+    if (!/table "Días de febrero de 2027/.test(arbol) || !/columnheader "Lunes"/.test(arbol)) fallos.push("tabla de días con título y cabeceras");
+    if (!/link "Último día Fomento de la contratación laboral en Vitoria-Gasteiz"/.test(arbol)) fallos.push("el último día del 15 no se lee");
+    if (await p.locator('td[aria-current="date"][data-fecha="2027-02-10"]').count() !== 1) fallos.push("hoy sin aria-current");
+    // Tab: de «Enero» a «Marzo» (el título no es parada de Tab) e Intro pasa la hoja con el foco en el título.
+    await p.locator("#febrero .hoja-ant").focus(); await p.keyboard.press("Tab");
+    if (!(await p.evaluate(() => document.activeElement?.matches("#febrero .hoja-sig")))) fallos.push("Tab no va de «Enero» a «Marzo»");
     await p.keyboard.press("Enter"); await p.waitForTimeout(150);
-    const e = await elegido(p);
-    if (e.casilla !== "marzo" || !(await p.evaluate(() => document.activeElement?.id === "titulo-marzo"))) fallos.push("Intro no abre marzo con el foco en su título");
-    const foco = await p.evaluate(() => { const el = document.querySelector('.cal-completo [data-casilla="abril"]'); el.focus(); const s = getComputedStyle(el); return [s.outlineStyle, parseFloat(s.outlineWidth)]; });
-    if (foco[0] === "none" || foco[1] < 3) fallos.push(`foco de ${foco[1]} px`);
-    const arbol = await p.locator(".cal-completo").ariaSnapshot();
-    if (!/link "Enero, \d+ ayudas, Este mes"/.test(arbol) || !/heading "Ayudas de marzo de 2027 en Euskadi" \[level=3\]/.test(arbol)) fallos.push("árbol de accesibilidad");
+    if (await elegido(p) !== "marzo" || !(await p.evaluate(() => document.activeElement?.id === "titulo-marzo"))) fallos.push("Intro no pasa a marzo con el foco en su título");
+    const foco = await p.evaluate(() => { const el = document.querySelector("#marzo .hoja-sig"); el.focus(); const s = getComputedStyle(el); return [s.outlineStyle, parseFloat(s.outlineWidth), el.getBoundingClientRect().height]; });
+    if (foco[0] === "none" || foco[1] < 3 || foco[2] < 44) fallos.push(`foco de ${foco[1]} px y botón de ${foco[2]} px`);
     await c.close();
-    anota("Calendario con teclado: Tab, Intro, foco en el panel y nombres accesibles «Enero, 13 ayudas, Este mes»", !fallos.length, fallos.join(" | ") || `«${nombres[0]}»`);
+    anota("Calendario con teclado y lector de pantalla: «Febrero 2027», «Mes siguiente: marzo», tabla de días y hoy", !fallos.length, fallos.join(" | ") || "Tab e Intro pasan la hoja; foco de 3 px; botones de 44 px");
   }
 
   /* 8. Sin JavaScript y desde la portada */
@@ -180,19 +225,21 @@ export async function fase2b({ anota, nav, sh, OUT, servir, texto, RAIZ, base: b
     await p.goto(base + "/convocatorias/");
     const visibles = await p.$$eval("[data-panel]", (ps) => ps.filter((x) => getComputedStyle(x).display !== "none").length);
     if (visibles !== 12) fallos.push(`sin JavaScript se ven ${visibles} meses`);
-    const h3 = await p.$$eval("[data-panel] h3", (hs) => hs.map((h) => h.textContent));
-    if (h3.length !== 12 || h3[0] !== "Ayudas de enero de 2027 en Euskadi") fallos.push("títulos de los meses");
-    const href = await p.locator('.cal-completo [data-casilla="marzo"]').getAttribute("href");
-    if (href !== "#marzo") fallos.push(`la casilla enlaza a ${href}`);
+    const h3 = await p.$$eval("[data-panel] h3", (hs) => hs.map((h) => h.textContent.trim()));
+    if (h3.length !== 12 || h3[0] !== "Enero 2027" || h3[11] !== "Diciembre 2027") fallos.push(`títulos de los meses: ${h3[0]}`);
+    if (await p.locator("#enero .hoja-sig").getAttribute("href") !== "#febrero") fallos.push("«Febrero» no enlaza a #febrero");
+    const ocultas = await p.$$eval(".lista-panel>li", (ls) => ls.filter((l) => !l.offsetHeight).length);
+    if (ocultas) fallos.push(`${ocultas} ayudas ocultas sin JavaScript`);
+    await p.goto(base + "/");
+    if (await p.locator(".cartel-calendario").getAttribute("href") !== "/convocatorias/#calendario") fallos.push("el cartel de la portada no enlaza al calendario");
     await c.close();
-    const { c: c2, p: p2 } = await nuevo(1280); await fijar(p2, "2027-01-02");
+    const { c: c2, p: p2 } = await nuevo(1280); await fijar(p2, "2027-03-10");
     await p2.goto(base + "/");
-    await p2.locator('.cal-portada [data-casilla="marzo"]').click(); await p2.waitForLoadState("networkidle"); await p2.waitForTimeout(300);
-    const e = await elegido(p2);
-    const enVista = await p2.evaluate(() => { const r = document.getElementById("titulo-marzo").getBoundingClientRect(); return r.top >= 60 && r.bottom <= innerHeight; });
-    if (!p2.url().endsWith("/convocatorias/#marzo") || e.casilla !== "marzo" || e.paneles.join() !== "marzo" || !enVista) fallos.push(`desde la portada: ${p2.url()} ${JSON.stringify(e)} en vista ${enVista}`);
+    await p2.locator(".cartel-calendario").click(); await p2.waitForLoadState("networkidle"); await p2.waitForTimeout(300);
+    const enVista = await p2.evaluate(() => { const r = document.getElementById("calendario").getBoundingClientRect(); return r.top >= -10 && r.top <= 200; });
+    if (!p2.url().endsWith("/convocatorias/#calendario") || await elegido(p2) !== "marzo" || !enVista) fallos.push(`desde la portada: ${p2.url()} ${await elegido(p2)} en vista ${enVista}`);
     await c2.close();
-    anota("Calendario sin JavaScript (12 meses legibles) y desde la portada (marzo abierto y a la vista)", !fallos.length, fallos.join(" | ") || "12 secciones con H3; portada → /convocatorias/#marzo");
+    anota("Calendario sin JavaScript (12 hojas legibles) y desde el cartel de la portada (abre en el mes de hoy)", !fallos.length, fallos.join(" | ") || "12 hojas con su H3; cartel → /convocatorias/#calendario con marzo abierto el 10/03");
   }
 
   /* 9. Cero ayudas publicadas (la web real de ahora) */
@@ -201,44 +248,86 @@ export async function fase2b({ anota, nav, sh, OUT, servir, texto, RAIZ, base: b
     const { c, p } = await nuevo(); await fijar(p, "2027-01-02");
     const errores = []; p.on("pageerror", (e) => errores.push(e.message));
     await p.goto(baseReal + "/convocatorias/");
-    const nums = await numeros(p);
-    if (nums.length !== 12 || nums.some((x) => x !== "En revisión")) fallos.push(`casillas: ${[...new Set(nums)].join(", ")}`);
+    const v = await hojas(p);
+    if (v.length !== 12 || v.some((x) => x.recuento !== "Ninguna ayuda revisada todavía" || x.fechas || x.chips)) fallos.push(`hojas: ${JSON.stringify(v[0])}`);
     if (!(await p.locator("#enero [data-panel-revision]").isVisible())) fallos.push("sin mensaje «Estamos revisando»");
     if (await p.locator("#enero [data-panel-cierre]").isVisible()) fallos.push("cierre visible sin ayudas");
-    const portada = await nuevo(); await fijar(portada.p, "2027-01-02"); await portada.p.goto(baseReal + "/");
-    const np = await portada.p.$$eval(".cal-portada [data-num]", (xs) => xs.map((x) => x.textContent));
-    if (np.length !== 12 || np.some((x) => x !== "En revisión")) fallos.push("portada");
+    if (await p.locator('#enero td[aria-current="date"]').count() !== 1) fallos.push("hoy sin marcar");
+    const portada = await nuevo(); await portada.p.goto(baseReal + "/");
+    if ((await portada.p.locator(".cartel-calendario h2").textContent()).trim() !== "Calendario de subvenciones 2027") fallos.push("cartel de la portada");
     await portada.c.close();
     if (errores.length) fallos.push(errores.join(" | "));
     await c.close();
-    anota("Calendario con cero ayudas publicadas: completo, «En revisión» y «Estamos revisando las ayudas de este mes»", !fallos.length, fallos.join(" | ") || "12 casillas «En revisión», panel con mensaje y «Te llamamos»");
+    anota("Calendario con cero ayudas publicadas: hojas completas con hoy, «Estamos revisando las ayudas de este mes» y cartel", !fallos.length, fallos.join(" | ") || "12 hojas sin ayudas, panel con mensaje y «Te llamamos»");
   }
 
-  /* Movimiento reducido: sin vuelo ni entradas; la cigüeña ya posada */
+  /* Movimiento reducido: la hoja cambia sin animación */
   {
     const fallos = [];
     const { c, p } = await nuevo(1280, { reducedMotion: "reduce" }); await fijar(p, "2027-01-02");
     await p.goto(base + "/convocatorias/");
-    await p.locator('.cal-completo [data-casilla="agosto"]').click();
-    const anim = await p.evaluate(() => document.querySelector(".cal-completo .cal-ciguena").getAnimations().length);
-    const ocultas = await p.$$eval(".cal-completo .casilla", (ls) => ls.filter((l) => getComputedStyle(l).opacity !== "1").length);
-    if (anim) fallos.push("la cigüeña vuela"); if (ocultas) fallos.push(`${ocultas} casillas ocultas`);
-    if (await p.evaluate(() => document.querySelector(".cal").classList.contains("anima"))) fallos.push("entrada animada");
+    await p.locator("#enero .hoja-sig").click();
+    const r2 = await p.evaluate(() => ({ copias: document.querySelectorAll(".hoja-copia").length, anim: document.querySelector(".cal").getAnimations({ subtree: true }).length }));
+    if (r2.copias || r2.anim) fallos.push(JSON.stringify(r2));
+    if (await elegido(p) !== "febrero") fallos.push("no cambia de mes");
+    await p.goto(base + "/"); await p.locator(".cartel-calendario").hover();
+    const t = await p.evaluate(() => getComputedStyle(document.querySelector(".cartel-calendario")).transform);
+    if (t !== "none") fallos.push("el cartel se mueve");
     await c.close();
-    anota("Calendario con movimiento reducido: sin vuelo, sin entradas y nada oculto", !fallos.length, fallos.join(" | ") || "cigüeña posada sin animación");
+    anota("Calendario con movimiento reducido: la hoja cambia sin animación y el cartel no se mueve", !fallos.length, fallos.join(" | ") || "sin animaciones");
+  }
+
+  /* Fotos reales: con los archivos en su sitio (800 y 1600, AVIF y WebP), la hoja y el cartel los usan */
+  {
+    const fallos = [], dir = "src/assets/img/calendario", falsas = [];
+    fs.mkdirSync(dir, { recursive: true });
+    try {
+      for (const n of ["marzo", "portada"]) for (const w of [800, 1600]) for (const f of ["avif", "webp"]) { const a = `${dir}/${n}-${w}.${f}`; if (!fs.existsSync(a)) { fs.writeFileSync(a, ""); falsas.push(a); } }
+      const r2 = sh(`npx @11ty/eleventy --output=${WEB}-fotos`, { MOSTRAR_BORRADORES: "1" });
+      if (r2.status !== 0) fallos.push("no construye con fotos");
+      else {
+        const h = fs.readFileSync(`${WEB}-fotos/convocatorias/index.html`, "utf8"), port = fs.readFileSync(`${WEB}-fotos/index.html`, "utf8");
+        const marzo = h.split('id="marzo"')[1].split('id="abril"')[0];
+        if (!/calendario\/marzo-1600\.webp/.test(marzo) || /hoja-numero/.test(marzo)) fallos.push("marzo no usa su foto");
+        if (!/hoja-numero/.test(h.split('id="abril"')[1].split('id="mayo"')[0])) fallos.push("abril, sin foto, debería verse como bloque de color");
+        if (!/calendario\/portada-1600\.webp/.test(port)) fallos.push("el cartel no usa la foto de portada");
+      }
+    } finally { for (const a of falsas) fs.rmSync(a); fs.rmSync(`${WEB}-fotos`, { recursive: true, force: true }); }
+    // Contraste del cartel con la foto más clara posible (blanca): el texto debe leerse igual.
+    const lum = ([r, g, b]) => { const c = [r, g, b].map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+    for (const ancho of [360, 390, 768, 1440]) {
+      const { c, p } = await nuevo(ancho);
+      await p.goto(base + "/"); await p.locator(".cartel-calendario").scrollIntoViewIfNeeded();
+      await p.evaluate(async () => { const f = document.querySelector(".cartel-fondo"); f.querySelectorAll("source").forEach((x) => x.remove()); const i = f.querySelector("img"); i.removeAttribute("srcset"); i.loading = "eager"; i.src = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="16" height="9"><rect width="16" height="9" fill="#fff"/></svg>'); await i.decode(); });
+      const cajas = await p.evaluate(() => [".ceja", "h2", ".cartel-texto"].map((s) => { const r = document.querySelector(".cartel-contenido " + s).getBoundingClientRect(); return [s, r.x, r.y, r.width, r.height]; }));
+      await p.evaluate(() => { document.querySelector(".cartel-contenido").style.visibility = "hidden"; });
+      for (const [s, x, y, w, hh] of cajas) {
+        let peor = 99;
+        for (const [fx, fy] of [[0.05, 0.1], [0.5, 0.1], [0.95, 0.1], [0.5, 0.5], [0.05, 0.9], [0.95, 0.9]]) {
+          const buf = await p.screenshot({ clip: { x: x + w * fx, y: y + hh * fy, width: 1, height: 1 } });
+          const px = await p.evaluate(async (b64) => { const i = new Image(); i.src = "data:image/png;base64," + b64; await i.decode(); const cv = document.createElement("canvas"); cv.width = cv.height = 1; const x = cv.getContext("2d"); x.drawImage(i, 0, 0); return [...x.getImageData(0, 0, 1, 1).data]; }, buf.toString("base64"));
+          peor = Math.min(peor, (lum([247, 244, 238]) + 0.05) / (lum(px) + 0.05));
+        }
+        if (peor < 4.5) fallos.push(`${ancho} px: ${s} a ${peor.toFixed(2)}:1 sobre una foto blanca`);
+      }
+      await c.close();
+    }
+    anota("Calendario: fotos reales en la hoja y el cartel, y texto del cartel legible sobre cualquier foto", !fallos.length, fallos.join(" | ") || "marzo y portada con foto; abril en color; contraste ≥ 4,5:1 sobre blanco a 360, 390, 768 y 1440");
   }
 
   /* SEO: jerarquía, texto, preguntas visibles = FAQPage, imagen para compartir y enlaces internos */
   {
     const fallos = [];
     const h = leer("convocatorias/index.html"), port = leer("index.html");
-    if (!/<h2 id="titulo-calendario">Calendario de ayudas 2027<\/h2>/.test(h)) fallos.push("H2 del calendario");
-    if ((h.match(/<h3 id="titulo-[a-z]+" tabindex="-1">Ayudas de [a-z]+ de 2027 en Euskadi<\/h3>/g) || []).length !== 12) fallos.push("H3 por mes");
-    const calPortada = port.split('class="cal cal-portada"')[1]?.split("</section>")[0] || "";
-    if (!/<h2 id="titulo-calendario">Calendario de ayudas 2027<\/h2>/.test(port) || /<h[3-6]/.test(calPortada)) fallos.push("portada: H2 y meses sin encabezado");
+    if (!/<h2 id="titulo-calendario">Calendario de subvenciones 2027<\/h2>/.test(h)) fallos.push("H2 del calendario");
+    if ((h.match(/<h3 id="titulo-[a-z]+" tabindex="-1"><span class="hoja-nombre">[A-Z][a-z]+<\/span> <span class="hoja-anio">2027<\/span><\/h3>/g) || []).length !== 12) fallos.push("H3 por mes");
+    if ((h.match(/<table class="dias">\s*<caption/g) || []).length !== 12) fallos.push("tabla de días con título en cada mes");
+    const cartel = port.split('class="cartel-calendario"')[1]?.split("</a>")[0] || "";
+    if (!/<h2 id="titulo-calendario">Calendario de subvenciones 2027<\/h2>/.test(cartel) || /<h[3-6]/.test(cartel) || !/sello-300\.png/.test(cartel)) fallos.push("portada: cartel con H2, sello y sin más encabezados");
     const parrafos = h.split('id="usar-calendario"')[1].split('<h3')[0];
     const palabras = texto(parrafos.split('<div class="texto">')[1]).split(" ").length;
     if (palabras < 200 || palabras > 300) fallos.push(`texto útil de ${palabras} palabras`);
+    if (/casilla|cigüeña vuela/i.test(texto(parrafos))) fallos.push("el texto habla del calendario antiguo");
     const ld = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((x) => JSON.parse(x[1]));
     const faq = ld.find((j) => j["@type"] === "FAQPage");
     const visibles = [...h.split('id="usar-calendario"')[1].matchAll(/<summary>([^<]+)<span[\s\S]*?<\/summary><p>([^<]+)<\/p>/g)].map((x) => [x[1], x[2]]);
@@ -251,21 +340,32 @@ export async function fase2b({ anota, nav, sh, OUT, servir, texto, RAIZ, base: b
     if (ancho !== 1200 || alto !== 630) fallos.push(`imagen ${ancho}×${alto}`);
     if (!port.includes('href="/convocatorias/#calendario"')) fallos.push("enlace desde la portada");
     for (const t of ["inversion", "contratacion", "digitalizacion", "energia", "innovacion"]) if (!leer(`tipos-de-ayuda/${t}/index.html`).includes('href="/convocatorias/#calendario"')) fallos.push(`enlace desde ${t}`);
-    anota("Calendario y SEO: H2 y H3 por mes, texto, preguntas = FAQPage, sin Event, imagen 1200×630 y enlaces internos", !fallos.length, fallos.join(" | ") || `texto de ${palabras} palabras; 3 preguntas idénticas al FAQPage`);
+    anota("Calendario y SEO: H2, H3 y tabla por mes, cartel de portada, texto, preguntas = FAQPage, sin Event, imagen 1200×630 y enlaces", !fallos.length, fallos.join(" | ") || `texto de ${palabras} palabras; 3 preguntas idénticas al FAQPage`);
   }
 
-  /* 10. Capturas a 360, 390, 768, 1024 y 1440 (mes con mucho y con poco), CLS y accesibilidad */
+  /* 10. Capturas a 360, 390, 768, 1024 y 1440 (mes con hoy y último día, mes largo y portada), CLS y accesibilidad */
   {
     const fallos = []; let capturas = 0;
-    for (const ancho of [360, 390, 768, 1024, 1440]) for (const [ruta, nombre] of [["/convocatorias/#junio", "junio"], ["/convocatorias/#diciembre", "diciembre"], ["/", "portada"]]) {
-      const { c, p } = await nuevo(ancho); await fijar(p, "2027-01-02");
+    for (const ancho of [360, 390, 768, 1024, 1440]) for (const [ruta, nombre] of [["/convocatorias/#febrero", "febrero"], ["/convocatorias/#junio", "junio"], ["/", "portada"]]) {
+      const { c, p } = await nuevo(ancho); await fijar(p, "2027-02-10");
       const errores = []; p.on("pageerror", (e) => errores.push(e.message)); p.on("console", (m) => m.type() === "error" && errores.push(m.text()));
       await p.goto(base + ruta, { waitUntil: "networkidle" }); await p.waitForTimeout(400);
       if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) fallos.push(`${nombre} ${ancho}: desplazamiento horizontal`);
-      const solapes = await p.$$eval(".cal-rejilla", (rs) => rs.flatMap((r) => { const cs = [...r.children].map((x) => x.getBoundingClientRect()); const f = []; cs.forEach((a, i) => cs.slice(i + 1).forEach((b) => { if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) f.push(1); })); return f; }));
-      if (solapes.length) fallos.push(`${nombre} ${ancho}: casillas solapadas`);
-      const cortados = await p.$$eval(".casilla-mes", (xs) => xs.filter((x) => x.scrollWidth > x.clientWidth + 1).map((x) => x.textContent));
-      if (cortados.length) fallos.push(`${nombre} ${ancho}: nombre cortado ${cortados[0]}`);
+      const r3 = await p.evaluate(() => {
+        const hoja = [...document.querySelectorAll("[data-panel]")].find((x) => !x.hidden);
+        if (!hoja) return {};
+        const caja = (s) => hoja.querySelector(s)?.getBoundingClientRect();
+        const [a, t, s] = [caja(".hoja-ant"), caja(".hoja-cabeza h3"), caja(".hoja-sig")];
+        const choca = (x, y) => x && y && x.left < y.right - 1 && y.left < x.right - 1 && x.top < y.bottom - 1 && y.top < x.bottom - 1;
+        return {
+          solape: choca(a, t) || choca(t, s) || choca(a, s),
+          cortado: [...hoja.querySelectorAll(".hoja-ir span, .hoja-nombre, .hoja-anio")].some((x) => x.scrollWidth > x.clientWidth + 1),
+          tabla: hoja.querySelector(".dias").getBoundingClientRect().right > hoja.querySelector(".hoja-pagina").getBoundingClientRect().right + 1,
+        };
+      });
+      if (r3.solape) fallos.push(`${nombre} ${ancho}: botones y título se solapan`);
+      if (r3.cortado) fallos.push(`${nombre} ${ancho}: nombre de mes cortado`);
+      if (r3.tabla) fallos.push(`${nombre} ${ancho}: la cuadrícula se sale de la hoja`);
       if (errores.length) fallos.push(`${nombre} ${ancho}: ${errores[0]}`);
       if (ancho === 390 || ancho === 1440) {
         const ax = await new AxeBuilder({ page: p }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
@@ -287,35 +387,35 @@ export async function fase2b({ anota, nav, sh, OUT, servir, texto, RAIZ, base: b
       const alto = await p.evaluate(() => document.querySelector("[data-filtros-tablero]").getBoundingClientRect().height); await c.close();
       if (alto > 0) fallos.push(`sin tablero.js los filtros dejan un hueco de ${alto} px`);
     }
-    // Si calendario.js no llega, se ve todo como sin JavaScript: 12 meses y todas sus ayudas.
+    // Si calendario.js no llega, se ve todo como sin JavaScript: 12 hojas y todas sus ayudas.
     {
       const { c, p } = await nuevo(390); await p.route("**/calendario.js", (r) => r.abort());
       await p.goto(base + "/convocatorias/", { waitUntil: "networkidle" });
-      const r = await p.evaluate(() => ({ paneles: [...document.querySelectorAll(".panel-mes")].filter((x) => x.offsetHeight).length,
+      const r4 = await p.evaluate(() => ({ paneles: [...document.querySelectorAll(".panel-mes")].filter((x) => x.offsetHeight).length,
         ocultas: [...document.querySelectorAll(".lista-panel>li")].filter((x) => !x.offsetHeight).length })); await c.close();
-      if (r.paneles !== 12 || r.ocultas) fallos.push(`sin calendario.js: ${r.paneles} meses a la vista y ${r.ocultas} ayudas ocultas`);
+      if (r4.paneles !== 12 || r4.ocultas) fallos.push(`sin calendario.js: ${r4.paneles} meses a la vista y ${r4.ocultas} ayudas ocultas`);
     }
     const hv = sh(`npx html-validate --formatter text "${WEB}/convocatorias/index.html" "${WEB}/index.html"`);
     if (hv.status !== 0) fallos.push("html-validate: " + hv.stdout.split("\n").slice(0, 3).join(" | "));
-    anota("Calendario: capturas a 360, 390, 768, 1024 y 1440, sin solapes ni cortes, axe, CLS y HTML", !fallos.length, fallos.slice(0, 6).join(" | ") || `${capturas} capturas en tests/out/capturas; CLS ${cls.toFixed(3)}`);
+    anota("Calendario: capturas a 360, 390, 768, 1024 y 1440, sin solapes ni cortes, axe, CLS, scripts que fallan y HTML", !fallos.length, fallos.slice(0, 6).join(" | ") || `${capturas} capturas en tests/out/capturas; CLS ${cls.toFixed(3)}`);
   }
 
-  /* 12. Impresión: los doce meses en lista, sin casillas, con logotipo y fecha */
+  /* 12. Impresión: los doce meses en lista, sin la cuadrícula, con logotipo y fecha */
   {
     const fallos = [];
     const { c, p } = await nuevo(); await fijar(p, "2027-01-02");
     await p.goto(base + "/convocatorias/"); await p.emulateMedia({ media: "print" });
     await p.evaluate(() => dispatchEvent(new Event("beforeprint")));
-    const r2 = await p.evaluate(() => ({
+    const r5 = await p.evaluate(() => ({
       meses: [...document.querySelectorAll("[data-panel]")].filter((x) => getComputedStyle(x).display !== "none").length,
-      casillas: getComputedStyle(document.querySelector(".cal-casillas")).display,
+      dias: getComputedStyle(document.querySelector(".dias")).display,
       cabecera: getComputedStyle(document.querySelector(".cal-impresion")).display,
       abiertos: [...document.querySelectorAll(".mas-info")].every((d) => d.open),
     }));
-    if (r2.meses !== 12 || r2.casillas !== "none" || r2.cabecera === "none" || !r2.abiertos) fallos.push(JSON.stringify(r2));
+    if (r5.meses !== 12 || r5.dias !== "none" || r5.cabecera === "none" || !r5.abiertos) fallos.push(JSON.stringify(r5));
     await p.pdf({ path: path.join(OUT, "calendario-impresion.pdf"), format: "A4", printBackground: false });
     await c.close();
-    anota("Calendario impreso: doce meses en lista, sin casillas, con logotipo y fecha (tests/out/calendario-impresion.pdf)", !fallos.length, fallos.join(" | ") || "12 meses, información desplegada");
+    anota("Calendario impreso: doce meses en lista, sin cuadrícula, con logotipo y fecha (tests/out/calendario-impresion.pdf)", !fallos.length, fallos.join(" | ") || "12 meses, información desplegada");
   }
 
   srv.close();

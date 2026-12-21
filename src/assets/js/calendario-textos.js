@@ -1,6 +1,6 @@
 /* Textos del calendario. Los usan la construcción (filtros de Eleventy) y el navegador, para que digan lo mismo. */
 
-/** Lo que dice la casilla del mes: «13 ayudas», «1 ayuda» o «En revisión» si el mes no tiene ninguna publicada. */
+/** Número de ayudas de un mes (para los anuncios del lector de pantalla): «13 ayudas», «1 ayuda» o «En revisión» si el mes no tiene ninguna publicada. */
 export function textoNumero(n, enRevision = false) {
   if (enRevision) return 'En revisión';
   return n === 1 ? '1 ayuda' : `${n} ayudas`;

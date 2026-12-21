@@ -52,14 +52,20 @@ export function estado(ayuda, hoy, anio = 2027) {
 
 const ORDEN = { 'ultimo-mes': 0, abierta: 1, proxima: 2, prevista: 3, 'por-confirmar': 4 };
 
-/** Ayudas visibles de un mes (1-12). Solo salen las que tienen publicar: true. */
-export function ayudasDelMes(datos, mes, { hoy, territorio = null, necesidad = null, incluirBorradores = false } = {}) {
+/** Ayudas que se ven hoy con estos filtros, con su estado. Solo salen las que tienen publicar: true. */
+function visibles(datos, { hoy, territorio = null, necesidad = null, incluirBorradores = false } = {}) {
   return datos.ayudas
-    .filter(a => (a.publicar || incluirBorradores) && a.meses.includes(mes))
+    .filter(a => a.publicar || incluirBorradores)
     .filter(a => !territorio || a.territorios.includes(territorio))
     .filter(a => !necesidad || a.necesidad === necesidad)
     .map(a => ({ ...a, estado: estado(a, hoy, datos.anio) }))
-    .filter(a => a.estado)
+    .filter(a => a.estado);
+}
+
+/** Ayudas visibles de un mes (1-12). */
+export function ayudasDelMes(datos, mes, opciones = {}) {
+  return visibles(datos, opciones)
+    .filter(a => a.meses.includes(mes))
     .sort((a, b) => ORDEN[a.estado.clave] - ORDEN[b.estado.clave]
       || (a.cierre ?? '9999').localeCompare(b.cierre ?? '9999')
       || a.nombre.localeCompare(b.nombre, 'es'));
@@ -69,4 +75,33 @@ export function ayudasDelMes(datos, mes, { hoy, territorio = null, necesidad = n
 export function mesInicial(hoy, anio = 2027) {
   const [a, m] = hoy.split('-').map(Number);
   return a < anio ? 1 : a > anio ? 12 : m;
+}
+
+const dos = (n) => String(n).padStart(2, '0');
+
+/** Semanas de un mes, de lunes a domingo. Cada casilla es { dia, fecha, finde } o, si es de otro mes, { fuera: número }. */
+export function semanasDelMes(anio, mes) {
+  const desfase = (new Date(Date.UTC(anio, mes - 1, 1)).getUTCDay() + 6) % 7; // lunes = 0
+  const dias = new Date(Date.UTC(anio, mes, 0)).getUTCDate();
+  const diasAntes = new Date(Date.UTC(anio, mes - 1, 0)).getUTCDate();
+  const casillas = [];
+  for (let i = desfase; i > 0; i--) casillas.push({ fuera: diasAntes - i + 1 });
+  for (let d = 1; d <= dias; d++) casillas.push({ dia: d, fecha: `${anio}-${dos(mes)}-${dos(d)}`, finde: (desfase + d - 1) % 7 >= 5 });
+  for (let n = 1; casillas.length % 7; n++) casillas.push({ fuera: n });
+  const semanas = [];
+  for (let i = 0; i < casillas.length; i += 7) semanas.push(casillas.slice(i, i + 7));
+  return semanas;
+}
+
+/** Días señalados de un mes: { 'AAAA-MM-DD': [{ id, nombre, clase: 'abre' | 'cierra' }] }.
+    Solo con las ayudas que se ven hoy y con los mismos filtros que el resto del calendario. */
+export function fechasDelMes(datos, mes, opciones = {}) {
+  const prefijo = `${datos.anio}-${dos(mes)}-`, fechas = {};
+  for (const a of visibles(datos, opciones)) {
+    for (const [clase, f] of [['abre', a.apertura], ['cierra', a.cierre]]) {
+      if (f && f.startsWith(prefijo)) (fechas[f] ??= []).push({ id: a.id, nombre: a.nombre, clase });
+    }
+  }
+  for (const lista of Object.values(fechas)) lista.sort((x, y) => x.clase.localeCompare(y.clase) || x.nombre.localeCompare(y.nombre, 'es'));
+  return fechas;
 }
