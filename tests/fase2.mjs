@@ -19,7 +19,7 @@ export async function fase2({ anota, nav, sh, sha, OUT, servir, texto, RAIZ, bas
   {
     const r = sh("node --test tests/calendario-logica.test.mjs");
     const pasan = Number((r.stdout.match(/# pass (\d+)/) || [])[1] || 0), fallan = Number((r.stdout.match(/# fail (\d+)/) || [])[1] || 0);
-    anota("Lógica del calendario (node --test)", r.status === 0 && pasan === 8 && fallan === 0, `${pasan} correctas, ${fallan} fallidas`);
+    anota("Lógica del calendario (node --test)", r.status === 0 && pasan === 10 && fallan === 0, `${pasan} correctas, ${fallan} fallidas`);
   }
 
   /* B. Importador: un Excel bueno y tres malos ─────────── */
