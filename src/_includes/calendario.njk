@@ -39,10 +39,10 @@
               <a class="hoja-ir hoja-sig" href="#{{ siguiente.slug }}" data-ir-mes="{{ siguiente.num }}" aria-label="Mes siguiente: {{ siguiente.slug }}"><span>{{ siguiente.nombre }}</span>{{ icono("flecha", "icono flecha") }}</a>
               {%- else %}<span class="hoja-ir-hueco"></span>{% endif %}
             </div>
-            <div class="hoja-esperan" data-esperan{% if not m.seEsperan.length %} hidden{% endif %}>
+            <div class="hoja-esperan" data-esperan{% if not m.franja.length %} hidden{% endif %}>
               <p class="hoja-esperan-titulo">Se esperan en {{ m.slug }}</p>
               <ul>
-                {%- for a in m.seEsperan %}
+                {%- for a in m.franja %}
                 <li data-id="{{ a.id }}"><a href="#c-{{ m.slug }}-{{ a.id }}">{{ a.nombre }}</a></li>
                 {%- endfor %}
               </ul>
@@ -62,7 +62,7 @@
                     {%- if c.eventos.length %}
                     <ul class="dia-eventos">
                       {%- for e in c.eventos %}
-                      <li class="ev ev-{{ e.clase }}"><a href="#{{ e.ancla }}"><span class="ev-tipo">{{ "Abre" if e.clase == "abre" else "Último día" }}</span> <span class="ev-nombre">{{ e.nombre }}</span></a></li>
+                      <li class="ev ev-{{ e.clase }}"><a href="#{{ e.ancla or 'tablero' }}"><span class="ev-tipo">{{ "Abre" if e.clase == "abre" else "Último día" }}</span> <span class="ev-nombre">{{ e.nombre }}</span></a></li>
                       {%- endfor %}
                     </ul>
                     {%- endif %}
@@ -79,7 +79,7 @@
               <p class="agenda-titulo">Fechas de {{ m.slug }}</p>
               <ul>
                 {%- for c in m.agenda %}{% for e in c.eventos %}
-                <li class="ev-{{ e.clase }}"><a href="#{{ e.ancla }}"><span class="agenda-fecha">{{ c.dia }} {{ m.abrev }}</span><span class="ev-tipo">{{ "Abre" if e.clase == "abre" else "Último día" }}</span><span class="ev-nombre">{{ e.nombre }}</span></a></li>
+                <li class="ev-{{ e.clase }}"><a href="#{{ e.ancla or 'tablero' }}"><span class="agenda-fecha">{{ c.dia }} {{ m.abrev }}</span><span class="ev-tipo">{{ "Abre" if e.clase == "abre" else "Último día" }}</span><span class="ev-nombre">{{ e.nombre }}</span></a></li>
                 {%- endfor %}{% endfor %}
               </ul>
             </div>

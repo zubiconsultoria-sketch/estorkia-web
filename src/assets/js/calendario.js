@@ -2,7 +2,7 @@
    Con JavaScript: plazos, «hoy» y días señalados al día con la fecha de Vitoria; una sola hoja a la vista;
    dirección por mes (#enero…); los filtros del listado; y la hoja se pasa hacia arriba al cambiar de mes.
    Las reglas están en calendario-logica.js: aquí no se repiten. */
-import { hoyEnMadrid, estado, ayudasDelMes, fechasDelMes, mesInicial, MESES } from './calendario-logica.js';
+import { hoyEnMadrid, estado, ayudasDelMes, fechasDelMes, mesInicial, franjaDelMes, MESES } from './calendario-logica.js';
 import { TERRITORIOS, NECESIDADES } from './tablero-logica.js';
 import { textoNumero, textoRecuento, textoVerMas, VISIBLES_POR_GRUPO } from './calendario-textos.js';
 
@@ -30,12 +30,14 @@ if (raiz) {
     hoy, territorio: f.territorio ? TERRITORIOS[f.territorio] : null, necesidad: f.necesidad || null, incluirBorradores: true,
   });
   const ayudasMes = (m, f = filtro) => ayudasDelMes(datos, m, opciones(f));
+  const destacadas = new Set(datos.ayudas.filter((a) => a.destacada).map((a) => a.id));
 
   /* 1. Días de la hoja: hoy, aperturas y últimos días (con los filtros) */
   const crear = (etiqueta, clase, texto) => { const e = document.createElement(etiqueta); if (clase) e.className = clase; if (texto) e.textContent = texto; return e; };
   const pintarDias = (panel, m, ids) => {
     const fechas = fechasDelMes(datos, m, opciones());
-    const ancla = (e) => `#${ids.has(e.id) ? `c-${MESES[m - 1]}-${e.id}` : `conv-${e.id}`}`;
+    // A su tarjeta del mes; si no la tiene, a la del listado (solo destacadas) o, si no, al listado.
+    const ancla = (e) => `#${ids.has(e.id) ? `c-${MESES[m - 1]}-${e.id}` : destacadas.has(e.id) ? `conv-${e.id}` : 'tablero'}`;
     const tipo = (e) => crear('span', 'ev-tipo', e.clase === 'abre' ? 'Abre' : 'Último día');
     // Lista de fechas (la que se ve en el móvil, donde los días solo llevan una marca de color).
     const agenda = panel.querySelector('[data-agenda]'), lista = agenda.querySelector('ul');
@@ -101,11 +103,20 @@ if (raiz) {
       grupo.hidden = vivos.length === 0;
       if (grupo.dataset.grupo === 'plazo') conPlazo = vivos.length; else previstas = vivos.length;
     }
-    // Franja «Se esperan»: los mismos nombres que el grupo de abajo, en el mismo orden.
+    // Franja «Se esperan»: solo las destacadas, como mucho seis, en el orden del grupo de abajo.
+    // Con un filtro puede entrar una destacada que no venía en la página: se crea su enlace.
     const franja = panel.querySelector('[data-esperan]'), chips = franja.querySelector('ul');
-    const esperadas = lista.filter((a) => !['ultimo-mes', 'abierta', 'proxima'].includes(a.estado.clave)).map((a) => a.id);
-    for (const li of $$(':scope > li', chips)) li.hidden = !esperadas.includes(li.dataset.id);
-    esperadas.forEach((id) => { const li = chips.querySelector(`[data-id="${CSS.escape(id)}"]`); if (li) chips.append(li); });
+    const esperadas = franjaDelMes(lista);
+    for (const li of $$(':scope > li', chips)) li.hidden = !esperadas.some((a) => a.id === li.dataset.id);
+    esperadas.forEach((a) => {
+      let li = chips.querySelector(`[data-id="${CSS.escape(a.id)}"]`);
+      if (!li) {
+        li = document.createElement('li'); li.dataset.id = a.id;
+        const en = document.createElement('a'); en.href = `#c-${panel.id}-${a.id}`; en.textContent = a.nombre;
+        li.append(en);
+      }
+      chips.append(li);
+    });
     franja.hidden = esperadas.length === 0;
     panel.querySelector('[data-recuento]').textContent = textoRecuento(conPlazo, previstas);
     panel.querySelector('[data-panel-revision]').hidden = todas.length > 0;

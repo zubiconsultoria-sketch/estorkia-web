@@ -2,7 +2,8 @@
 // Se construye una web aparte con los borradores visibles (como la vista previa), sin tocar _site.
 import fs from "node:fs";
 import path from "node:path";
-import { ayudasDelMes, fechasDelMes, mesInicial, estado, MESES } from "../src/assets/js/calendario-logica.js";
+import { ayudasDelMes, fechasDelMes, franjaDelMes, mesInicial, estado, MESES, MAX_FRANJA } from "../src/assets/js/calendario-logica.js";
+import { leerAyudas } from "../lib/leer-ayudas.js";
 import { TERRITORIOS, NECESIDADES } from "../src/assets/js/tablero-logica.js";
 import { textoRecuento } from "../src/assets/js/calendario-textos.js";
 import { AxeBuilder } from "@axe-core/playwright";
@@ -15,7 +16,7 @@ const Mes = (m) => MESES[m - 1][0].toUpperCase() + MESES[m - 1].slice(1);
 export async function fase2b({ anota, nav, sh, OUT, servir, texto, base: baseReal }) {
   const r = sh(`npx @11ty/eleventy --output=${WEB}`, { MOSTRAR_BORRADORES: "1" });
   if (r.status !== 0) { anota("Calendario: web de prueba", false, (r.stdout + r.stderr).slice(-300)); return; }
-  const datosReales = JSON.parse(fs.readFileSync("src/_data/ayudas-2027.json", "utf8"));
+  const datosReales = leerAyudas("src/_data/ayudas-2027.json");
   // Con los borradores visibles, el navegador trabaja con todas las ayudas.
   const datos = { ...datosReales, ayudas: datosReales.ayudas.map((a) => ({ ...a, publicar: true })) };
   const { srv, base } = await servir(WEB, 0);
@@ -25,7 +26,7 @@ export async function fase2b({ anota, nav, sh, OUT, servir, texto, base: baseRea
   // Lo que debería decir cada hoja según la lógica.
   const esperado = (mes, hoy, t = "", n = "") => {
     const l = ayudasDelMes(datos, mes, { hoy, ...filtros(t, n) }), cp = l.filter((a) => CON_PLAZO.includes(a.estado.clave)).length;
-    return { recuento: textoRecuento(cp, l.length - cp), fechas: Object.keys(fechasDelMes(datos, mes, { hoy, ...filtros(t, n) })).sort().join(), chips: l.length - cp, total: l.length };
+    return { recuento: textoRecuento(cp, l.length - cp), fechas: Object.keys(fechasDelMes(datos, mes, { hoy, ...filtros(t, n) })).sort().join(), chips: franjaDelMes(l).length, total: l.length };
   };
   // Lo que dice cada hoja en la página.
   const hojas = (p) => p.$$eval("[data-panel]", (ps) => ps.map((x) => ({
@@ -51,6 +52,7 @@ export async function fase2b({ anota, nav, sh, OUT, servir, texto, base: baseRea
         if (v.recuento !== e.recuento) fallos.push(`${donde}: «${v.recuento}» y debería «${e.recuento}»`);
         if (v.fechas !== e.fechas) fallos.push(`${donde}: días ${v.fechas || "ninguno"} y deberían ${e.fechas || "ninguno"}`);
         if (v.chips !== e.chips) fallos.push(`${donde}: ${v.chips} en «Se esperan» y deberían ${e.chips}`);
+        if (v.chips > MAX_FRANJA) fallos.push(`${donde}: ${v.chips} en «Se esperan», más de ${MAX_FRANJA}`);
         if (v.eventos !== v.agenda) fallos.push(`${donde}: ${v.eventos} en los días y ${v.agenda} en la lista de fechas`);
       });
     }
@@ -313,6 +315,67 @@ export async function fase2b({ anota, nav, sh, OUT, servir, texto, base: baseRea
       await c.close();
     }
     anota("Calendario: fotos reales en la hoja y el cartel, y texto del cartel legible sobre cualquier foto", !fallos.length, fallos.join(" | ") || "marzo y portada con foto; abril en color; contraste ≥ 4,5:1 sobre blanco a 360, 390, 768 y 1440");
+  }
+
+  /* Solo las destacadas: nunca se ven todas las ayudas en la franja ni en el listado */
+  {
+    const fallos = [], h = leer("convocatorias/index.html");
+    const destacadas = new Set(datos.ayudas.filter((a) => a.destacada).map((a) => a.id));
+    const franjas = [...h.matchAll(/data-esperan[^>]*>[\s\S]*?<\/ul>/g)].map((x) => [...x[0].matchAll(/data-id="([^"]+)"/g)].map((y) => y[1]));
+    franjas.forEach((ids, i) => { if (ids.length > MAX_FRANJA) fallos.push(`${MESES[i]}: ${ids.length} en la franja`); ids.filter((id) => !destacadas.has(id)).forEach((id) => fallos.push(`${MESES[i]}: «${id}» no es destacada`)); });
+    const listado = [...h.split('id="tablero"')[1].matchAll(/<li class="convocatoria[^"]*" data-id="([^"]+)"/g)].map((x) => x[1]);
+    const esperadoListado = datos.ayudas.filter((a) => a.destacada && estado(a, "2027-01-02", datos.anio)).length;
+    if (!listado.length || listado.some((id) => !destacadas.has(id))) fallos.push(`listado con ayudas no destacadas (${listado.length})`);
+    if (listado.length >= datos.ayudas.length) fallos.push("el listado enseña todas");
+    if (!/<h2 id="titulo-tablero">Convocatorias destacadas<\/h2>/.test(h)) fallos.push("título del listado");
+    const enlaces = [...h.matchAll(/href="#([^"]+)"/g)].map((x) => x[1]).filter((id) => /^(c-|conv-)/.test(id));
+    const rotos = [...new Set(enlaces)].filter((id) => !h.includes(`id="${id}"`));
+    if (rotos.length) fallos.push(`anclas sin destino: ${rotos.slice(0, 3).join(", ")}`);
+    anota("Calendario y listado: solo ayudas destacadas, como mucho 6 por mes en «Se esperan»", !fallos.length, fallos.slice(0, 6).join(" | ") || `franjas de ${franjas.map((f) => f.length).join(",")}; listado de ${listado.length} destacadas (de ${datos.ayudas.length}); ${esperadoListado} vigentes`);
+  }
+
+  /* Portada: mientras se ve el vídeo, solo la cabecera y el vídeo; al terminar, el texto aparece */
+  {
+    const fallos = [];
+    const ver = (p) => p.evaluate(() => ({ texto: [...document.querySelectorAll(".texto-portada>*")].map((e) => Number(getComputedStyle(e).opacity)), velo: Number(getComputedStyle(document.querySelector(".portada .velo")).opacity), final: document.querySelector(".portada").classList.contains("final"), cabecera: !!document.querySelector(".cabecera")?.offsetParent }));
+    for (const ancho of [1440, 390]) {
+      const { c, p } = await nuevo(ancho);
+      await p.goto(base + "/"); await p.waitForTimeout(1500);
+      const durante = await ver(p);
+      if (durante.final || durante.texto.some((o) => o > 0.01) || durante.velo > 0.01 || !durante.cabecera) fallos.push(`${ancho}: durante el vídeo ${JSON.stringify(durante)}`);
+      const medio = await p.evaluate(() => { const v = document.querySelector(".portada video"), r = v.getBoundingClientRect(); return { listo: v.classList.contains("listo"), ancho: Math.round(r.width) }; });
+      if (!medio.listo) fallos.push(`${ancho}: el vídeo no se ve`);
+      await p.waitForFunction(() => document.querySelector(".portada").classList.contains("final"), null, { timeout: 15000 }).catch(() => fallos.push(`${ancho}: el texto no aparece al terminar`));
+      await p.waitForTimeout(1800);
+      const despues = await ver(p);
+      if (despues.texto.some((o) => o < 0.99) || despues.velo < 0.99) fallos.push(`${ancho}: al terminar ${JSON.stringify(despues)}`);
+      await c.close();
+    }
+    // Con el teclado, el texto aparece en cuanto un botón de la portada recibe el foco.
+    {
+      const { c, p } = await nuevo(1440);
+      await p.goto(base + "/"); await p.waitForTimeout(800);
+      await p.locator(".texto-portada .boton").first().focus();
+      if (!(await ver(p)).final) fallos.push("el foco en un botón no enseña el texto");
+      await c.close();
+    }
+    // Movimiento reducido y sin JavaScript: el texto está desde el principio.
+    for (const [nombre, opciones] of [["movimiento reducido", { reducedMotion: "reduce" }], ["sin JavaScript", { javaScriptEnabled: false }]]) {
+      const { c, p } = await nuevo(1440, opciones);
+      await p.goto(base + "/"); await p.waitForTimeout(300);
+      const v = await ver(p);
+      if (v.texto.some((o) => o < 0.99)) fallos.push(`${nombre}: texto oculto ${JSON.stringify(v.texto)}`);
+      await c.close();
+    }
+    // Si el vídeo no carga, el texto no se queda oculto.
+    {
+      const { c, p } = await nuevo(1440);
+      await p.route("**/*.mp4", (r) => r.abort());
+      await p.goto(base + "/"); await p.waitForTimeout(3600);
+      if ((await ver(p)).texto.some((o) => o < 0.99)) fallos.push("sin vídeo el texto se queda oculto");
+      await c.close();
+    }
+    anota("Portada: vídeo limpio con la cabecera y el texto aparece al terminar (y al momento con teclado, movimiento reducido, sin JavaScript o sin vídeo)", !fallos.length, fallos.slice(0, 5).join(" | ") || "1440 y 390: texto y velo ocultos durante el vídeo y visibles al terminar");
   }
 
   /* SEO: jerarquía, texto, preguntas visibles = FAQPage, imagen para compartir y enlaces internos */

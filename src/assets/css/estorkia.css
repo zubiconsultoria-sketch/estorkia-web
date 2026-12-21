@@ -124,23 +124,33 @@ body.menu-abierto{overflow:hidden}
 .portada .medio video{opacity:0;transition:opacity .6s var(--ease),object-position 2.6s var(--ease)}
 .portada .medio video.listo{opacity:1}
 .portada.final .medio img,.portada.final .medio video{object-position:86% 50%}
-.portada .velo{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,color-mix(in srgb,var(--deep) 25%,transparent) 0%,color-mix(in srgb,var(--deep) 50%,transparent) 24%,color-mix(in srgb,var(--deep) 93%,transparent) 41%,color-mix(in srgb,var(--deep) 94%,transparent) 100%)}
+.portada .velo{position:absolute;inset:0;z-index:-1;transition:opacity 1s var(--ease);background:linear-gradient(90deg,color-mix(in srgb,var(--deep) 25%,transparent) 0%,color-mix(in srgb,var(--deep) 50%,transparent) 24%,color-mix(in srgb,var(--deep) 93%,transparent) 41%,color-mix(in srgb,var(--deep) 94%,transparent) 100%)}
 .portada .texto-portada{width:min(620px,52%);margin-left:auto;padding:72px 0 96px}
 .portada .ceja{color:var(--deep-muted)}
 .portada h1 em{font-style:normal;color:var(--deep-accent)}
 .portada .entradilla{color:var(--deep-fg);font-size:clamp(17px,1.4vw,20px)}
 .portada .botones{margin-top:28px}
+/* Mientras se ve el vídeo: solo la cabecera y el vídeo, sin velo ni texto. Al terminar, el texto aparece por partes.
+   «video-espera» lo pone base.njk antes de pintar (si hay movimiento y no se ahorra datos), para que el texto no parpadee;
+   el texto sigue en la página para lectores de pantalla y aparece si algo suyo recibe el foco. */
+.video-espera .portada:not(.final) .velo{opacity:0}
+.portada .texto-portada>*{transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease)}
+.portada .texto-portada>:nth-child(2){transition-delay:.15s}
+.portada .texto-portada>:nth-child(3){transition-delay:.4s}
+.portada .texto-portada>:nth-child(4){transition-delay:.6s}
+.video-espera .portada:not(.final) .texto-portada>*{opacity:0;transform:translateY(28px);filter:blur(6px);transition:none}
+.video-espera .portada:not(.final) .medio img,.video-espera .portada:not(.final) .medio video{object-position:50% 50%}
 .control-video{position:absolute;right:max(5vw,16px);bottom:24px;z-index:2;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:var(--radius-sm);border:1px solid var(--deep-line);background:color-mix(in srgb,var(--deep) 82%,transparent);color:var(--deep-fg);font:700 14px/1 var(--font-body);cursor:pointer}
 .control-video:hover{background:var(--deep)}
 .control-video svg{width:16px;height:16px;fill:currentColor}
 @media(max-width:860px){
-  .portada{display:flex;flex-direction:column;align-items:stretch;min-height:0}
-  .portada>.contenedor{order:1}
-  .portada .medio{order:2;position:relative;inset:auto;z-index:0;aspect-ratio:720/864;max-height:72svh;width:100%}
-  .portada .medio::before{content:"";position:absolute;inset:0 0 auto;height:90px;z-index:1;background:linear-gradient(180deg,var(--deep),color-mix(in srgb,var(--deep) 0%,transparent))}
-  .portada .medio img,.portada .medio video,.portada.final .medio img,.portada.final .medio video{object-position:50% 50%}
-  .portada .velo{display:none}
-  .portada .texto-portada{width:auto;margin:0;padding:28px 0 12px}
+  /* En el móvil el vídeo ocupa la portada entera (vertical, 720×864) y el texto aparece encima al terminar. */
+  .portada{display:grid;align-items:end;min-height:min(120vw,calc(100svh - 140px))}
+  .portada .medio::before{content:"";position:absolute;inset:0 0 auto;height:64px;z-index:1;background:linear-gradient(180deg,var(--deep),color-mix(in srgb,var(--deep) 0%,transparent))}
+  /* El vídeo se ve entero, pegado a la cabecera; lo que sobra abajo es marino, como la cabecera. */
+  .portada .medio img,.portada .medio video,.portada.final .medio img,.portada.final .medio video,.video-espera .portada:not(.final) .medio img,.video-espera .portada:not(.final) .medio video{object-fit:contain;object-position:50% 0}
+  .portada .velo{background:linear-gradient(0deg,color-mix(in srgb,var(--deep) 96%,transparent) 0%,color-mix(in srgb,var(--deep) 86%,transparent) 55%,color-mix(in srgb,var(--deep) 40%,transparent) 100%)}
+  .portada .texto-portada{width:auto;margin:0;padding:72px 0 80px}
   .portada .entradilla{font-size:17px;margin-top:14px}
   .portada .botones{margin-top:22px}
   .control-video{bottom:16px}

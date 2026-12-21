@@ -277,8 +277,11 @@ const nav = await chromium.launch();
   const cdp = await ctx.newCDPSession(p);
   await cdp.send("Network.emulateNetworkConditions", { offline: false, latency: 150, downloadThroughput: 1.6 * 1024 * 1024 / 8, uploadThroughput: 750 * 1024 / 8 });
   await p.goto(base + "/", { waitUntil: "domcontentloaded" });
+  // El texto espera al vídeo (pedido del 21/12/2026), pero si el vídeo no arranca aparece en 3 segundos como mucho.
+  await p.waitForFunction(() => document.querySelector(".portada").classList.contains("final"), null, { timeout: 3500 }).catch(() => {});
+  await p.waitForTimeout(1600);
   const visibles = await p.evaluate(() => ["h1", ".portada .boton-coral"].map((s) => { const b = document.querySelector(s).getBoundingClientRect(); return b.top >= 0 && b.bottom <= innerHeight && getComputedStyle(document.querySelector(s)).opacity !== "0"; }));
-  if (!visibles.every(Boolean)) fallos.push("Slow 4G sin vídeo: H1 o botón fuera de la primera pantalla");
+  if (!visibles.every(Boolean)) fallos.push("Slow 4G sin vídeo: H1 o botón fuera de la primera pantalla a los 3 segundos");
   await p.screenshot({ path: path.join(OUT, "capturas", "portada-slow4g-sin-video-390.png") });
   await ctx.close();
   for (const [ancho, alto, esperado, otro] of [[390, 844, "hero-movil.mp4", "hero-escritorio.mp4"], [1440, 900, "hero-escritorio.mp4", "hero-movil.mp4"]]) {
@@ -320,10 +323,16 @@ const nav = await chromium.launch();
         await q.evaluate(async ([t, fin]) => {
           const v = document.querySelector("[data-video]"); v.pause(); v.currentTime = t; await new Promise((ok) => v.addEventListener("seeked", ok, { once: true }));
           const p = document.querySelector("[data-portada]"); p.classList.toggle("final", fin);
-          for (const e of [p.querySelector(".medio img"), v]) e.style.transition = "none";
+          for (const e of [p.querySelector(".medio img"), v, p.querySelector(".velo")]) e.style.transition = "none";
           document.querySelector(".texto-portada").style.visibility = "hidden";
         }, [t, fin]);
         await q.waitForTimeout(80);
+        // Mientras se ve el vídeo (sin «final») el texto está oculto a propósito: solo se mide cuando se ve.
+        if (!fin) {
+          const op = await q.evaluate(() => { const t = document.querySelector(".texto-portada"); t.style.visibility = ""; const o = Number(getComputedStyle(document.querySelector(".portada .entradilla")).opacity); t.style.visibility = "hidden"; return o; });
+          if (op > 0.01) fallos.push(`fotograma ${t}: texto visible sin velo`);
+          continue;
+        }
         for (const [sel, ref, peor] of [[".portada .entradilla", crema, "lead"], [".portada h1 em", coral, "coral"]]) {
           const caja = await q.locator(sel).boundingBox();
           const png = await q.screenshot({ clip: caja });
@@ -338,7 +347,7 @@ const nav = await chromium.launch();
     }
     if (peorLead < 4.5) fallos.push(`entradilla: contraste mínimo ${peorLead.toFixed(2)}:1`);
     if (peorCoral < 3) fallos.push(`titular coral: contraste mínimo ${peorCoral.toFixed(2)}:1`);
-    resultados.contraste = `entradilla ≥ ${peorLead.toFixed(2)}:1, titular coral ≥ ${peorCoral.toFixed(2)}:1 (peor píxel de fondo, 18 fotogramas a 1024, 1440 y 1920)`;
+    resultados.contraste = `entradilla ≥ ${peorLead.toFixed(2)}:1, titular coral ≥ ${peorCoral.toFixed(2)}:1 (peor píxel de fondo, 9 fotogramas con el texto a la vista, a 1024, 1440 y 1920; durante el vídeo, texto oculto)`;
   }
   anota("Portada: primera pantalla, vídeo según pantalla, pausa y contraste", !fallos.length, fallos.join(" | ") || resultados.contraste);
 }

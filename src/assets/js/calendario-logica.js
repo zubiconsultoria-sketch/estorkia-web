@@ -72,6 +72,12 @@ export function ayudasDelMes(datos, mes, opciones = {}) {
 }
 
 /** Mes que se abre al entrar: el actual dentro del año; enero antes; diciembre después. */
+/** Franja «Se esperan» de una hoja: solo las destacadas sin plazo conocido, como mucho seis, en el orden del mes. */
+export const MAX_FRANJA = 6;
+export function franjaDelMes(lista) {
+  return lista.filter((a) => a.destacada && !['ultimo-mes', 'abierta', 'proxima'].includes(a.estado.clave)).slice(0, MAX_FRANJA);
+}
+
 export function mesInicial(hoy, anio = 2027) {
   const [a, m] = hoy.split('-').map(Number);
   return a < anio ? 1 : a > anio ? 12 : m;

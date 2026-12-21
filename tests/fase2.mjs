@@ -3,7 +3,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import ExcelJS from "exceljs";
-import { ayudasVisibles, TERRITORIOS, NECESIDADES } from "../src/assets/js/tablero-logica.js";
+import { ayudasVisibles as todasVisibles, TERRITORIOS, NECESIDADES } from "../src/assets/js/tablero-logica.js";
+import { leerAyudas } from "../lib/leer-ayudas.js";
+// El listado de Convocatorias solo enseña las destacadas.
+const ayudasVisibles = (datos, opciones) => todasVisibles(datos, opciones).filter((a) => a.destacada);
 import { estado } from "../src/assets/js/calendario-logica.js";
 import { AxeBuilder } from "@axe-core/playwright";
 
@@ -62,7 +65,7 @@ export async function fase2({ anota, nav, sh, sha, OUT, servir, texto, RAIZ, bas
   }
 
   /* D. Datos de prueba: ayudas publicadas y noticias ───── */
-  const datosReales = JSON.parse(fs.readFileSync("src/_data/ayudas-2027.json", "utf8"));
+  const datosReales = leerAyudas("src/_data/ayudas-2027.json");
   const datosPrueba = { ...datosReales, ayudas: datosReales.ayudas.map((a) => ({ ...a, publicar: true })) };
   fs.writeFileSync(path.join(TMP, "ayudas-prueba.json"), JSON.stringify(datosPrueba));
   const cuerpo = Array.from({ length: 30 }, () => "Texto de prueba para comprobar el listado de noticias con un cuerpo de longitud normal.").join(" ");

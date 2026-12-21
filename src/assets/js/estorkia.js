@@ -62,7 +62,11 @@
       };
       let paneado = false;
       const panear = () => { if (!paneado) { paneado = true; portada.classList.add("final"); } };
-      video.addEventListener("playing", () => { video.classList.add("listo"); estado("pausar"); });
+      // Si el vídeo no arranca en 3 segundos, el texto no espera más.
+      const espera = setTimeout(() => portada.classList.add("final"), 3000);
+      video.addEventListener("playing", () => { clearTimeout(espera); video.classList.add("listo"); estado("pausar"); });
+      // Quien llega con el teclado a un botón de la portada lo ve al momento.
+      portada.addEventListener("focusin", (e) => { if (e.target.closest(".texto-portada")) portada.classList.add("final"); });
       video.addEventListener("timeupdate", () => { if (video.duration && video.currentTime >= video.duration - 1) panear(); });
       video.addEventListener("ended", () => { panear(); estado("repetir"); });
       video.addEventListener("error", () => { control.hidden = true; ponerFinal(); });

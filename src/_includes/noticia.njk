@@ -41,7 +41,7 @@ layout: base.njk
       <h2 id="titulo-fuente" class="h-caja">Fuente oficial</h2>
       <p>{{ fuente_nombre }}</p>
       <p><a class="enlace" href="{{ fuente_url }}" target="_blank" rel="noopener">Leer la fuente oficial{{ icono("externo") }}<span class="solo-lectores"> (se abre en otra pestaña)</span></a></p>
-      {%- if convocatoria %}{% set conv = convocatorias.visibles | selectattr("id", "equalto", convocatoria) | first %}{% if conv %}
+      {%- if convocatoria %}{% set conv = convocatorias.destacadas | selectattr("id", "equalto", convocatoria) | first %}{% if conv %}
       <p><a class="enlace" href="{{ ('/convocatorias/#conv-' + convocatoria) | url }}">Ver «{{ conv.nombre }}» en Convocatorias</a></p>
       {%- endif %}
       <p><a class="enlace" href="{{ '/convocatorias/#calendario' | url }}">Ver el calendario de ayudas {{ convocatorias.anio }}</a></p>

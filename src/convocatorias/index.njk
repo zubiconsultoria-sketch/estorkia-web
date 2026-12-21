@@ -49,11 +49,11 @@ entradilla: "Las convocatorias que hemos revisado para empresas y autónomos de 
 <section class="seccion tablero" id="tablero" aria-labelledby="titulo-tablero">
   <div class="contenedor">
     <p class="ceja">Listado</p>
-    <h2 id="titulo-tablero">Todas las convocatorias</h2>
-    {%- if c.visibles.length %}
-    <p class="resultado-filtros" role="status" data-resultado>{{ c.visibles.length }} {{ "convocatoria" if c.visibles.length == 1 else "convocatorias" }}</p>
+    <h2 id="titulo-tablero">Convocatorias destacadas</h2>
+    {%- if c.destacadas.length %}
+    <p class="resultado-filtros" role="status" data-resultado>{{ c.destacadas.length }} {{ "convocatoria" if c.destacadas.length == 1 else "convocatorias" }}</p>
     <ol class="lista-convocatorias" data-tablero data-anio="{{ c.anio }}">
-      {%- for a in c.visibles %}
+      {%- for a in c.destacadas %}
       <li class="convocatoria{% if not a.publicar %} borrador{% endif %}" {{ datosAyuda(a) }}>
         {{ tarjetaAyuda(a, "conv-" + a.id) }}
       </li>
@@ -68,7 +68,7 @@ entradilla: "Las convocatorias que hemos revisado para empresas y autónomos de 
       </div>
     </div>
     {%- endif %}
-    <div class="sin-resultados" data-vacio-total{% if c.visibles.length %} hidden{% endif %}>
+    <div class="sin-resultados" data-vacio-total{% if c.destacadas.length %} hidden{% endif %}>
       <p class="h-caja">Estamos revisando una a una las convocatorias de {{ c.anio }}</p>
       <p>Solo publicamos una convocatoria cuando la hemos comprobado en su fuente oficial. Mientras terminamos, te contamos por teléfono qué ayudas podrían encajar con tu proyecto.</p>
       <div class="botones">
