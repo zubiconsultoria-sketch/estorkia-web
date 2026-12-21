@@ -88,8 +88,10 @@
     const form = $("[data-test-form]", caja), pasos = $$("fieldset", form), total = pasos.length;
     const barra = $("[data-test-barra]", caja), rotulo = $("[data-test-paso]", caja), anuncio = $("[data-test-anuncio]", caja);
     const error = $("[data-test-error]", caja), atras = $("[data-test-atras]", caja), siguiente = $("[data-test-siguiente]", caja);
-    const resultado = $("[data-test-resultado]", caja), lista = $("[data-test-tipos]", caja);
+    const resultado = $("[data-test-resultado]", caja), lista = $("[data-test-tipos]", caja), listaAyudas = $("[data-test-ayudas]", caja);
     const plantilla = $("[data-tipos-plantilla]");
+    let ayudas = [];
+    try { ayudas = JSON.parse($("[data-test-ayudas-datos]").textContent); } catch (_) {}
     let actual = 0;
     const ir = (i, foco = true) => {
       actual = i;
@@ -104,16 +106,38 @@
       if (foco) legend.focus();
     };
     const respondida = (p) => $$("input", p).some((x) => x.checked);
+    const MAX_AYUDAS = 4;
+    const hoy = new Date().toLocaleDateString("sv", { timeZone: "Europe/Madrid" });
+    const crear = (etiqueta, clase, texto) => { const e = document.createElement(etiqueta); if (clase) e.className = clase; if (texto) e.textContent = texto; return e; };
     const mostrarResultado = () => {
-      const tipos = [...new Set($$("input[name=planes]:checked", form).map((x) => x.dataset.tipo))].slice(0, 3);
-      lista.innerHTML = "";
-      tipos.forEach((t) => { const li = plantilla.content.querySelector(`[data-tipo="${t}"]`); if (li) lista.append(li.cloneNode(true)); });
+      const marcados = $$("input[name=planes]:checked", form);
+      const sector = $("input[name=sector]:checked", form), zona = $("input[name=zona]:checked", form);
+      // Lo que quiere hacer (y «comercio» si se dedica a eso), en el territorio de su empresa, con el plazo aún vivo.
+      const necesidades = new Set(marcados.map((x) => x.value));
+      if (sector && sector.dataset.necesidad) necesidades.add(sector.dataset.necesidad);
+      const encajan = ayudas.filter((a) => necesidades.has(a.necesidad) && (!zona || a.territorios.includes(zona.value)) && (!a.cierre || a.cierre >= hoy)).slice(0, MAX_AYUDAS);
+      listaAyudas.innerHTML = ""; lista.innerHTML = "";
+      encajan.forEach((a) => {
+        const li = crear("li"), enlace = crear("a");
+        enlace.href = `${listaAyudas.dataset.base || "/convocatorias/"}#conv-${a.id}`;
+        enlace.append(crear("strong", "", a.nombre), crear("span", "", `${a.organismo} · ${a.estado}`));
+        li.append(enlace); listaAyudas.append(li);
+      });
+      // Si ahora no hay ninguna destacada para eso, los tipos de ayuda que podrían encajar.
+      if (!encajan.length) {
+        const tipos = [...new Set(marcados.map((x) => x.dataset.tipo))].slice(0, 3);
+        tipos.forEach((t) => { const li = plantilla.content.querySelector(`[data-tipo="${t}"]`); if (li) lista.append(li.cloneNode(true)); });
+      }
+      listaAyudas.hidden = !encajan.length; lista.hidden = !!encajan.length;
+      $("[data-test-titulo]", caja).textContent = encajan.length
+        ? (encajan.length === 1 ? "Esta ayuda podría encajar contigo" : `Estas ${encajan.length} ayudas podrían encajar contigo`)
+        : "Estos tipos de ayuda podrían encajar contigo";
       const empezado = $("[data-empezado]", form).checked;
       $("[data-test-empezado]", caja).hidden = !empezado;
       const valores = (n) => $$(`input[name=${n}]:checked`, form).map((x) => x.closest("label").textContent.trim());
       const respuestas = {
-        forma: valores("forma")[0], personas: valores("personas")[0], zona: valores("zona")[0],
-        planes: valores("planes"), primerPlan: ($("input[name=planes]:checked", form) || {}).value, cuando: valores("cuando")[0],
+        sector: valores("sector")[0], planes: valores("planes"), zona: valores("zona")[0], inversion: valores("inversion")[0],
+        primerPlan: marcados[0] && marcados[0].dataset.formulario, cuando: valores("cuando")[0],
       };
       guardar("estorkia-test", respuestas);
       form.hidden = true; $(".test-progreso", caja).hidden = true;
@@ -150,7 +174,7 @@
     const r = leer("estorkia-test");
     if (!r) return;
     $$('form[data-formulario="estudio"]').forEach((f) => {
-      $("[data-test]", f).value = [r.forma, r.personas && `${r.personas} personas`, r.zona, r.planes && r.planes.join(", "), r.cuando].filter(Boolean).join(" · ");
+      $("[data-test]", f).value = [r.sector, r.planes && r.planes.join(", "), r.zona, r.inversion && `Inversión: ${r.inversion}`, r.cuando].filter(Boolean).join(" · ");
       const sel = $("select", f); if (sel && !sel.value && r.primerPlan) sel.value = r.primerPlan;
       const aviso = $("[data-precargado]", f);
       aviso.textContent = "Hemos añadido tus respuestas del test. Solo faltan tu nombre y tu teléfono.";

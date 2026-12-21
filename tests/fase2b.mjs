@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { ayudasDelMes, fechasDelMes, franjaDelMes, mesInicial, estado, MESES, MAX_FRANJA } from "../src/assets/js/calendario-logica.js";
 import { leerAyudas } from "../lib/leer-ayudas.js";
-import { TERRITORIOS, NECESIDADES } from "../src/assets/js/tablero-logica.js";
+import { TERRITORIOS, NECESIDADES, ayudasVisibles } from "../src/assets/js/tablero-logica.js";
 import { textoRecuento } from "../src/assets/js/calendario-textos.js";
 import { AxeBuilder } from "@axe-core/playwright";
 
@@ -21,6 +21,8 @@ export async function fase2b({ anota, nav, sh, OUT, servir, texto, base: baseRea
   const datos = { ...datosReales, ayudas: datosReales.ayudas.map((a) => ({ ...a, publicar: true })) };
   const { srv, base } = await servir(WEB, 0);
   const leer = (ruta) => fs.readFileSync(path.join(WEB, ruta), "utf8");
+  // Ayudas que enseña el listado (y el test): destacadas, vigentes y en orden.
+  const ayudasVisiblesDestacadas = (hoy) => ayudasVisibles(datos, { hoy }).filter((a) => a.destacada);
   const nuevo = async (ancho = 1280, opciones = {}) => { const c = await nav.newContext({ viewport: { width: ancho, height: 900 }, ...opciones }); const p = await c.newPage(); return { c, p }; };
   const filtros = (t, n) => ({ territorio: t ? TERRITORIOS[t] : null, necesidad: n || null });
   // Lo que debería decir cada hoja según la lógica.
@@ -376,6 +378,28 @@ export async function fase2b({ anota, nav, sh, OUT, servir, texto, base: baseRea
       await c.close();
     }
     anota("Portada: vídeo limpio con la cabecera y el texto aparece al terminar (y al momento con teclado, movimiento reducido, sin JavaScript o sin vídeo)", !fallos.length, fallos.slice(0, 5).join(" | ") || "1440 y 390: texto y velo ocultos durante el vídeo y visibles al terminar");
+  }
+
+  /* Test de la portada con ayudas: el resultado enseña las destacadas que encajan (como mucho cuatro) */
+  {
+    const fallos = [];
+    const { c, p } = await nuevo(1440); await fijar(p, "2027-01-02");
+    await p.goto(base + "/#test");
+    const sig = () => p.click("[data-test-siguiente]");
+    await p.getByLabel("Comercio u hostelería").check(); await sig();
+    await p.getByLabel("Contratar a alguien").check(); await p.getByLabel("Ahorrar energía o poner placas solares").check(); await sig();
+    await p.getByRole("radio", { name: "Resto de Álava" }).check(); await sig();
+    await p.getByLabel("Más de 100.000").check(); await sig();
+    await p.getByLabel("En los próximos 3 meses").check(); await sig();
+    const esperadas = ayudasVisiblesDestacadas("2027-01-02").filter((a) => ["contratar", "energia", "comercio"].includes(a.necesidad) && a.territorios.includes("Álava")).slice(0, 4).map((a) => a.nombre);
+    const vistas = await p.locator("[data-test-ayudas] strong").allTextContents();
+    if (!esperadas.length || vistas.join("|") !== esperadas.join("|")) fallos.push(`resultado: ${vistas.join(", ")} y debería ser ${esperadas.join(", ")}`);
+    const titulo = await p.locator("[data-test-titulo]").textContent();
+    if (titulo !== `Estas ${esperadas.length} ayudas podrían encajar contigo`) fallos.push(`título «${titulo}»`);
+    for (const href of await p.locator("[data-test-ayudas] a").evaluateAll((as) => as.map((a) => a.getAttribute("href")))) if (!leer("convocatorias/index.html").includes(`id="${href.split("#")[1]}"`)) fallos.push(`enlace roto ${href}`);
+    if (await p.locator("[data-test-empezado]").isVisible()) fallos.push("aviso de «ya he empezado» sin haberlo elegido");
+    await c.close();
+    anota("Test de la portada con ayudas: destacadas que encajan con lo elegido, hasta cuatro, con enlace", !fallos.length, fallos.join(" | ") || `${vistas.length} ayudas: ${vistas.join(", ")}`);
   }
 
   /* SEO: jerarquía, texto, preguntas visibles = FAQPage, imagen para compartir y enlaces internos */

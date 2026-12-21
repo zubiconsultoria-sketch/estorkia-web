@@ -383,38 +383,58 @@ const nav = await chromium.launch();
   await p.goto(base + "/#test");
   const legendActiva = () => p.evaluate(() => document.activeElement && document.activeElement.tagName === "LEGEND" ? document.activeElement.textContent : null);
   // Ratón
-  await p.getByLabel("Empresa", { exact: true }).check(); await p.click("[data-test-siguiente]");
-  if (!(await legendActiva() || "").includes("Cuántas")) fallos.push("el foco no pasa a la pregunta 2");
+  await p.getByLabel("Industria", { exact: true }).check(); await p.click("[data-test-siguiente]");
+  if (!(await legendActiva() || "").includes("Qué quieres hacer")) fallos.push("el foco no pasa a la pregunta 2");
   if (!(await p.locator("[data-test-anuncio]").textContent()).includes("Pregunta 2 de 5")) fallos.push("no se anuncia el paso");
   await p.click("[data-test-siguiente]");
   if (!(await p.locator("[data-test-error]").isVisible())) fallos.push("sin respuesta no avisa");
-  await p.getByLabel("10–49").check(); await p.click("[data-test-siguiente]");
+  await p.getByLabel("Contratar a alguien").check(); await p.getByLabel("Ahorrar energía o poner placas solares").check(); await p.click("[data-test-siguiente]");
   // Atrás sin perder respuestas
   await p.click("[data-test-atras]");
-  if (!(await p.getByLabel("10–49").isChecked())) fallos.push("al volver atrás se pierde la respuesta");
+  if (!(await p.getByLabel("Contratar a alguien").isChecked())) fallos.push("al volver atrás se pierde la respuesta");
   await p.click("[data-test-siguiente]");
   const zonas = await p.locator('fieldset[data-paso="3"] label').allTextContents();
   if (zonas.map((z) => z.trim()).join() !== "Vitoria-Gasteiz,Resto de Álava,Bizkaia,Gipuzkoa") fallos.push("opciones de la pregunta 3: " + zonas.join());
-  // Teclado
-  await p.keyboard.press("Tab"); await p.keyboard.press("ArrowDown"); await p.keyboard.press("Enter");
-  if (!(await legendActiva() || "").includes("Qué tienes")) fallos.push("con teclado no avanza a la pregunta 4");
-  for (const l of ["Contratar", "Digitalizarte", "Ahorrar energía o instalar renovables", "Desarrollar un producto nuevo"]) await p.getByLabel(l).check();
-  await p.click("[data-test-siguiente]");
+  // Teclado: la primera opción (Vitoria-Gasteiz) con la barra espaciadora e Intro para seguir
+  await p.keyboard.press("Tab"); await p.keyboard.press("Space"); await p.keyboard.press("Enter");
+  if (!(await legendActiva() || "").includes("Cuánto quieres invertir")) fallos.push("con teclado no avanza a la pregunta 4");
+  const importes = (await p.locator('fieldset[data-paso="4"] label').allTextContents()).map((z) => z.trim());
+  if (!importes.slice(0, 3).every((z) => /\u00a0€$/.test(z))) fallos.push("importes sin espacio duro antes de €: " + importes.join());
+  await p.getByLabel("De 20.000 a 100.000").check(); await p.click("[data-test-siguiente]");
   await p.getByLabel("Ya he empezado").check(); await p.click("[data-test-siguiente]");
+  // Resultado: ayudas destacadas de Álava para contratar o energía, con plazo vivo, como mucho cuatro
+  const datosAyudas = JSON.parse(await p.locator("[data-test-ayudas-datos]").textContent());
+  const hoyMadrid = new Date().toLocaleDateString("sv", { timeZone: "Europe/Madrid" });
+  const esperadas = datosAyudas.filter((a) => ["contratar", "energia"].includes(a.necesidad) && a.territorios.includes("Álava") && (!a.cierre || a.cierre >= hoyMadrid)).slice(0, 4).map((a) => a.nombre);
+  const vistas = await p.locator("[data-test-ayudas] strong").allTextContents();
   const tipos = await p.locator("[data-test-tipos] strong").allTextContents();
-  if (tipos.length < 1 || tipos.length > 3) fallos.push(`el resultado enseña ${tipos.length} tipos`);
+  if (esperadas.length) {
+    if (vistas.join("|") !== esperadas.join("|")) fallos.push(`ayudas del resultado: ${vistas.join(", ")} y deberían ser ${esperadas.join(", ")}`);
+    if (!(await p.locator("[data-test-ayudas] a").first().getAttribute("href")).startsWith("/convocatorias/#conv-")) fallos.push("las ayudas no enlazan a Convocatorias");
+    if (tipos.length) fallos.push("con ayudas, no deberían salir los tipos");
+  } else if (tipos.length < 1 || tipos.length > 3) fallos.push(`sin ayudas destacadas, el resultado enseña ${tipos.length} tipos`);
+  if (vistas.length > 4) fallos.push(`${vistas.length} ayudas en el resultado`);
   if (!(await p.locator("[data-test-resultado]").textContent()).includes("Esto es una orientación. En el estudio te decimos qué ayudas concretas puedes pedir")) fallos.push("falta el texto de orientación");
   if (!(await p.locator("[data-test-empezado]").isVisible())) fallos.push("falta el aviso de «ya he empezado»");
-  if (!(await p.locator("[data-test-tipos] a").first().getAttribute("href")).startsWith("/tipos-de-ayuda/")) fallos.push("los tipos no enlazan a su página");
   await p.click("[data-test-ir]");
   const oculto = await p.locator("#e-que").inputValue(), resp = await p.locator('form[name=estudio] [data-test]').inputValue();
-  if (!resp.includes("Empresa") || !resp.includes("Ya he empezado")) fallos.push("las respuestas no llegan al formulario: " + resp);
+  if (!resp.includes("Industria") || !resp.includes("Vitoria-Gasteiz") || !resp.includes("Ya he empezado")) fallos.push("las respuestas no llegan al formulario: " + resp);
   if (oculto !== "contratar") fallos.push("no se preselecciona qué quieres hacer: " + oculto);
-  if (p.url().includes("Empresa") || p.url().includes("?")) fallos.push("las respuestas aparecen en la dirección");
+  if (p.url().includes("Industria") || p.url().includes("?")) fallos.push("las respuestas aparecen en la dirección");
   // Y siguen ahí al recargar
-  await p.reload(); if (!(await p.locator('form[name=estudio] [data-test]').inputValue()).includes("Empresa")) fallos.push("al recargar se pierden las respuestas");
+  await p.reload(); if (!(await p.locator('form[name=estudio] [data-test]').inputValue()).includes("Industria")) fallos.push("al recargar se pierden las respuestas");
+  // Sin ayudas destacadas para lo elegido: salen los tipos de ayuda
+  await p.goto("about:blank"); await p.goto(base + "/#test");
+  await p.getByLabel("Servicios", { exact: true }).check(); await p.click("[data-test-siguiente]");
+  await p.getByLabel("Vender fuera").check(); await p.click("[data-test-siguiente]");
+  await p.getByRole("radio", { name: "Gipuzkoa" }).check(); await p.click("[data-test-siguiente]");
+  await p.getByLabel("Aún no lo sé").first().check(); await p.click("[data-test-siguiente]");
+  await p.getByLabel("Este año").check(); await p.click("[data-test-siguiente]");
+  const sinAyudas = datosAyudas.filter((a) => a.necesidad === "exportar" && a.territorios.includes("Gipuzkoa") && (!a.cierre || a.cierre >= hoyMadrid)).length;
+  const tipos2 = await p.locator("[data-test-tipos] strong").allTextContents(), vistas2 = await p.locator("[data-test-ayudas] strong").count();
+  if (sinAyudas === 0 && (vistas2 || !tipos2.length || !(await p.locator("[data-test-tipos] a").first().getAttribute("href")).startsWith("/tipos-de-ayuda/"))) fallos.push(`sin ayudas para lo elegido: ${vistas2} ayudas y ${tipos2.length} tipos`);
   await c.close();
-  anota("Test: ratón, teclado, volver atrás y respuestas al formulario", !fallos.length, fallos.join(" | ") || `resultado con ${tipos.length} tipos: ${tipos.join(", ")}`);
+  anota("Test: ratón, teclado, volver atrás, ayudas del resultado y respuestas al formulario", !fallos.length, fallos.join(" | ") || `resultado con ${vistas.length} ayudas destacadas (${vistas.join(", ")}); sin ayudas, ${tipos2.length} tipos`);
 }
 
 /* 13. Formularios: vacíos, teléfono, doble clic, fallo de red, gracias ── */

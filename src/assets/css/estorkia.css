@@ -190,6 +190,12 @@ body.menu-abierto{overflow:hidden}
 .tipos-resultado a:hover{border-color:var(--muted)}
 .tipos-resultado strong{display:block;font-family:var(--font-display);font-stretch:var(--font-display-width);font-size:1.15rem}
 .tipos-resultado span span{color:var(--muted);font-size:15px}
+/* Resultado del test: ayudas destacadas que podrían encajar, como tarjetas con barra coral. */
+.ayudas-resultado{display:grid;gap:10px;margin:18px 0;list-style:none;padding:0}
+.ayudas-resultado a{display:grid;gap:4px;padding:14px 16px 14px 18px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--radius-md);text-decoration:none;background:var(--bg);color:var(--fg)}
+.ayudas-resultado a:hover{border-color:var(--muted);border-left-color:var(--accent)}
+.ayudas-resultado strong{font-family:var(--font-display);font-stretch:var(--font-display-width);font-size:1.08rem;line-height:1.25}
+.ayudas-resultado span{color:var(--muted);font-size:15px;line-height:1.45}
 .aviso{padding:14px 16px;border-radius:var(--radius-sm);background:var(--accent-soft);color:var(--fg);font-weight:700;margin:14px 0 0}
 .test-sinjs{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-xl);padding:32px}
 .js .test-sinjs{display:none}
