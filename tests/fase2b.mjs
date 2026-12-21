@@ -402,6 +402,30 @@ export async function fase2b({ anota, nav, sh, OUT, servir, texto, base: baseRea
     anota("Test de la portada con ayudas: destacadas que encajan con lo elegido, hasta cuatro, con enlace", !fallos.length, fallos.join(" | ") || `${vistas.length} ayudas: ${vistas.join(", ")}`);
   }
 
+  /* Portada: «Qué hacemos» justo debajo del vídeo, «Cómo trabajamos» debajo, y los tres verbos enteros a cualquier ancho */
+  {
+    const fallos = [];
+    const orden = (leer("index.html").match(/<section class="[^"]*" id="[^"]+"|<section class="portada"/g) || []).map((x) => (x.match(/id="([^"]+)"/) || [, "portada"])[1]);
+    if (orden.slice(0, 3).join() !== "portada,que-hacemos,como") fallos.push("orden: " + orden.slice(0, 4).join(" → "));
+    for (const ancho of [320, 360, 390, 768, 1024, 1280, 1440, 1920]) {
+      const { c, p } = await nuevo(ancho, { reducedMotion: "reduce" });
+      await p.goto(base + "/"); await p.evaluate(() => document.fonts.ready);
+      const r = await p.evaluate(() => [...document.querySelectorAll(".que-bloque")].map((b) => {
+        const h = b.querySelector("h3"), cs = getComputedStyle(b), rg = document.createRange(); rg.selectNodeContents(h);
+        return { verbo: h.textContent, texto: Math.round(rg.getBoundingClientRect().width), libre: Math.round(b.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)), alto: Math.round(h.getBoundingClientRect().height), letra: parseFloat(getComputedStyle(h).fontSize) };
+      }));
+      if (r.map((x) => x.verbo).join() !== "Buscamos,Pedimos,Acompañamos") fallos.push(`${ancho}: verbos ${r.map((x) => x.verbo).join()}`);
+      r.forEach((x) => { if (x.texto > x.libre || x.alto > x.letra * 1.3) fallos.push(`${ancho}: «${x.verbo}» no cabe (${x.texto}/${x.libre})`); });
+      const tops = await p.evaluate(() => [...document.querySelectorAll(".que-bloque h3")].map((h) => Math.round(h.getBoundingClientRect().top)));
+      if (ancho >= 1024 && Math.max(...tops) - Math.min(...tops) > 2) fallos.push(`${ancho}: verbos a distinta altura ${tops.join()}`);
+      if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) fallos.push(`${ancho}: desplazamiento horizontal`);
+      await c.close();
+    }
+    const seccion = leer("index.html").split('id="que-hacemos"')[1].split("</section>")[0];
+    if (/cobras|conseguimos|garantiz/i.test(texto(seccion))) fallos.push("«Qué hacemos» promete un resultado");
+    anota("Portada: «Qué hacemos» con tres verbos bajo el vídeo y «Cómo trabajamos» debajo, enteros de 320 a 1920 px", !fallos.length, fallos.slice(0, 5).join(" | ") || "portada → qué hacemos → cómo trabajamos; verbos enteros y alineados en 8 anchos");
+  }
+
   /* SEO: jerarquía, texto, preguntas visibles = FAQPage, imagen para compartir y enlaces internos */
   {
     const fallos = [];

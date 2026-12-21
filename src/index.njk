@@ -32,6 +32,43 @@ faqClave: portada
   <button class="control-video" type="button" data-control-video hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z"/></svg><span>Pausar vídeo</span></button>
 </section>
 
+<section class="que-hacemos" id="que-hacemos" aria-labelledby="titulo-que">
+  <h2 id="titulo-que" class="solo-lectores">Qué hacemos: buscamos las subvenciones que podrían encajar contigo, las pedimos por ti y te acompañamos hasta el cobro</h2>
+  <ol class="que-bloques">
+    <li class="que-bloque que-marino">
+      <span class="que-n" aria-hidden="true">01</span>
+      <span class="que-icono">{{ icono("lupa") }}</span>
+      <h3>Buscamos</h3>
+      <p>las subvenciones que podrían encajar con tu empresa</p>
+    </li>
+    <li class="que-bloque que-coral">
+      <span class="que-n" aria-hidden="true">02</span>
+      <span class="que-icono">{{ icono("documento") }}</span>
+      <h3>Pedimos</h3>
+      <p>la ayuda por ti, con todos los papeles</p>
+    </li>
+    <li class="que-bloque que-crema">
+      <span class="que-n" aria-hidden="true">03</span>
+      <span class="que-icono">{{ icono("sube") }}</span>
+      <h3>Acompañamos</h3>
+      <p>hasta el cobro de la ayuda. Te ayudamos a crecer</p>
+    </li>
+  </ol>
+</section>
+
+<section class="seccion" id="como" aria-labelledby="titulo-como">
+  <div class="contenedor">
+    <p class="ceja">Cómo trabajamos</p>
+    <h2 id="titulo-como">Cuatro pasos. Tú solo tienes que contarnos tu proyecto.</h2>
+    <ol class="pasos">
+      {%- for p in pasos %}
+      <li><span class="n" aria-hidden="true">{{ loop.index }}</span><h3>{{ p.t }}</h3><p>{{ p.corto }}</p></li>
+      {%- endfor %}
+    </ol>
+    <div class="botones"><a class="boton boton-borde" href="{{ '/como-trabajamos/' | url }}">Ver cómo trabajamos {{ icono("flecha", "icono flecha") }}</a></div>
+  </div>
+</section>
+
 <div class="franja">
   <ul class="contenedor" aria-label="Lo que hacemos">
     <li>Subvenciones</li><li>Estudio personalizado</li><li>Te ayudamos a crecer</li>
@@ -135,53 +172,12 @@ faqClave: portada
 
 {% include "calendario-portada.njk" %}
 
-<section class="seccion fondo-blanco" id="que-hacemos" aria-labelledby="titulo-que">
-  <div class="contenedor">
-    <p class="ceja">Qué hacemos</p>
-    <h2 id="titulo-que">Buscamos las subvenciones que encajan contigo y te acompañamos de principio a fin.</h2>
-    <p class="entradilla">Somos una consultoría de subvenciones de Vitoria-Gasteiz para pymes y autónomos de Álava, Bizkaia y Gipuzkoa. Tú sigues con tu negocio; nosotros nos ocupamos de los papeles.</p>
-    <div class="rejilla">
-      <article class="tarjeta destacada">
-        <span class="pastilla-icono">{{ icono("lupa") }}</span>
-        <h3>Estudio personalizado</h3>
-        <p>Analizamos tu empresa y tu proyecto y te decimos qué ayudas podrían encajar y cuándo se piden.</p>
-        <span class="etiqueta">El primer paso</span>
-      </article>
-      <article class="tarjeta">
-        <span class="pastilla-icono">{{ icono("documento") }}</span>
-        <h3>Solicitud de subvenciones</h3>
-        <p>Preparamos la memoria y la documentación y presentamos la solicitud en plazo.</p>
-        <span class="etiqueta">Nos ocupamos de los papeles</span>
-      </article>
-      <article class="tarjeta">
-        <span class="pastilla-icono">{{ icono("sube") }}</span>
-        <h3>Hasta el cobro</h3>
-        <p>Hacemos la justificación y el seguimiento hasta que la ayuda llega a tu cuenta. Te ayudamos a crecer.</p>
-        <span class="etiqueta">De principio a fin</span>
-      </article>
-    </div>
-  </div>
-</section>
-
 <section class="organismos" aria-labelledby="titulo-organismos">
   <div class="contenedor">
     <h2 id="titulo-organismos">Trabajamos con ayudas de estos organismos</h2>
     <ul>
       {%- for o in sitio.organismos %}<li>{{ o }}</li>{% endfor %}
     </ul>
-  </div>
-</section>
-
-<section class="seccion" id="como" aria-labelledby="titulo-como">
-  <div class="contenedor">
-    <p class="ceja">Cómo trabajamos</p>
-    <h2 id="titulo-como">Cuatro pasos. Tú solo tienes que contarnos tu proyecto.</h2>
-    <ol class="pasos">
-      {%- for p in pasos %}
-      <li><span class="n" aria-hidden="true">{{ loop.index }}</span><h3>{{ p.t }}</h3><p>{{ p.corto }}</p></li>
-      {%- endfor %}
-    </ol>
-    <div class="botones"><a class="boton boton-borde" href="{{ '/como-trabajamos/' | url }}">Ver cómo trabajamos {{ icono("flecha", "icono flecha") }}</a></div>
   </div>
 </section>
 
