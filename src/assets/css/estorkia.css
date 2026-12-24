@@ -118,14 +118,19 @@ body.menu-abierto{overflow:hidden}
 }
 
 /* ── Portada con la cigüeña ───────────────────────────── */
-.portada{position:relative;isolation:isolate;overflow:hidden;background:var(--deep);color:var(--deep-fg);min-height:min(calc(100svh - 77px),900px);display:flex;align-items:center}
-.portada .medio{position:absolute;inset:0;z-index:-2}
-.portada .medio img,.portada .medio video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0% 50%;transition:object-position 2.6s var(--ease)}
-.portada .medio video{opacity:0;transition:opacity .6s var(--ease),object-position 2.6s var(--ease)}
-.portada .medio video.listo{opacity:1}
-.portada.final .medio img,.portada.final .medio video{object-position:86% 50%}
-.portada .velo{position:absolute;inset:0;z-index:-1;transition:opacity 1s var(--ease);background:linear-gradient(90deg,color-mix(in srgb,var(--deep) 25%,transparent) 0%,color-mix(in srgb,var(--deep) 50%,transparent) 24%,color-mix(in srgb,var(--deep) 93%,transparent) 41%,color-mix(in srgb,var(--deep) 94%,transparent) 100%)}
-.portada .texto-portada{width:min(620px,52%);margin-left:auto;padding:72px 0 96px}
+.portada{--noche:color-mix(in srgb,var(--deep) 58%,#000);position:relative;isolation:isolate;overflow:hidden;background:var(--noche);color:var(--deep-fg);min-height:max(100svh,640px);display:flex;align-items:center}
+.portada .medio{position:absolute;inset:0;z-index:-2;container-type:size}
+/* El montaje de la primera web. El archivo mide 2534×1080: una película de 16:9 (1920) y, a su derecha, 614 de cielo.
+   «.pelicula» es un marco de 16:9 que llena la portada; el cielo queda fuera de él y solo entra al final,
+   cuando el plano se desplaza para dejar a la cigüeña a la izquierda y sitio al texto. Nunca se ve el archivo entero.
+   El 2 % de más (1.02) deja fuera el filo claro donde la película se funde con el cielo. */
+.portada .pelicula{--base:max(100cqw,177.778cqh);--w:calc(1.02*var(--base));--x:calc((100cqw - var(--base))/2);--pan:max(0px,min(.31*var(--w),var(--x) + .55*var(--w) - 20cqw));position:absolute;left:var(--x);top:50%;width:var(--w);aspect-ratio:16/9;transform:translateY(-50%);overflow:hidden}
+.portada .pelicula img,.portada .pelicula video{position:absolute;top:0;left:0;width:131.98%;max-width:none;height:100%;object-fit:fill;transition:transform 2.6s var(--ease)}
+.portada .pelicula video{opacity:0;transition:opacity .3s var(--ease),transform 2.6s var(--ease)}
+.portada .pelicula video.listo{opacity:1}
+.portada.final .pelicula img,.portada.final .pelicula video{transform:translateX(calc(-1*var(--pan)))}
+.portada .velo{position:absolute;inset:0;z-index:-1;transition:opacity 1.4s cubic-bezier(.4,0,.2,1);background:linear-gradient(90deg,color-mix(in srgb,var(--noche) 45%,transparent) 0%,color-mix(in srgb,var(--noche) 52%,transparent) 26%,color-mix(in srgb,var(--noche) 84%,transparent) 44%,color-mix(in srgb,var(--noche) 84%,transparent) 100%)}
+.portada .texto-portada{width:min(700px,56%);margin-left:auto;padding:120px 0 96px}
 .portada .ceja{color:var(--deep-muted)}
 .portada h1 em{font-style:normal;color:var(--deep-accent)}
 .portada .entradilla{color:var(--deep-fg);font-size:clamp(17px,1.4vw,20px)}
@@ -134,28 +139,36 @@ body.menu-abierto{overflow:hidden}
    «video-espera» lo pone base.njk antes de pintar (si hay movimiento y no se ahorra datos), para que el texto no parpadee;
    el texto sigue en la página para lectores de pantalla y aparece si algo suyo recibe el foco. */
 .video-espera .portada:not(.final) .velo{opacity:0}
-.portada .texto-portada>*{transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease)}
-.portada .texto-portada>:nth-child(2){transition-delay:.15s}
-.portada .texto-portada>:nth-child(3){transition-delay:.4s}
-.portada .texto-portada>:nth-child(4){transition-delay:.6s}
+.portada .texto-portada>*{transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease);transition-delay:.5s}
+.portada .texto-portada>:nth-child(2){transition-delay:.62s}
+.portada .texto-portada>:nth-child(3){transition-delay:.76s}
+.portada .texto-portada>:nth-child(4){transition-delay:.9s}
 .video-espera .portada:not(.final) .texto-portada>*{opacity:0;transform:translateY(28px);filter:blur(6px);transition:none}
-.video-espera .portada:not(.final) .medio img,.video-espera .portada:not(.final) .medio video{object-position:50% 50%}
+/* Cabecera sobre el vídeo, como en la primera web, pero a la vista desde el principio. Al bajar, vuelve el fondo marino.
+   «sobre-video» lo pone y lo quita base.njk; sin JavaScript la cabecera es la de siempre. */
+.js .es-portada .cabecera{margin-bottom:-77px;transition:background-color .3s var(--ease),border-color .3s var(--ease)}
+.js .es-portada .cabecera::before{content:"";position:absolute;inset:0 0 -56px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .3s var(--ease);background:linear-gradient(180deg,color-mix(in srgb,var(--deep) 88%,transparent) 0%,color-mix(in srgb,var(--deep) 72%,transparent) 52%,transparent 100%)}
+.sobre-video .es-portada:not(.menu-abierto) .cabecera{background-color:transparent;border-color:transparent}
+.sobre-video .es-portada:not(.menu-abierto) .cabecera::before{opacity:1}
+@media(max-width:520px){.js .es-portada .cabecera{margin-bottom:-69px}}
 .control-video{position:absolute;right:max(5vw,16px);bottom:24px;z-index:2;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:var(--radius-sm);border:1px solid var(--deep-line);background:color-mix(in srgb,var(--deep) 82%,transparent);color:var(--deep-fg);font:700 14px/1 var(--font-body);cursor:pointer}
 .control-video:hover{background:var(--deep)}
 .control-video svg{width:16px;height:16px;fill:currentColor}
-@media(max-width:860px){
-  /* En el móvil el vídeo ocupa la portada entera (vertical, 720×864) y el texto aparece encima al terminar. */
-  .portada{display:grid;align-items:end;min-height:min(120vw,calc(100svh - 140px))}
-  .portada .medio::before{content:"";position:absolute;inset:0 0 auto;height:64px;z-index:1;background:linear-gradient(180deg,var(--deep),color-mix(in srgb,var(--deep) 0%,transparent))}
-  /* El vídeo se ve entero, pegado a la cabecera; lo que sobra abajo es marino, como la cabecera. */
-  .portada .medio img,.portada .medio video,.portada.final .medio img,.portada.final .medio video,.video-espera .portada:not(.final) .medio img,.video-espera .portada:not(.final) .medio video{object-fit:contain;object-position:50% 0}
-  .portada .velo{background:linear-gradient(0deg,color-mix(in srgb,var(--deep) 96%,transparent) 0%,color-mix(in srgb,var(--deep) 86%,transparent) 55%,color-mix(in srgb,var(--deep) 40%,transparent) 100%)}
-  .portada .texto-portada{width:auto;margin:0;padding:72px 0 80px}
-  .portada .entradilla{font-size:17px;margin-top:14px}
-  .portada .botones{margin-top:22px}
+/* Móvil en vertical: archivo propio (900×1080, el centro de la película) a pantalla completa. Al terminar, la imagen
+   baja, la cigüeña queda abajo y el texto arriba. La misma condición está en index.njk, base.njk y estorkia.js. */
+@media(max-width:600px),(max-width:860px) and (max-aspect-ratio:4/5){
+  .portada{align-items:flex-start}
+  .portada .pelicula{inset:0;width:100%;height:100%;aspect-ratio:auto;transform:none}
+  .portada .pelicula img,.portada .pelicula video{width:100%;object-fit:cover}
+  .portada.final .pelicula img,.portada.final .pelicula video{transform:translateY(42%)}
+  .portada .velo{background:linear-gradient(180deg,var(--noche) 0%,var(--noche) 50%,color-mix(in srgb,var(--noche) 70%,transparent) 60%,transparent 70%)}
+  .portada .texto-portada{width:auto;margin:0;padding:92px 0 300px}
+  .portada .entradilla{font-size:16px;margin-top:14px}
+  .portada .botones{margin-top:20px}
   .control-video{bottom:16px}
 }
-@media(max-width:860px) and (max-height:760px){.portada .entradilla{font-size:16px}}
+/* Por encima de la barra fija del móvil. */
+@media(max-width:760px){.portada .control-video{bottom:calc(86px + env(safe-area-inset-bottom))}}
 
 /* Franja de coral con las tres ideas */
 .franja{background:var(--deep-accent);color:var(--on-deep-accent);border-block:2px solid var(--deep)}

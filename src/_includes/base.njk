@@ -21,11 +21,11 @@
 {%- endif %}
 <meta name="robots" content="{{ 'noindex,follow' if noindex else 'index,follow,max-image-preview:large' }}">
 <meta name="theme-color" content="#1d3557">
-<script>document.documentElement.classList.add("js");addEventListener("DOMContentLoaded",function(){document.documentElement.classList.add("js-cargada")});{% if portada %}(function(d,c){if(matchMedia("(prefers-reduced-motion: reduce)").matches||(c&&(c.saveData||/(^|-)2g|3g/.test(c.effectiveType||""))))return;d.classList.add("video-espera");setTimeout(function(){var p=document.querySelector("[data-portada]");if(p&&!document.querySelector("video.listo"))p.classList.add("final")},12e3)})(document.documentElement,navigator.connection){% endif %}</script>
+<script>document.documentElement.classList.add("js");addEventListener("DOMContentLoaded",function(){document.documentElement.classList.add("js-cargada")});{% if portada %}(function(d){function f(){d.classList.toggle("sobre-video",scrollY<40)}f();addEventListener("scroll",f,{passive:true})})(document.documentElement);(function(d,c){if(matchMedia("(prefers-reduced-motion: reduce)").matches||(c&&(c.saveData||/(^|-)2g|3g/.test(c.effectiveType||""))))return;d.classList.add("video-espera");setTimeout(function(){var p=document.querySelector("[data-portada]");if(p&&!document.querySelector("video.listo"))p.classList.add("final")},12e3)})(document.documentElement,navigator.connection){% endif %}</script>
 <link rel="preload" href="{{ '/assets/fuentes/archivo-latin-standard-normal.woff2' | url }}" as="font" type="font/woff2" crossorigin>
 {%- if portada %}
-<link rel="preload" as="image" href="{{ '/assets/img/hero-movil-inicio.jpg' | url }}" media="(max-width: 860px) and (prefers-reduced-motion: no-preference)" fetchpriority="high">
-<link rel="preload" as="image" href="{{ '/assets/img/hero-inicio.jpg' | url }}" media="(min-width: 861px) and (prefers-reduced-motion: no-preference)" fetchpriority="high">
+<link rel="preload" as="image" href="{{ '/assets/img/hero-movil-inicio.jpg' | url }}" media="(max-width: 600px) and (prefers-reduced-motion: no-preference), (max-width: 860px) and (max-aspect-ratio: 4/5) and (prefers-reduced-motion: no-preference)" fetchpriority="high">
+<link rel="preload" as="image" href="{{ '/assets/img/hero-inicio.jpg' | url }}" media="(min-width: 861px) and (prefers-reduced-motion: no-preference), (min-width: 601px) and (min-aspect-ratio: 4/5) and (prefers-reduced-motion: no-preference)" fetchpriority="high">
 {%- endif %}
 <link rel="stylesheet" href="{{ '/assets/css/tokens.css' | url }}">
 <link rel="stylesheet" href="{{ '/assets/css/fuentes.css' | url }}">

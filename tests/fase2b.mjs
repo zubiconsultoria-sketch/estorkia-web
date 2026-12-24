@@ -336,6 +336,49 @@ export async function fase2b({ anota, nav, sh, OUT, servir, texto, base: baseRea
     anota("Calendario y listado: solo ayudas destacadas, como mucho 6 por mes en «Se esperan»", !fallos.length, fallos.slice(0, 6).join(" | ") || `franjas de ${franjas.map((f) => f.length).join(",")}; listado de ${listado.length} destacadas (de ${datos.ayudas.length}); ${esperadoListado} vigentes`);
   }
 
+  /* Portada: la película llena la pantalla sin ampliar ni deformar, y el cielo añadido no asoma hasta el final (24/12/2026) */
+  {
+    const fallos = []; let mayor = 0, peor = 99;
+    for (const [ancho, alto] of [[1440, 900], [1536, 730], [1920, 1080], [1024, 768], [844, 390], [768, 1024], [390, 844], [360, 640]]) {
+      const c = await nav.newContext({ viewport: { width: ancho, height: alto } }); const p = await c.newPage();
+      await p.goto(base + "/"); await p.waitForFunction(() => document.querySelector("[data-video]").readyState >= 2, null, { timeout: 8000 }).catch(() => fallos.push(`${ancho}: el vídeo no carga`));
+      const m = await p.evaluate(() => {
+        const v = document.querySelector("[data-video]"), h = document.querySelector(".portada").getBoundingClientRect(), r = v.getBoundingClientRect(), ancha = v.videoWidth > v.videoHeight;
+        const cubre = getComputedStyle(v).objectFit === "cover";
+        const ex = cubre ? Math.max(r.width / v.videoWidth, r.height / v.videoHeight) : r.width / v.videoWidth, ey = cubre ? ex : r.height / v.videoHeight;
+        const pelicula = ancha ? 1920 : v.videoWidth;
+        return { ancha, deforma: Math.abs(ex / ey - 1), aumento: ey / Math.max(h.width / pelicula, h.height / v.videoHeight), bordeDerecho: ancha ? (h.right - r.left) / ex : 0, hueco: r.left > h.left + 1 || r.top > h.top + 1 || r.right < h.right - 1 || r.bottom < h.bottom - 1, alto: v.videoHeight, portada: Math.round(h.height) };
+      });
+      mayor = Math.max(mayor, m.aumento);
+      if (m.deforma > 0.005) fallos.push(`${ancho}: vídeo deformado (${m.deforma.toFixed(3)})`);
+      if (m.aumento > 1.025) fallos.push(`${ancho}: ampliado ×${m.aumento.toFixed(3)}`);
+      if (m.bordeDerecho > 1885) fallos.push(`${ancho}: se ve la unión con el cielo (hasta ${Math.round(m.bordeDerecho)} de 1920)`);
+      if (m.hueco) fallos.push(`${ancho}: el vídeo no llena la portada`);
+      if (m.alto !== 1080) fallos.push(`${ancho}: vídeo de ${m.alto} líneas`);
+      if (m.portada < Math.max(alto, 640) - 1) fallos.push(`${ancho}: portada de ${m.portada}px`);
+      // La cabecera, sobre el vídeo, se lee en cualquier fotograma.
+      if ([1440, 1024, 390].includes(ancho)) {
+        const sel = ancho > 1120 ? "#menu ul" : ".boton-menu .texto-boton";
+        const caja = await p.locator(sel).boundingBox();
+        await p.addStyleTag({ content: ".cabecera .contenedor{visibility:hidden!important}.cabecera .contenedor *{visibility:hidden!important}" });
+        for (const t of [0, 2, 4, 6, 7.9]) {
+          await p.evaluate(async (t) => { const v = document.querySelector("[data-video]"); v.pause(); v.currentTime = t; await new Promise((ok) => v.addEventListener("seeked", ok, { once: true })); }, t);
+          await p.waitForTimeout(80);
+          const png = (await p.screenshot({ clip: caja })).toString("base64");
+          const L = await p.evaluate(async (b64) => {
+            const i = new Image(); i.src = "data:image/png;base64," + b64; await i.decode(); const k = document.createElement("canvas"); k.width = i.width; k.height = i.height; const x = k.getContext("2d"); x.drawImage(i, 0, 0);
+            const d = x.getImageData(0, 0, k.width, k.height).data, f = (n) => { n /= 255; return n <= 0.03928 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4; }; let m = 0;
+            for (let j = 0; j < d.length; j += 4) m = Math.max(m, 0.2126 * f(d[j]) + 0.7152 * f(d[j + 1]) + 0.0722 * f(d[j + 2])); return m;
+          }, png);
+          const crema = 0.9047; peor = Math.min(peor, (crema + 0.05) / (L + 0.05));
+        }
+      }
+      await c.close();
+    }
+    if (peor < 4.5) fallos.push(`menú sobre el vídeo: ${peor.toFixed(2)}:1`);
+    anota("Portada: la película entera, sin ampliar ni deformar, y sin la unión con el cielo", !fallos.length, fallos.join(" | ") || `8 tamaños de pantalla; ampliación máxima ×${mayor.toFixed(3)}; menú sobre el vídeo ≥ ${peor.toFixed(2)}:1`);
+  }
+
   /* Portada: mientras se ve el vídeo, solo la cabecera y el vídeo; al terminar, el texto aparece */
   {
     const fallos = [];
@@ -348,7 +391,7 @@ export async function fase2b({ anota, nav, sh, OUT, servir, texto, base: baseRea
       const medio = await p.evaluate(() => { const v = document.querySelector(".portada video"), r = v.getBoundingClientRect(); return { listo: v.classList.contains("listo"), ancho: Math.round(r.width) }; });
       if (!medio.listo) fallos.push(`${ancho}: el vídeo no se ve`);
       await p.waitForFunction(() => document.querySelector(".portada").classList.contains("final"), null, { timeout: 15000 }).catch(() => fallos.push(`${ancho}: el texto no aparece al terminar`));
-      await p.waitForTimeout(1800);
+      await p.waitForTimeout(2600);
       const despues = await ver(p);
       if (despues.texto.some((o) => o < 0.99) || despues.velo < 0.99) fallos.push(`${ancho}: al terminar ${JSON.stringify(despues)}`);
       await c.close();

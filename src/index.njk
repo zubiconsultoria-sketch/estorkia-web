@@ -9,13 +9,15 @@ faqClave: portada
 {%- from "iconos.njk" import icono, puente -%}
 <section class="portada" aria-labelledby="titulo-portada" data-portada>
   <div class="medio" aria-hidden="true">
+    <div class="pelicula">
     <picture>
-      <source media="(max-width: 860px) and (prefers-reduced-motion: reduce)" srcset="{{ '/assets/img/hero-movil-final.jpg' | url }}" width="720" height="864">
+      <source media="(max-width: 600px) and (prefers-reduced-motion: reduce), (max-width: 860px) and (max-aspect-ratio: 4/5) and (prefers-reduced-motion: reduce)" srcset="{{ '/assets/img/hero-movil-final.jpg' | url }}" width="720" height="864">
       <source media="(prefers-reduced-motion: reduce)" srcset="{{ '/assets/img/hero-final.jpg' | url }}" width="1900" height="810">
-      <source media="(max-width: 860px)" srcset="{{ '/assets/img/hero-movil-inicio.jpg' | url }}" width="720" height="864">
+      <source media="(max-width: 600px), (max-width: 860px) and (max-aspect-ratio: 4/5)" srcset="{{ '/assets/img/hero-movil-inicio.jpg' | url }}" width="720" height="864">
       <img src="{{ '/assets/img/hero-inicio.jpg' | url }}" width="1900" height="810" alt="" fetchpriority="high" data-poster data-final="{{ '/assets/img/hero-final.jpg' | url }}" data-final-movil="{{ '/assets/img/hero-movil-final.jpg' | url }}">
     </picture>
     <video muted playsinline preload="none" tabindex="-1" data-video data-escritorio="{{ '/assets/video/hero-escritorio.mp4' | url }}" data-movil="{{ '/assets/video/hero-movil.mp4' | url }}"></video>
+    </div>
   </div>
   <div class="velo"></div>
   <div class="contenedor">

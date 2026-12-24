@@ -36,7 +36,7 @@
   const portada = $("[data-portada]");
   if (portada) {
     const video = $("[data-video]", portada), poster = $("[data-poster]", portada), control = $("[data-control-video]", portada);
-    const movil = matchMedia("(max-width: 860px)").matches;
+    const movil = matchMedia("(max-width: 600px), (max-width: 860px) and (max-aspect-ratio: 4/5)").matches;
     const red = navigator.connection || {};
     const lenta = red.saveData || /(^|-)2g|3g/.test(red.effectiveType || "");
     const ponerFinal = () => {
