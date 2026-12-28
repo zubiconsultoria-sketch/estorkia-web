@@ -44,31 +44,45 @@
   "organismos": [
     {
       "nombre": "Gobierno Vasco",
-      "logo": null
+      "logo": "gobierno-vasco.webp",
+      "ancho": 344,
+      "alto": 264
     },
     {
       "nombre": "SPRI",
-      "logo": null
+      "logo": "spri.webp",
+      "ancho": 99,
+      "alto": 57
     },
     {
       "nombre": "Diputación Foral de Álava",
-      "logo": null
+      "logo": "diputacion-foral-alava.webp",
+      "ancho": 137,
+      "alto": 35
     },
     {
       "nombre": "Lanbide",
-      "logo": null
+      "logo": "lanbide.webp",
+      "ancho": 191,
+      "alto": 44
     },
     {
       "nombre": "Ayuntamiento de Vitoria-Gasteiz",
-      "logo": null
+      "logo": "vitoria-gasteiz.webp",
+      "ancho": 596,
+      "alto": 264
     },
     {
-      "nombre": "EVE",
-      "logo": null
+      "nombre": "EVE, Ente Vasco de la Energía",
+      "logo": "eve.webp",
+      "ancho": 406,
+      "alto": 264
     },
     {
       "nombre": "Emakunde",
-      "logo": null
+      "logo": "emakunde.webp",
+      "ancho": 240,
+      "alto": 264
     },
     {
       "nombre": "CDTI",
@@ -76,7 +90,9 @@
     },
     {
       "nombre": "Unión Europea",
-      "logo": "ue.svg"
+      "logo": "ue.svg",
+      "ancho": 900,
+      "alto": 600
     }
   ],
   "menu": [

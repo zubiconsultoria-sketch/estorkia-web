@@ -79,7 +79,7 @@ faqClave: portada
     <p class="entradilla">Buscamos en sus convocatorias la que podría encajar con tu proyecto.</p>
     <ul class="organismos" aria-labelledby="titulo-aqui">
       {%- for o in sitio.organismos %}
-      <li>{% if o.logo %}<img src="{{ ('/assets/img/organismos/' + o.logo) | url }}" width="240" height="88" alt="{{ o.nombre }}" loading="lazy" decoding="async">{% else %}<strong>{{ o.nombre }}</strong>{% endif %}</li>
+      <li>{% if o.logo %}<img src="{{ ('/assets/img/organismos/' + o.logo) | url }}" width="{{ o.ancho }}" height="{{ o.alto }}" alt="{{ o.nombre }}" loading="lazy" decoding="async">{% else %}<strong>{{ o.nombre }}</strong>{% endif %}</li>
       {%- endfor %}
     </ul>
     <p class="nota">Cada logotipo es de su organismo. Estorkia no forma parte de ninguno de ellos.</p>
