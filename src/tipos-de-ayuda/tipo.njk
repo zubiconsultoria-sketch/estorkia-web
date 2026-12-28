@@ -42,7 +42,7 @@ botonesCabeza: true
     </div>
   </div>
 </section>
-{%- set delTipo = convocatorias.destacadas | selectattr("necesidad", "equalto", tipo.necesidad) %}
+{%- set delTipo = convocatorias.destacadas | donde("necesidad", tipo.necesidad) %}
 <section class="seccion junta-abajo franja-tipo" aria-labelledby="titulo-conv-tipo">
   <div class="contenedor">
     <div class="caja caja-convocatorias">

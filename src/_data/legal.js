@@ -9,7 +9,7 @@ const CREDITOS = "src/assets/img/calendario/creditos.json";
 const fotos = fs.existsSync(CREDITOS) ? Object.entries(JSON.parse(fs.readFileSync(CREDITOS, "utf8"))) : [];
 const correo = `<a href="mailto:${sitio.correo}">${sitio.correo}</a>`;
 // Si falta el NIF, la frase se escribe sin él (la construcción de producción falla antes de publicar).
-const titular = `${L.titular}${L.nif ? `, con NIF ${L.nif}` : ""}${L.domicilio ? ` y domicilio en ${L.domicilio}` : ""}`;
+const titular = `${L.titular}${L.nif ? `, con NIF ${L.nif}` : ""}${L.domicilio ? `${L.nif ? " y" : ", con"} domicilio en ${L.domicilio}` : ""}`;
 
 export default {
   aviso: [

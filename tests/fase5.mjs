@@ -35,5 +35,17 @@ export async function fase5({ anota, nav, sh, servir }) {
   for (const k of fotos) { if (!cred[k]) mal.push(`${k} sin autor`); else if (!aviso.includes(cred[k])) mal.push(`${k}: autor fuera del aviso legal`); }
   if (fotos.length !== 13) mal.push(`${fotos.length} fotos en vez de 13`);
   anota("Fotos del calendario: doce meses y cartel, todas con su autor", !mal.length, mal.join(" | ") || "13 fotos");
+
+  /* 4. Cada tipo de ayuda cuenta solo las suyas, y nadie filtra con «selectattr» (en Nunjucks no compara). */
+  const cuentas = [], ids = new Set(JSON.parse(fs.readFileSync("src/_data/destacadas.json", "utf8")).ids);
+  const { default: tipos } = await import("../src/_data/tipos.js");
+  const tablero = fs.readFileSync(path.join(dir, "convocatorias/index.html"), "utf8");
+  for (const t of tipos) {
+    const n = datos.ayudas.filter((a) => ids.has(a.id) && a.necesidad === t.necesidad && tablero.includes(`id="conv-${a.id}"`)).length;
+    const m = fs.readFileSync(path.join(dir, `tipos-de-ayuda/${t.slug}/index.html`), "utf8").match(/(\d+) convocatorias? destacadas? para/);
+    if (Number(m ? m[1] : 0) !== n) cuentas.push(`${t.slug}: dice ${m && m[1]}, son ${n}`);
+  }
+  for (const f of fs.globSync("src/**/*.njk")) if (/(select|reject)attr\(/.test(fs.readFileSync(f, "utf8"))) cuentas.push(`${f}: usa selectattr`);
+  anota("Tipos de ayuda: cada página cuenta solo sus convocatorias", !cuentas.length, cuentas.join(" | ") || `${tipos.length} tipos`);
   s.srv.close();
 }

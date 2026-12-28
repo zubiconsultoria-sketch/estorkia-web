@@ -283,11 +283,16 @@ export async function fase2b({ anota, nav, sh, OUT, servir, texto, base: baseRea
 
   /* Fotos reales: con los archivos en su sitio (800 y 1600, AVIF y WebP), la hoja y el cartel los usan */
   {
-    const fallos = [], dir = "src/assets/img/calendario", falsas = [];
+    const fallos = [], copia = `${WEB}-copia`, dir = `${copia}/src/assets/img/calendario`;
+    // En una copia: marzo y portada con foto, abril sin ella, haya las fotos que haya en la web.
+    fs.rmSync(copia, { recursive: true, force: true }); fs.mkdirSync(copia, { recursive: true });
+    for (const x of ["src", "lib", "encargos", "eleventy.config.js", "package.json"]) fs.cpSync(x, `${copia}/${x}`, { recursive: true });
+    fs.symlinkSync(fs.realpathSync("node_modules"), `${copia}/node_modules`);
     fs.mkdirSync(dir, { recursive: true });
+    for (const f of fs.readdirSync(dir)) if (f.startsWith("abril-")) fs.rmSync(`${dir}/${f}`);
     try {
-      for (const n of ["marzo", "portada"]) for (const w of [800, 1600]) for (const f of ["avif", "webp"]) { const a = `${dir}/${n}-${w}.${f}`; if (!fs.existsSync(a)) { fs.writeFileSync(a, ""); falsas.push(a); } }
-      const r2 = sh(`npx @11ty/eleventy --output=${WEB}-fotos`, { MOSTRAR_BORRADORES: "1" });
+      for (const n of ["marzo", "portada"]) for (const w of [800, 1600]) for (const f of ["avif", "webp"]) { const a = `${dir}/${n}-${w}.${f}`; if (!fs.existsSync(a)) { fs.writeFileSync(a, ""); } }
+      const r2 = sh(`cd ${copia} && npx @11ty/eleventy --output=${WEB}-fotos`, { MOSTRAR_BORRADORES: "1" });
       if (r2.status !== 0) fallos.push("no construye con fotos");
       else {
         const h = fs.readFileSync(`${WEB}-fotos/convocatorias/index.html`, "utf8"), port = fs.readFileSync(`${WEB}-fotos/index.html`, "utf8");
@@ -296,7 +301,7 @@ export async function fase2b({ anota, nav, sh, OUT, servir, texto, base: baseRea
         if (!/hoja-numero/.test(h.split('id="abril"')[1].split('id="mayo"')[0])) fallos.push("abril, sin foto, debería verse como bloque de color");
         if (!/calendario\/portada-1600\.webp/.test(port)) fallos.push("el cartel no usa la foto de portada");
       }
-    } finally { for (const a of falsas) fs.rmSync(a); fs.rmSync(`${WEB}-fotos`, { recursive: true, force: true }); }
+    } finally { fs.rmSync(copia, { recursive: true, force: true }); fs.rmSync(`${WEB}-fotos`, { recursive: true, force: true }); }
     // Contraste del cartel con la foto más clara posible (blanca): el texto debe leerse igual.
     const lum = ([r, g, b]) => { const c = [r, g, b].map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
     for (const ancho of [360, 390, 768, 1440]) {
@@ -364,7 +369,7 @@ export async function fase2b({ anota, nav, sh, OUT, servir, texto, base: baseRea
       if ([1440, 1024, 390].includes(ancho)) {
         const sel = ancho > 1120 ? "#menu ul" : ".boton-menu .texto-boton";
         const caja = await p.locator(sel).boundingBox();
-        await p.addStyleTag({ content: ".cabecera .contenedor{visibility:hidden!important}.cabecera .contenedor *{visibility:hidden!important}" });
+        await p.evaluate(() => { const h = new CSSStyleSheet(); h.replaceSync(".cabecera .contenedor{visibility:hidden!important}.cabecera .contenedor *{visibility:hidden!important}"); document.adoptedStyleSheets = [...document.adoptedStyleSheets, h]; });
         for (const t of [0, 2, 4, 6, 7.9]) {
           await p.evaluate(async (t) => { const v = document.querySelector("[data-video]"); v.pause(); v.currentTime = t; await new Promise((ok) => v.addEventListener("seeked", ok, { once: true })); }, t);
           await p.waitForTimeout(80);

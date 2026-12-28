@@ -63,6 +63,9 @@ export default function (eleventyConfig) {
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>"));
 
+  // Lista filtrada por un campo. El «selectattr» de Nunjucks no compara valores: deja pasar toda la lista.
+  eleventyConfig.addFilter("donde", (lista, campo, valor) => (lista || []).filter((x) => x[campo] === valor));
+
   // Política de contenido: solo se carga lo de casa, Formspree y, si hay identificador, Google Ads.
   // GitHub Pages no deja poner cabeceras, así que va en una etiqueta. Los guiones escritos en la página entran por su huella.
   // Dominios de Google: https://developers.google.com/tag-platform/security/guides/csp
