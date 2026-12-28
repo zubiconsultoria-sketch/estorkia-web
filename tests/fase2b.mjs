@@ -17,8 +17,9 @@ export async function fase2b({ anota, nav, sh, OUT, servir, texto, base: baseRea
   const r = sh(`npx @11ty/eleventy --output=${WEB}`, { MOSTRAR_BORRADORES: "1" });
   if (r.status !== 0) { anota("Calendario: web de prueba", false, (r.stdout + r.stderr).slice(-300)); return; }
   const datosReales = leerAyudas("src/_data/ayudas-2027.json");
-  // Con los borradores visibles, el navegador trabaja con todas las ayudas.
-  const datos = { ...datosReales, ayudas: datosReales.ayudas.map((a) => ({ ...a, publicar: true })) };
+  // Con los borradores visibles, el navegador trabaja con todas las destacadas (y solo con ellas).
+  const todas = { ...datosReales, ayudas: datosReales.ayudas.map((a) => ({ ...a, publicar: true })) };
+  const datos = { ...todas, ayudas: todas.ayudas.filter((a) => a.destacada) };
   const { srv, base } = await servir(WEB, 0);
   const leer = (ruta) => fs.readFileSync(path.join(WEB, ruta), "utf8");
   // Ayudas que enseña el listado (y el test): destacadas, vigentes y en orden.
@@ -60,14 +61,13 @@ export async function fase2b({ anota, nav, sh, OUT, servir, texto, base: baseRea
     }
     const valores = {};
     for (const t of Object.keys(TERRITORIOS)) {
-      await p.goto(`${base}/convocatorias/?territorio=${t}`); const v = await hojas(p);
-      const suma = (x) => (x.recuento.match(/\d+/g) || []).map(Number).reduce((a, b) => a + b, 0);
-      valores[t] = [suma(v[0]), suma(v[11])];
+      // El encargo cuenta todas las ayudas: se comprueba en la lógica. La web enseña solo las destacadas.
+      valores[t] = [1, 12].map((m) => ayudasDelMes(todas, m, { hoy, ...filtros(t, "") }).length);
     }
     await c.close();
     const okEncargo = valores.alava.join() === "13,6" && valores.bizkaia.join() === "8,6" && valores.gipuzkoa.join() === "8,6";
     anota("Calendario: recuento, días señalados y «Se esperan» de las 12 hojas = la lógica, en todas las combinaciones de filtros", !fallos.length, fallos.slice(0, 5).join(" | ") || `${combinaciones} combinaciones × 12 meses`);
-    anota("Calendario: valores del encargo el 02/01/2027 (Álava 13 y 6, Bizkaia 8 y 6, Gipuzkoa 8 y 6)", okEncargo,
+    anota("Calendario: valores del encargo el 02/01/2027 en la lógica, con todas las ayudas (Álava 13 y 6, Bizkaia 8 y 6, Gipuzkoa 8 y 6)", okEncargo,
       `Álava ${valores.alava.join(" y ")}, Bizkaia ${valores.bizkaia.join(" y ")}, Gipuzkoa ${valores.gipuzkoa.join(" y ")}`);
   }
 
@@ -118,8 +118,8 @@ export async function fase2b({ anota, nav, sh, OUT, servir, texto, base: baseRea
     if (await p.locator("#enero .hoja-ant").count() || await p.locator("#diciembre .hoja-sig").count()) fallos.push("enero o diciembre dan la vuelta al año");
     // Dirección inventada, en una carga nueva.
     // Enlace directo a una ayuda de una hoja (no la del mes de hoy): abre su mes y la enseña con su información.
-    await p.goto("about:blank"); await p.goto(base + "/convocatorias/#c-junio-alava-interkoop"); await p.waitForTimeout(300);
-    const directo = await p.evaluate(() => { const t = document.getElementById("c-junio-alava-interkoop"); const li = t?.closest("li"); return { vis: !!t?.offsetParent, abierta: !!li?.querySelector(".mas-info")?.open, arriba: Math.round(t?.getBoundingClientRect().top ?? -1) }; });
+    await p.goto("about:blank"); await p.goto(base + "/convocatorias/#c-junio-mec-modernizacion-de-establecimientos-comerciales"); await p.waitForTimeout(300);
+    const directo = await p.evaluate(() => { const t = document.getElementById("c-junio-mec-modernizacion-de-establecimientos-comerciales"); const li = t?.closest("li"); return { vis: !!t?.offsetParent, abierta: !!li?.querySelector(".mas-info")?.open, arriba: Math.round(t?.getBoundingClientRect().top ?? -1) }; });
     if (await elegido(p) !== "junio" || !directo.vis || !directo.abierta || directo.arriba < 0 || directo.arriba > 400) fallos.push(`enlace directo a una ayuda de junio: ${await elegido(p)} ${JSON.stringify(directo)}`);
     await p.goto("about:blank"); await p.goto(base + "/convocatorias/#mesfalso"); await p.waitForTimeout(100);
     if (await elegido(p) !== "enero") fallos.push(`#mesfalso abre ${await elegido(p)}`);
@@ -328,12 +328,16 @@ export async function fase2b({ anota, nav, sh, OUT, servir, texto, base: baseRea
     const listado = [...h.split('id="tablero"')[1].matchAll(/<li class="convocatoria[^"]*" data-id="([^"]+)"/g)].map((x) => x[1]);
     const esperadoListado = datos.ayudas.filter((a) => a.destacada && estado(a, "2027-01-02", datos.anio)).length;
     if (!listado.length || listado.some((id) => !destacadas.has(id))) fallos.push(`listado con ayudas no destacadas (${listado.length})`);
-    if (listado.length >= datos.ayudas.length) fallos.push("el listado enseña todas");
+    const ajenas = todas.ayudas.filter((a) => !a.destacada);
+    if (!ajenas.length) fallos.push("no hay ayudas sin destacar con las que comprobar");
+    for (const f of fs.readdirSync(WEB, { recursive: true }).filter((x) => /\.(html|js|xml|txt)$/.test(x))) {
+      const cont = leer(f); ajenas.filter((a) => cont.includes(`"${a.id}"`) || cont.includes(`-${a.id}"`)).forEach((a) => fallos.push(`${f}: aparece «${a.id}», que no es destacada`));
+    }
     if (!/<h2 id="titulo-tablero">Convocatorias destacadas<\/h2>/.test(h)) fallos.push("título del listado");
     const enlaces = [...h.matchAll(/href="#([^"]+)"/g)].map((x) => x[1]).filter((id) => /^(c-|conv-)/.test(id));
     const rotos = [...new Set(enlaces)].filter((id) => !h.includes(`id="${id}"`));
     if (rotos.length) fallos.push(`anclas sin destino: ${rotos.slice(0, 3).join(", ")}`);
-    anota("Calendario y listado: solo ayudas destacadas, como mucho 6 por mes en «Se esperan»", !fallos.length, fallos.slice(0, 6).join(" | ") || `franjas de ${franjas.map((f) => f.length).join(",")}; listado de ${listado.length} destacadas (de ${datos.ayudas.length}); ${esperadoListado} vigentes`);
+    anota("Toda la web: solo ayudas destacadas, también tras «Ver más»; como mucho 6 por mes en «Se esperan»", !fallos.length, fallos.slice(0, 6).join(" | ") || `franjas de ${franjas.map((f) => f.length).join(",")}; listado de ${listado.length} destacadas (de ${todas.ayudas.length}); ${esperadoListado} vigentes`);
   }
 
   /* Portada: la película llena la pantalla sin ampliar ni deformar, y el cielo añadido no asoma hasta el final (24/12/2026) */

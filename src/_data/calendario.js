@@ -4,9 +4,9 @@ import fs from "node:fs";
 import { ayudasDelMes, mesInicial, semanasDelMes, fechasDelMes, franjaDelMes, MESES } from "../assets/js/calendario-logica.js";
 import { TERRITORIOS } from "../assets/js/tablero-logica.js";
 import entorno from "./entorno.js";
-import { leerAyudas } from "../../lib/leer-ayudas.js";
+import { leerDestacadas } from "../../lib/leer-ayudas.js";
 
-const datos = leerAyudas();
+const datos = leerDestacadas(); // el calendario, como el resto de la web, solo enseña las destacadas
 const slugTerritorio = (t) => Object.keys(TERRITORIOS).find((k) => TERRITORIOS[k] === t);
 const CON_PLAZO = ["ultimo-mes", "abierta", "proxima"];
 // Color de la hoja de cada mes mientras no haya foto: bloques del kit, con la luz de la estación.

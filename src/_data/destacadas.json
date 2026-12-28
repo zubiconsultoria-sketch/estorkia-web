@@ -1,5 +1,5 @@
 {
-  "nota": "Ayudas destacadas: las únicas que salen en la franja «Se esperan» del calendario (6 como máximo por mes) y en el listado de Convocatorias. Lista propuesta el 21/12/2026, pendiente de que la revisen los socios. «npm run ayudas» no toca este archivo.",
+  "nota": "Ayudas destacadas: las únicas que salen en la web (calendario, listado de Convocatorias, test y páginas de tipos de ayuda). La franja «Se esperan» enseña 6 como máximo por mes. Lista propuesta el 21/12/2026, pendiente de que la revisen los socios. «npm run ayudas» no toca este archivo.",
   "ids": [
     "fomento-de-la-contratacion-laboral-en-vitoria-gasteiz",
     "contratacion-plan-de-empleo-sectores-emergentes",
