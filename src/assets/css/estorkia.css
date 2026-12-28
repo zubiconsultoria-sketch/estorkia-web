@@ -291,11 +291,11 @@ a.tarjeta:hover{transform:translateY(-3px);border-color:var(--deep-accent)}
 .tarjeta .mas{display:inline-flex;align-items:center;gap:8px;margin-top:auto;font-weight:700;color:var(--accent)}
 
 /* ── Organismos: los logotipos, cada uno en su ficha clara ─ */
-.organismos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:40px 0 0;list-style:none}
-.organismos li{display:grid;place-items:center;height:132px;padding:22px 26px;border-radius:var(--radius-lg);background:#fff}
+.organismos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:40px 0 0;list-style:none}
+.organismos li{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;height:132px;padding:22px 26px;border-radius:var(--radius-lg);background:#fff}
 .organismos strong{font:700 var(--t-l)/1.2 var(--font-display);text-align:center;color:var(--deep)}
 .organismos img{width:100%;height:100%;object-fit:contain}
-@media(max-width:900px){.organismos{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}.organismos li{height:104px;padding:16px}}
+@media(max-width:900px){.organismos{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}.organismos li{height:104px;padding:16px}.organismos li:last-child:nth-child(odd){grid-column:1/-1}}
 
 /* ── Franja de convocatorias (portada) ────────────────── */
 .franja-convocatorias .contenedor{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 40px}

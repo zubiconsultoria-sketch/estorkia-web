@@ -524,7 +524,7 @@ const nav = await chromium.launch();
       if (cab && (parseFloat(est(cab).borderBottomWidth) || !est(cab, "::after").backgroundImage.includes("gradient"))) f.push("raya bajo el menú o sin degradado");
       await document.fonts.ready;
       const h = document.querySelector("h1"); if (!est(h).fontFamily.includes("Bricolage") || !document.fonts.check('800 40px "Bricolage Grotesque Variable"') || !document.fonts.check('16px "Figtree Variable"')) f.push("letra");
-      for (const i of document.querySelectorAll(".organismos img")) { i.loading = "eager"; await i.decode().catch(() => f.push("logotipo que no carga: " + i.alt)); }
+      for (const i of document.querySelectorAll(".organismos img")) { i.loading = "eager"; await i.decode().catch(() => f.push("logotipo que no carga: " + i.alt)); const a = i.getBoundingClientRect(), b = i.parentElement.getBoundingClientRect(); if (a.top < b.top || a.bottom > b.bottom || a.left < b.left || a.right > b.right) f.push("logotipo fuera de su ficha: " + i.alt); }
       return f;
     })).map((x) => `${r}: ${x}`));
   }
