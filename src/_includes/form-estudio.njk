@@ -1,6 +1,6 @@
 {%- from "iconos.njk" import icono -%}
 {%- set accion = ("https://formspree.io/f/" + sitio.formspree) if sitio.formspree else "https://formspree.io/f/" -%}
-{#- corto: "test" (al final del test) o "ayuda" (una convocatoria concreta): solo nombre y teléfono; lo demás ya lo sabemos. -#}
+{#- corto: "test" (al final del test): nombre, teléfono y correo. "ayuda" (una convocatoria concreta): solo nombre y teléfono. Lo demás ya lo sabemos. -#}
 <form class="formulario{% if corto %} formulario-corto{% endif %}" name="{{ 'estudio-' + corto if corto else 'estudio' }}" method="POST" action="{{ accion }}" data-formulario="estudio" data-destino="{{ '/gracias/' | url }}"{% if not sitio.formspree %} data-simulado{% endif %} aria-labelledby="titulo-form-{{ idf }}">
   {%- if corto == "ayuda" %}
   <div class="cabeza-dialogo"><h2 id="titulo-form-{{ idf }}" class="h-form">¿Me encaja esta ayuda?</h2><button class="cerrar" type="button" data-cerrar aria-label="Cerrar">{{ icono("cerrar") }}</button></div>
@@ -9,7 +9,7 @@
   <input type="hidden" name="ayuda_interes" value="" data-encaje-ayuda>
   {%- elif corto %}
   <h3 id="titulo-form-{{ idf }}" class="h-form">¿Lo miramos contigo?</h3>
-  <p class="m-0">Déjanos tu nombre y tu teléfono. Te respondemos en 24 horas laborables y te preparamos el estudio.</p>
+  <p class="m-0">Déjanos tu nombre, tu teléfono y tu correo. Te respondemos en 24 horas laborables y te enviamos el estudio.</p>
   <input type="hidden" name="que_quieres_hacer" value="" data-que>
   {%- else %}
   <h2 id="titulo-form-{{ idf }}" class="h-form">Cuéntanos qué quieres hacer</h2>
@@ -51,6 +51,13 @@
       <p class="error" id="{{ idf }}-tel-error" hidden>Escribe un teléfono de 9 cifras que empiece por 6, 7, 8 o 9, por ejemplo 600 123 456.</p>
     </div>
   </div>
+  {%- if corto == "test" %}
+  <div class="campo">
+    <label for="{{ idf }}-correo">Correo electrónico</label>
+    <input id="{{ idf }}-correo" name="email" type="email" required autocomplete="email" spellcheck="false" aria-describedby="{{ idf }}-correo-error">
+    <p class="error" id="{{ idf }}-correo-error" hidden>Escribe un correo completo, por ejemplo nombre@empresa.com.</p>
+  </div>
+  {%- endif %}
   <button class="boton boton-principal" type="submit">Pide tu estudio<span class="solo-lectores"> personalizado</span> {{ icono("flecha", "icono flecha") }}</button>
   <p class="privacidad-nota">Usamos tus datos solo para preparar tu estudio y hablar contigo. Más información en la <a href="{{ '/privacidad/' | url }}">política de privacidad</a>.</p>
   <p class="mensaje mal" data-fallo role="alert" hidden>No hemos podido enviar tus datos. Lo que has escrito sigue aquí: vuelve a intentarlo o escríbenos a <a href="mailto:{{ sitio.correo }}">{{ sitio.correo }}</a>.</p>

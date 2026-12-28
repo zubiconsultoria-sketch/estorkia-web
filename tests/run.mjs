@@ -418,12 +418,12 @@ const nav = await chromium.launch();
   if (vistas.length > 4) fallos.push(`${vistas.length} ayudas en el resultado`);
   if (!(await p.locator("[data-test-resultado]").textContent()).includes("Esto es una orientación. En el estudio te decimos qué ayudas concretas puedes pedir")) fallos.push("falta el texto de orientación");
   if (!(await p.locator("[data-test-empezado]").isVisible())) fallos.push("falta el aviso de «ya he empezado»");
-  // El formulario está ahí mismo, con lo contestado dentro, y solo pide nombre y teléfono
+  // El formulario está ahí mismo, con lo contestado dentro, y solo pide nombre, teléfono y correo
   const corto = p.locator("[data-test-resultado] form[name=estudio-test]");
-  if (!(await corto.isVisible()) || await corto.locator(".campo input:visible, .campo select:visible").count() !== 2) fallos.push("el resultado no pide solo nombre y teléfono");
+  if (!(await corto.isVisible()) || await corto.locator(".campo input:visible, .campo select:visible").count() !== 3 || await corto.locator("input[type=email][required]:visible").count() !== 1) fallos.push("el resultado no pide nombre, teléfono y correo");
   if (await corto.locator("[data-que]").inputValue() !== "contratar" || !(await corto.locator("[data-test]").inputValue()).includes("Industria")) fallos.push("el formulario del resultado no lleva lo contestado");
   await corto.locator("button[type=submit]").click();
-  if (await corto.locator(".error:not([hidden])").count() !== 2 || (await p.evaluate(() => document.activeElement.id)) !== "t-nombre") fallos.push("el formulario del resultado no avisa de los campos vacíos");
+  if (await corto.locator(".error:not([hidden])").count() !== 3 || (await p.evaluate(() => document.activeElement.id)) !== "t-nombre") fallos.push("el formulario del resultado no avisa de los campos vacíos");
   const oculto = await p.locator("#e-que").inputValue(), resp = await p.locator('form[name=estudio] [data-test]').inputValue();
   if (!resp.includes("Industria") || !resp.includes("Vitoria-Gasteiz") || !resp.includes("Ya he empezado")) fallos.push("las respuestas no llegan al formulario: " + resp);
   if (oculto !== "contratar") fallos.push("no se preselecciona qué quieres hacer: " + oculto);
@@ -519,7 +519,11 @@ const nav = await chromium.launch();
     fallos.push(...(await p.evaluate(async () => {
       const f = [], est = (e, s) => getComputedStyle(e, s), MARINO = "rgb(29, 53, 87)", LIMPIO = ["rgba(0, 0, 0, 0)", MARINO];
       if (est(document.body).backgroundColor !== MARINO) f.push("fondo " + est(document.body).backgroundColor);
-      for (const e of document.querySelectorAll("main > section:not(.portada), main > div, .pie")) if (!LIMPIO.includes(est(e).backgroundColor)) f.push(`sección de otro color: ${e.className}`);
+      for (const e of document.querySelectorAll("main > section:not(.portada), main > div, .pie")) if (!LIMPIO.includes(est(e).backgroundColor) && !e.matches(".estudio-coral")) f.push(`sección de otro color: ${e.className}`);
+      // La única sección al revés es el cierre de la portada: fondo coral y botón azul (pedido el 28/12/2026)
+      const cierre = document.querySelector(".estudio-coral");
+      if (!!cierre !== (location.pathname === "/")) f.push("la sección coral solo va en la portada");
+      if (cierre && (est(cierre).backgroundColor !== "rgb(231, 111, 81)" || est(cierre.querySelector("button[type=submit]")).backgroundColor !== MARINO)) f.push("el cierre de la portada no tiene los colores al revés");
       const cab = document.querySelector(".cabecera");
       if (cab && (parseFloat(est(cab).borderBottomWidth) || !est(cab, "::after").backgroundImage.includes("gradient"))) f.push("raya bajo el menú o sin degradado");
       await document.fonts.ready;

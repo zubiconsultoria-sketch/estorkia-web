@@ -122,11 +122,11 @@ export async function fase5({ anota, nav, sh, servir }) {
     // Los dos formularios cortos envían lo que ya se sabe
     const enviados = []; await p.route("https://formspree.io/**", (r) => { enviados.push(r.request().postDataBuffer().toString("utf8")); r.fulfill({ status: 200, contentType: "application/json", body: "{}" }); });
     const deVerdad = () => p.evaluate(() => document.querySelectorAll("form[data-simulado]").forEach((x) => x.removeAttribute("data-simulado")));
-    const rellena = async (form) => { await deVerdad(); await form.locator("[name=nombre]").fill("Prueba"); await form.locator("[name=telefono]").fill("600123456"); await form.locator("button[type=submit]").click(); await p.waitForURL("**/gracias/", { timeout: 5000 }).catch(() => f.push("no llega a /gracias/")); };
+    const rellena = async (form) => { await deVerdad(); await form.locator("[name=nombre]").fill("Prueba"); await form.locator("[name=telefono]").fill("600123456"); const correo = form.locator("[name=email]"); if (await correo.count()) await correo.fill("prueba@example.com"); await form.locator("button[type=submit]").click(); await p.waitForURL("**/gracias/", { timeout: 5000 }).catch(() => f.push("no llega a /gracias/")); };
     await p.goto(s.base + "/#test"); await p.reload();
     for (const [n, v] of [["sector", "industria"], ["planes", "energia"], ["zona", "Álava"], ["inversion", "no-lo-se"], ["cuando", "este-anio"]]) { await p.locator(`input[name=${n}][value="${v}"]`).first().check({ force: true }); await p.click("[data-test-siguiente]"); }
     await rellena(p.locator("form[name=estudio-test]"));
-    if (!/name="que_quieres_hacer"\r\n\r\nenergia/.test(enviados[0] || "") || !/name="formulario"\r\n\r\nestudio\r\n/.test(enviados[0] || "") || !/Industria/.test(enviados[0] || "")) f.push("el envío del test no lleva lo contestado");
+    if (!/name="que_quieres_hacer"\r\n\r\nenergia/.test(enviados[0] || "") || !/name="formulario"\r\n\r\nestudio\r\n/.test(enviados[0] || "") || !/Industria/.test(enviados[0] || "") || !/name="email"\r\n\r\nprueba@example\.com/.test(enviados[0] || "")) f.push("el envío del test no lleva lo contestado");
     await p.goto(s.base + "/convocatorias/");
     const boton = p.locator("[data-encaje]:visible").first(), ayuda = await boton.getAttribute("data-encaje"), dlg = p.locator("#dialogo-encaje");
     await boton.click(); if (await p.evaluate(() => document.activeElement.id) !== "y-nombre" || !(await dlg.textContent()).includes(ayuda)) f.push("«¿Me encaja?» no abre con la ayuda puesta");

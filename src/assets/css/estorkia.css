@@ -425,6 +425,14 @@ a.tarjeta:hover{transform:translateY(-3px);border-color:var(--deep-accent)}
 .despues p{margin:0;color:var(--deep-fg)}
 /* En pantallas estrechas, los campos van justo debajo del título. */
 @media(max-width:900px){.estudio{padding-top:40px}.estudio .contenedor{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:24px}.estudio .formulario{grid-column:1;grid-row:auto}.estudio .formulario .h-form{display:none}.estudio .entradilla{margin-top:12px}}
+/* Cierre de la portada con los colores al revés: fondo coral y lo que destaca en azul. El texto va en marino:
+   la letra crema sobre coral no llega al contraste mínimo. */
+.estudio-coral{background:var(--deep-accent);color:var(--on-deep-accent);--fg:var(--on-deep-accent);--destaca:var(--deep);--accent:var(--deep)}
+.estudio-coral :is(h2,h3,.entradilla,.despues p){color:var(--on-deep-accent)}
+.estudio-coral .despues li::before{background:var(--deep);color:var(--deep-fg)}
+.estudio-coral .formulario{--fg:#14243a;--accent:var(--deep)}
+.estudio-coral .boton-principal{background:var(--deep);color:var(--deep-fg)}
+.estudio-coral .boton-principal:hover{background:var(--deep-2)}
 
 .formulario{background:var(--surface);color:var(--fg);border-radius:var(--radius-xl);padding:32px;display:grid;gap:18px}
 .formulario a:not(.boton){color:var(--accent)}
