@@ -55,6 +55,21 @@ export async function fase5({ anota, nav, sh, servir }) {
   }
   anota("Calendario en el móvil: botones enteros, etiquetas sin estirar y foto visible en los doce meses", !cortes.length, cortes.slice(0, 5).join(" | ") || "360 y 390 px");
 
+  /* Quien no sabe qué quiere hacer también llega al final del test y al formulario. */
+  {
+    const f = [], p = await nav.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" }); await p.goto(`${s.base}/`);
+    const sig = () => p.locator("[data-test-siguiente]").click(), op = (n, v) => p.locator(`[data-test-caja] input[name=${n}][value="${v}"]`).first();
+    await op("sector", "servicios").check(); await sig();
+    await op("planes", "contratar").check(); await op("planes", "no-lo-se").check();
+    if (await op("planes", "contratar").isChecked()) f.push("«Todavía no lo sé» convive con otra respuesta");
+    await op("planes", "energia").check(); if (await op("planes", "no-lo-se").isChecked()) f.push("no se quita al elegir otra");
+    await op("planes", "no-lo-se").check(); await sig();
+    await op("zona", "Álava").check(); await sig(); await op("inversion", "no-lo-se").check(); await sig(); await op("cuando", "no-lo-se").check(); await sig();
+    const n = await p.locator("[data-test-tipos] > li").count(); if (n !== 5) f.push(`${n} tipos de ayuda en el resultado`);
+    if (await p.locator('form[data-formulario="estudio"] select').first().inputValue() !== "nolose") f.push("el formulario no recoge «Todavía no lo sé»");
+    await p.close(); anota("Test: quien todavía no lo sabe llega al resultado y al formulario", !f.length, f.join(" | ") || "cinco tipos de ayuda");
+  }
+
   /* 4. Cada tipo de ayuda cuenta solo las suyas, y nadie filtra con «selectattr» (en Nunjucks no compara). */
   const cuentas = [], ids = new Set(JSON.parse(fs.readFileSync("src/_data/destacadas.json", "utf8")).ids);
   const { default: tipos } = await import("../src/_data/tipos.js");

@@ -129,11 +129,18 @@
     const crear = (etiqueta, clase, texto) => { const e = document.createElement(etiqueta); if (clase) e.className = clase; if (texto) e.textContent = texto; return e; };
     let ayudas = [];
     try { ayudas = JSON.parse($("[data-test-ayudas-datos]").textContent); } catch (_) {}
+    // «Todavía no lo sé» va sola: al marcarla se quitan las demás, y al revés.
+    cajaTest.addEventListener("change", (e) => {
+      if (e.target.name !== "planes" || !e.target.checked) return;
+      const sola = e.target.dataset.sola !== undefined;
+      $$("input[name=planes]:checked", cajaTest).forEach((x) => { if (x !== e.target && (sola || x.dataset.sola !== undefined)) x.checked = false; });
+    });
     cuestionario(cajaTest, "test", (form, de) => {
       const lista = de("tipos"), listaAyudas = de("ayudas"), plantilla = $("[data-tipos-plantilla]");
       const enlazar = listaAyudas.dataset.base !== undefined; // la página de anuncios enseña los nombres sin enlaces
       const marcados = marcadas(form, "planes"), sector = marcadas(form, "sector")[0], zona = marcadas(form, "zona")[0];
       // Lo que quiere hacer (y «comercio» si se dedica a eso), en el territorio de su empresa, con el plazo aún vivo.
+      const sinDecidir = marcados.some((x) => x.dataset.sola !== undefined);
       const necesidades = new Set(marcados.map((x) => x.value));
       if (sector && sector.dataset.necesidad) necesidades.add(sector.dataset.necesidad);
       const encajan = ayudas.filter((a) => necesidades.has(a.necesidad) && (!zona || a.territorios.includes(zona.value)) && (!a.cierre || a.cierre >= hoy)).slice(0, MAX_AYUDAS);
@@ -146,13 +153,14 @@
       });
       // Si ahora no hay ninguna destacada para eso, los tipos de ayuda que podrían encajar.
       if (!encajan.length) {
-        const tipos = [...new Set(marcados.map((x) => x.dataset.tipo))].slice(0, 3);
+        // Quien todavía no lo sabe ve todos los tipos.
+        const tipos = sinDecidir ? $$("[data-tipo]", plantilla.content).map((li) => li.dataset.tipo) : [...new Set(marcados.map((x) => x.dataset.tipo))].slice(0, 3);
         tipos.forEach((t) => { const li = plantilla.content.querySelector(`[data-tipo="${t}"]`); if (li) lista.append(li.cloneNode(true)); });
       }
       listaAyudas.hidden = !encajan.length; lista.hidden = !!encajan.length;
       de("titulo").textContent = encajan.length
         ? (encajan.length === 1 ? "Esta ayuda podría encajar contigo" : `Estas ${encajan.length} ayudas podrían encajar contigo`)
-        : "Estos tipos de ayuda podrían encajar contigo";
+        : sinDecidir ? "Estos son los tipos de ayuda que hay. Lo miramos contigo" : "Estos tipos de ayuda podrían encajar contigo";
       de("empezado").hidden = !$("[data-empezado]", form).checked;
       guardar("estorkia-test", {
         sector: textos(form, "sector")[0], planes: textos(form, "planes"), zona: textos(form, "zona")[0], inversion: textos(form, "inversion")[0],
