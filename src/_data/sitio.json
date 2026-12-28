@@ -86,7 +86,9 @@
     },
     {
       "nombre": "CDTI",
-      "logo": null
+      "logo": "cdti.webp",
+      "ancho": 52,
+      "alto": 23
     },
     {
       "nombre": "Unión Europea",
