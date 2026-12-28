@@ -191,6 +191,7 @@ if (raiz) {
     if (enlace && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
       e.preventDefault();
       elegir(Number(enlace.dataset.irMes), { empujar: true, enfocar: true });
+      window.medir?.('calendario_mes', { mes: MESES[elegido - 1] });
       anunciar();
       return;
     }

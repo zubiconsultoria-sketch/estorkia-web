@@ -1,0 +1,4 @@
+{#- De dónde viene el contacto (fase 4). Los rellena medicion.js; vacíos o sin JavaScript, no se envían. -#}
+{%- for c in ["primera_pagina", "procedencia", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"] %}
+  <input type="hidden" name="{{ c }}" value="" data-origen="{{ c }}" disabled>
+{%- endfor %}

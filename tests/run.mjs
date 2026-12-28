@@ -9,6 +9,7 @@ import { servir } from "./servidor.mjs";
 import { fase2 } from "./fase2.mjs";
 import { fase2b } from "./fase2b.mjs";
 import { fase3 } from "./fase3.mjs";
+import { fase4 } from "./fase4.mjs";
 import { lighthouse } from "./lighthouse.mjs";
 
 const require = createRequire(import.meta.url);
@@ -549,6 +550,7 @@ if (!process.env.SIN_FASES) {
 await fase2({ anota, nav, sh, sha, OUT, servir, texto, RAIZ, base });
 await fase2b({ anota, nav, sh, OUT, servir, texto, RAIZ, base });
 await fase3({ anota, nav, sh, OUT, servir, texto });
+await fase4({ anota, nav, sh, OUT, servir });
 }
 
 /* 15. HTML válido ────────────────────────────────────────── */

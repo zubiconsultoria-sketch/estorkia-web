@@ -247,7 +247,9 @@
       } catch (_) { ok = false; }
       delete form.dataset.enviando; boton.disabled = false; boton.removeAttribute("aria-busy");
       if (!ok) { fallo.hidden = false; return; }
-      if (tipo === "estudio") { location.href = form.dataset.destino; return; }
+      if (tipo === "estudio") { guardar("estorkia-enviado", leer("estorkia-codigo") || "1"); location.href = form.dataset.destino; return; }
+      if (tipo === "te-llamamos") medir("te_llamamos_enviado");
+      if (tipo === "avisame") medir("aviso_pedido", {}, ($("[name=ayuda_codigo]", form) || {}).value);
       const conf = form.parentElement.querySelector(`[data-confirmacion="${tipo}"]`);
       form.reset(); form.hidden = true;
       if (conf) { conf.hidden = false; conf.focus(); }

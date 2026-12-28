@@ -98,7 +98,7 @@
   <li>© {{ entorno.anio }} Estorkia</li>
   <li><a href="{{ '/aviso-legal/' | url }}">Aviso legal</a></li>
   <li><a href="{{ '/privacidad/' | url }}">Privacidad</a></li>
-  <li><a href="{{ '/cookies/' | url }}">Cookies</a></li>
+  <li><a href="{{ '/cookies/' | url }}">Cookies</a></li>{% if sitio.google_ads %}<li><button class="boton-enlace" type="button" data-preferencias hidden>Preferencias de cookies</button></li>{% endif %}
 </ul></div></footer>
 {%- elif not sinCabecera %}
 <footer class="pie">
@@ -154,7 +154,7 @@
         <li>© {{ entorno.anio }} Estorkia</li>
         <li><a href="{{ '/aviso-legal/' | url }}">Aviso legal</a></li>
         <li><a href="{{ '/privacidad/' | url }}">Privacidad</a></li>
-        <li><a href="{{ '/cookies/' | url }}">Cookies</a></li>
+        <li><a href="{{ '/cookies/' | url }}">Cookies</a></li>{% if sitio.google_ads %}<li><button class="boton-enlace" type="button" data-preferencias hidden>Preferencias de cookies</button></li>{% endif %}
       </ul>
     </div>
   </div>
@@ -167,6 +167,10 @@
   {% set idf = "d" %}{% include "form-llamada.njk" %}
 </dialog>
 {%- endif %}
+{%- if sitio.google_ads %}
+{% include "cookies-aviso.njk" %}
+{%- endif %}
+<script src="{{ '/assets/js/medicion.js' | url }}" defer></script>
 <script src="{{ '/assets/js/estorkia.js' | url }}" defer></script>
 </body>
 </html>

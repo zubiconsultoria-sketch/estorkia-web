@@ -1,0 +1,16 @@
+{#- Aviso de cookies: solo existe si hay identificador de Google Ads en sitio.json. -#}
+<script type="application/json" data-google>{{ sitio.google_ads | json | safe }}</script>
+<section class="aviso-cookies" data-cookies aria-labelledby="titulo-cookies" hidden>
+  <h2 id="titulo-cookies" tabindex="-1">¿Nos dejas saber si los anuncios funcionan?</h2>
+  <p>Con tu permiso, Google Ads pone cookies que nos dicen si una petición viene de un anuncio. <a href="{{ '/cookies/' | url }}">Ver las cookies</a></p>
+  <div class="cookies-panel" id="cookies-panel" data-cookies-panel hidden>
+    <label class="casilla"><input type="checkbox" checked disabled> <span><strong>Necesarias.</strong> Hacen que la web funcione y recuerdan esta elección.</span></label>
+    <label class="casilla"><input type="checkbox" data-cookies-publicidad> <span><strong>Publicidad.</strong> Cuentan qué peticiones vienen de un anuncio de Google.</span></label>
+    <button class="boton boton-borde" type="button" data-cookies-guardar>Guardar mi elección</button>
+  </div>
+  <div class="cookies-botones">
+    <button class="boton" type="button" data-cookies-aceptar>Aceptar</button>
+    <button class="boton" type="button" data-cookies-rechazar>Rechazar</button>
+    <button class="cookies-configurar" type="button" aria-expanded="false" aria-controls="cookies-panel" data-cookies-configurar>Configurar</button>
+  </div>
+</section>
