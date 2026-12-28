@@ -1,0 +1,55 @@
+{#- Dos formularios de correo: «Avísame cuando abra» (uno solo para todas las ayudas previstas; con JavaScript se abre en
+    un diálogo con la ayuda ya puesta) y «Avisadme de las novedades». modo: "avisame" o "novedades". -#}
+{%- from "iconos.njk" import icono -%}
+{%- set accion = ("https://formspree.io/f/" + sitio.formspree) if sitio.formspree else "https://formspree.io/f/" -%}
+{%- set esAviso = modo == "avisame" -%}
+<div>
+<form class="formulario" name="{{ modo }}" method="POST" action="{{ accion }}" data-formulario="{{ modo }}"{% if not sitio.formspree %} data-simulado{% endif %} aria-labelledby="titulo-{{ modo }}">
+  <div class="cabeza-dialogo">
+    <h2 id="titulo-{{ modo }}" class="h-form">{{ "Avísame cuando abra" if esAviso else "Avisadme de las novedades" }}</h2>
+    {%- if esAviso %}<button class="cerrar" type="button" data-cerrar aria-label="Cerrar" hidden>{{ icono("cerrar") }}</button>{% endif %}
+  </div>
+  {%- if esAviso %}
+  <p class="privacidad-nota">Te escribimos cuando se publique <strong data-aviso-nombre>la ayuda que elijas</strong>. La fecha la decide el organismo.</p>
+  {%- else %}
+  <p class="privacidad-nota">Te escribimos cuando haya cambios importantes en el calendario de ayudas.</p>
+  {%- endif %}
+  <input type="hidden" name="formulario" value="{{ modo }}">
+  <input type="hidden" name="_subject" value="{{ 'Avísame cuando abra: nueva petición desde estorkia.com' if esAviso else 'Novedades del calendario: nueva petición desde estorkia.com' }}">
+  {%- if esAviso %}
+  <input type="hidden" name="ayuda_codigo" value="">
+  <input type="hidden" name="ayuda_nombre" value="">
+  {%- endif %}
+  <div class="trampa" aria-hidden="true"><label for="{{ modo }}-gotcha">No rellenes este campo</label><input type="text" id="{{ modo }}-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+  {%- if esAviso %}
+  <div class="campo">
+    <label for="avisame-ayuda">¿Qué ayuda te interesa?</label>
+    <select id="avisame-ayuda" name="ayuda" required>
+      <option value="">Elige una ayuda</option>
+      {%- for a in convocatorias.destacadas %}{% if a.tipo == "prevista" %}
+      <option value="{{ a.id }}">{{ a.nombre }}</option>
+      {%- endif %}{% endfor %}
+    </select>
+  </div>
+  {%- endif %}
+  <div class="campo">
+    <label for="{{ modo }}-correo">Correo</label>
+    <input id="{{ modo }}-correo" name="email" type="email" required autocomplete="email" spellcheck="false" aria-describedby="{{ modo }}-correo-error">
+    <p class="error" id="{{ modo }}-correo-error" hidden>Escribe tu correo, con la forma nombre@empresa.com.</p>
+  </div>
+  <div class="campo">
+    <label class="casilla"><input type="checkbox" id="{{ modo }}-si" name="consentimiento" value="Sí" required aria-describedby="{{ modo }}-si-error"> <span>{{ "Quiero que me aviséis por correo cuando abra esta ayuda" if esAviso else "Quiero recibir por correo las novedades del calendario de ayudas" }}</span></label>
+    <p class="error" id="{{ modo }}-si-error" hidden>Marca la casilla para que podamos escribirte.</p>
+  </div>
+  <button class="boton boton-principal" type="submit">{{ "Quiero el aviso" if esAviso else "Apuntarme" }}</button>
+  <p class="privacidad-nota">Usamos tu correo solo para esto y puedes pedirnos que lo borremos cuando quieras. Más información en la <a href="{{ '/privacidad/' | url }}">política de privacidad</a>.</p>
+  <p class="mensaje mal" data-fallo role="alert" hidden>No hemos podido apuntarte. Vuelve a intentarlo o escríbenos a <a href="mailto:{{ sitio.correo }}">{{ sitio.correo }}</a>.</p>
+</form>
+<div class="formulario confirmacion" data-confirmacion="{{ modo }}" tabindex="-1" hidden>
+  <div class="cabeza-dialogo">
+    <h2 class="h-form">Apuntado</h2>
+    {%- if esAviso %}<button class="cerrar" type="button" data-cerrar aria-label="Cerrar" hidden>{{ icono("cerrar") }}</button>{% endif %}
+  </div>
+  <p>{% if esAviso %}Te escribiremos cuando se publique <strong data-aviso-nombre>la ayuda</strong>.{% else %}Te escribiremos cuando haya novedades en el calendario.{% endif %}</p>
+</div>
+</div>

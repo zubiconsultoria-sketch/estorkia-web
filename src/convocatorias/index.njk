@@ -43,6 +43,17 @@ entradilla: "Las convocatorias que hemos revisado para empresas y autónomos de 
     </div>
     {%- endif %}
     {%- include "calendario.njk" %}
+    <div class="cal-llevar">
+      {%- if sitio.pdf_calendario %}
+      <a class="boton boton-borde" href="{{ sitio.pdf_calendario | url }}" download>{{ icono("documento") }}Descargar el calendario en PDF</a>
+      {%- else %}
+      <button class="boton boton-borde" type="button" data-imprimir hidden>{{ icono("documento") }}Imprimir o guardar en PDF</button>
+      {%- endif %}
+      <details class="novedades">
+        <summary>Avisadme de las novedades<span class="signo" aria-hidden="true">+</span></summary>
+        {% set modo = "novedades" %}{% include "form-avisos.njk" %}
+      </details>
+    </div>
   </div>
 </section>
 
@@ -80,6 +91,11 @@ entradilla: "Las convocatorias que hemos revisado para empresas y autónomos de 
   </div>
 </section>
 
+{%- if convocatorias.hayPrevistas %}
+<section class="seccion" id="avisame" aria-label="Avísame cuando abra una ayuda" data-seccion-aviso>
+  <div class="contenedor form-suelto">{% set modo = "avisame" %}{% include "form-avisos.njk" %}</div>
+</section>
+{%- endif %}
 <section class="seccion fondo-blanco" aria-labelledby="titulo-plazo">
   <div class="contenedor dos-columnas">
     <div>
@@ -118,5 +134,6 @@ entradilla: "Las convocatorias que hemos revisado para empresas y autónomos de 
   </div>
 </section>
 {% include "llamada-final.njk" %}
+<dialog class="dialogo" id="dialogo-aviso" aria-label="Avísame cuando abra"></dialog>
 <script type="module" src="{{ '/assets/js/calendario.js' | url }}"></script>
 <script type="module" src="{{ '/assets/js/tablero.js' | url }}"></script>

@@ -1,0 +1,57 @@
+{#- «Esto es lo que recibes»: estudio de ejemplo, en HTML real. Empresa inventada y sin convocatorias ni importes. -#}
+{%- from "iconos.njk" import icono -%}
+<section class="seccion muestra" id="ejemplo" aria-labelledby="titulo-ejemplo">
+  <div class="contenedor">
+    <h2 id="titulo-ejemplo">Esto es lo que recibes</h2>
+    <p class="entradilla">Un documento corto y claro, sin jerga. Hojea este ejemplo de una empresa inventada.</p>
+    <div class="documento" data-documento role="group" aria-label="Estudio de ejemplo, cuatro hojas">
+      <article class="hoja-doc" data-hoja-doc="Resumen" aria-labelledby="doc-1">
+        <header><span class="etiqueta-ficticio">Ejemplo con datos ficticios</span><span class="doc-num" aria-hidden="true">1/4</span></header>
+        <h3 id="doc-1">Resumen</h3>
+        <dl class="doc-datos">
+          <div><dt>Empresa</dt><dd>Taller Ejemplo, un taller mecánico de Álava</dd></div>
+          <div><dt>Qué quiere hacer</dt><dd>Cambiar una máquina que se ha quedado vieja, contratar a una persona y ordenar la gestión con un programa</dd></div>
+          <div><dt>Cuándo</dt><dd>En los próximos seis meses. Todavía no ha pagado ni firmado nada</dd></div>
+        </dl>
+        <p class="doc-clave"><strong>En una frase:</strong> hay tres tipos de ayuda que podrían encajar. Lo primero es no firmar el pedido de la máquina.</p>
+        <footer>Estudio personalizado · Taller Ejemplo</footer>
+      </article>
+      <article class="hoja-doc" data-hoja-doc="Ayudas que podrían encajar" aria-labelledby="doc-2">
+        <header><span class="etiqueta-ficticio">Ejemplo con datos ficticios</span><span class="doc-num" aria-hidden="true">2/4</span></header>
+        <h3 id="doc-2">Ayudas que podrían encajar</h3>
+        <ul class="doc-ayudas">
+          <li><strong>Inversión en maquinaria</strong><span>Podría encajar. Hay que pedirla antes de hacer el pedido.</span></li>
+          <li><strong>Contratación</strong><span>Podría encajar. Depende de quién se contrate y del tipo de contrato.</span></li>
+          <li><strong>Digitalización</strong><span>Por mirar. Falta saber qué programa y qué incluye el presupuesto.</span></li>
+        </ul>
+        <p>En tu estudio, cada ayuda lleva su nombre, quién la convoca, qué cubre y qué condiciones pide.</p>
+        <footer>Estudio personalizado · Taller Ejemplo</footer>
+      </article>
+      <article class="hoja-doc" data-hoja-doc="Calendario" aria-labelledby="doc-3">
+        <header><span class="etiqueta-ficticio">Ejemplo con datos ficticios</span><span class="doc-num" aria-hidden="true">3/4</span></header>
+        <h3 id="doc-3">Calendario</h3>
+        <ol class="doc-tiempo">
+          <li><strong>Ahora</strong><span>Pedir los presupuestos de la máquina, con cada partida por separado.</span></li>
+          <li><strong>Antes de comprar</strong><span>Presentar la solicitud de la ayuda a la inversión.</span></li>
+          <li><strong>Antes de contratar</strong><span>Comprobar las condiciones de la persona y del contrato.</span></li>
+          <li><strong>Al terminar</strong><span>Reunir facturas y justificantes de pago para justificar.</span></li>
+        </ol>
+        <footer>Estudio personalizado · Taller Ejemplo</footer>
+      </article>
+      <article class="hoja-doc" data-hoja-doc="Próximos pasos" aria-labelledby="doc-4">
+        <header><span class="etiqueta-ficticio">Ejemplo con datos ficticios</span><span class="doc-num" aria-hidden="true">4/4</span></header>
+        <h3 id="doc-4">Próximos pasos</h3>
+        <div class="doc-dos">
+          <div><h4>Lo que haces tú</h4><ul class="lista-checks"><li>Nos envías los presupuestos.</li><li>Nos dices qué puesto quieres cubrir.</li><li>Esperas antes de firmar.</li></ul></div>
+          <div><h4>Lo que hacemos nosotros</h4><ul class="lista-checks"><li>Leemos las bases de cada ayuda.</li><li>Preparamos la solicitud.</li><li>Te avisamos de cada plazo.</li></ul></div>
+        </div>
+        <footer>Estudio personalizado · Taller Ejemplo</footer>
+      </article>
+      <div class="doc-nav" data-doc-nav hidden>
+        <button class="boton boton-borde" type="button" data-doc-ant>{{ icono("flecha", "icono flecha flecha-atras") }}Hoja anterior</button>
+        <p role="status" data-doc-num></p>
+        <button class="boton boton-borde" type="button" data-doc-sig>Hoja siguiente{{ icono("flecha", "icono flecha") }}</button>
+      </div>
+    </div>
+  </div>
+</section>

@@ -61,13 +61,16 @@
 {%- if ld %}
 <script type="application/ld+json">{{ ld | json | safe }}</script>
 {%- endif %}
-{%- set listaFaq = preguntas[faqClave] if faqClave else (tipo.preguntas if tipo else null) %}
+{%- set listaFaq = preguntas[faqClave] if faqClave else (tipo.preguntas if tipo else (local.preguntas if local else null)) %}
 {%- if listaFaq %}
 <script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": listaFaq | faqld} | json | safe }}</script>
 {%- endif %}
 </head>
 <body class="{{ claseBody }}">
-{%- if not sinCabecera %}
+{%- if soloAnuncio %}
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera cabecera-minima"><div class="contenedor"><span class="logo"><img src="{{ '/assets/img/estorkia-negativo.svg' | url }}" width="150" height="52" alt="Estorkia, consultoría de subvenciones"></span></div></header>
+{%- elif not sinCabecera %}
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="cabecera">
   <div class="contenedor">
@@ -90,7 +93,14 @@
 <main id="contenido">
 {{ content | safe }}
 </main>
-{%- if not sinCabecera %}
+{%- if soloAnuncio %}
+<footer class="pie pie-minimo"><div class="contenedor"><ul>
+  <li>© {{ entorno.anio }} Estorkia</li>
+  <li><a href="{{ '/aviso-legal/' | url }}">Aviso legal</a></li>
+  <li><a href="{{ '/privacidad/' | url }}">Privacidad</a></li>
+  <li><a href="{{ '/cookies/' | url }}">Cookies</a></li>
+</ul></div></footer>
+{%- elif not sinCabecera %}
 <footer class="pie">
   <div class="contenedor">
     <div class="columnas">
@@ -109,11 +119,20 @@
         </ul>
       </div>
       <div>
+        <h2>En Álava</h2>
+        <ul>
+          {%- for l in locales %}
+          <li><a href="{{ ('/' + l.slug + '/') | url }}">{{ l.menu }}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+      <div>
         <h2>Estorkia</h2>
         <ul>
           {%- for m in sitio.menu %}
           <li><a href="{{ m.url | url }}">{{ m.texto }}</a></li>
           {%- endfor %}
+          <li><a href="{{ '/llego-a-tiempo/' | url }}">¿Llego a tiempo?</a></li>
           <li><a href="{{ '/contacto/' | url }}">Contacto</a></li>
         </ul>
       </div>

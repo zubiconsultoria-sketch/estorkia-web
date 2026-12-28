@@ -15,6 +15,7 @@ entradilla: "Pide tu estudio personalizado o déjanos tu teléfono y te llamamos
       {% set idf = "c" %}{% include "form-llamada.njk" %}
     </div>
     <div class="pila">
+      {% include "reserva.njk" %}
       <div class="caja">
         <h2 class="h-caja">Escríbenos</h2>
         <p><a class="enlace" href="mailto:{{ sitio.correo }}">{{ sitio.correo }}</a></p>

@@ -81,17 +81,13 @@
     }
   }
 
-  /* ── Test «¿Qué ayudas encajan contigo?» ────────────── */
-  const caja = $("[data-test-caja]");
-  if (caja) {
+  /* ── Cuestionarios por pasos (el test y «¿Llego a tiempo?») ─ */
+  // Las piezas de cada uno llevan su prefijo: data-test-form, data-llego-form…
+  const cuestionario = (caja, prefijo, alTerminar) => {
+    const de = (n) => $(`[data-${prefijo}-${n}]`, caja);
     caja.hidden = false;
-    const form = $("[data-test-form]", caja), pasos = $$("fieldset", form), total = pasos.length;
-    const barra = $("[data-test-barra]", caja), rotulo = $("[data-test-paso]", caja), anuncio = $("[data-test-anuncio]", caja);
-    const error = $("[data-test-error]", caja), atras = $("[data-test-atras]", caja), siguiente = $("[data-test-siguiente]", caja);
-    const resultado = $("[data-test-resultado]", caja), lista = $("[data-test-tipos]", caja), listaAyudas = $("[data-test-ayudas]", caja);
-    const plantilla = $("[data-tipos-plantilla]");
-    let ayudas = [];
-    try { ayudas = JSON.parse($("[data-test-ayudas-datos]").textContent); } catch (_) {}
+    const form = de("form"), pasos = $$("fieldset", form), total = pasos.length, progreso = $(".test-progreso", caja);
+    const error = de("error"), atras = de("atras"), siguiente = de("siguiente"), anuncio = de("anuncio"), resultado = de("resultado");
     let actual = 0;
     const ir = (i, foco = true) => {
       actual = i;
@@ -99,29 +95,54 @@
       error.hidden = true;
       atras.hidden = i === 0;
       siguiente.textContent = i === total - 1 ? "Ver el resultado" : "Siguiente";
-      rotulo.textContent = `Pregunta ${i + 1} de ${total}`;
-      barra.style.width = `${((i + 1) / total) * 100}%`;
+      de("paso").textContent = `Pregunta ${i + 1} de ${total}`;
+      de("barra").style.width = `${((i + 1) / total) * 100}%`;
       const legend = $("legend", pasos[i]);
       anuncio.textContent = `Pregunta ${i + 1} de ${total}: ${legend.textContent}`;
       if (foco) legend.focus();
     };
-    const respondida = (p) => $$("input", p).some((x) => x.checked);
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!$$("input", pasos[actual]).some((x) => x.checked)) {
+        error.textContent = pasos[actual].querySelector("input[type=checkbox]") ? "Elige al menos una opción para seguir." : "Elige una opción para seguir.";
+        error.hidden = false; $("input", pasos[actual]).focus(); return;
+      }
+      if (actual < total - 1) return ir(actual + 1);
+      alTerminar(form, de);
+      form.hidden = true; progreso.hidden = true; resultado.hidden = false;
+      anuncio.textContent = "Resultado.";
+      resultado.focus();
+      document.dispatchEvent(new CustomEvent("estorkia:respuestas", { detail: prefijo }));
+    });
+    atras.addEventListener("click", () => ir(actual - 1));
+    de("reiniciar").addEventListener("click", () => { form.reset(); resultado.hidden = true; form.hidden = false; progreso.hidden = false; ir(0); });
+    ir(0, false);
+  };
+  const marcadas = (form, n) => $$(`input[name=${n}]:checked`, form);
+  const textos = (form, n) => marcadas(form, n).map((x) => x.closest("label").textContent.trim());
+
+  /* ── Test «¿Qué ayudas encajan contigo?» ────────────── */
+  const cajaTest = $("[data-test-caja]");
+  if (cajaTest) {
     const MAX_AYUDAS = 4;
     const hoy = new Date().toLocaleDateString("sv", { timeZone: "Europe/Madrid" });
     const crear = (etiqueta, clase, texto) => { const e = document.createElement(etiqueta); if (clase) e.className = clase; if (texto) e.textContent = texto; return e; };
-    const mostrarResultado = () => {
-      const marcados = $$("input[name=planes]:checked", form);
-      const sector = $("input[name=sector]:checked", form), zona = $("input[name=zona]:checked", form);
+    let ayudas = [];
+    try { ayudas = JSON.parse($("[data-test-ayudas-datos]").textContent); } catch (_) {}
+    cuestionario(cajaTest, "test", (form, de) => {
+      const lista = de("tipos"), listaAyudas = de("ayudas"), plantilla = $("[data-tipos-plantilla]");
+      const enlazar = listaAyudas.dataset.base !== undefined; // la página de anuncios enseña los nombres sin enlaces
+      const marcados = marcadas(form, "planes"), sector = marcadas(form, "sector")[0], zona = marcadas(form, "zona")[0];
       // Lo que quiere hacer (y «comercio» si se dedica a eso), en el territorio de su empresa, con el plazo aún vivo.
       const necesidades = new Set(marcados.map((x) => x.value));
       if (sector && sector.dataset.necesidad) necesidades.add(sector.dataset.necesidad);
       const encajan = ayudas.filter((a) => necesidades.has(a.necesidad) && (!zona || a.territorios.includes(zona.value)) && (!a.cierre || a.cierre >= hoy)).slice(0, MAX_AYUDAS);
       listaAyudas.innerHTML = ""; lista.innerHTML = "";
       encajan.forEach((a) => {
-        const li = crear("li"), enlace = crear("a");
-        enlace.href = `${listaAyudas.dataset.base || "/convocatorias/"}#conv-${a.id}`;
-        enlace.append(crear("strong", "", a.nombre), crear("span", "", `${a.organismo} · ${a.estado}`));
-        li.append(enlace); listaAyudas.append(li);
+        const li = crear("li"), caja = crear(enlazar ? "a" : "div");
+        if (enlazar) caja.href = `${listaAyudas.dataset.base || "/convocatorias/"}#conv-${a.id}`;
+        caja.append(crear("strong", "", a.nombre), crear("span", "", `${a.organismo} · ${a.estado}`));
+        li.append(caja); listaAyudas.append(li);
       });
       // Si ahora no hay ninguna destacada para eso, los tipos de ayuda que podrían encajar.
       if (!encajan.length) {
@@ -129,37 +150,26 @@
         tipos.forEach((t) => { const li = plantilla.content.querySelector(`[data-tipo="${t}"]`); if (li) lista.append(li.cloneNode(true)); });
       }
       listaAyudas.hidden = !encajan.length; lista.hidden = !!encajan.length;
-      $("[data-test-titulo]", caja).textContent = encajan.length
+      de("titulo").textContent = encajan.length
         ? (encajan.length === 1 ? "Esta ayuda podría encajar contigo" : `Estas ${encajan.length} ayudas podrían encajar contigo`)
         : "Estos tipos de ayuda podrían encajar contigo";
-      const empezado = $("[data-empezado]", form).checked;
-      $("[data-test-empezado]", caja).hidden = !empezado;
-      const valores = (n) => $$(`input[name=${n}]:checked`, form).map((x) => x.closest("label").textContent.trim());
-      const respuestas = {
-        sector: valores("sector")[0], planes: valores("planes"), zona: valores("zona")[0], inversion: valores("inversion")[0],
-        primerPlan: marcados[0] && marcados[0].dataset.formulario, cuando: valores("cuando")[0],
-      };
-      guardar("estorkia-test", respuestas);
-      form.hidden = true; $(".test-progreso", caja).hidden = true;
-      resultado.hidden = false;
-      anuncio.textContent = "Resultado del test.";
-      resultado.focus();
-      document.dispatchEvent(new CustomEvent("estorkia:test"));
-    };
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (!respondida(pasos[actual])) {
-        error.textContent = pasos[actual].querySelector("input[type=checkbox]") ? "Elige al menos una opción para seguir." : "Elige una opción para seguir.";
-        error.hidden = false; $("input", pasos[actual]).focus(); return;
-      }
-      if (actual < total - 1) ir(actual + 1); else mostrarResultado();
+      de("empezado").hidden = !$("[data-empezado]", form).checked;
+      guardar("estorkia-test", {
+        sector: textos(form, "sector")[0], planes: textos(form, "planes"), zona: textos(form, "zona")[0], inversion: textos(form, "inversion")[0],
+        primerPlan: marcados[0] && marcados[0].dataset.formulario, cuando: textos(form, "cuando")[0],
+      });
     });
-    atras.addEventListener("click", () => ir(actual - 1));
-    $("[data-test-reiniciar]", caja).addEventListener("click", () => {
-      form.reset(); resultado.hidden = true; form.hidden = false; $(".test-progreso", caja).hidden = false; ir(0);
-    });
-    ir(0, false);
   }
+
+  /* ── «¿Llego a tiempo?» ─────────────────────────────── */
+  const cajaLlego = $("[data-llego-caja]");
+  if (cajaLlego) cuestionario(cajaLlego, "llego", (form) => {
+    const que = marcadas(form, "llego_que")[0], cuando = marcadas(form, "llego_cuando")[0].value, hecho = marcadas(form, "llego_hecho")[0].value;
+    // Gana lo más urgente: ya ha empezado, después menos de un mes.
+    const caso = hecho === "si" ? "empezado" : cuando === "menos-un-mes" ? "pronto" : hecho === "no-lo-se" ? "duda" : "a-tiempo";
+    $$("[data-caso]", cajaLlego).forEach((c) => { c.hidden = c.dataset.caso !== caso; });
+    guardar("estorkia-llego", { que: textos(form, "llego_que")[0], cuando: textos(form, "llego_cuando")[0], hecho: textos(form, "llego_hecho")[0], plan: que.dataset.formulario || null });
+  });
 
   /* ── Formularios ────────────────────────────────────── */
   const telefonoValido = (v) => {
@@ -169,30 +179,43 @@
   };
   const codigoNuevo = () => (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)).replace(/-/g, "").slice(0, 10).toUpperCase();
 
-  // Respuestas del test en el formulario de estudio (nunca en la dirección de la página).
+  // Respuestas del test y de «¿Llego a tiempo?» en los formularios (nunca en la dirección de la página).
   const precargar = () => {
-    const r = leer("estorkia-test");
-    if (!r) return;
+    const t = leer("estorkia-test"), l = leer("estorkia-llego");
+    if (!t && !l) return;
+    const delTest = t ? [t.sector, t.planes && t.planes.join(", "), t.zona, t.inversion && `Inversión: ${t.inversion}`, t.cuando].filter(Boolean).join(" · ") : "";
+    const deLlego = l ? `${l.que} · Empieza: ${l.cuando} · ¿Ha pagado, firmado o empezado?: ${l.hecho}` : "";
+    $$("form [data-test]").forEach((c) => { c.value = delTest; });
+    $$("form [data-llego]").forEach((c) => { c.value = deLlego; });
     $$('form[data-formulario="estudio"]').forEach((f) => {
-      $("[data-test]", f).value = [r.sector, r.planes && r.planes.join(", "), r.zona, r.inversion && `Inversión: ${r.inversion}`, r.cuando].filter(Boolean).join(" · ");
-      const sel = $("select", f); if (sel && !sel.value && r.primerPlan) sel.value = r.primerPlan;
+      const plan = (t && t.primerPlan) || (l && l.plan);
+      const sel = $("select", f); if (sel && !sel.value && plan) sel.value = plan;
       const aviso = $("[data-precargado]", f);
-      aviso.textContent = "Hemos añadido tus respuestas del test. Solo faltan tu nombre y tu teléfono.";
+      aviso.textContent = `Hemos añadido tus respuestas${t ? " del test" : ""}. Solo ${sel && !sel.value ? "falta decirnos qué quieres hacer, tu nombre y tu teléfono" : "faltan tu nombre y tu teléfono"}.`;
       aviso.hidden = false;
     });
   };
   precargar();
-  document.addEventListener("estorkia:test", precargar);
+  document.addEventListener("estorkia:respuestas", precargar);
 
+  // Qué le pasa a un campo: vacío (o sin marcar), teléfono o correo mal escritos.
+  const estaMal = (c) => {
+    if (c.type === "checkbox") return c.required && !c.checked;
+    const v = c.value.trim();
+    if (!v) return c.required;
+    if (c.type === "tel") return !telefonoValido(v);
+    if (c.type === "email") return !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    return false;
+  };
+  const marcar = (c, mal) => {
+    c.setAttribute("aria-invalid", String(mal));
+    const err = document.getElementById(c.id + "-error"); if (err) err.hidden = !mal;
+  };
   const validar = (form) => {
     let primero = null;
-    $$("input[required],select[required],textarea[required],input[type=email]", form).forEach((c) => {
-      const err = document.getElementById(c.id + "-error");
-      let mal = c.required && !c.value.trim();
-      if (!mal && c.value.trim() && c.type === "tel") mal = !telefonoValido(c.value);
-      if (!mal && c.value.trim() && c.type === "email") mal = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c.value.trim());
-      c.setAttribute("aria-invalid", String(mal));
-      if (err) err.hidden = !mal;
+    $$("input[required],select[required],textarea[required],input[type=email]", form).filter((c) => !c.disabled).forEach((c) => {
+      const mal = estaMal(c);
+      marcar(c, mal);
       if (mal && !primero) primero = c;
     });
     if (primero) primero.focus();
@@ -202,11 +225,7 @@
   $$("form[data-formulario]").forEach((form) => {
     form.noValidate = true;
     $$("input,select,textarea", form).forEach((c) => c.addEventListener("input", () => {
-      if (c.getAttribute("aria-invalid") === "true") {
-        let bien = !c.required || !!c.value.trim(); if (bien && c.value.trim() && c.type === "tel") bien = telefonoValido(c.value);
-        if (bien && c.value.trim() && c.type === "email") bien = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c.value.trim());
-        if (bien) { c.setAttribute("aria-invalid", "false"); const err = document.getElementById(c.id + "-error"); if (err) err.hidden = true; }
-      }
+      if (c.getAttribute("aria-invalid") === "true" && !estaMal(c)) marcar(c, false);
     }));
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -258,6 +277,53 @@
     }));
     dialogo.addEventListener("click", (e) => { if (e.target.closest("[data-cerrar]") || e.target === dialogo) dialogo.close(); });
     dialogo.addEventListener("close", () => { if (origen) origen.focus(); });
+  }
+
+  /* ── «Avísame cuando abra»: un solo formulario para todas las ayudas ─ */
+  const formAviso = $('form[data-formulario="avisame"]'), dialogoAviso = $("#dialogo-aviso");
+  if (formAviso && dialogoAviso && typeof dialogoAviso.showModal === "function") {
+    const cuerpo = formAviso.parentElement, conf = $("[data-confirmacion]", cuerpo), sel = $("select", formAviso);
+    let origen = null;
+    dialogoAviso.append(cuerpo); $("[data-seccion-aviso]").hidden = true;
+    sel.disabled = true; sel.closest(".campo").hidden = true;
+    $$("[data-cerrar]", cuerpo).forEach((b) => { b.hidden = false; });
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-avisame]"); if (!b) return;
+      e.preventDefault(); origen = b;
+      formAviso.reset(); formAviso.hidden = false; conf.hidden = true; $("[data-fallo]", formAviso).hidden = true;
+      $$("[aria-invalid]", formAviso).forEach((c) => marcar(c, false));
+      $("[name=ayuda_codigo]", formAviso).value = b.dataset.avisame;
+      $("[name=ayuda_nombre]", formAviso).value = b.dataset.nombre;
+      $$("[data-aviso-nombre]", cuerpo).forEach((x) => { x.textContent = `«${b.dataset.nombre}»`; });
+      dialogoAviso.showModal(); $("input[type=email]", formAviso).focus();
+    });
+    dialogoAviso.addEventListener("click", (e) => { if (e.target.closest("[data-cerrar]") || e.target === dialogoAviso) dialogoAviso.close(); });
+    dialogoAviso.addEventListener("close", () => { if (origen) origen.focus(); });
+  }
+
+  /* ── Calendario: imprimir o guardar en PDF ──────────── */
+  $$("[data-imprimir]").forEach((b) => { b.hidden = false; b.addEventListener("click", () => print()); });
+
+  /* ── «Esto es lo que recibes»: documento que se hojea ─ */
+  const doc = $("[data-documento]");
+  if (doc) {
+    const hojas = $$("[data-hoja-doc]", doc), nav = $("[data-doc-nav]", doc), ant = $("[data-doc-ant]", doc), sig = $("[data-doc-sig]", doc), num = $("[data-doc-num]", doc);
+    const ancha = matchMedia("(min-width: 761px)");
+    let i = 0;
+    const pintar = () => {
+      nav.hidden = !ancha.matches; doc.classList.toggle("se-hojea", ancha.matches);
+      hojas.forEach((h, j) => { h.hidden = ancha.matches && j !== i; });
+      ant.disabled = i === 0; sig.disabled = i === hojas.length - 1;
+      num.textContent = `Hoja ${i + 1} de ${hojas.length}: ${hojas[i].dataset.hojaDoc}`;
+    };
+    const ir = (n) => { if (n < 0 || n >= hojas.length || n === i) return; i = n; pintar(); if (document.activeElement.disabled || document.activeElement === document.body) (i ? ant : sig).focus(); };
+    ant.addEventListener("click", () => ir(i - 1)); sig.addEventListener("click", () => ir(i + 1));
+    doc.addEventListener("keydown", (e) => {
+      if (!ancha.matches) return;
+      const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: hojas.length - 1 }[e.key];
+      if (n !== undefined) { e.preventDefault(); ir(n); }
+    });
+    ancha.addEventListener("change", pintar); pintar();
   }
 
   /* ── Noticias: filtro por ámbito (dentro de la página) ── */

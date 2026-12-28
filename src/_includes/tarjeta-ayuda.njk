@@ -20,12 +20,18 @@
       <a href="{{ a.enlace }}" target="_blank" rel="noopener">Ver la fuente oficial{{ icono("externo") }}<span class="solo-lectores"> de «{{ a.nombre }}» (se abre en otra pestaña)</span></a>
     </div>
   </details>
+  {%- if a.tipo == "prevista" %}
+  <a class="boton boton-borde boton-aviso" href="#avisame" data-avisame="{{ a.id }}" data-nombre="{{ a.nombre }}">Avísame cuando abra<span class="solo-lectores"> «{{ a.nombre }}»</span></a>
+  {%- endif %}
   {%- else %}
   <dl class="datos-convocatoria">
     <div><dt>Para qué sirve</dt><dd>{{ a.que_financia }}</dd></div>
     <div><dt>Quién puede pedirla</dt><dd>{{ a.quien }}</dd></div>
     <div><dt>Dónde</dt><dd>{{ a.municipio if a.municipio else (a.territorios | join(", ")) }}</dd></div>
   </dl>
+  {%- if a.tipo == "prevista" %}
+  <a class="boton boton-borde boton-aviso" href="#avisame" data-avisame="{{ a.id }}" data-nombre="{{ a.nombre }}">Avísame cuando abra<span class="solo-lectores"> «{{ a.nombre }}»</span></a>
+  {%- endif %}
   <div class="pie-convocatoria">
     <span class="revisado">{% if a.revisado %}Revisado el <time datetime="{{ a.revisado }}">{{ a.revisado | fecha }}</time>{% else %}Sin fecha de revisión{% endif %}</span>
     <a href="{{ a.enlace }}" target="_blank" rel="noopener">Ver la fuente oficial{{ icono("externo") }}<span class="solo-lectores"> de «{{ a.nombre }}» (se abre en otra pestaña)</span></a>

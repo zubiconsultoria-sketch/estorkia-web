@@ -7,6 +7,7 @@ import { createRequire } from "node:module";
 import { servir } from "./servidor.mjs";
 import { fase2 } from "./fase2.mjs";
 import { fase2b } from "./fase2b.mjs";
+import { fase3 } from "./fase3.mjs";
 
 const require = createRequire(import.meta.url);
 const cargar = (n) => { try { return require(n); } catch (_) { return require(path.join("/opt/node-tools/node_modules", n)); } };
@@ -47,7 +48,7 @@ fs.rmSync(RAIZ, { recursive: true, force: true });
 /* Páginas ────────────────────────────────────────────────── */
 const sitemap = fs.readFileSync(path.join(RAIZ, "sitemap.xml"), "utf8");
 const indexables = [...sitemap.matchAll(/<loc>https:\/\/estorkia\.com([^<]*)<\/loc>/g)].map((m) => m[1]);
-const noIndexables = ["/gracias/", "/enlaces/"];
+const noIndexables = ["/gracias/", "/enlaces/", "/estudio/"];
 const paginas = [...indexables, ...noIndexables, "/404.html"];
 const archivoDe = (r) => path.join(RAIZ, r.endsWith("/") ? r + "index.html" : r);
 const html = Object.fromEntries(paginas.map((r) => [r, fs.readFileSync(archivoDe(r), "utf8")]));
@@ -167,7 +168,7 @@ const nav = await chromium.launch();
 {
   const fallos = [];
   const lista = ["/", "/tipos-de-ayuda/", "/tipos-de-ayuda/inversion/", "/tipos-de-ayuda/contratacion/", "/tipos-de-ayuda/digitalizacion/", "/tipos-de-ayuda/energia/",
-    "/tipos-de-ayuda/innovacion/", "/contacto/", "/enlaces/", "/aviso-legal/", "/privacidad/", "/cookies/", "/gracias/", "/sobre-nosotros/", "/como-trabajamos/", "/convocatorias/", "/noticias/"];
+    "/tipos-de-ayuda/innovacion/", "/contacto/", "/enlaces/", "/aviso-legal/", "/privacidad/", "/cookies/", "/gracias/", "/sobre-nosotros/", "/como-trabajamos/", "/convocatorias/", "/noticias/", "/llego-a-tiempo/", "/estudio/"];
   for (const r of lista) { const s = (await fetch(base + r)).status; if (s !== 200) fallos.push(`${r} → ${s}`); }
   const redir = (await import(path.resolve("src/_data/redirecciones.js"))).default;
   const p = await nav.newPage();
@@ -227,7 +228,7 @@ const nav = await chromium.launch();
   const p = await ctx.newPage(); const fallos = [];
   for (const r of paginas) {
     await p.goto(base + r);
-    const ocultos = await p.evaluate(() => [...document.querySelectorAll("main h1, main h2, main p, main li")].filter((e) => !e.closest("[hidden],template,.solo-lectores,.trampa,dialog,[data-detalles],[data-test-caja]") && (getComputedStyle(e).opacity === "0" || getComputedStyle(e).visibility === "hidden")).length);
+    const ocultos = await p.evaluate(() => [...document.querySelectorAll("main h1, main h2, main p, main li")].filter((e) => !e.closest("[hidden],template,.solo-lectores,.trampa,dialog,[data-detalles],[data-test-caja],[data-llego-caja]") && (getComputedStyle(e).opacity === "0" || getComputedStyle(e).visibility === "hidden")).length);
     if (ocultos) fallos.push(`${r}: ${ocultos} textos ocultos`);
   }
   await p.goto(base + "/");
@@ -544,6 +545,7 @@ const nav = await chromium.launch();
 /* 14b. Fase 2: convocatorias y noticias con datos de prueba ── */
 await fase2({ anota, nav, sh, sha, OUT, servir, texto, RAIZ, base });
 await fase2b({ anota, nav, sh, OUT, servir, texto, RAIZ, base });
+await fase3({ anota, nav, sh, OUT, servir, texto });
 
 /* 15. HTML válido ────────────────────────────────────────── */
 {

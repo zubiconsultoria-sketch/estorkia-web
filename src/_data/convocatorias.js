@@ -15,6 +15,7 @@ export default {
   destacadas: visibles.map((a) => ({ ...a, territoriosSlug: a.territorios.map(slug) })),
   // Lo justo para el resultado del test de la portada (ya en orden: primero las que tienen plazo).
   paraTest: visibles.map((a) => ({ id: a.id, nombre: a.nombre, organismo: a.organismo, territorios: a.territorios, necesidad: a.necesidad, cierre: a.cierre, estado: a.estado.texto })),
+  hayPrevistas: visibles.some((a) => a.tipo === "prevista"),
   publicadas: datos.ayudas.filter((a) => a.publicar).length,
   territorios: TERRITORIOS,
   necesidades: NECESIDADES,

@@ -1,0 +1,82 @@
+{#- Test de cinco preguntas (portada y /estudio/). soloAnuncio: sin enlaces que saquen de la página. -#}
+{%- from "iconos.njk" import icono -%}
+    <div class="test-caja" data-test-caja hidden>
+      <div class="test-progreso" aria-hidden="true"><span data-test-paso>Pregunta 1 de 5</span><span class="barra"><span data-test-barra></span></span></div>
+      <p class="solo-lectores" aria-live="polite" data-test-anuncio></p>
+      <form data-test-form>
+        <fieldset data-paso="1">
+          <legend tabindex="-1">¿A qué te dedicas?</legend>
+          <div class="opciones">
+            <label class="opcion"><input type="radio" name="sector" value="industria"> Industria</label>
+            <label class="opcion"><input type="radio" name="sector" value="comercio" data-necesidad="comercio"> Comercio u hostelería</label>
+            <label class="opcion"><input type="radio" name="sector" value="servicios"> Servicios</label>
+            <label class="opcion"><input type="radio" name="sector" value="construccion"> Construcción</label>
+            <label class="opcion"><input type="radio" name="sector" value="campo"> Campo</label>
+            <label class="opcion"><input type="radio" name="sector" value="tecnologia"> Tecnología</label>
+          </div>
+        </fieldset>
+        <fieldset data-paso="2" hidden>
+          <legend tabindex="-1">¿Qué quieres hacer este año?</legend>
+          <p class="ayuda">Puedes elegir varias.</p>
+          <div class="opciones">
+            <label class="opcion"><input type="checkbox" name="planes" value="invertir" data-tipo="inversion" data-formulario="maquinaria"> Comprar maquinaria o reformar el local</label>
+            <label class="opcion"><input type="checkbox" name="planes" value="contratar" data-tipo="contratacion" data-formulario="contratar"> Contratar a alguien</label>
+            <label class="opcion"><input type="checkbox" name="planes" value="digitalizar" data-tipo="digitalizacion" data-formulario="digital"> Digitalizarte o usar IA</label>
+            <label class="opcion"><input type="checkbox" name="planes" value="energia" data-tipo="energia" data-formulario="energia"> Ahorrar energía o poner placas solares</label>
+            <label class="opcion"><input type="checkbox" name="planes" value="innovar" data-tipo="innovacion" data-formulario="producto"> Crear un producto nuevo o hacer I+D</label>
+            <label class="opcion"><input type="checkbox" name="planes" value="exportar" data-tipo="inversion" data-formulario="negocio"> Vender fuera</label>
+            <label class="opcion"><input type="checkbox" name="planes" value="emprender" data-tipo="inversion" data-formulario="negocio"> Empezar un negocio</label>
+          </div>
+        </fieldset>
+        <fieldset data-paso="3" hidden>
+          <legend tabindex="-1">¿Dónde está tu empresa?</legend>
+          <div class="opciones">
+            <label class="opcion"><input type="radio" name="zona" value="Álava"> Vitoria-Gasteiz</label>
+            <label class="opcion"><input type="radio" name="zona" value="Álava"> Resto de Álava</label>
+            <label class="opcion"><input type="radio" name="zona" value="Bizkaia"> Bizkaia</label>
+            <label class="opcion"><input type="radio" name="zona" value="Gipuzkoa"> Gipuzkoa</label>
+          </div>
+        </fieldset>
+        <fieldset data-paso="4" hidden>
+          <legend tabindex="-1">¿Cuánto quieres invertir en el proyecto?</legend>
+          <div class="opciones">
+            <label class="opcion"><input type="radio" name="inversion" value="menos-20000"> Menos de 20.000&nbsp;€</label>
+            <label class="opcion"><input type="radio" name="inversion" value="20000-100000"> De 20.000 a 100.000&nbsp;€</label>
+            <label class="opcion"><input type="radio" name="inversion" value="mas-100000"> Más de 100.000&nbsp;€</label>
+            <label class="opcion"><input type="radio" name="inversion" value="no-lo-se"> Aún no lo sé</label>
+          </div>
+        </fieldset>
+        <fieldset data-paso="5" hidden>
+          <legend tabindex="-1">¿Cuándo quieres empezar?</legend>
+          <div class="opciones">
+            <label class="opcion"><input type="radio" name="cuando" value="empezado" data-empezado> Ya he empezado</label>
+            <label class="opcion"><input type="radio" name="cuando" value="3-meses"> En los próximos 3 meses</label>
+            <label class="opcion"><input type="radio" name="cuando" value="este-anio"> Este año</label>
+            <label class="opcion"><input type="radio" name="cuando" value="no-lo-se"> Aún no lo sé</label>
+          </div>
+        </fieldset>
+        <p class="test-error" data-test-error role="alert" hidden></p>
+        <div class="test-botones">
+          <button class="boton boton-borde" type="button" data-test-atras hidden>Atrás</button>
+          <button class="boton boton-principal" type="submit" data-test-siguiente>Siguiente</button>
+        </div>
+      </form>
+      <div class="test-resultado" data-test-resultado tabindex="-1" hidden>
+        <h3 data-test-titulo>Estas ayudas podrían encajar contigo</h3>
+        <ul class="ayudas-resultado" data-test-ayudas{% if not soloAnuncio %} data-base="{{ '/convocatorias/' | url }}"{% endif %} hidden></ul>
+        <ul class="tipos-resultado" data-test-tipos></ul>
+        <p>Esto es una orientación. En el estudio te decimos qué ayudas concretas puedes pedir.</p>
+        <p class="aviso" data-test-empezado hidden>Muchas ayudas hay que pedirlas antes de empezar. Cuéntanoslo cuanto antes.</p>
+        <div class="test-botones">
+          <button class="boton boton-borde" type="button" data-test-reiniciar>Volver a empezar</button>
+          {% if soloAnuncio %}<a class="boton boton-principal" href="#te-llamamos" data-test-ir>Te llamamos</a>{% else %}<a class="boton boton-principal" href="#estudio" data-test-ir>Pide tu estudio personalizado</a>{% endif %}
+        </div>
+      </div>
+    </div>
+  {#- Ayudas destacadas para el resultado del test: solo lo necesario para elegir y enseñar hasta cuatro. #}
+  <script type="application/json" data-test-ayudas-datos>{{ convocatorias.paraTest | json | safe }}</script>
+  <template data-tipos-plantilla>
+    {%- for t in tipos %}
+    <li data-tipo="{{ t.slug }}">{% if soloAnuncio %}<div>{% else %}<a href="{{ ('/tipos-de-ayuda/' + t.slug + '/') | url }}">{% endif %}<span class="pastilla-icono">{{ icono(t.icono) }}</span><span><strong>{{ t.nombre }}</strong><span>{{ t.resultado }}</span></span>{% if soloAnuncio %}</div>{% else %}</a>{% endif %}</li>
+    {%- endfor %}
+  </template>

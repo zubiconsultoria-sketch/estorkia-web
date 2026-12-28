@@ -1,0 +1,13 @@
+{#- Tarjetas de los tres socios (Sobre nosotros y portada). -#}
+    <ul class="socios">
+      {%- for s in sobre.socios %}
+      {%- set datos = sitio.socios[loop.index0] %}
+      <li class="socio">
+        {%- if datos and datos.foto %}<img src="{{ datos.foto | url }}" width="88" height="88" alt="{{ s.nombre }}" loading="lazy">{% else %}<span class="inicial" aria-hidden="true">{{ s.nombre[0] }}</span>{% endif %}
+        <p class="nombre-socio">{{ s.nombre }}</p>
+        <p class="cargo">{{ s.cargo }}</p>
+        {%- set frase = s.frase or (datos and datos.frase) %}
+        {%- if frase %}<blockquote><p>{{ frase }}</p></blockquote>{% endif %}
+      </li>
+      {%- endfor %}
+    </ul>

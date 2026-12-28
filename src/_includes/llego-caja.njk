@@ -1,0 +1,55 @@
+{#- «¿Llego a tiempo?»: tres preguntas y una orientación. La usan la portada y /llego-a-tiempo/. -#}
+<div class="test-sinjs">
+  <p class="h-caja">Regla sencilla</p>
+  <p>Si aún no has pagado, firmado ni empezado, estás a tiempo de mirarlo. Si ya has empezado, puede que todavía haya opciones. Depende de cada ayuda y lo miramos contigo.</p>
+  <a class="boton boton-principal" href="{{ '/#estudio' | url }}">Pide tu estudio personalizado</a>
+</div>
+<div class="test-caja" data-llego-caja hidden>
+  <div class="test-progreso" aria-hidden="true"><span data-llego-paso>Pregunta 1 de 3</span><span class="barra"><span data-llego-barra></span></span></div>
+  <p class="solo-lectores" aria-live="polite" data-llego-anuncio></p>
+  <form data-llego-form>
+    <fieldset>
+      <legend tabindex="-1">¿Qué vas a hacer?</legend>
+      <div class="opciones">
+        <label class="opcion"><input type="radio" name="llego_que" value="comprar" data-formulario="maquinaria"> Comprar maquinaria o equipos</label>
+        <label class="opcion"><input type="radio" name="llego_que" value="contratar" data-formulario="contratar"> Contratar a alguien</label>
+        <label class="opcion"><input type="radio" name="llego_que" value="obra"> Hacer una obra o una instalación</label>
+        <label class="opcion"><input type="radio" name="llego_que" value="digitalizar" data-formulario="digital"> Digitalizarte</label>
+        <label class="opcion"><input type="radio" name="llego_que" value="otra"> Otra cosa</label>
+      </div>
+    </fieldset>
+    <fieldset hidden>
+      <legend tabindex="-1">¿Cuándo quieres empezar?</legend>
+      <div class="opciones">
+        <label class="opcion"><input type="radio" name="llego_cuando" value="menos-un-mes"> En menos de un mes</label>
+        <label class="opcion"><input type="radio" name="llego_cuando" value="uno-a-seis"> En los próximos seis meses</label>
+        <label class="opcion"><input type="radio" name="llego_cuando" value="mas-adelante"> Más adelante</label>
+        <label class="opcion"><input type="radio" name="llego_cuando" value="no-lo-se"> Aún no lo sé</label>
+      </div>
+    </fieldset>
+    <fieldset hidden>
+      <legend tabindex="-1">¿Ya has pagado, firmado o empezado algo?</legend>
+      <div class="opciones">
+        <label class="opcion"><input type="radio" name="llego_hecho" value="no"> No, todavía nada</label>
+        <label class="opcion"><input type="radio" name="llego_hecho" value="si"> Sí, algo ya está hecho</label>
+        <label class="opcion"><input type="radio" name="llego_hecho" value="no-lo-se"> No estoy seguro</label>
+      </div>
+    </fieldset>
+    <p class="test-error" data-llego-error role="alert" hidden></p>
+    <div class="test-botones">
+      <button class="boton boton-borde" type="button" data-llego-atras hidden>Atrás</button>
+      <button class="boton boton-principal" type="submit" data-llego-siguiente>Siguiente</button>
+    </div>
+  </form>
+  <div class="test-resultado" data-llego-resultado tabindex="-1" hidden>
+    <p class="caso-llego" data-caso="a-tiempo">Estás a tiempo de mirarlo. Antes de pagar o firmar, habla con nosotros.</p>
+    <p class="caso-llego" data-caso="pronto" hidden>Espera un momento. Muchas ayudas hay que pedirlas antes de empezar.</p>
+    <p class="caso-llego" data-caso="empezado" hidden>Puede que todavía haya opciones. Depende de cada ayuda y lo miramos contigo.</p>
+    <p class="caso-llego" data-caso="duda" hidden>Te ayudamos a aclararlo en una llamada corta.</p>
+    <p class="nota">Esto es una orientación. Mandan las bases de cada ayuda.</p>
+    <div class="test-botones">
+      <button class="boton boton-borde" type="button" data-llego-reiniciar>Volver a empezar</button>
+      <a class="boton boton-principal" href="{{ '/contacto/#te-llamamos' | url }}" data-llamada>Te llamamos</a>
+    </div>
+  </div>
+</div>

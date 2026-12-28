@@ -1,0 +1,65 @@
+---
+layout: base.njk
+pagination:
+  data: locales
+  size: 1
+  alias: local
+  addAllPagesToCollections: true
+permalink: "/{{ local.slug }}/"
+eleventyComputed:
+  titulo: "{{ local.titulo }}"
+  descripcion: "{{ local.descripcion }}"
+  h1: "{{ local.h1 }}"
+  entradilla: "{{ local.respuesta }}"
+---
+{%- from "iconos.njk" import icono -%}
+{% include "cabeza.njk" %}
+<section class="seccion" aria-label="Lo que tienes que saber">
+  <div class="contenedor texto-local">
+    {%- for b in local.bloques %}
+    <div class="bloque-local"><h2>{{ b[0] }}</h2><div class="texto">{% for p in b[1] %}<p>{{ p }}</p>{% endfor %}</div></div>
+    {%- endfor %}
+  </div>
+</section>
+<section class="seccion fondo-blanco" aria-labelledby="titulo-ayudas-local">
+  <div class="contenedor">
+    {%- if local.ayudas.length %}
+    <h2 id="titulo-ayudas-local">Ayudas destacadas que podrían encajar</h2>
+    <ul class="ayudas-resultado ayudas-locales">
+      {%- for a in local.ayudas %}
+      <li><a href="{{ ('/convocatorias/#conv-' + a.id) | url }}"><strong>{{ a.nombre }}</strong><span>{{ a.organismo }} · {{ a.estado.texto }}</span></a></li>
+      {%- endfor %}
+    </ul>
+    {%- else %}
+    <h2 id="titulo-ayudas-local">Qué ayudas hay ahora</h2>
+    <p class="entradilla">Estamos revisando una a una las convocatorias de {{ convocatorias.anio }}. Mientras tanto, cuéntanos tu proyecto y te decimos qué podría encajar.</p>
+    {%- endif %}
+    <div class="botones">
+      <a class="boton boton-borde" href="{{ '/convocatorias/#calendario' | url }}">Ver el calendario de ayudas</a>
+      <a class="enlace" href="{{ ('/tipos-de-ayuda/' + local.tipo + '/') | url }}">Más sobre {{ local.tipoNombre }}</a>
+    </div>
+  </div>
+</section>
+<section class="seccion" aria-labelledby="titulo-preparar">
+  <div class="contenedor dos-columnas">
+    <div>
+      <h2 id="titulo-preparar">Qué preparar</h2>
+      <ul class="lista-checks mt-20">{% for c in local.preparar %}<li>{{ c }}</li>{% endfor %}</ul>
+    </div>
+    <div>
+      <h2>Errores habituales</h2>
+      <dl class="errores-local">{% for e in local.errores %}<div><dt>{{ e[0] }}</dt><dd>{{ e[1] }}</dd></div>{% endfor %}</dl>
+    </div>
+  </div>
+</section>
+<section class="seccion fondo-blanco" aria-labelledby="titulo-preguntas">
+  <div class="contenedor">
+    <h2 id="titulo-preguntas" class="mb-24">Preguntas que nos hacen</h2>
+    <div class="preguntas">
+      {%- for q in local.preguntas %}
+      <details><summary>{{ q[0] }}<span class="signo" aria-hidden="true">+</span></summary><p>{{ q[1] }}</p></details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{% include "llamada-final.njk" %}

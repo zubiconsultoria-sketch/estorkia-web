@@ -1,0 +1,37 @@
+---
+layout: base.njk
+titulo: "Subvenciones para empresas de Euskadi | Estorkia"
+descripcion: "Contesta cinco preguntas y mira qué ayudas podrían encajar con tu pyme o tu negocio de autónomo en Álava, Bizkaia y Gipuzkoa. Después, te llamamos."
+noindex: true
+soloAnuncio: true
+---
+{%- from "iconos.njk" import icono -%}
+<section class="cabeza-pagina cabeza-anuncio">
+  <div class="contenedor">
+    <h1>Subvenciones para tu empresa en Euskadi</h1>
+    <p class="entradilla">Contesta cinco preguntas y mira qué ayudas podrían encajar contigo. Después, si quieres, te llamamos.</p>
+  </div>
+</section>
+<section class="seccion" id="test" aria-label="Test de ayudas">
+  <div class="contenedor caja-centrada test">
+    <div class="test-sinjs">
+      <p class="h-caja">Cuéntanoslo por teléfono</p>
+      <p>Déjanos tu número y te decimos qué ayudas podrían encajar con tu empresa.</p>
+      <a class="boton boton-principal" href="#te-llamamos">Te llamamos</a>
+    </div>
+    {% include "test-ayudas.njk" %}
+  </div>
+</section>
+<section class="seccion fondo-marino" id="te-llamamos" aria-label="Te llamamos">
+  <div class="contenedor caja-centrada"><div>{% set idf = "a" %}{% include "form-llamada.njk" %}</div></div>
+</section>
+<section class="seccion" aria-labelledby="titulo-preguntas">
+  <div class="contenedor caja-centrada">
+    <h2 id="titulo-preguntas" class="mb-24">Antes de llamarte</h2>
+    <div class="preguntas">
+      {%- for q in preguntas.anuncio %}
+      <details><summary>{{ q[0] }}<span class="signo" aria-hidden="true">+</span></summary><p>{{ q[1] }}</p></details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

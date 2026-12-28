@@ -1,0 +1,8 @@
+{#- Reserva de llamada: solo si hay enlace en sitio.json → reservas. Se abre en otra pestaña, sin incrustar nada. -#}
+{%- if sitio.reservas %}
+<div class="caja reserva">
+  <h2 class="h-caja">¿Prefieres elegir tú la hora?</h2>
+  <p>Mira los huecos libres y quédate con el que mejor te venga.</p>
+  <a class="boton boton-borde" href="{{ sitio.reservas }}" target="_blank" rel="noopener" data-reserva>Elige hora para tu llamada<span class="solo-lectores"> (se abre en otra pestaña)</span></a>
+</div>
+{%- endif %}

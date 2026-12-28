@@ -1,0 +1,30 @@
+---
+layout: base.njk
+titulo: "¿Llego a tiempo para pedir una subvención? | Estorkia"
+descripcion: "Tres preguntas para saber si aún puedes mirar una ayuda antes de comprar, contratar o empezar una obra. Una orientación clara, sin registro."
+migas: [{ texto: "¿Llego a tiempo?", url: "/llego-a-tiempo/" }]
+h1: "¿Llego a tiempo para pedir una ayuda?"
+entradilla: "Contesta tres preguntas y te decimos si conviene esperar antes de pagar, firmar o empezar."
+---
+{% include "cabeza.njk" %}
+<section class="seccion" aria-label="¿Llego a tiempo?">
+  <div class="contenedor caja-centrada test">{% include "llego-caja.njk" %}</div>
+</section>
+<section class="seccion fondo-blanco" aria-labelledby="titulo-orden">
+  <div class="contenedor dos-columnas">
+    <div>
+      <h2 id="titulo-orden">Por qué importa el orden</h2>
+      <p class="entradilla">Muchas ayudas quieren animarte a hacer algo que aún no has hecho. Por eso miran la fecha en que empezaste.</p>
+    </div>
+    <div class="texto">
+      <h3>Qué cuenta como empezar</h3>
+      <p>No hace falta que la obra esté en marcha. Suele contar firmar un pedido en firme, pagar una señal, dar de alta a la persona o recibir la primera factura. Cada convocatoria lo define a su manera.</p>
+      <h3>Qué puedes hacer sin riesgo</h3>
+      <p>Pedir presupuestos, comparar proveedores, hacer números, hablar con candidatos y preparar los permisos. Todo eso te ayuda a llegar antes cuando abra el plazo.</p>
+      <h3>Si ya has empezado</h3>
+      <p>No lo des por perdido. Hay ayudas que admiten gastos anteriores dentro de unas fechas, y a veces una segunda fase del proyecto puede ir por separado. Lo miramos contigo.</p>
+      <p><a class="enlace" href="{{ '/convocatorias/#calendario' | url }}">Mira en el calendario qué se espera cada mes</a></p>
+    </div>
+  </div>
+</section>
+{% include "llamada-final.njk" %}

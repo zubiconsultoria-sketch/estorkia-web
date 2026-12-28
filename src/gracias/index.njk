@@ -9,6 +9,9 @@ entradilla: "Hemos recibido tu petición de estudio personalizado. Hablaremos un
 ---
 {%- from "iconos.njk" import icono -%}
 {% include "cabeza.njk" %}
+{%- if sitio.reservas %}
+<section class="seccion junta-abajo" aria-label="Reserva tu llamada"><div class="contenedor">{% include "reserva.njk" %}</div></section>
+{%- endif %}
 <section class="seccion" data-detalles hidden aria-labelledby="titulo-form-detalles">
   <div class="contenedor dos-columnas">
     <div>

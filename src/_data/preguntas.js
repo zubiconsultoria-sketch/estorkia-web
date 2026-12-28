@@ -1,5 +1,10 @@
 // Preguntas frecuentes. Ninguna habla de lo que paga el cliente.
 export default {
+  anuncio: [
+    ["¿Qué pasa cuando me llamáis?", "Hablamos un cuarto de hora de tu empresa y de lo que quieres hacer. Después te enviamos por correo las ayudas que podrían encajar y cuándo se piden."],
+    ["¿Vale para autónomos?", "Sí. Trabajamos con autónomos, pymes y empresas medianas de Álava, Bizkaia y Gipuzkoa."],
+    ["¿Y si ya he empezado el proyecto?", "Depende de cada ayuda. Muchas hay que pedirlas antes de empezar, pero puede que todavía haya opciones. Cuéntanoslo y lo miramos contigo."],
+  ],
   calendario: [
     ["¿Qué significa «se espera para»?", "Que la convocatoria todavía no se ha publicado. La colocamos en el mes en que salió la edición anterior, así que es una previsión: el organismo puede adelantarla, retrasarla o no volver a convocarla. Cuando se publica, pasa a tener sus fechas reales."],
     ["¿Cada cuánto se revisa?", "Cada ayuda la comprobamos a mano en su fuente oficial, y en la tarjeta verás el día en que la revisamos por última vez. Los plazos se recalculan solos con la fecha de hoy: lo que ya ha cerrado desaparece del calendario."],
