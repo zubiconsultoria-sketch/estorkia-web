@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 export async function lighthouse({ anota, sha, OUT, base, chrome, paginas }) {
+  process.env.GZIP = "1"; // GitHub Pages comprime el texto: se mide lo que descarga un visitante
   const filas = [], fallos = [];
   for (const r of paginas) {
     const notas = [];

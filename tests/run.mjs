@@ -562,7 +562,8 @@ const nav = await chromium.launch();
   // Las redes sociales no se pueden comprobar desde este entorno (red cerrada): se saltan y se dice en el informe.
   const r = await sha(`npx linkinator ${base}/ ${base}/enlaces/ ${base}/gracias/ ${base}/404.html --recurse --skip "facebook\\.com|linkedin\\.com|//x\\.com|instagram\\.com|formspree\\.io|^https://estorkia\\.com" --format json`);
   let rotos = [], total = 0;
-  try { const j = JSON.parse(r.stdout); total = j.links.length; rotos = j.links.filter((l) => l.state === "BROKEN"); } catch (_) { rotos = [{ url: "linkinator no devolvió JSON: " + r.stderr.slice(0, 200) }]; }
+  try { const j = JSON.parse(r.stdout); total = j.links.length; rotos = j.links.filter((l) => l.state === "BROKEN");
+    const vistas = new Set(j.links.map((l) => l.url.startsWith(base) ? new URL(l.url).pathname : "")), sinVer = indexables.filter((x) => !vistas.has(x)); if (sinVer.length) rotos.push({ url: "páginas sin recorrer: " + sinVer.join(", "), status: "-", parent: "linkinator" }); } catch (_) { rotos = [{ url: "linkinator no devolvió JSON: " + r.stderr.slice(0, 200) }]; }
   anota("Enlaces (linkinator)", !rotos.length, rotos.length ? rotos.map((l) => `${l.url} (${l.status}) en ${l.parent}`).join(" | ") : `${total} enlaces internos revisados, 0 rotos (sin comprobar: redes sociales, por la red cerrada, y las direcciones absolutas de estorkia.com, que apuntan a la web aún sin publicar)`);
 }
 

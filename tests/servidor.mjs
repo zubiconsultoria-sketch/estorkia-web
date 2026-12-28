@@ -1,6 +1,6 @@
 // Servidor estático que se comporta como GitHub Pages: index.html en carpetas,
 // redirección a la barra final, 404.html con estado 404 y peticiones por rangos (vídeo)
-// y texto comprimido con gzip (comprobado en estorkia.com el 28/12/2026).
+// y, con GZIP=1, texto comprimido como en estorkia.com. Solo para Lighthouse: con gzip, linkinator se deja enlaces sin mirar.
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
@@ -31,7 +31,7 @@ export function servir(raiz, puerto = 0) {
       if (req.method === "HEAD") return res.end();
       return fs.createReadStream(ruta, { start: ini, end: fin }).pipe(res);
     }
-    if (/^text\/|json|xml|svg/.test(tipo) && /\bgzip\b/.test(req.headers["accept-encoding"] || "")) {
+    if (process.env.GZIP && /^text\/|json|xml|svg/.test(tipo) && /\bgzip\b/.test(req.headers["accept-encoding"] || "")) {
       const cuerpo = zlib.gzipSync(fs.readFileSync(ruta));
       res.writeHead(200, { "Content-Type": tipo, "Content-Encoding": "gzip", "Content-Length": cuerpo.length, Vary: "Accept-Encoding" });
       return res.end(req.method === "HEAD" ? undefined : cuerpo);
