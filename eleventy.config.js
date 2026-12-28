@@ -1,6 +1,7 @@
 // Configuración de Eleventy: genera la web estática en _site/ a partir de src/.
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
 import matter from "gray-matter";
 import { validar } from "./lib/noticias.js";
 import { textoNumero, textoRecuento, textoVerMas, VISIBLES_POR_GRUPO } from "./src/assets/js/calendario-textos.js";
@@ -61,6 +62,22 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("enlinea", (t) => String(t)
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>"));
+
+  // Política de contenido: solo se carga lo de casa, Formspree y, si hay identificador, Google Ads.
+  // GitHub Pages no deja poner cabeceras, así que va en una etiqueta. Los guiones escritos en la página entran por su huella.
+  // Dominios de Google: https://developers.google.com/tag-platform/security/guides/csp
+  eleventyConfig.addTransform("politica", function (html) {
+    if (ARTEFACTO || !String(this.page.outputPath || "").endsWith(".html") || !html.includes('<meta charset="utf-8">')) return html;
+    const ads = JSON.parse(fs.readFileSync("src/_data/sitio.json", "utf8")).google_ads;
+    const g = (...d) => (ads ? " " + d.map((x) => "https://" + x).join(" ") : "");
+    const huellas = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => `'sha256-${crypto.createHash("sha256").update(m[1]).digest("base64")}'`);
+    const avisos = ["www.googletagmanager.com", "www.googleadservices.com", "googleads.g.doubleclick.net", "pagead2.googlesyndication.com", "www.google.com", "www.google.es"];
+    const p = ["default-src 'self'", `script-src 'self' ${[...new Set(huellas)].join(" ")}${g("www.googletagmanager.com", "www.googleadservices.com", "www.google.com")}`,
+      "style-src 'self'", `img-src 'self' data:${g(...avisos)}`, "font-src 'self'", "media-src 'self'",
+      `connect-src 'self' https://formspree.io${g(...avisos, "ad.doubleclick.net")}`, `frame-src ${ads ? "https://www.googletagmanager.com" : "'none'"}`,
+      "form-action 'self' https://formspree.io", "base-uri 'none'", "object-src 'none'"].join("; ");
+    return html.replace('<meta charset="utf-8">', `<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="${p}">\n<meta name="referrer" content="strict-origin-when-cross-origin">`);
+  });
 
   // Comprobaciones de producción: si falta un dato obligatorio, la construcción se para con un mensaje claro.
   eleventyConfig.on("eleventy.before", () => {

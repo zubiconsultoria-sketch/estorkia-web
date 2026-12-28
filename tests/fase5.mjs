@@ -1,0 +1,39 @@
+// Revisión final: política de contenido puesta y sin estorbar, y fotos del calendario con su autor.
+import fs from "node:fs";
+import path from "node:path";
+
+export async function fase5({ anota, nav, sh, servir }) {
+  /* 1. Con todas las ayudas publicadas y la política puesta, el navegador no bloquea nada de casa. */
+  const datos = JSON.parse(fs.readFileSync("src/_data/ayudas-2027.json", "utf8")), tmp = "/tmp/estorkia-f5-ayudas.json", dir = "/tmp/estorkia-f5";
+  fs.writeFileSync(tmp, JSON.stringify({ ...datos, ayudas: datos.ayudas.map((a) => ({ ...a, publicar: true })) }));
+  const r = sh(`npx @11ty/eleventy --quiet --output=${dir}`, { AYUDAS_ARCHIVO: tmp, HOY: "2027-01-02", MOSTRAR_BORRADORES: "1" });
+  if (r.status !== 0) throw new Error((r.stdout + r.stderr).slice(-400));
+  const s = await servir(dir, 0), fallos = [];
+  const paginas = fs.globSync("**/*.html", { cwd: dir }).filter((f) => !/http-equiv="refresh"/.test(fs.readFileSync(path.join(dir, f), "utf8")));
+  for (const f of paginas) if (!fs.readFileSync(path.join(dir, f), "utf8").includes('http-equiv="Content-Security-Policy"')) fallos.push(`${f}: sin política`);
+  for (const [w, h] of [[1440, 900], [390, 844]]) {
+    const c = await nav.newContext({ viewport: { width: w, height: h } }); const p = await c.newPage();
+    p.on("console", (m) => { if (/Content Security Policy|Refused to/i.test(m.text())) fallos.push(`${p.url()} ${w}: ${m.text().slice(0, 160)}`); });
+    p.on("pageerror", (e) => fallos.push(`${p.url()} ${w}: ${e}`));
+    for (const f of paginas) { await p.goto(s.base + "/" + f.replace(/index\.html$/, "")); await p.waitForTimeout(80); }
+    await p.goto(s.base + "/"); await p.waitForTimeout(1500);
+    const v = await p.evaluate(() => { const e = document.querySelector("video"); return e ? { t: e.currentTime, err: e.error && e.error.message } : null; });
+    if (!v || v.err) fallos.push(`vídeo ${w}: ${JSON.stringify(v)}`);
+    await p.goto(s.base + "/convocatorias/"); await p.locator("[data-ir-mes]:visible").last().click(); await p.waitForTimeout(600);
+    await c.close();
+  }
+  /* 2. Un guion colado en la página no se ejecuta: la política hace su trabajo. */
+  const p = await nav.newPage(); await p.goto(s.base + "/");
+  if (await p.evaluate(() => { const g = document.createElement("script"); g.textContent = "window.colado=1"; document.head.append(g); return !!window.colado; })) fallos.push("un guion ajeno se ejecuta");
+  await p.close();
+  anota("Política de contenido en todas las páginas, sin bloquear nada propio y cortando guiones ajenos", !fallos.length, fallos.slice(0, 5).join(" | ") || `${paginas.length} páginas a 1440 y 390, vídeo y cambio de mes`);
+
+  /* 3. Cada foto del calendario tiene autor en su hoja o en el aviso legal, y carga. */
+  const mal = [], carpeta = "src/assets/img/calendario", cred = JSON.parse(fs.readFileSync(`${carpeta}/creditos.json`, "utf8"));
+  const aviso = fs.readFileSync(path.join(dir, "aviso-legal/index.html"), "utf8");
+  const fotos = fs.readdirSync(carpeta).filter((f) => f.endsWith("-800.avif")).map((f) => f.replace("-800.avif", ""));
+  for (const k of fotos) { if (!cred[k]) mal.push(`${k} sin autor`); else if (!aviso.includes(cred[k])) mal.push(`${k}: autor fuera del aviso legal`); }
+  if (fotos.length !== 13) mal.push(`${fotos.length} fotos en vez de 13`);
+  anota("Fotos del calendario: doce meses y cartel, todas con su autor", !mal.length, mal.join(" | ") || "13 fotos");
+  s.srv.close();
+}
