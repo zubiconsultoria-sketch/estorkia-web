@@ -452,7 +452,7 @@ a.tarjeta:hover{transform:translateY(-3px);border-color:var(--deep-accent)}
 @media(max-width:420px){.franjas .opciones{grid-template-columns:minmax(0,1fr)}}
 .formulario .boton{justify-self:start;min-height:52px}
 @media(max-width:640px){.formulario .boton[type=submit]{justify-self:stretch}}
-/* Al final del test: solo nombre y teléfono, sobre crema para que se distinga de las ayudas. */
+/* Al final del test: los datos de contacto, sobre crema para que se distinga de las ayudas. */
 .test-resultado .formulario{margin-top:22px;padding:24px;border-radius:var(--radius-lg);background:var(--accent-soft)}
 .test-otra{margin-top:16px}
 @media(max-width:640px){.test-resultado .formulario{margin-inline:-8px;padding:20px 16px}}

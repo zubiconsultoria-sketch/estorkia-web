@@ -427,12 +427,12 @@ const nav = await chromium.launch();
   if (vistas.length > 4) fallos.push(`${vistas.length} ayudas en el resultado`);
   if (!(await p.locator("[data-test-resultado]").textContent()).includes("Esto es una orientación. En el estudio te decimos qué ayudas concretas puedes pedir")) fallos.push("falta el texto de orientación");
   if (!(await p.locator("[data-test-empezado]").isVisible())) fallos.push("falta el aviso de «ya he empezado»");
-  // El formulario está ahí mismo, con lo contestado dentro, y solo pide nombre, teléfono y correo
+  // El formulario está ahí mismo, con lo contestado dentro, y solo pide empresa, nombre, correo y teléfono
   const corto = p.locator("[data-test-resultado] form[name=estudio-test]");
-  if (!(await corto.isVisible()) || await corto.locator(".campo input:visible, .campo select:visible").count() !== 3 || await corto.locator("input[type=email][required]:visible").count() !== 1) fallos.push("el resultado no pide nombre, teléfono y correo");
+  if (!(await corto.isVisible()) || await corto.locator(".campo input:visible, .campo select:visible").count() !== 4 || await corto.locator("[name=empresa][required]:visible").count() !== 1 || await corto.locator("input[type=email][required]:visible").count() !== 1) fallos.push("el resultado no pide empresa, nombre, correo y teléfono");
   if (await corto.locator("[data-que]").inputValue() !== "contratar" || !(await corto.locator("[data-test]").inputValue()).includes("Industria")) fallos.push("el formulario del resultado no lleva lo contestado");
   await corto.locator("button[type=submit]").click();
-  if (await corto.locator(".error:not([hidden])").count() !== 3 || (await p.evaluate(() => document.activeElement.id)) !== "t-nombre") fallos.push("el formulario del resultado no avisa de los campos vacíos");
+  if (await corto.locator(".error:not([hidden])").count() !== 4 || (await p.evaluate(() => document.activeElement.id)) !== "t-empresa") fallos.push("el formulario del resultado no avisa de los campos vacíos");
   const oculto = await p.locator("#e-que").inputValue(), resp = await p.locator('form[name=estudio] [data-test]').inputValue();
   if (!resp.includes("Industria") || !resp.includes("Vitoria-Gasteiz") || !resp.includes("Ya he empezado")) fallos.push("las respuestas no llegan al formulario: " + resp);
   if (oculto !== "contratar") fallos.push("no se preselecciona qué quieres hacer: " + oculto);
@@ -465,10 +465,10 @@ const nav = await chromium.launch();
   const f = p.locator("form[name=estudio]");
   await f.locator("button[type=submit]").click();
   const err = await f.locator(".error:not([hidden])").count();
-  if (err !== 4) fallos.push(`campos vacíos: ${err} errores visibles (esperados 4)`);
+  if (err !== 5) fallos.push(`campos vacíos: ${err} errores visibles (esperados 5)`);
   if ((await p.evaluate(() => document.activeElement.id)) !== "e-que") fallos.push("el foco no va al primer error");
   if ((await f.locator("#e-tel").getAttribute("aria-describedby")) !== "e-tel-pista e-tel-error") fallos.push("aria-describedby del teléfono");
-  await f.locator("#e-que").selectOption("energia"); await f.locator("#e-nombre").fill("Prueba"); await f.locator("#e-correo").fill("ana@empresa.com");
+  await f.locator("#e-que").selectOption("energia"); await f.locator("#e-empresa").fill("Empresa de prueba"); await f.locator("#e-nombre").fill("Prueba"); await f.locator("#e-correo").fill("ana@empresa.com");
   await f.locator("#e-tel").fill("512 345 678"); await f.locator("button[type=submit]").click();
   if (!(await f.locator("#e-tel-error").isVisible())) fallos.push("teléfono mal escrito no avisa");
   if (envios) fallos.push("envía con errores");
@@ -486,13 +486,9 @@ const nav = await chromium.launch();
   const codigo = await p.locator("form[name=estudio-detalles] [data-codigo]").inputValue();
   if (!/^[A-Z0-9]{6,}$/.test(codigo)) fallos.push("el segundo formulario no lleva el código");
   await p.evaluate(() => document.querySelectorAll("form[data-simulado]").forEach((f) => f.removeAttribute("data-simulado")));
-  // El correo ya se dio en el primer formulario: aquí no se repite. Quien viene de «¿Me encaja?» no lo ha dado y sí lo ve.
-  if (await p.locator("#g-correo").isVisible()) fallos.push("/gracias/ vuelve a pedir el correo");
-  await p.evaluate(() => { for (const k of Object.keys(sessionStorage)) if (k.includes("con-correo")) sessionStorage.removeItem(k); }); await p.reload();
-  await p.evaluate(() => document.querySelectorAll("form[data-simulado]").forEach((f) => f.removeAttribute("data-simulado")));
-  await p.locator("#g-correo").fill("correo-mal"); await p.locator("form[name=estudio-detalles] button[type=submit]").click();
-  if (!(await p.locator("#g-correo-error").isVisible())) fallos.push("correo mal escrito en el segundo formulario no avisa");
-  await p.locator("#g-correo").fill("ana@empresa.com"); await p.locator("form[name=estudio-detalles] button[type=submit]").click(); await p.waitForTimeout(700);
+  // Los datos de contacto ya se dieron en el primer formulario: aquí no se repiten.
+  if (await p.locator("form[name=estudio-detalles]").locator("[name=empresa],[name=nombre],[name=email],[name=telefono]").count()) fallos.push("/gracias/ vuelve a pedir los datos de contacto");
+  await p.locator("#g-mas").fill("Una prueba"); await p.locator("form[name=estudio-detalles] button[type=submit]").click(); await p.waitForTimeout(700);
   if (!(await p.locator('[data-confirmacion="estudio-detalles"]').isVisible())) fallos.push("el segundo formulario no confirma");
   // /gracias/ abierta directamente: sin segundo formulario
   const c2 = await nav.newContext(); const p2 = await c2.newPage(); await p2.goto(base + "/gracias/");
@@ -515,11 +511,15 @@ const nav = await chromium.launch();
   await p.goto(base + "/contacto/"); await p.locator("#k-nombre").focus();
   if (await p.evaluate(() => !document.body.classList.contains("escribiendo"))) fallos.push("la barra no se aparta al escribir");
   await c.close();
+  let formularios = 0;
   for (const [r, h] of Object.entries(html)) {
     if (/te llamamos|te-llamamos|data-llamada/i.test(h)) fallos.push(`${r}: vuelve «Te llamamos»`);
-    if (/<form[^>]*name="estudio(-test|-ayuda)?"/.test(h) && !/name="telefono"[^>]*required/.test(h)) fallos.push(`${r}: el estudio no pide el teléfono`);
+    for (const [, form, dentro] of h.matchAll(/<form[^>]*name="([^"]+)"[^>]*data-formulario[^>]*>([\s\S]*?)<\/form>/g)) {
+      if (form === "estudio-detalles") continue; formularios++;
+      for (const n of ["empresa", "nombre", "email", "telefono"]) if (!(dentro.match(/<input[^>]*>/g) || []).some((x) => x.includes(`name="${n}"`) && / required/.test(x))) fallos.push(`${r}: el formulario ${form} no obliga a poner ${n}`);
+    }
   }
-  anota("Un solo botón, sin «Te llamamos», y el formulario pide el teléfono", !fallos.length, fallos.join(" | ") || "barra móvil con un botón; teléfono obligatorio en todos los formularios de estudio");
+  anota("Un solo botón, sin «Te llamamos», y todos los formularios piden empresa, nombre, correo y teléfono", !fallos.length && formularios >= 7, fallos.join(" | ") || "barra móvil con un botón; " + formularios + " formularios con los cuatro datos obligatorios");
 }
 
 /* 14b. Un solo aspecto en todas las páginas (pedido el 28/12/2026) ─ */

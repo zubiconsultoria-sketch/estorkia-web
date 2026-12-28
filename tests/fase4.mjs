@@ -39,7 +39,7 @@ export async function fase4({ anota, nav, sh, OUT, servir }) {
     return { c, p, google, enviados, errores, eventos, fallar: () => { respuesta = 500; }, funcionar: () => { respuesta = 200; } };
   };
   const campo = (cuerpo, n) => { const m = cuerpo.match(new RegExp(`name="${n}"\\r\\n\\r\\n([^\\r]*)`)); return m ? m[1] : null; };
-  const pideEstudio = async (p) => { const f = p.locator('main form[name=estudio]').first(); await f.locator("select").selectOption("contratar"); await f.locator("[name=nombre]").fill("Persona de prueba"); await f.locator("[name=telefono]").fill("600123456"); await f.locator("[name=email]").fill("prueba@example.com"); await f.locator("button[type=submit]").click(); };
+  const pideEstudio = async (p) => { const f = p.locator('main form[name=estudio]').first(); await f.locator("select").selectOption("contratar"); await f.locator("[name=empresa]").fill("Empresa de prueba"); await f.locator("[name=nombre]").fill("Persona de prueba"); await f.locator("[name=telefono]").fill("600123456"); await f.locator("[name=email]").fill("prueba@example.com"); await f.locator("button[type=submit]").click(); };
   const nombres = (e, n) => e.filter((x) => x.evento === n);
 
   /* 1. Sin identificador: ni aviso, ni cookies, ni Google */
@@ -115,7 +115,7 @@ export async function fase4({ anota, nav, sh, OUT, servir }) {
     await x.p.goto(S.base + "/convocatorias/"); await x.p.waitForTimeout(200); if (nombres(x.eventos, "calendario_mes").length) fallos.push("cuenta un mes que nadie ha elegido");
     const sig = x.p.locator("[data-panel]:not([hidden]) [data-ir-mes]").last(); const mes = await sig.getAttribute("data-ir-mes"); await sig.click(); await x.p.waitForTimeout(900);
     const ev = una("calendario_mes"); const M = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]; if (ev && (ev.datos.mes !== M[mes - 1] || Object.keys(ev.datos).join() !== "mes")) fallos.push(`dato del mes: ${JSON.stringify(ev.datos)}`);
-    await x.p.locator("#tablero [data-avisame]").first().click(); const d = x.p.locator("#dialogo-aviso"); await d.locator("[name=email]").fill("a@example.com"); await d.locator("[name=consentimiento]").check(); await d.locator("button[type=submit]").click(); await d.locator("[data-confirmacion]").waitFor({ state: "visible" }); una("aviso_pedido");
+    await x.p.locator("#tablero [data-avisame]").first().click(); const d = x.p.locator("#dialogo-aviso"); await d.locator("[name=empresa]").fill("Empresa de prueba"); await d.locator("[name=nombre]").fill("Persona de prueba"); await d.locator("[name=telefono]").fill("600123456"); await d.locator("[name=email]").fill("a@example.com"); await d.locator("[name=consentimiento]").check(); await d.locator("button[type=submit]").click(); await d.locator("[data-confirmacion]").waitFor({ state: "visible" }); una("aviso_pedido");
     await x.p.goto(S.base + "/contacto/"); await x.p.locator("[data-reserva]").evaluate((a) => { a.addEventListener("click", (e) => e.preventDefault()); a.click(); a.click(); }); una("reserva_abierta");
     // Envío que falla: no se cuenta. Al funcionar, una vez.
     x.fallar(); await pideEstudio(x.p); await x.p.locator('main form[name="estudio"] [data-fallo]').waitFor({ state: "visible" }); if (nombres(x.eventos, "estudio_enviado").length) fallos.push("cuenta un envío fallido");

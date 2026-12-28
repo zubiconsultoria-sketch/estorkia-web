@@ -67,6 +67,7 @@ export async function fase3({ anota, nav, sh, OUT, servir, texto }) {
     await p.route("https://formspree.io/**", (r) => { enviados.push(r.request().postData() || ""); r.fulfill({ status: 200, contentType: "application/json", body: "{}" }); });
     await p.goto(`${L.base}/convocatorias/`);
     const campo = (cuerpo, n) => (cuerpo.match(new RegExp(`name="${n}"\\r\\n\\r\\n([^\\r]*)`)) || [])[1];
+    const datos = async (f) => { for (const [n, v] of [["empresa", "Empresa de prueba"], ["nombre", "Persona de prueba"], ["email", "prueba@example.com"], ["telefono", "600123456"]]) await f.locator(`[name=${n}]`).fill(v); };
     const botones = p.locator("#tablero [data-avisame]"), total = await botones.count(), url = p.url();
     const previstas = await p.locator('#tablero [data-tipo="prevista"]').count();
     if (total !== previstas || !total) fallos.push(`${total} botones para ${previstas} previstas`);
@@ -78,7 +79,8 @@ export async function fase3({ anota, nav, sh, OUT, servir, texto }) {
       const cod = await b.getAttribute("data-avisame"), nom = await b.getAttribute("data-nombre");
       await b.click(); const d = p.locator("#dialogo-aviso");
       if (await d.locator("[name=consentimiento]").isChecked()) fallos.push("la casilla sale marcada");
-      await d.locator("[name=email]").fill("prueba@example.com");
+      if (await p.evaluate(() => document.activeElement.id) !== "avisame-empresa") fallos.push("el cursor no empieza en Empresa");
+      await datos(d);
       const antes = enviados.length; await d.locator("button[type=submit]").click(); await p.waitForTimeout(150);
       if (enviados.length !== antes || !(await d.locator("#avisame-si-error").isVisible())) fallos.push("sin consentimiento se envía o no avisa");
       if (i === 0) await axe(p, "aviso con error", fallos);
@@ -92,7 +94,7 @@ export async function fase3({ anota, nav, sh, OUT, servir, texto }) {
       if (!(await b.evaluate((x) => x === document.activeElement))) fallos.push("el foco no vuelve al botón");
     }
     // Novedades: su propio consentimiento.
-    await p.locator(".novedades summary").click(); await p.locator("#novedades-correo").fill("a@example.com");
+    await p.locator(".novedades summary").click(); await datos(p.locator("form[name=novedades]"));
     const antes = enviados.length; await p.locator('form[name=novedades] button[type=submit]').click(); await p.waitForTimeout(150);
     if (enviados.length !== antes) fallos.push("novedades sin consentimiento se envía");
     await p.locator("#novedades-si").check(); await p.locator('form[name=novedades] button[type=submit]').click();

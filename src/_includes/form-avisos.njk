@@ -1,4 +1,4 @@
-{#- Dos formularios de correo: «Avísame cuando abra» (uno solo para todas las ayudas previstas; con JavaScript se abre en
+{#- Dos formularios de avisos: «Avísame cuando abra» (uno solo para todas las ayudas previstas; con JavaScript se abre en
     un diálogo con la ayuda ya puesta) y «Avisadme de las novedades». modo: "avisame" o "novedades". -#}
 {%- from "iconos.njk" import icono -%}
 {%- set accion = ("https://formspree.io/f/" + sitio.formspree) if sitio.formspree else "https://formspree.io/f/" -%}
@@ -33,17 +33,13 @@
     </select>
   </div>
   {%- endif %}
-  <div class="campo">
-    <label for="{{ modo }}-correo">Correo</label>
-    <input id="{{ modo }}-correo" name="email" type="email" required autocomplete="email" spellcheck="false" aria-describedby="{{ modo }}-correo-error">
-    <p class="error" id="{{ modo }}-correo-error" hidden>Escribe tu correo, con la forma nombre@empresa.com.</p>
-  </div>
+  {% set idc = modo %}{% include "datos-contacto.njk" %}
   <div class="campo">
     <label class="casilla"><input type="checkbox" id="{{ modo }}-si" name="consentimiento" value="Sí" required aria-describedby="{{ modo }}-si-error"> <span>{{ "Quiero que me aviséis por correo cuando abra esta ayuda" if esAviso else "Quiero recibir por correo las novedades del calendario de ayudas" }}</span></label>
     <p class="error" id="{{ modo }}-si-error" hidden>Marca la casilla para que podamos escribirte.</p>
   </div>
   <button class="boton boton-principal" type="submit">{{ "Quiero el aviso" if esAviso else "Apuntarme" }}</button>
-  <p class="privacidad-nota">Usamos tu correo solo para esto y puedes pedirnos que lo borremos cuando quieras. Más información en la <a href="{{ '/privacidad/' | url }}">política de privacidad</a>.</p>
+  <p class="privacidad-nota">Usamos tus datos solo para esto y puedes pedirnos que lo borremos cuando quieras. Más información en la <a href="{{ '/privacidad/' | url }}">política de privacidad</a>.</p>
   <p class="mensaje mal" data-fallo role="alert" hidden>No hemos podido apuntarte. Vuelve a intentarlo o escríbenos a <a href="mailto:{{ sitio.correo }}">{{ sitio.correo }}</a>.</p>
 </form>
 <div class="formulario confirmacion" data-confirmacion="{{ modo }}" tabindex="-1" hidden>
