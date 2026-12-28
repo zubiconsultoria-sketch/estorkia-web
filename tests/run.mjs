@@ -1,5 +1,6 @@
 // Protocolo de verificación de la web de Estorkia. Una sola orden: npm test
-// RAPIDO=1 npm test se salta Lighthouse (tarda varios minutos).
+// Todo seguido. «npm test» (tests/paralelo.mjs) hace las mismas comprobaciones repartidas en partes a la vez.
+// SIN_FASES=1: solo la parte general. RAPIDO=1 npm test se salta Lighthouse (tarda varios minutos).
 import fs from "node:fs";
 import path from "node:path";
 import { exec, execSync, spawnSync } from "node:child_process";
@@ -8,6 +9,7 @@ import { servir } from "./servidor.mjs";
 import { fase2 } from "./fase2.mjs";
 import { fase2b } from "./fase2b.mjs";
 import { fase3 } from "./fase3.mjs";
+import { lighthouse } from "./lighthouse.mjs";
 
 const require = createRequire(import.meta.url);
 const cargar = (n) => { try { return require(n); } catch (_) { return require(path.join("/opt/node-tools/node_modules", n)); } };
@@ -389,10 +391,10 @@ const nav = await chromium.launch();
   if (!(await p.locator("[data-test-anuncio]").textContent()).includes("Pregunta 2 de 5")) fallos.push("no se anuncia el paso");
   await p.click("[data-test-siguiente]");
   if (!(await p.locator("[data-test-error]").isVisible())) fallos.push("sin respuesta no avisa");
-  await p.getByLabel("Contratar a alguien").check(); await p.getByLabel("Ahorrar energía o poner placas solares").check(); await p.click("[data-test-siguiente]");
+  await p.getByRole("checkbox", { name: "Contratar a alguien" }).check(); await p.getByLabel("Ahorrar energía o poner placas solares").check(); await p.click("[data-test-siguiente]");
   // Atrás sin perder respuestas
   await p.click("[data-test-atras]");
-  if (!(await p.getByLabel("Contratar a alguien").isChecked())) fallos.push("al volver atrás se pierde la respuesta");
+  if (!(await p.getByRole("checkbox", { name: "Contratar a alguien" }).isChecked())) fallos.push("al volver atrás se pierde la respuesta");
   await p.click("[data-test-siguiente]");
   const zonas = await p.locator('fieldset[data-paso="3"] label').allTextContents();
   if (zonas.map((z) => z.trim()).join() !== "Vitoria-Gasteiz,Resto de Álava,Bizkaia,Gipuzkoa") fallos.push("opciones de la pregunta 3: " + zonas.join());
@@ -543,9 +545,11 @@ const nav = await chromium.launch();
 }
 
 /* 14b. Fase 2: convocatorias y noticias con datos de prueba ── */
+if (!process.env.SIN_FASES) {
 await fase2({ anota, nav, sh, sha, OUT, servir, texto, RAIZ, base });
 await fase2b({ anota, nav, sh, OUT, servir, texto, RAIZ, base });
 await fase3({ anota, nav, sh, OUT, servir, texto });
+}
 
 /* 15. HTML válido ────────────────────────────────────────── */
 {
@@ -564,25 +568,9 @@ await fase3({ anota, nav, sh, OUT, servir, texto });
   anota("Enlaces (linkinator)", !rotos.length, rotos.length ? rotos.map((l) => `${l.url} (${l.status}) en ${l.parent}`).join(" | ") : `${total} enlaces internos revisados, 0 rotos (sin comprobar: redes sociales, por la red cerrada, y las direcciones absolutas de estorkia.com, que apuntan a la web aún sin publicar)`);
 }
 
-/* 17. Lighthouse en móvil, mediana de 3 ─────────────────── */
-if (!process.env.RAPIDO) {
-  const chrome = chromium.executablePath();
-  const filas = []; const fallos = [];
-  for (const r of indexables) {
-    const notas = [];
-    for (let i = 0; i < 3; i++) {
-      const salida = path.join(OUT, `lh.json`);
-      await sha(`npx lighthouse "${base}${r}" --quiet --chrome-flags="--headless=new --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="${salida}"`, { CHROME_PATH: chrome });
-      try { const j = JSON.parse(fs.readFileSync(salida, "utf8")); notas.push(Object.fromEntries(Object.entries(j.categories).map(([k, v]) => [k, Math.round(v.score * 100)]))); } catch (_) {}
-    }
-    if (notas.length < 3) { fallos.push(`${r}: Lighthouse no se pudo ejecutar`); continue; }
-    const med = Object.fromEntries(Object.keys(notas[0]).map((k) => [k, notas.map((n) => n[k]).sort((a, b) => a - b)[1]]));
-    filas.push(`${r} ${med.performance}/${med.accessibility}/${med["best-practices"]}/${med.seo}`);
-    for (const [k, v] of Object.entries(med)) if (v < 90) fallos.push(`${r} ${k} ${v}`);
-  }
-  fs.writeFileSync(path.join(OUT, "lighthouse.txt"), filas.join("\n"));
-  anota("Lighthouse móvil (mediana de 3): todo ≥ 90", !fallos.length, (fallos.length ? "BAJO: " + fallos.join(", ") + " · " : "") + "rend/acc/bp/seo: " + filas.join(" · "));
-} else anota("Lighthouse móvil", true, "saltado (RAPIDO=1)");
+/* 17. Lighthouse en móvil: tests/lighthouse.mjs ────────── */
+if (process.env.SIN_FASES) {} else if (!process.env.RAPIDO) await lighthouse({ anota, sha, OUT, base, chrome: chromium.executablePath(), paginas: indexables });
+else anota("Lighthouse móvil", true, "saltado (RAPIDO=1)");
 
 await nav.close(); srv.close();
 fs.writeFileSync(path.join(OUT, "resultado.json"), JSON.stringify(resultados, null, 1));

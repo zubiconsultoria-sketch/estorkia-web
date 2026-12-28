@@ -434,7 +434,7 @@ export async function fase2b({ anota, nav, sh, OUT, servir, texto, base: baseRea
     await p.goto(base + "/#test");
     const sig = () => p.click("[data-test-siguiente]");
     await p.getByLabel("Comercio u hostelería").check(); await sig();
-    await p.getByLabel("Contratar a alguien").check(); await p.getByLabel("Ahorrar energía o poner placas solares").check(); await sig();
+    await p.getByRole("checkbox", { name: "Contratar a alguien" }).check(); await p.getByLabel("Ahorrar energía o poner placas solares").check(); await sig();
     await p.getByRole("radio", { name: "Resto de Álava" }).check(); await sig();
     await p.getByLabel("Más de 100.000").check(); await sig();
     await p.getByLabel("En los próximos 3 meses").check(); await sig();
