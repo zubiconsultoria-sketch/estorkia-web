@@ -1,0 +1,38 @@
+# Construye la web y la publica en GitHub Pages. Solo actúa en la rama main.
+# Antes de usarla: Settings → Pages → Source → «GitHub Actions».
+name: Publicar la web
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *" # cada madrugada, para que los plazos estén al día
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publicar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacion.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Se para, sin tocar la web publicada, si falta un dato obligatorio o hay borradores.
+      - run: npm run build:prod
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - id: publicacion
+        uses: actions/deploy-pages@v4
