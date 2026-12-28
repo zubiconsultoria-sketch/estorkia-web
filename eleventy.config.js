@@ -55,9 +55,8 @@ export default function (eleventyConfig) {
     { "@type": "WebSite", "@id": "https://estorkia.com/#web", url: "https://estorkia.com/", name: "Estorkia", inLanguage: "es-ES", publisher: { "@id": "https://estorkia.com/#empresa" } }] }));
   eleventyConfig.addFilter("ldMigas", (migas) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList",
     itemListElement: [{ texto: "Inicio", url: "/" }, ...migas].map((m, i) => ({ "@type": "ListItem", position: i + 1, name: m.texto, item: "https://estorkia.com" + m.url })) }));
-  eleventyConfig.addFilter("ldSobre", (socios, titulo) => ({ "@context": "https://schema.org", "@type": "AboutPage", name: titulo, url: "https://estorkia.com/sobre-nosotros/", inLanguage: "es-ES",
-    mainEntity: { "@type": "Organization", "@id": "https://estorkia.com/#empresa", name: "Estorkia", url: "https://estorkia.com/",
-      founder: socios.map((s) => ({ "@type": "Person", name: s.nombre, jobTitle: s.cargo })) } }));
+  eleventyConfig.addFilter("ldSobre", (titulo) => ({ "@context": "https://schema.org", "@type": "AboutPage", name: titulo, url: "https://estorkia.com/sobre-nosotros/", inLanguage: "es-ES",
+    mainEntity: { "@type": "Organization", "@id": "https://estorkia.com/#empresa", name: "Estorkia", url: "https://estorkia.com/" } }));
   // Markdown mínimo para frases del archivo de «Sobre nosotros»: *cursiva* y **negrita**.
   eleventyConfig.addFilter("enlinea", (t) => String(t)
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")

@@ -13,12 +13,9 @@ export default function () {
   const parrafos = (titulo) => (secciones[titulo] || []).join("\n").split(/\n\s*\n/)
     .map((p) => p.trim().replace(/\s*\n\s*/g, " ")).filter(Boolean)
     .map((texto) => ({ texto, pendiente: /^\[.*\]$/.test(texto) }));
-  const socios = (secciones["Los socios"] || []).map((l) => l.match(/^- \*\*(.+?)\*\* · (.+?) · Frase: \[(.*)\]\s*$/))
-    .filter(Boolean).map((m) => ({ nombre: m[1], cargo: m[2], frase: m[3].trim() || null }));
   return {
     empezamos: parrafos("Cómo empezamos y por qué"),
     nombre: parrafos("De dónde viene el nombre"),
-    socios,
     pendiente: /^\[.*\]\s*$/m.test(md),
   };
 }

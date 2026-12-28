@@ -73,20 +73,15 @@ faqClave: portada
 
 <section class="seccion fondo-blanco" id="aqui" aria-labelledby="titulo-aqui">
   <div class="contenedor">
-    <h2 id="titulo-aqui">Te atiende quien lleva tu expediente</h2>
-    <p class="entradilla">Somos tres socios y estamos en Vitoria-Gasteiz, en la calle Eduardo Dato. Trabajamos con pymes y autónomos de Álava, Bizkaia y Gipuzkoa: en persona, en tu empresa o por videollamada.</p>
-    <div class="franja-socios">
-      {% include "socios.njk" %}
-      <a class="boton boton-borde" href="{{ '/sobre-nosotros/' | url }}">Conoce a los socios</a>
-    </div>
     <div class="aqui-sello">
       <img src="{{ '/assets/img/sello-300.png' | url }}" width="150" height="150" alt="Sello de Estorkia: la cigüeña sobre el puente" loading="lazy">
       <div>
-        <h3 id="titulo-organismos">Trabajamos con ayudas de estos organismos</h3>
+        <h2 id="titulo-aqui">Trabajamos con ayudas de estos organismos</h2>
         {{ puente("puente-mini") }}
-        <ul class="organismos" aria-labelledby="titulo-organismos">
+        <ul class="organismos" aria-labelledby="titulo-aqui">
           {%- for o in sitio.organismos %}<li>{{ o }}</li>{% endfor %}
         </ul>
+        <p>Estamos en Vitoria-Gasteiz, en la calle Eduardo Dato, y atendemos a pymes y autónomos de Álava, Bizkaia y Gipuzkoa: en persona, en tu empresa o por videollamada.</p>
       </div>
     </div>
   </div>

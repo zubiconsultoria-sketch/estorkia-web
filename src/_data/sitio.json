@@ -19,23 +19,6 @@
     "localidad": "Vitoria-Gasteiz",
     "provincia": "Álava"
   },
-  "socios": [
-    {
-      "nombre": "Andreas",
-      "foto": null,
-      "frase": null
-    },
-    {
-      "nombre": "Jorge",
-      "foto": null,
-      "frase": null
-    },
-    {
-      "nombre": "Nicolás",
-      "foto": null,
-      "frase": null
-    }
-  ],
   "redes": [
     {
       "nombre": "LinkedIn",

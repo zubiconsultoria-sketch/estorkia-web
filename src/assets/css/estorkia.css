@@ -376,9 +376,11 @@ a.tarjeta:hover{transform:translateY(-3px);border-color:var(--muted)}
 }
 
 /* ── Quiénes somos (portada) ──────────────────────────── */
-.aqui-sello{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px 40px;align-items:center;margin-top:48px;padding:36px 40px;border-radius:var(--radius-xl);background:var(--deep);color:var(--deep-fg)}
+.aqui-sello{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px 40px;align-items:center;padding:36px 40px;border-radius:var(--radius-xl);background:var(--deep);color:var(--deep-fg)}
+.aqui-sello h2{font-size:var(--t-2xl)}
 .aqui-sello .puente-mini{margin:14px 0 18px}
-@media(max-width:700px){.aqui-sello{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:36px;padding:28px 22px}.aqui-sello img{width:96px;height:96px}}
+.aqui-sello p{margin:20px 0 0;max-width:62ch}
+@media(max-width:700px){.aqui-sello{grid-template-columns:minmax(0,1fr);gap:20px;padding:28px 22px}.aqui-sello img{width:96px;height:96px}}
 
 /* ── Noticias: rectángulos horizontales ─────────────── */
 .lista-noticias{display:grid;gap:16px}
@@ -524,14 +526,6 @@ a.tarjeta:hover{transform:translateY(-3px);border-color:var(--muted)}
 .nombre-sello{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:center}
 .nombre-sello img{width:132px;height:132px}
 @media(max-width:640px){.nombre-sello{grid-template-columns:minmax(0,1fr)}.nombre-sello img{width:96px;height:96px}}
-.socios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;list-style:none;margin-top:32px}
-@media(max-width:760px){.socios{grid-template-columns:minmax(0,1fr)}}
-.socio{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:28px;border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface)}
-.socio .inicial{display:grid;place-items:center;width:88px;height:88px;border-radius:50%;background:var(--deep);color:var(--deep-fg);font:800 2.4rem/1 var(--font-display);box-shadow:inset 0 0 0 4px var(--deep),inset 0 0 0 6px var(--deep-accent)}
-.socio img{width:88px;height:88px;border-radius:50%;object-fit:cover}
-.nombre-socio{margin:0;font:700 var(--t-xl)/1.2 var(--font-display)}
-.socio .cargo{margin:0;color:var(--muted);font:500 var(--t-xs)/1.2 var(--font-mono);letter-spacing:.1em;text-transform:uppercase}
-.socio blockquote{margin:0;color:var(--fg)}
 
 /* ── Llamada final ────────────────────────────────────── */
 .llamada-final{text-align:center}
@@ -799,19 +793,6 @@ a.tarjeta:hover{transform:translateY(-3px);border-color:var(--muted)}
 .caso-llego{margin:0;font:700 var(--t-xl)/1.25 var(--font-display);text-wrap:balance}
 .caja-centrada{max-width:calc(760px + 2*max(5vw,16px))}
 .caja-centrada.test{grid-template-columns:minmax(0,1fr)}
-.franja-socios{margin-top:32px}
-.franja-socios .boton{margin-top:24px}
-.franja-socios .socio{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:18px 20px;background:var(--bg)}
-.franja-socios .socio .inicial,.franja-socios .socio img{width:56px;height:56px;font-size:var(--t-xl);grid-row:span 2}
-.franja-socios .socio .cargo{flex-basis:100%}
-.franja-socios .socio blockquote{flex-basis:100%;margin-top:6px}
-@media(max-width:760px){
-  .franja-socios .socios{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-  .franja-socios .socios:has(blockquote){grid-template-columns:minmax(0,1fr)}
-  .franja-socios .socios:not(:has(blockquote)) .socio{flex-direction:column;align-items:center;gap:6px;padding:16px 6px;text-align:center}
-  .franja-socios .socios:not(:has(blockquote)) .cargo{flex-basis:auto}
-  .franja-socios .nombre-socio{font-size:var(--t-m)}
-}
 /* Avisos por correo */
 .boton-aviso{align-self:flex-start;min-height:44px;padding:8px 16px}
 .compacta .boton-aviso{color:var(--deep-fg)}

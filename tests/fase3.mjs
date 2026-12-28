@@ -25,10 +25,9 @@ export async function fase3({ anota, nav, sh, OUT, servir, texto }) {
     if (r.status !== 0) throw new Error((r.stdout + r.stderr).slice(-400));
     return path.join(dir, "_site");
   };
-  const vacia = construir("null", (s) => { s.reservas = s.pdf_calendario = s.google_ads = s.formspree = null; s.socios.forEach((x) => { x.foto = x.frase = null; }); });
+  const vacia = construir("null", (s) => { s.reservas = s.pdf_calendario = s.google_ads = s.formspree = null; });
   const llena = construir("todo", (s) => {
     s.reservas = "https://reservas.example/estorkia"; s.pdf_calendario = "/assets/calendario.pdf"; s.formspree = "prueba123";
-    s.socios.forEach((x) => { x.foto = "/assets/img/sello-300.png"; x.frase = "Frase de prueba de un socio."; });
   });
   const V = await servir(vacia, 0), L = await servir(llena, 0);
   const abrir = async (ancho = 1280, op = {}) => { const c = await nav.newContext({ viewport: { width: ancho, height: 900 }, reducedMotion: "reduce", ...op }); return { c, p: await c.newPage() }; };
@@ -114,7 +113,7 @@ export async function fase3({ anota, nav, sh, OUT, servir, texto }) {
     if (/<iframe/.test(lee(llena, "contacto/index.html"))) fallos.push("hay algo incrustado");
     if (!/href="\/assets\/calendario\.pdf" download/.test(lee(llena, "convocatorias/index.html")) || /data-imprimir/.test(lee(llena, "convocatorias/index.html"))) fallos.push("PDF del calendario");
     if (!/data-imprimir/.test(lee(vacia, "convocatorias/index.html"))) fallos.push("sin PDF falta el botón de imprimir");
-    for (const r of ["index.html", "sobre-nosotros/index.html"]) { if ((lee(llena, r).match(/Frase de prueba/g) || []).length !== 3) fallos.push(`${r}: frases`); if (/<blockquote|\bnull\b|undefined/.test(texto(lee(vacia, r)) + (lee(vacia, r).match(/<blockquote/) || ""))) fallos.push(`${r}: hueco sin datos`); }
+    for (const r of ["index.html", "sobre-nosotros/index.html"]) for (const w of [vacia, llena]) if (/<blockquote|class="socio/.test(lee(w, r))) fallos.push(`${r}: vuelven las tarjetas de los socios`);
     for (const [d, b, n] of [[vacia, V.base, "vacia"], [llena, L.base, "llena"]]) for (const ancho of [390, 1440]) {
       const { c, p } = await abrir(ancho);
       for (const r of ["/", "/contacto/", "/convocatorias/", "/sobre-nosotros/"]) {
@@ -124,7 +123,7 @@ export async function fase3({ anota, nav, sh, OUT, servir, texto }) {
       if (n === "vacia") { await p.goto(b + "/convocatorias/"); await p.evaluate(() => { window.imprimio = 0; window.print = () => { window.imprimio++; }; }); await p.locator("[data-imprimir]").click(); if (!(await p.evaluate(() => window.imprimio))) fallos.push("el botón no imprime"); }
       await c.close();
     }
-    anota("Con sitio.json vacío y lleno, las dos versiones se ven completas", !fallos.length, fallos.join(" | ") || "reserva, PDF, fotos y frases aparecen solo cuando hay dato");
+    anota("Con sitio.json vacío y lleno, las dos versiones se ven completas", !fallos.length, fallos.join(" | ") || "reserva y PDF aparecen solo cuando hay dato");
   }
 
   /* 4. Páginas locales */

@@ -1,14 +1,14 @@
 ---
 layout: base.njk
 titulo: "Sobre Estorkia: consultoría de subvenciones en Vitoria"
-descripcion: "Conoce a Andreas, Jorge y Nicolás, los tres socios de Estorkia, la consultoría de subvenciones de Vitoria-Gasteiz que te ayuda a crecer. Así empezamos."
+descripcion: "Conoce Estorkia, la consultoría de subvenciones de Vitoria-Gasteiz que te ayuda a crecer: cómo empezamos, por qué y de dónde viene nuestro nombre."
 migas: [{ texto: "Sobre nosotros", url: "/sobre-nosotros/" }]
 ceja: "Sobre nosotros"
 h1: "Tres socios de Vitoria-Gasteiz que te ayudan a crecer"
 ---
 {%- from "iconos.njk" import puente -%}
 {% include "cabeza.njk" %}
-<script type="application/ld+json">{{ sobre.socios | ldSobre(titulo) | json | safe }}</script>
+<script type="application/ld+json">{{ titulo | ldSobre | json | safe }}</script>
 <section class="seccion" aria-labelledby="titulo-empezamos">
   <div class="contenedor">
     <div class="texto" data-texto-sobre>
@@ -39,13 +39,6 @@ h1: "Tres socios de Vitoria-Gasteiz que te ayudan a crecer"
         </div>
       </div>
     </div>
-  </div>
-</section>
-<section class="seccion fondo-blanco" aria-labelledby="titulo-socios">
-  <div class="contenedor">
-    <h2 id="titulo-socios">Los socios</h2>
-    {% include "socios.njk" %}
-    <p class="texto-fg nota">Te atiende quien lleva tu expediente.</p>
   </div>
 </section>
 {% include "llamada-final.njk" %}

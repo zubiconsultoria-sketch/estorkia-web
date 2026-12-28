@@ -92,7 +92,7 @@ const texto = (h) => h.replace(/<\/?(em|strong|b|i)>/g, "").replace(/<script[\s\
     for (const q of j.mainEntity) if (!t.includes(q.name) || !t.includes(q.acceptedAnswer.text)) fallosLd.push(`${r}: pregunta del FAQPage que no se ve igual: ${q.name}`);
   }
   const sobre = ld.find(([r, j]) => j["@type"] === "AboutPage");
-  if (!sobre || sobre[1].mainEntity.founder.map((f) => f.name).join() !== "Andreas,Jorge,Nicolás") fallosLd.push("founder de Sobre nosotros");
+  if (!sobre || sobre[1].mainEntity.founder) fallosLd.push("Sobre nosotros: falta o nombra a los socios");
   anota("Datos estructurados (JSON-LD)", !fallosLd.length, fallosLd.join(" | ") || `${ld.length} bloques válidos`);
 
   const robots = fs.readFileSync(path.join(RAIZ, "robots.txt"), "utf8");
@@ -153,14 +153,14 @@ const texto = (h) => h.replace(/<\/?(em|strong|b|i)>/g, "").replace(/<script[\s\
   const web = texto(html["/sobre-nosotros/"]);
   const parrafos = [...secc("Cómo empezamos y por qué").split(/\n\s*\n/), ...secc("De dónde viene el nombre").split(/\n\s*\n/)].map(limpio).filter(Boolean);
   const falta = parrafos.filter((p) => !web.includes(p));
-  const socios = [...md.matchAll(/^- \*\*(.+?)\*\*/gm)].map((m) => m[1]);
-  const ordenOk = socios.join() === "Andreas,Jorge,Nicolás" && web.indexOf("Andreas Socio") < web.indexOf("Jorge Socio") && web.indexOf("Jorge Socio") < web.indexOf("Nicolás Socio");
+  // Decisión del 28/12/2026: los nombres de los socios no salen en ninguna página, ni en los datos ocultos.
+  const nombran = execSync(`grep -rlE "Andreas|Jorge|Nicolás|Te atiende quien lleva" ${RAIZ} --include=*.html --include=*.txt --include=*.xml --include=*.js --include=*.webmanifest || true`).toString().trim();
   const h = html["/sobre-nosotros/"];
   const principal = texto(h.split('<main id="contenido">')[1].split("</main>")[0]);
-  const orden = ["Sobre nosotros", "Tres socios de Vitoria-Gasteiz que te ayudan a crecer", "Cómo empezamos y por qué", "De dónde viene el nombre", "Los socios", "Te atiende quien lleva tu expediente", "Pide tu estudio personalizado"].map((s) => principal.indexOf(s));
+  const orden = ["Sobre nosotros", "Tres socios de Vitoria-Gasteiz que te ayudan a crecer", "Cómo empezamos y por qué", "De dónde viene el nombre", "Pide tu estudio personalizado"].map((s) => principal.indexOf(s));
   const enOrden = orden.every((v, i) => v > 0 && (i === 0 || v > orden[i - 1]));
-  anota("Sobre nosotros: texto exacto del archivo y orden", !falta.length && ordenOk && enOrden && h.includes("sello-300.png"),
-    falta.length ? "faltan: " + falta.map((p) => p.slice(0, 40)).join(" | ") : `${parrafos.length} párrafos idénticos, socios en orden`);
+  anota("Sobre nosotros: texto exacto del archivo y orden", !falta.length && !nombran && enOrden && h.includes("sello-300.png"),
+    nombran ? "nombran a los socios: " + nombran : falta.length ? "faltan: " + falta.map((p) => p.slice(0, 40)).join(" | ") : `${parrafos.length} párrafos idénticos; ningún nombre de socio en toda la web`);
 }
 
 /* Navegador ──────────────────────────────────────────────── */
