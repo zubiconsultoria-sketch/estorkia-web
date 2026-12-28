@@ -573,6 +573,17 @@ a.tarjeta:hover{transform:translateY(-3px);border-color:var(--muted)}
 @media(min-width:1024px){.hoja-foto{aspect-ratio:auto;border-radius:var(--radius-xl) 0 0 var(--radius-xl)}}
 .hoja-foto picture,.hoja-foto img{position:absolute;inset:0;display:block;width:100%;height:100%}
 .hoja-foto img{object-fit:cover}
+/* Hasta 1023 px la foto es apaisada: cada mes enseña la parte que importa (la torre, la estatua, la plaza…). */
+@media(max-width:1023px){
+  .hoja-foto:has(picture){aspect-ratio:4/3;max-height:420px}
+  #abril .hoja-foto img{object-position:50% 78%}
+  #mayo .hoja-foto img{object-position:50% 68%}
+  #junio .hoja-foto img,#julio .hoja-foto img{object-position:50% 22%}
+  #marzo .hoja-foto img,#agosto .hoja-foto img{object-position:50% 55%}
+  #octubre .hoja-foto img{object-position:50% 25%}
+  #noviembre .hoja-foto img{object-position:50% 70%}
+  #diciembre .hoja-foto img{object-position:50% 72%}
+}
 .hoja-credito{position:absolute;left:12px;bottom:10px;margin:0;padding:3px 8px;border-radius:var(--radius-xs);background:color-mix(in srgb,var(--deep) 80%,transparent);color:var(--deep-fg);font:500 11px/1.3 var(--font-mono)}
 .hoja-numero{position:absolute;left:clamp(16px,3vw,32px);bottom:34px;font:800 clamp(5rem,3rem + 9vw,11rem)/.8 var(--font-display);font-stretch:var(--font-display-width);letter-spacing:-.05em;color:var(--c-num)}
 /* El número grande es decoración: se dibuja con CSS y no se lee. */
@@ -595,6 +606,7 @@ a.tarjeta:hover{transform:translateY(-3px);border-color:var(--muted)}
 .hoja-ir:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .hoja-ir .icono{flex:none;width:20px;height:20px}
 .hoja-ir span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:480px){.hoja-ir{gap:6px;padding:0 9px;font-size:14px;letter-spacing:.01em}}
 
 /* Franja «Se esperan»: las ayudas del mes que aún no tienen día. */
 .hoja-esperan{margin:22px 0 4px;padding:14px 16px;border-radius:var(--radius-md);background:var(--accent-soft)}
@@ -657,9 +669,9 @@ a.tarjeta:hover{transform:translateY(-3px);border-color:var(--muted)}
   .agenda:not([hidden]){display:block}
   /* «Se esperan» en una fila que se desliza con el dedo, para que la cuadrícula quede a la vista. */
   .hoja-esperan{margin-left:-6px;margin-right:-6px;padding:12px 0 12px 12px}
-  .hoja-esperan ul{flex-wrap:nowrap;overflow-x:auto;padding:2px 12px 6px 0;scroll-snap-type:x proximity;scrollbar-width:thin}
+  .hoja-esperan ul{flex-wrap:nowrap;align-items:flex-start;overflow-x:auto;padding:2px 12px 6px 0;scroll-snap-type:x proximity;scrollbar-width:thin}
   .hoja-esperan li{flex:none;max-width:78%;scroll-snap-align:start}
-  .hoja-esperan a{height:100%;white-space:normal}
+  .hoja-esperan a{border-radius:18px;white-space:normal}
 }
 
 /* Explicación del mes: bloque marino debajo de la hoja */

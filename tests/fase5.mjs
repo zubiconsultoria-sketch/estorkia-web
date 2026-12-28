@@ -36,6 +36,25 @@ export async function fase5({ anota, nav, sh, servir }) {
   if (fotos.length !== 13) mal.push(`${fotos.length} fotos en vez de 13`);
   anota("Fotos del calendario: doce meses y cartel, todas con su autor", !mal.length, mal.join(" | ") || "13 fotos");
 
+  /* En el móvil: nombres de mes enteros en los botones, etiquetas sin estirar y foto con altura para verse. */
+  const cortes = [];
+  for (const w of [360, 390]) {
+    const p = await nav.newPage({ viewport: { width: w, height: 800 }, reducedMotion: "reduce" });
+    for (const m of fotos.filter((f) => f !== "portada")) {
+      await p.goto("about:blank"); await p.goto(`${s.base}/convocatorias/#${m}`); await p.locator(`#${m} .hoja`).waitFor({ state: "visible" });
+      cortes.push(...await p.evaluate((m) => {
+        const q = (x) => [...document.querySelectorAll(`#${m} ${x}`)], r = [];
+        for (const e of q(".hoja-ir span")) if (e.scrollWidth > e.clientWidth) r.push(`botón «${e.textContent}» cortado`);
+        const altos = q(".hoja-esperan a").map((e) => { const x = document.createRange(); x.selectNodeContents(e); return e.offsetHeight - Math.max(26, x.getBoundingClientRect().height); });
+        if (altos.some((a) => a > 14)) r.push(`etiqueta estirada ${Math.round(Math.max(...altos))} px`);
+        if (q(".hoja-foto")[0].offsetHeight < 200) r.push("foto demasiado baja");
+        return r;
+      }, m).then((l) => l.map((x) => `${m} ${w}: ${x}`)));
+    }
+    await p.close();
+  }
+  anota("Calendario en el móvil: botones enteros, etiquetas sin estirar y foto visible en los doce meses", !cortes.length, cortes.slice(0, 5).join(" | ") || "360 y 390 px");
+
   /* 4. Cada tipo de ayuda cuenta solo las suyas, y nadie filtra con «selectattr» (en Nunjucks no compara). */
   const cuentas = [], ids = new Set(JSON.parse(fs.readFileSync("src/_data/destacadas.json", "utf8")).ids);
   const { default: tipos } = await import("../src/_data/tipos.js");
