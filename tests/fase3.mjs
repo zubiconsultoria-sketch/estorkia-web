@@ -64,7 +64,7 @@ export async function fase3({ anota, nav, sh, OUT, servir, texto }) {
   /* 2. Avísame cuando abra */
   {
     const fallos = [], enviados = []; const { c, p } = await abrir();
-    await p.route("https://formspree.io/**", (r) => { enviados.push(r.request().postData() || ""); r.fulfill({ status: 200, contentType: "application/json", body: "{}" }); });
+    await p.route("https://formspree.io/**", (r) => { enviados.push((r.request().postDataBuffer() || Buffer.from("")).toString("utf8")); r.fulfill({ status: 200, contentType: "application/json", body: "{}" }); });
     await p.goto(`${L.base}/convocatorias/`);
     const campo = (cuerpo, n) => (cuerpo.match(new RegExp(`name="${n}"\\r\\n\\r\\n([^\\r]*)`)) || [])[1];
     const datos = async (f) => { for (const [n, v] of [["empresa", "Empresa de prueba"], ["nombre", "Persona de prueba"], ["email", "prueba@example.com"], ["telefono", "600123456"]]) await f.locator(`[name=${n}]`).fill(v); };
@@ -87,8 +87,8 @@ export async function fase3({ anota, nav, sh, OUT, servir, texto }) {
       await d.locator("[name=consentimiento]").check(); await d.locator("button[type=submit]").click();
       await d.locator("[data-confirmacion]").waitFor({ state: "visible" });
       const e = enviados.at(-1);
-      if (campo(e, "ayuda_codigo") !== cod || Buffer.from(campo(e, "ayuda_nombre") || "", "latin1").toString() !== nom && campo(e, "ayuda_nombre") !== nom) fallos.push(`viaja ${campo(e, "ayuda_codigo")} y debía ${cod}`);
-      if (campo(e, "formulario") !== "avisame" || campo(e, "consentimiento") !== "Sí" && !e.includes("consentimiento")) fallos.push("formulario o consentimiento");
+      if (campo(e, "Código de la ayuda") !== cod || campo(e, "Ayuda que le interesa") !== nom) fallos.push(`viaja ${campo(e, "Código de la ayuda")} y debía ${cod}`);
+      if (campo(e, "Petición") !== "Avísame cuando abra una ayuda" || campo(e, "Acepta recibir avisos") !== "Sí") fallos.push("formulario o consentimiento");
       if (p.url().split("#")[0] !== url.split("#")[0]) fallos.push("cambia de página");
       await p.keyboard.press("Escape");
       if (!(await b.evaluate((x) => x === document.activeElement))) fallos.push("el foco no vuelve al botón");

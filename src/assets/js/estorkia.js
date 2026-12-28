@@ -240,7 +240,7 @@
       const plan = (t && t.primerPlan) || (l && l.plan);
       const sel = $("select", f); if (sel && !sel.value && plan) sel.value = plan;
       const aviso = $("[data-precargado]", f); if (!aviso) return; // el corto no pregunta nada que ya sepamos
-      aviso.textContent = `Hemos añadido tus respuestas${t ? " del test" : ""}. Solo ${sel && !sel.value ? "falta decirnos qué quieres hacer, tu nombre y tu teléfono" : "faltan tu nombre y tu teléfono"}.`;
+      aviso.textContent = `Hemos añadido tus respuestas${t ? " del test" : ""}. Solo ${sel && !sel.value ? "falta decirnos qué quieres hacer y tus datos de contacto" : "faltan tus datos de contacto"}.`;
       aviso.hidden = false;
     });
   };
@@ -271,6 +271,27 @@
     return !primero;
   };
 
+  // Lo que llega por correo: en este orden, con nombres claros y sin los campos vacíos. «email» no se traduce: Formspree lo usa para que se pueda contestar.
+  const PETICION = { estudio: "Estudio personalizado", "estudio-detalles": "Más datos de una petición anterior", avisame: "Avísame cuando abra una ayuda", novedades: "Novedades del calendario" };
+  const QUE = { maquinaria: "Comprar maquinaria o equipos", contratar: "Contratar", digital: "Digitalizarse", energia: "Ahorrar energía o instalar renovables", producto: "Desarrollar un producto nuevo", negocio: "Empezar o ampliar el negocio", nolose: "Todavía no lo sabe" };
+  const CORREO = [
+    ["formulario", "Petición", (v) => PETICION[v] || v], ["empresa", "Empresa"], ["nombre", "Nombre"], ["telefono", "Teléfono"], ["email", "email"],
+    ["que_quieres_hacer", "Qué quiere hacer", (v) => QUE[v] || v], ["ayuda_interes", "Ayuda que le interesa"], ["ayuda_nombre", "Ayuda que le interesa"],
+    ["municipio", "Municipio"], ["mensaje", "Mensaje"], ["respuestas_test", "Respuestas del test"], ["llego_a_tiempo", "¿Llega a tiempo?"], ["consentimiento", "Acepta recibir avisos"],
+    ["procedencia", "Viene de"], ["primera_pagina", "Entró por", (v) => (v === "/" ? "Portada" : v)],
+    ["utm_source", "Campaña: origen"], ["utm_medium", "Campaña: medio"], ["utm_campaign", "Campaña: nombre"], ["utm_term", "Campaña: palabra"], ["utm_content", "Campaña: anuncio"],
+    ["codigo", "Código"], ["ayuda_codigo", "Código de la ayuda"],
+  ];
+  const paraElCorreo = (form) => {
+    const d = new FormData(form), sale = new FormData(), vistos = new Set(CORREO.map(([n]) => n));
+    const pon = (n, v) => { if (String(v).trim()) sale.append(n, v); };
+    const quien = [d.get("empresa"), d.get("nombre")].map((v) => (v || "").trim()).filter(Boolean).join(", ") || d.get("codigo");
+    pon("_subject", (PETICION[d.get("formulario")] || "Nueva petición") + (quien ? `: ${quien}` : ""));
+    CORREO.forEach(([n, titulo, cambia]) => { const v = d.get(n) || ""; pon(titulo, cambia && v ? cambia(v) : v); });
+    d.forEach((v, n) => { if (!vistos.has(n) && n !== "_subject") pon(n, v); }); // nada se pierde si se añade un campo nuevo
+    return sale;
+  };
+
   $$("form[data-formulario]").forEach((form) => {
     form.noValidate = true;
     $$("input,select,textarea", form).forEach((c) => c.addEventListener("input", () => {
@@ -290,7 +311,7 @@
       try {
         if (form.hasAttribute("data-simulado")) { await new Promise((r) => setTimeout(r, 500)); ok = true; } // vista previa y pruebas: no se envía nada
         else {
-          const r = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+          const r = await fetch(form.action, { method: "POST", body: paraElCorreo(form), headers: { Accept: "application/json" } });
           ok = r.ok;
         }
       } catch (_) { ok = false; }

@@ -29,7 +29,7 @@ export async function fase4({ anota, nav, sh, OUT, servir }) {
     const c = await nav.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce", ...op });
     const google = [], enviados = [], errores = [], eventos = []; let respuesta = 200;
     c.on("request", (r) => { if (ES_GOOGLE.test(new URL(r.url()).hostname)) google.push(r.url()); });
-    await c.route("https://formspree.io/**", (r) => { enviados.push(r.request().postData() || ""); r.fulfill({ status: respuesta, contentType: "application/json", body: "{}" }); });
+    await c.route("https://formspree.io/**", (r) => { enviados.push((r.request().postDataBuffer() || Buffer.from("")).toString("utf8")); r.fulfill({ status: respuesta, contentType: "application/json", body: "{}" }); });
     // Doble del archivo de Google: pone la cookie y pide una dirección por cada conversión, como el de verdad.
     await c.route(/googletagmanager\.com/, (r) => r.fulfill({ contentType: "text/javascript", body: `document.cookie="_gcl_au=1.1.1; path=/";const m=(a)=>{if(a[0]==="event")new Image().src="https://www.googleadservices.com/pagead/conversion/?a="+encodeURIComponent(JSON.stringify([...a]))};dataLayer.forEach(m);const p=dataLayer.push.bind(dataLayer);dataLayer.push=(a)=>{p(a);m(a)}` }));
     await c.route(/googleadservices\.com/, (r) => r.fulfill({ status: 200, contentType: "image/gif", body: "" }));
@@ -135,11 +135,11 @@ export async function fase4({ anota, nav, sh, OUT, servir }) {
     await x.p.goto("http://otra-web.example/pagina-privada?dato=1"); await x.p.locator("a").click(); await x.p.waitForLoadState();
     await x.p.goto(S.base + "/contacto/?utm_source=segundo"); await pideEstudio(x.p); await x.p.waitForURL("**/gracias/");
     const e = x.enviados.at(-1), utf = (v) => v === null ? null : Buffer.from(v, "utf8").toString();
-    if (campo(e, "primera_pagina") !== "/tipos-de-ayuda/") fallos.push(`primera página: ${campo(e, "primera_pagina")}`);
-    if (campo(e, "procedencia") !== "otra-web.example") fallos.push(`procedencia: ${campo(e, "procedencia")}`);
-    if (utf(campo(e, "utm_source")) !== raro) fallos.push(`utm_source: ${campo(e, "utm_source")}`);
-    if ((campo(e, "utm_medium") || "").length !== 100) fallos.push(`utm_medium de ${(campo(e, "utm_medium") || "").length}`);
-    if (campo(e, "utm_campaign") !== "calendario 2027") fallos.push("utm_campaign"); if (campo(e, "utm_content") !== null) fallos.push("envía campos vacíos"); if (/dato=1|pagina-privada|name="otro"/.test(e)) fallos.push("envía más de lo prometido");
+    if (campo(e, "Entró por") !== "/tipos-de-ayuda/") fallos.push(`primera página: ${campo(e, "Entró por")}`);
+    if (campo(e, "Viene de") !== "otra-web.example") fallos.push(`procedencia: ${campo(e, "Viene de")}`);
+    if (utf(campo(e, "Campaña: origen")) !== raro) fallos.push(`utm_source: ${campo(e, "Campaña: origen")}`);
+    if ((campo(e, "Campaña: medio") || "").length !== 100) fallos.push(`utm_medium de ${(campo(e, "Campaña: medio") || "").length}`);
+    if (campo(e, "Campaña: nombre") !== "calendario 2027") fallos.push("utm_campaign"); if (campo(e, "Campaña: anuncio") !== null) fallos.push("envía campos vacíos"); if (/dato=1|pagina-privada|name="otro"/.test(e)) fallos.push("envía más de lo prometido");
     if (await x.p.locator('img[src="x"]').count()) fallos.push("el utm se ha convertido en HTML"); fallos.push(...x.errores);
     // Los cinco formularios los llevan.
     for (const [r, f] of [["/", "estudio"], ["/contacto/", "estudio"], ["/convocatorias/", "avisame"], ["/convocatorias/", "novedades"], ["/estudio/", "estudio"]]) { await x.p.goto(S.base + r); if (await x.p.locator(`form[name="${f}"] [data-origen]`).first().inputValue() !== "/tipos-de-ayuda/") fallos.push(`${r} ${f}: sin origen`); }
