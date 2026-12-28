@@ -4,6 +4,9 @@ import fs from "node:fs";
 const sitio = JSON.parse(fs.readFileSync("src/_data/sitio.json", "utf8"));
 const L = sitio.legal;
 const ADS = !!sitio.google_ads; // con Google Ads cambian la política de cookies y la de privacidad
+// Fotos del calendario: autor y procedencia, de src/assets/img/calendario/creditos.json.
+const CREDITOS = "src/assets/img/calendario/creditos.json";
+const fotos = fs.existsSync(CREDITOS) ? Object.entries(JSON.parse(fs.readFileSync(CREDITOS, "utf8"))) : [];
 const correo = `<a href="mailto:${sitio.correo}">${sitio.correo}</a>`;
 // Si falta el NIF, la frase se escribe sin él (la construcción de producción falla antes de publicar).
 const titular = `${L.titular}${L.nif ? `, con NIF ${L.nif}` : ""}${L.domicilio ? ` y domicilio en ${L.domicilio}` : ""}`;
@@ -14,6 +17,7 @@ export default {
     ["Para qué sirve esta web", "<p>Esta web informa sobre los servicios de Estorkia, consultoría de subvenciones para pymes y autónomos, y permite pedir un estudio de ayudas. La información sobre ayudas es orientativa: las condiciones de cada ayuda dependen de su convocatoria oficial.</p>"],
     ["Uso de la web", "<p>Al usar esta web te comprometes a hacerlo de forma lícita y a no dañar su funcionamiento. No nos hacemos responsables del mal uso que se haga de sus contenidos ni de los daños que puedan derivarse de interrupciones técnicas ajenas a nosotros.</p>"],
     ["Propiedad intelectual", "<p>Los textos, el logotipo, el sello, las ilustraciones y el diseño de esta web son de Estorkia o se usan con permiso. No puedes copiarlos ni reutilizarlos sin nuestra autorización por escrito.</p>"],
+    ...(fotos.length ? [["Fotografías", `<p>Las fotografías de Vitoria-Gasteiz del calendario son de sus autores y se usan con las licencias de <a href="https://unsplash.com/license">Unsplash</a> y <a href="https://www.pexels.com/license/">Pexels</a>. Están recortadas para que quepan en cada hoja.</p><ul>${fotos.map(([mes, autor]) => `<li>${mes === "portada" ? "Cartel del calendario" : mes[0].toUpperCase() + mes.slice(1)}: ${autor}</li>`).join("")}</ul>`]] : []),
     ["Enlaces a otras webs", "<p>Si enlazamos a otras webs, lo hacemos para darte información útil. No controlamos su contenido y no respondemos de él.</p>"],
     ["Ley aplicable", "<p>Este aviso legal se rige por la ley española. Para cualquier conflicto, las partes se someten a los juzgados y tribunales de Vitoria-Gasteiz, salvo que la ley disponga otra cosa.</p>"],
   ],
