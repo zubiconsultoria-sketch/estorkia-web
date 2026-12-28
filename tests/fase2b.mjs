@@ -249,19 +249,21 @@ export async function fase2b({ anota, nav, sh, OUT, servir, texto, base: baseRea
   /* 9. Cero ayudas publicadas (la web real de ahora) */
   {
     const fallos = [];
+    const archivo = WEB + "-cero.json"; fs.writeFileSync(archivo, JSON.stringify({ ...datosReales, ayudas: datosReales.ayudas.map((a) => ({ ...a, publicar: false })) }));
+    sh(`npx @11ty/eleventy --output=${WEB}-cero`, { AYUDAS_ARCHIVO: archivo }); const cero = await servir(WEB + "-cero", 0);
     const { c, p } = await nuevo(); await fijar(p, "2027-01-02");
     const errores = []; p.on("pageerror", (e) => errores.push(e.message));
-    await p.goto(baseReal + "/convocatorias/");
+    await p.goto(cero.base + "/convocatorias/");
     const v = await hojas(p);
     if (v.length !== 12 || v.some((x) => x.recuento !== "Ninguna ayuda revisada todavía" || x.fechas || x.chips)) fallos.push(`hojas: ${JSON.stringify(v[0])}`);
     if (!(await p.locator("#enero [data-panel-revision]").isVisible())) fallos.push("sin mensaje «Estamos revisando»");
     if (await p.locator("#enero [data-panel-cierre]").isVisible()) fallos.push("cierre visible sin ayudas");
     if (await p.locator('#enero td[aria-current="date"]').count() !== 1) fallos.push("hoy sin marcar");
-    const portada = await nuevo(); await portada.p.goto(baseReal + "/");
+    const portada = await nuevo(); await portada.p.goto(cero.base + "/");
     if ((await portada.p.locator(".cartel-calendario h2").textContent()).trim() !== "Calendario de subvenciones 2027") fallos.push("cartel de la portada");
     await portada.c.close();
     if (errores.length) fallos.push(errores.join(" | "));
-    await c.close();
+    await c.close(); cero.srv.close();
     anota("Calendario con cero ayudas publicadas: hojas completas con hoy, «Estamos revisando las ayudas de este mes» y cartel", !fallos.length, fallos.join(" | ") || "12 hojas sin ayudas, panel con mensaje y «Pide tu estudio»");
   }
 

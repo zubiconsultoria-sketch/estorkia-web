@@ -39,7 +39,7 @@ export async function fase4({ anota, nav, sh, OUT, servir }) {
     return { c, p, google, enviados, errores, eventos, fallar: () => { respuesta = 500; }, funcionar: () => { respuesta = 200; } };
   };
   const campo = (cuerpo, n) => { const m = cuerpo.match(new RegExp(`name="${n}"\\r\\n\\r\\n([^\\r]*)`)); return m ? m[1] : null; };
-  const pideEstudio = async (p) => { const f = p.locator('main form[name=estudio]').first(); await f.locator("select").selectOption("contratar"); await f.locator("[name=nombre]").fill("Persona de prueba"); await f.locator("[name=telefono]").fill("600123456"); await f.locator("button[type=submit]").click(); };
+  const pideEstudio = async (p) => { const f = p.locator('main form[name=estudio]').first(); await f.locator("select").selectOption("contratar"); await f.locator("[name=nombre]").fill("Persona de prueba"); await f.locator("[name=telefono]").fill("600123456"); await f.locator("[name=email]").fill("prueba@example.com"); await f.locator("button[type=submit]").click(); };
   const nombres = (e, n) => e.filter((x) => x.evento === n);
 
   /* 1. Sin identificador: ni aviso, ni cookies, ni Google */

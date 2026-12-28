@@ -1,11 +1,11 @@
 ---
 titulo: "Ayudas europeas de ciberseguridad para pymes: SECURE amplía el plazo"
-subtitulo: "La segunda convocatoria de SECURE cubre la mitad del proyecto, hasta 30.000 € por empresa, para cumplir el Reglamento de Ciberresiliencia. Se puede pedir hasta el 29 de enero."
+subtitulo: "La segunda convocatoria de SECURE cubre la mitad del proyecto, hasta 30.000 € por empresa. Se puede pedir hasta el 29 de enero de 2027."
 fecha: "2026-12-05"
 ambito: "Europa"
 fuente_nombre: "Proyecto SECURE (Programa Europa Digital)"
 fuente_url: "https://www.secure4sme.eu/cascade-funding/second-open-call"
-publicar: false
+publicar: true
 ---
 ## Qué ha pasado
 
@@ -30,6 +30,6 @@ La solicitud se presenta en la plataforma de convocatorias del propio proyecto S
 
 ## Qué conviene hacer ahora
 
-Si tu empresa tenía pendiente revisar su seguridad informática o adaptar un producto al Reglamento de Ciberresiliencia, esta convocatoria puede ayudarte a hacerlo. Antes de presentar, define bien qué vas a hacer, en cuánto tiempo y con qué presupuesto: la ayuda cubre la mitad, así que la otra mitad corre a cargo de la empresa.
+Si tu empresa quería revisar su seguridad informática o adaptar un producto al Reglamento de Ciberresiliencia, esta convocatoria puede ayudarte a hacerlo. Antes de presentar, define bien qué vas a hacer, en cuánto tiempo y con qué presupuesto: la ayuda cubre la mitad, así que la otra mitad corre a cargo de la empresa.
 
 Lee la documentación de la convocatoria en la web oficial del proyecto. Y si quieres saber si tu proyecto podría encajar aquí o en alguna ayuda vasca de ciberseguridad, cuéntanoslo y lo miramos contigo.

@@ -1,7 +1,6 @@
 {
   "anio": 2027,
-  "generado": "2026-12-15",
-  "fuente": "Catálogo de ayudas de Estorkia, actualizado el 12/12/2026",
+  "generado": "2026-12-28",
   "ayudas": [
     {
       "id": "fomento-de-la-contratacion-laboral-en-vitoria-gasteiz",
@@ -24,7 +23,7 @@
       ],
       "enlace": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/924199",
       "revisado": "2026-11-03",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "hazitek-1-convocatoria-transformadores-estrategicos-y-compet",
@@ -49,7 +48,7 @@
       ],
       "enlace": "https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2025/12/2505528a.shtml",
       "revisado": "2026-10-07",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "ecoinnovacion-circular",
@@ -75,7 +74,7 @@
       ],
       "enlace": "https://www.euskadi.eus/bopv2/datos/2025/12/2505471a.pdf",
       "revisado": "2026-10-07",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "emprender-en-alava",
@@ -99,7 +98,7 @@
       ],
       "enlace": "https://www.araba.eus/botha/Boletines/2025/145/2025_145_03603_C.pdf",
       "revisado": "2026-10-07",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "informes-de-calificacion-fiscal-de-innovacion",
@@ -123,7 +122,7 @@
       ],
       "enlace": "https://investin.araba.eus/documents/d/investin/presentacionayudasparquetecnologico2026-pdf",
       "revisado": "2026-10-07",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "alava-innova-descarboniza",
@@ -147,7 +146,7 @@
       ],
       "enlace": "https://www.araba.eus/botha/Boletines/2025/145/2025_145_03623_C.pdf",
       "revisado": "2026-10-07",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "contratacion-plan-de-empleo-sectores-emergentes",
@@ -173,7 +172,7 @@
       ],
       "enlace": "https://www.araba.eus/botha/Boletines/2026/091/2026_091_02385_C.pdf",
       "revisado": "2026-10-07",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "eficiencia-energetica-en-la-industria",
@@ -202,7 +201,7 @@
       ],
       "enlace": "https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2026/05/2602070a.shtml",
       "revisado": "2026-10-07",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "morrokotudak-contratacion-tras-formacion-con-compromiso-de-c",
@@ -234,7 +233,7 @@
       ],
       "enlace": "https://www.euskadi.eus/bopv2/datos/2026/06/2602404a.pdf",
       "revisado": "2026-10-22",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "contratacion-para-la-conciliacion",
@@ -269,7 +268,7 @@
       ],
       "enlace": "https://www.euskadi.eus/bopv2/datos/2026/08/2603500a.pdf",
       "revisado": "2026-10-22",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "eguzki-hotz-autoconsumo-y-electrificacion-termica-con-renova",
@@ -304,7 +303,7 @@
       ],
       "enlace": "https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2026/11/2604653a.shtml",
       "revisado": "2026-11-05",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "fomento-del-empleo-de-personas-con-discapacidad-en-el-mercad",
@@ -339,7 +338,7 @@
       ],
       "enlace": "https://www.euskadi.eus/bopv2/datos/2026/06/2602399a.pdf",
       "revisado": "2026-10-22",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "dibertsifika",
@@ -365,7 +364,7 @@
       ],
       "enlace": "https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2026/06/2602867a.shtml",
       "revisado": "2026-10-07",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "promocion-de-la-actividad-en-el-sector-comercial-alaves",
@@ -388,7 +387,7 @@
       ],
       "enlace": "https://egoitza.araba.eus/es/-/ayudas-gastos-actividad-comercio-alaves",
       "revisado": "2026-10-26",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "txekin-emekin-planes-de-viabilidad-ayuda-en-especie",
@@ -411,7 +410,7 @@
       ],
       "enlace": "https://egoitza.gipuzkoa.eus/es/subvenciones/-/laguntza/2026/10/EKKAS8",
       "revisado": "2026-10-07",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "gipuzkoa-digitala-datekin-valorizacion-de-datos",
@@ -434,7 +433,7 @@
       ],
       "enlace": "https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/03/13/c2601254.htm",
       "revisado": "2026-10-07",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "renove-smart-industry",
@@ -459,7 +458,7 @@
       ],
       "enlace": "https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2026/03/2600994a.shtml",
       "revisado": "2026-10-07",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "hazten",
@@ -485,7 +484,7 @@
       ],
       "enlace": "https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2026/03/2601266a.shtml",
       "revisado": "2026-10-07",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "igarobide-tek-formacion-tecnologico-digital",
@@ -513,7 +512,7 @@
       ],
       "enlace": "https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/03/18/c2601371.htm",
       "revisado": "2026-10-07",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "innobideak-kudeabide-alava",
@@ -541,7 +540,7 @@
       ],
       "enlace": "https://www.araba.eus/botha/Boletines/2026/032/2026_032_00675_C.pdf",
       "revisado": "2026-10-07",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "inteligencia-artificial",
@@ -573,7 +572,7 @@
       ],
       "enlace": "https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2026/03/2601265a.shtml",
       "revisado": "2026-10-07",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "ekintzaile",
@@ -606,7 +605,7 @@
       ],
       "enlace": "https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2026/03/2601174a.shtml",
       "revisado": "2026-10-07",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "enpresak-sendotzen",
@@ -628,7 +627,7 @@
       ],
       "enlace": "https://egoitza.gipuzkoa.eus/es/subvenciones/-/laguntza/2026/10/EKENSE",
       "revisado": "2026-10-07",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "bizkaia-creativa",
@@ -651,7 +650,7 @@
       ],
       "enlace": "https://www.bizkaia.eus/es/tema-detalle/-/edukia/dt/9759",
       "revisado": "2026-10-07",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "implantacion-modernizacion-y-transformacion-digital-de-peque",
@@ -674,7 +673,7 @@
       ],
       "enlace": "https://www.araba.eus/botha/Busquedas/Resultado.aspx?File=Boletines/2026/043/2026_043_00983_C.xml&hl=",
       "revisado": "2026-10-22",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "contratacion-de-personas-mayores-de-50-anos-dem50",
@@ -703,7 +702,7 @@
       ],
       "enlace": "https://www.euskadi.eus/bopv2/datos/2026/04/2601789a.pdf",
       "revisado": "2026-10-07",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "ayudas-al-contrato-de-relevo",
@@ -733,7 +732,7 @@
       ],
       "enlace": "https://www.euskadi.eus/ayuda_subvencion/2026/relevo/web01-tramite/es/",
       "revisado": "2026-10-26",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "lehen-aukera-contratacion-de-jovenes",
@@ -763,7 +762,7 @@
       ],
       "enlace": "https://www.euskadi.eus/bopv2/datos/2026/04/2601790a.pdf",
       "revisado": "2026-10-07",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "creacion-y-consolidacion-de-empresas",
@@ -786,7 +785,7 @@
       ],
       "enlace": "https://www.araba.eus/botha/Boletines/2026/054/2026_054_01278_C.pdf",
       "revisado": "2026-10-07",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "proyectos-de-economia-circular",
@@ -809,7 +808,7 @@
       ],
       "enlace": "https://www.araba.eus/botha/Boletines/2026/050/2026_050_01177_C.pdf",
       "revisado": "2026-10-07",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "transicion-verde",
@@ -832,7 +831,7 @@
       ],
       "enlace": "https://www.bizkaia.eus/es/tema-detalle/-/edukia/dt/12712",
       "revisado": "2026-10-07",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "alava-interkoop",
@@ -855,7 +854,7 @@
       ],
       "enlace": "http://www.araba.eus/Botha/Boletines/2026/058/2026_058_01458_C.pdf",
       "revisado": "2026-10-07",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "innobideak-kudeabide-gipuzkoa",
@@ -881,7 +880,7 @@
       ],
       "enlace": "https://egoitza.gipuzkoa.eus/es/subvenciones/-/laguntza/2026/10/EKKAS7",
       "revisado": "2026-10-07",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "ciberseguridad-industrial",
@@ -911,7 +910,7 @@
       ],
       "enlace": "https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2026/05/2602071a.shtml",
       "revisado": "2026-10-07",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "bikaintek-doctores-y-doctorados-industriales",
@@ -936,7 +935,7 @@
       ],
       "enlace": "https://www.euskadi.eus/ayuda_subvencion/2026/bikaintek-2026/web01-tramite/es/",
       "revisado": "2026-10-26",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "enpresak-hazten",
@@ -959,7 +958,7 @@
       ],
       "enlace": "https://egoitza.gipuzkoa.eus/es/subvenciones/-/laguntza/2026/10/EKHA01",
       "revisado": "2026-10-07",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "hazitek-2-convocatoria-proyectos-transformadores",
@@ -986,7 +985,7 @@
       ],
       "enlace": "https://www.euskadi.eus/bopv2/datos/2026/07/2603224a.shtml",
       "revisado": "2026-10-07",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "ikerlan-jovenes-en-i-d-i",
@@ -1013,7 +1012,7 @@
       ],
       "enlace": "https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2026/06/2602398a.shtml",
       "revisado": "2026-10-07",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "mec-modernizacion-de-establecimientos-comerciales",
@@ -1040,7 +1039,7 @@
       ],
       "enlace": "https://www.euskadi.eus/ayuda_subvencion/2026/mec_2026/web01-tramite/es/",
       "revisado": "2026-10-07",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "compliance-en-materia-de-competencia",
@@ -1068,7 +1067,7 @@
       ],
       "enlace": "https://www.euskadi.eus/bopv2/datos/2026/06/2602606a.pdf",
       "revisado": "2026-10-22",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "nuevas-tecnologias-y-seguridad-en-el-transporte-por-carreter",
@@ -1092,7 +1091,7 @@
       ],
       "enlace": "https://www.euskadi.eus/bopv2/datos/2026/07/2603341a.shtml",
       "revisado": "2026-10-22",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "zabaldu",
@@ -1118,7 +1117,7 @@
       ],
       "enlace": "https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2026/07/2603064a.shtml",
       "revisado": "2026-10-07",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "lortu-berria",
@@ -1145,7 +1144,7 @@
       ],
       "enlace": "https://www.euskadi.eus/bopv2/datos/2026/07/2603174a.shtml",
       "revisado": "2026-10-07",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "euskalgintza-promocion-del-euskera",
@@ -1170,7 +1169,7 @@
       ],
       "enlace": "https://www.euskadi.eus/bopv2/datos/2026/07/2603428a.pdf",
       "revisado": "2026-10-07",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "intercooperacion-de-cooperativas-y-sociedades-laborales",
@@ -1195,7 +1194,7 @@
       ],
       "enlace": "https://www.euskadi.eus/bopv2/datos/2026/09/2603830a.pdf",
       "revisado": "2026-10-26",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "contratacion-de-personas-jovenes-desempleadas-en-llodio",
@@ -1219,7 +1218,7 @@
       ],
       "enlace": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/931954",
       "revisado": "2026-11-03",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "apes-ayudas-al-establecimiento-del-proyecto-personas-emprend",
@@ -1243,7 +1242,7 @@
       ],
       "enlace": "https://www.euskadi.eus/bopv2/datos/2026/09/2604054a.pdf",
       "revisado": "2026-10-22",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "asistencia-tecnica-en-la-economia-social",
@@ -1268,7 +1267,7 @@
       ],
       "enlace": "https://www.euskadi.eus/bopv2/datos/2026/10/2604098a.pdf",
       "revisado": "2026-10-22",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "conversion-de-contratos-a-tiempo-parcial-en-jornada-completa",
@@ -1293,7 +1292,7 @@
       ],
       "enlace": "https://www.euskadi.eus/bopv2/datos/2026/09/2604056a.pdf",
       "revisado": "2026-10-22",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "emprender-en-economia-social-constitucion-e-incorporacion-de",
@@ -1318,7 +1317,7 @@
       ],
       "enlace": "https://www.euskadi.eus/bopv2/datos/2026/10/2604099a.pdf",
       "revisado": "2026-10-22",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "gauzatu-internacional-basque-landing",
@@ -1343,7 +1342,7 @@
       ],
       "enlace": "https://www.euskadi.eus/bopv2/datos/2026/10/2604372a.shtml",
       "revisado": "2026-10-22",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "emakunde-diagnostico-y-plan-de-igualdad-l1",
@@ -1368,7 +1367,7 @@
       ],
       "enlace": "https://www.euskadi.eus/bopv2/datos/2026/06/2602816a.pdf",
       "revisado": "2026-10-07",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "emakunde-implantacion-de-medidas-de-igualdad-l2",
@@ -1393,7 +1392,7 @@
       ],
       "enlace": "https://www.euskadi.eus/bopv2/datos/2026/06/2602816a.pdf",
       "revisado": "2026-10-07",
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "apec-consolidacion-de-personas-emprendedoras",

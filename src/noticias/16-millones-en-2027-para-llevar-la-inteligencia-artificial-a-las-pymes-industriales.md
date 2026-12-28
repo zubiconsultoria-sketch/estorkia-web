@@ -1,11 +1,11 @@
 ---
 titulo: "16 millones en 2027 para llevar la inteligencia artificial a las pymes industriales"
-subtitulo: "El Gobierno Vasco cierra el piloto de BidaIA con 121 pymes y lo amplía: quiere que 4.000 pymes industriales aceleren su uso de la IA hasta 2030, con 16 millones en 2027."
+subtitulo: "El Gobierno Vasco amplía BidaIA tras un piloto con 121 pymes: quiere llegar a 4.000 pymes industriales hasta 2030, con 16 millones en 2027."
 fecha: "2026-11-30"
 ambito: "Euskadi"
 fuente_nombre: "SPRI, Agencia Vasca de Desarrollo Empresarial"
 fuente_url: "https://www.spri.eus/es/blog/inteligencia-artificial/el-gobierno-vasco-escala-bidaia-para-que-4-000-pymes-industriales-aceleren-su-adopcion-de-la-ia-hasta-el-ano-2030/"
-publicar: false
+publicar: true
 ---
 ## Qué ha pasado
 

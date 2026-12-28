@@ -1,11 +1,11 @@
 ---
 titulo: "Eurostars abre su convocatoria 12 para proyectos de I+D entre pymes de varios países"
-subtitulo: "La convocatoria 12 de Eurostars apoya proyectos de I+D liderados por pymes con socios de otros países. El plazo para presentar termina el 4 de marzo de 2027."
+subtitulo: "La convocatoria 12 de Eurostars apoya proyectos de I+D liderados por pymes con socios de otros países. El plazo termina el 4 de marzo de 2027."
 fecha: "2026-12-05"
 ambito: "Europa"
 fuente_nombre: "Red Eureka"
 fuente_url: "https://www.eurekanetwork.org/programmes-and-calls/eurostars/"
-publicar: false
+publicar: true
 ---
 ## Qué ha pasado
 
@@ -16,9 +16,9 @@ La red Eureka tiene abierta la **convocatoria 12 de Eurostars**, el programa int
 A pymes y empresas emergentes con un proyecto de I+D que quieran desarrollarlo junto a socios de otros países. Eurostars pide siete condiciones:
 
 1. El proyecto lo lidera una pyme innovadora de un país Eurostars. España lo es.
-2. Hay al menos dos entidades independientes entre sí.
+2. Hay al menos dos entidades que no dependen una de otra.
 3. Las entidades son de al menos dos países Eurostars, y uno de ellos es de la Unión Europea o está asociado a Horizonte Europa.
-4. El presupuesto de las pymes supone el 50 % o más del coste total del proyecto, sin contar subcontrataciones.
+4. El presupuesto de las pymes supone el 50 % o más del total del proyecto, sin contar subcontrataciones.
 5. Ningún participante ni país supera el 70 % del presupuesto.
 6. El proyecto dura 36 meses como máximo.
 7. El proyecto tiene solo aplicaciones civiles.

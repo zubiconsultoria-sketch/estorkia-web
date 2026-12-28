@@ -57,7 +57,10 @@ export async function fase2({ anota, nav, sh, sha, OUT, servir, texto, RAIZ, bas
   /* C. Producción y vista previa con borradores ────────── */
   {
     const prod = sh(`npx @11ty/eleventy --output=${TMP}/prod`, { ENTORNO: "produccion", MOSTRAR_BORRADORES: "1" });
-    const previa = sh(`npx @11ty/eleventy --output=${TMP}/previa`, { MOSTRAR_BORRADORES: "1" });
+    const ceroAyudas = path.join(TMP, "ayudas-cero.json"), reales = leerAyudas("src/_data/ayudas-2027.json");
+    fs.writeFileSync(ceroAyudas, JSON.stringify({ ...reales, ayudas: reales.ayudas.map((a) => ({ ...a, publicar: false })) }));
+    const previa = sh(`npx @11ty/eleventy --output=${TMP}/previa`, { MOSTRAR_BORRADORES: "1", AYUDAS_ARCHIVO: ceroAyudas });
+    sh(`npx @11ty/eleventy --output=${TMP}/cero`, { AYUDAS_ARCHIVO: ceroAyudas });
     const conv = previa.status === 0 ? fs.readFileSync(`${TMP}/previa/convocatorias/index.html`, "utf8") : "";
     const ok = prod.status !== 0 && previa.status === 0 && conv.includes("Borrador sin revisar");
     anota("Borradores: producción con MOSTRAR_BORRADORES falla; vista previa funciona y los marca", ok,
@@ -69,7 +72,7 @@ export async function fase2({ anota, nav, sh, sha, OUT, servir, texto, RAIZ, bas
   const datosPrueba = { ...datosReales, ayudas: datosReales.ayudas.map((a) => ({ ...a, publicar: true })) };
   fs.writeFileSync(path.join(TMP, "ayudas-prueba.json"), JSON.stringify(datosPrueba));
   const cuerpo = Array.from({ length: 30 }, () => "Texto de prueba para comprobar el listado de noticias con un cuerpo de longitud normal.").join(" ");
-  const fixtures = [];
+  const fixtures = [], noticiasReales = fs.readdirSync(NOTICIAS).filter((f) => f.endsWith(".md") && /^publicar: true$/m.test(fs.readFileSync(`${NOTICIAS}/${f}`, "utf8"))).length, totalNoticias = 12 + noticiasReales;
   const titulares = ["Corta", "Un titular de longitud media para ver cómo se reparte", "Un titular muy largo, de casi noventa caracteres, para ver que no se solapa con nada"];
   const ambitos = ["Euskadi", "Álava", "Bizkaia", "Gipuzkoa", "Estado", "Europa"];
   for (let i = 0; i < 12; i++) {
@@ -129,13 +132,13 @@ export async function fase2({ anota, nav, sh, sha, OUT, servir, texto, RAIZ, bas
 
   /* F. Cero ayudas publicadas: la página tiene sentido ── */
   {
-    const h = fs.readFileSync(path.join(RAIZ, "convocatorias/index.html"), "utf8");
-    const p = await nav.newPage(); await p.goto(baseReal + "/convocatorias/");
+    const h = fs.readFileSync(`${TMP}/cero/convocatorias/index.html`, "utf8"), cero = await servir(`${TMP}/cero`, 0);
+    const p = await nav.newPage(); await p.goto(cero.base + "/convocatorias/");
     const vacio = await p.locator("[data-vacio-total]").isVisible();
     const lista = await p.locator("[data-tablero]").count();
     const t = texto(h);
     const ok = vacio && !lista && t.includes("Estamos revisando una a una") && t.includes("Cómo leer un plazo") && /Pide tu estudio/.test(t);
-    await p.close();
+    await p.close(); cero.srv.close();
     anota("Cero ayudas publicadas: /convocatorias/ completa y con sentido", ok, ok ? "mensaje de revisión, «Cómo leer un plazo», y «Pide tu estudio»" : `vacío ${vacio}, lista ${lista}`);
   }
 
@@ -233,7 +236,7 @@ export async function fase2({ anota, nav, sh, sha, OUT, servir, texto, RAIZ, bas
       await p.close();
     }
     const n1 = (leer("/noticias/").match(/class="noticia-fila"/g) || []).length, n2 = (leer("/noticias/pagina/2/").match(/class="noticia-fila"/g) || []).length;
-    if (n1 !== 10 || n2 !== 2) fallos.push(`paginación ${n1} + ${n2}`);
+    if (n1 !== 10 || n2 !== Math.min(10, totalNoticias - 10)) fallos.push(`paginación ${n1} + ${n2}`);
     if (!/rel="next"/.test(leer("/noticias/")) || !/rel="prev"/.test(leer("/noticias/pagina/2/"))) fallos.push("enlaces de paginación");
     if (!leer("/noticias/").includes("<picture>")) fallos.push("la noticia con foto no usa picture");
     if (!/<img src="[^"]*ambito-[a-z]+\.svg" width="400" height="300" alt=""/.test(leer("/noticias/"))) fallos.push("ilustración sin alt vacío o sin medidas");
@@ -290,7 +293,7 @@ export async function fase2({ anota, nav, sh, sha, OUT, servir, texto, RAIZ, bas
       const items = [...d.querySelectorAll("item")];
       return { items: items.length, completos: items.every((i) => ["title", "link", "guid", "pubDate", "description"].every((t) => i.querySelector(t)?.textContent)), fechas: items.every((i) => !isNaN(Date.parse(i.querySelector("pubDate").textContent))) };
     }, rss);
-    if (r.error || r.items !== 12 || !r.completos || !r.fechas) fallos.push(`RSS: ${JSON.stringify(r).slice(0, 120)}`);
+    if (r.error || r.items !== totalNoticias || !r.completos || !r.fechas) fallos.push(`RSS: ${JSON.stringify(r).slice(0, 120)}`);
     if (!leer("/").includes('type="application/rss+xml"')) fallos.push("RSS sin enlazar en el head");
     // Desde el 28/12/2026 las noticias no salen en la portada, pero se llega a ellas desde el menú.
     const portada = leer("/");
@@ -331,7 +334,7 @@ export async function fase2({ anota, nav, sh, sha, OUT, servir, texto, RAIZ, bas
     }
     const hv = sh(`npx html-validate --formatter text "${PRUEBA}/convocatorias/*.html" "${PRUEBA}/noticias/**/*.html" "${PRUEBA}/index.html" "${TMP}/previa/convocatorias/*.html"`);
     if (hv.status !== 0) fallos.push("html-validate: " + hv.stdout.split("\n").slice(0, 4).join(" | "));
-    const lk = await sha(`npx linkinator ${base}/noticias/ ${base}/convocatorias/ --recurse --skip "facebook\\.com|linkedin\\.com|//x\\.com|instagram\\.com|formspree\\.io|example\\.org|^https://estorkia\\.com|euskadi\\.eus|araba\\.eus|bizkaia\\.eus|gipuzkoa\\.eus|infosubvenciones\\.es" --format json`);
+    const lk = await sha(`npx linkinator ${base}/noticias/ ${base}/convocatorias/ --recurse --skip "facebook\\.com|linkedin\\.com|//x\\.com|instagram\\.com|formspree\\.io|^https?://(?!127\\.0\\.0\\.1)" --format json`);
     try { const j = JSON.parse(lk.stdout); const rotos = j.links.filter((l) => l.state === "BROKEN"); for (const l of rotos) fallos.push(`roto ${l.url}`); } catch (_) { fallos.push("linkinator sin JSON"); }
     anota("Páginas llenas de la fase 2: axe, consola, red, HTML y enlaces internos", !fallos.length, fallos.slice(0, 6).join(" | ") || "12 vistas sin fallos graves, HTML válido, 0 enlaces internos rotos");
   }

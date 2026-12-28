@@ -296,7 +296,7 @@
       } catch (_) { ok = false; }
       delete form.dataset.enviando; boton.disabled = false; boton.removeAttribute("aria-busy");
       if (!ok) { fallo.hidden = false; return; }
-      if (tipo === "estudio") { guardar("estorkia-enviado", leer("estorkia-codigo") || "1"); location.href = form.dataset.destino; return; }
+      if (tipo === "estudio") { guardar("estorkia-con-correo", $("[name=email]", form) ? "1" : ""); guardar("estorkia-enviado", leer("estorkia-codigo") || "1"); location.href = form.dataset.destino; return; }
       if (tipo === "avisame") medir("aviso_pedido", {}, ($("[name=ayuda_codigo]", form) || {}).value);
       const conf = form.parentElement.querySelector(`[data-confirmacion="${tipo}"]`);
       form.reset(); form.hidden = true;
@@ -310,6 +310,8 @@
     const codigo = leer("estorkia-codigo");
     const bloque = detalles.closest("[data-detalles]");
     if (codigo) { $("[data-codigo]", detalles).value = codigo; bloque.hidden = false; }
+    // Si ya nos ha dado el correo en el primer formulario, no se le vuelve a pedir.
+    if (leer("estorkia-con-correo")) { const c = $("[name=email]", detalles); c.disabled = true; c.closest(".campo").hidden = true; }
   }
 
   /* ── «¿Me encaja esta ayuda?»: el formulario corto, con la ayuda ya puesta ─ */

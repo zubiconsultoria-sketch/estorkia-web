@@ -1,11 +1,11 @@
 ---
 titulo: "El EIC Accelerator confirma sus fechas de 2027"
-subtitulo: "Cuatro cortes en 2027: 20 de enero, 17 de marzo, 1 de septiembre y 4 de noviembre. Para pymes con una innovación de alto riesgo y potencial de crecer en Europa."
+subtitulo: "Cuatro cortes en 2027: 20 de enero, 17 de marzo, 1 de septiembre y 4 de noviembre. Para pymes con una innovación de alto riesgo."
 fecha: "2026-12-05"
 ambito: "Europa"
 fuente_nombre: "Consejo Europeo de Innovación (EIC)"
 fuente_url: "https://eic.ec.europa.eu/eic-funding-opportunities/eic-funding-opportunities-2027_en"
-publicar: false
+publicar: true
 ---
 ## Qué ha pasado
 

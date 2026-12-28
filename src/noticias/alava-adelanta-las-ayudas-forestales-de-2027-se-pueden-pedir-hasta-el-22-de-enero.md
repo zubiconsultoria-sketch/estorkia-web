@@ -1,11 +1,11 @@
 ---
 titulo: "Álava adelanta las ayudas forestales de 2027: se pueden pedir hasta el 22 de enero"
-subtitulo: "La Diputación Foral de Álava aprueba por tramitación anticipada el Plan de Ayudas Forestales de 2027, con 1,77 millones de euros repartidos entre 2027 y 2028."
+subtitulo: "La Diputación Foral de Álava aprueba por adelantado el Plan de Ayudas Forestales de 2027, con 1,77 millones de euros entre 2027 y 2028."
 fecha: "2026-12-02"
 ambito: "Álava"
 fuente_nombre: "Boletín Oficial del Territorio Histórico de Álava, n.º 139"
 fuente_url: "https://www.araba.eus/botha/Boletines/2026/139/2026_139_03429_C.pdf"
-publicar: false
+publicar: true
 ---
 ## Qué ha pasado
 
