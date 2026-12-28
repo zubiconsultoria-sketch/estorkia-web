@@ -20,7 +20,7 @@
   <input type="hidden" name="ayuda_codigo" value="">
   <input type="hidden" name="ayuda_nombre" value="">
   {%- endif %}
-  {% include "origen.njk" %}
+  {%- include "origen.njk" %}
   <div class="trampa" aria-hidden="true"><label for="{{ modo }}-gotcha">No rellenes este campo</label><input type="text" id="{{ modo }}-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div>
   {%- if esAviso %}
   <div class="campo">

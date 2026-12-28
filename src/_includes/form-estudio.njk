@@ -7,7 +7,7 @@
   <input type="hidden" name="codigo" value="" data-codigo>
   <input type="hidden" name="respuestas_test" value="" data-test>
   <input type="hidden" name="llego_a_tiempo" value="" data-llego>
-  {% include "origen.njk" %}
+  {%- include "origen.njk" %}
   <div class="trampa" aria-hidden="true"><label for="{{ idf }}-gotcha">No rellenes este campo</label><input type="text" id="{{ idf }}-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div>
   <p class="precargado" data-precargado role="status" hidden></p>
   <div class="campo">

@@ -21,6 +21,9 @@ export async function fase4({ anota, nav, sh, OUT, servir }) {
   const S = await servir(construir("sin", (s) => { s.google_ads = null; s.formspree = "prueba123"; s.reservas = "https://reservas.example/x"; }), 0);
   const G = await servir(construir("con", (s) => { s.google_ads = ADS; s.formspree = "prueba123"; }), 0);
 
+  const val = sh('npx html-validate "/tmp/estorkia-f4-copia-*/_site/**/*.html"');
+  anota("HTML válido con y sin Google Ads", val.status === 0, (val.stdout || "0 errores").slice(0, 300));
+
   // Página con formularios simulados, red de Google vigilada y registro de eventos.
   const abrir = async (op = {}) => {
     const c = await nav.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce", ...op });
