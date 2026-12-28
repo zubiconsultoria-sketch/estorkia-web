@@ -26,8 +26,7 @@ faqClave: portada
       <h1 id="titulo-portada">Subvenciones para tu empresa. <em>Te ayudamos a crecer.</em></h1>
       <p class="entradilla">Hacemos un estudio personalizado de las ayudas que encajan con tu proyecto, las pedimos por ti y te acompañamos hasta el cobro.</p>
       <div class="botones">
-        <a class="boton boton-coral" href="#estudio">Pide tu estudio personalizado {{ icono("flecha", "icono flecha") }}</a>
-        <a class="boton boton-borde" href="{{ '/convocatorias/' | url }}">Ver las convocatorias</a>
+        <a class="boton boton-coral" href="#test">Mira qué ayudas te encajan {{ icono("flecha", "icono flecha") }}</a>
       </div>
     </div>
   </div>
@@ -36,21 +35,18 @@ faqClave: portada
 
 <section class="que-hacemos" id="que-hacemos" aria-labelledby="titulo-que">
   <h2 id="titulo-que" class="solo-lectores">Qué hacemos: buscamos las subvenciones que podrían encajar contigo, las pedimos por ti y te acompañamos hasta el cobro</h2>
-  <ol class="que-bloques">
+  <ol class="que-bloques" data-entra>
     <li class="que-bloque que-marino">
-      <span class="que-n" aria-hidden="true">01</span>
       <span class="que-icono">{{ icono("lupa") }}</span>
       <h3>Buscamos</h3>
       <p>las subvenciones que podrían encajar con tu empresa</p>
     </li>
     <li class="que-bloque que-coral">
-      <span class="que-n" aria-hidden="true">02</span>
       <span class="que-icono">{{ icono("documento") }}</span>
       <h3>Pedimos</h3>
       <p>la ayuda por ti, con todos los papeles</p>
     </li>
     <li class="que-bloque que-crema">
-      <span class="que-n" aria-hidden="true">03</span>
       <span class="que-icono">{{ icono("sube") }}</span>
       <h3>Acompañamos</h3>
       <p>hasta el cobro de la ayuda. Te ayudamos a crecer</p>
@@ -58,31 +54,13 @@ faqClave: portada
   </ol>
 </section>
 
-<section class="seccion" id="como" aria-labelledby="titulo-como">
-  <div class="contenedor">
-    <p class="ceja">Cómo trabajamos</p>
-    <h2 id="titulo-como">Cuatro pasos. Tú solo tienes que contarnos tu proyecto.</h2>
-    <ol class="pasos">
-      {%- for p in pasos %}
-      <li><span class="n" aria-hidden="true">{{ loop.index }}</span><h3>{{ p.t }}</h3><p>{{ p.corto }}</p></li>
-      {%- endfor %}
-    </ol>
-    <div class="botones"><a class="boton boton-borde" href="{{ '/como-trabajamos/' | url }}">Ver cómo trabajamos {{ icono("flecha", "icono flecha") }}</a></div>
-  </div>
-</section>
+{% include "cruce.njk" %}
 
-<div class="franja">
-  <ul class="contenedor" aria-label="Lo que hacemos">
-    <li>Subvenciones</li><li>Estudio personalizado</li><li>Te ayudamos a crecer</li>
-  </ul>
-</div>
-
-<section class="seccion" id="test" aria-labelledby="titulo-test">
+<section class="seccion banda-test fondo-marino" id="test" aria-labelledby="titulo-test">
   <div class="contenedor test">
     <div>
-      <p class="ceja">Test de un minuto</p>
       <h2 id="titulo-test">¿Qué ayudas encajan contigo?</h2>
-      <p class="entradilla">Cinco preguntas rápidas, sin registro. Te decimos qué ayudas podrían encajar con tu proyecto.</p>
+      <p class="entradilla">Cinco preguntas, un minuto. Verás qué ayudas podrían encajar con tu proyecto y, si quieres, te preparamos el estudio.</p>
     </div>
     <div class="test-sinjs">
       <h3>Cuéntanoslo y lo miramos contigo</h3>
@@ -93,88 +71,49 @@ faqClave: portada
   </div>
 </section>
 
-<section class="seccion banda-llego fondo-marino" id="llego-a-tiempo" aria-labelledby="titulo-llego">
-  <div class="contenedor test">
-    <div>
-      <p class="ceja">Antes de pagar o firmar</p>
-      <h2 id="titulo-llego">¿Llego a tiempo?</h2>
-      <p class="entradilla">Muchas ayudas hay que pedirlas antes de empezar. Tres preguntas y sabes si conviene esperar.</p>
-      <p class="mt-20"><a class="enlace" href="{{ '/llego-a-tiempo/' | url }}">Por qué importa el orden</a></p>
+{% include "muestra-estudio.njk" %}
+
+<section class="seccion fondo-blanco" id="aqui" aria-labelledby="titulo-aqui">
+  <div class="contenedor">
+    <h2 id="titulo-aqui">Te atiende quien lleva tu expediente</h2>
+    <p class="entradilla">Somos tres socios y estamos en Vitoria-Gasteiz, en la calle Eduardo Dato. Trabajamos con pymes y autónomos de Álava, Bizkaia y Gipuzkoa: en persona, en tu empresa o por videollamada.</p>
+    <div class="franja-socios">
+      {% include "socios.njk" %}
+      <a class="boton boton-borde" href="{{ '/sobre-nosotros/' | url }}">Conoce a los socios</a>
     </div>
-    {% include "llego-caja.njk" %}
+    <div class="aqui-sello">
+      <img src="{{ '/assets/img/sello-300.png' | url }}" width="150" height="150" alt="Sello de Estorkia: la cigüeña sobre el puente" loading="lazy">
+      <div>
+        <h3 id="titulo-organismos">Trabajamos con ayudas de estos organismos</h3>
+        {{ puente("puente-mini") }}
+        <ul class="organismos" aria-labelledby="titulo-organismos">
+          {%- for o in sitio.organismos %}<li>{{ o }}</li>{% endfor %}
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
 {% include "calendario-portada.njk" %}
 
-<section class="organismos" aria-labelledby="titulo-organismos">
-  <div class="contenedor">
-    <h2 id="titulo-organismos">Trabajamos con ayudas de estos organismos</h2>
-    <ul>
-      {%- for o in sitio.organismos %}<li>{{ o }}</li>{% endfor %}
-    </ul>
-  </div>
-</section>
-
-<section class="seccion fondo-blanco" id="aqui" aria-labelledby="titulo-aqui">
-  <div class="contenedor">
-    <p class="ceja">Somos de aquí</p>
-    <h2 id="titulo-aqui">Desde Vitoria-Gasteiz, para empresas de Álava, Bizkaia y Gipuzkoa.</h2>
-    <div class="aqui">
-      <ul class="aqui-lista">
-        <li><span class="pastilla-icono">{{ icono("lugar") }}</span><div><h3>En Vitoria-Gasteiz</h3><p>Nuestra oficina está en la calle Eduardo Dato. Si te viene mejor, vamos a tu empresa.</p></div></li>
-        <li><span class="pastilla-icono">{{ icono("mapa") }}</span><div><h3>En los tres territorios</h3><p>Trabajamos con pymes y autónomos de Álava, Bizkaia y Gipuzkoa, en persona o por videollamada.</p></div></li>
-      </ul>
-      <div class="aqui-sello">
-        <img src="{{ '/assets/img/sello-300.png' | url }}" width="150" height="150" alt="Sello de Estorkia: la cigüeña sobre el puente" loading="lazy">
-        {{ puente("puente-mini") }}
-        <p>Conocemos las ayudas del Gobierno Vasco, de las diputaciones y de los ayuntamientos porque trabajamos aquí.</p>
-      </div>
-    </div>
-    <div class="franja-socios">
-      <h3>Te atiende quien lleva tu expediente</h3>
-      {% include "socios.njk" %}
-      <a class="boton boton-borde" href="{{ '/sobre-nosotros/' | url }}">Conoce a los socios</a>
-    </div>
-  </div>
-</section>
-
-{%- set ultimas = collections.noticias | batch(3) | first %}
-{%- if ultimas and ultimas.length and (ultimas[0].data.fechas.fecha | diasDesde(entorno.hoy)) <= 45 %}
-<section class="seccion" id="noticias" aria-labelledby="titulo-noticias">
-  <div class="contenedor">
-    <p class="ceja">Noticias</p>
-    <h2 id="titulo-noticias" class="mb-28">Lo que se mueve en el mundo de las subvenciones.</h2>
-    <div class="lista-noticias">
-      {%- for n in ultimas %}{% set nivel = "h3" %}{% set primera = false %}{% include "noticia-tarjeta.njk" %}{% endfor %}
-    </div>
-    <div class="botones"><a class="boton boton-borde" href="{{ '/noticias/' | url }}">Ver todas las noticias {{ icono("flecha", "icono flecha") }}</a></div>
-  </div>
-</section>
-{%- endif %}
-
-{% include "muestra-estudio.njk" %}
-
-<section class="seccion estudio" id="estudio" aria-labelledby="titulo-estudio">
-  <div class="contenedor">
-    <div>
-      <p class="ceja">Estudio personalizado</p>
-      <h2 id="titulo-estudio">Pide tu estudio personalizado de subvenciones.</h2>
-      <p class="entradilla">Tres datos y listo. Te llamamos, hablamos un cuarto de hora y te enviamos por correo las ayudas que podrían encajar con tu proyecto.</p>
-      {% include "despues.njk" %}
-    </div>
-    {% set idf = "e" %}{% include "form-estudio.njk" %}
-  </div>
-</section>
-
 <section class="seccion" id="preguntas" aria-labelledby="titulo-preguntas">
   <div class="contenedor">
-    <p class="ceja">Preguntas</p>
-    <h2 id="titulo-preguntas" class="mb-24">Lo que suelen preguntarnos.</h2>
+    <h2 id="titulo-preguntas" class="mb-24">Lo que suelen preguntarnos</h2>
     <div class="preguntas">
       {%- for q in preguntas.portada %}
       <details><summary>{{ q[0] }}<span class="signo" aria-hidden="true">+</span></summary><p>{{ q[1] }}</p></details>
       {%- endfor %}
     </div>
+  </div>
+</section>
+
+<section class="seccion estudio" id="estudio" aria-labelledby="titulo-estudio">
+  <div class="contenedor">
+    <div class="estudio-cabeza">
+      <h2 id="titulo-estudio">Pide tu estudio personalizado de subvenciones</h2>
+      <p class="entradilla">Tres datos y listo: te llamamos nosotros.</p>
+    </div>
+    {% set idf = "e" %}{% set corto = false %}{% include "form-estudio.njk" %}
+    {% include "despues.njk" %}
   </div>
 </section>

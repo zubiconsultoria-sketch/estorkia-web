@@ -19,7 +19,6 @@ botonesCabeza: true
 <section class="seccion" aria-labelledby="titulo-quien">
   <div class="contenedor dos-columnas">
     <div class="texto">
-      <p class="ceja">Para quién</p>
       <h2 id="titulo-quien">¿A quién le encaja este tipo de ayuda?</h2>
       <div class="mt-20">{% for p in tipo.paraQuien %}<p>{{ p }}</p>{% endfor %}</div>
     </div>
@@ -33,7 +32,6 @@ botonesCabeza: true
 <section class="seccion fondo-blanco" aria-labelledby="titulo-preparar">
   <div class="contenedor dos-columnas">
     <div>
-      <p class="ceja">Antes de empezar</p>
       <h2 id="titulo-preparar">Qué hay que tener preparado</h2>
       <p class="entradilla">{{ tipo.cuando }}</p>
     </div>
@@ -63,7 +61,6 @@ botonesCabeza: true
 </section>
 <section class="seccion" aria-labelledby="titulo-errores">
   <div class="contenedor">
-    <p class="ceja">Errores frecuentes</p>
     <h2 id="titulo-errores" class="mb-28">Lo que hace perder una ayuda</h2>
     <ul class="mt-0 errores rejilla dos">
       {%- for e in tipo.errores %}
@@ -75,7 +72,6 @@ botonesCabeza: true
 <div class="contenedor puente-separador">{{ puente() }}</div>
 <section class="seccion" aria-labelledby="titulo-preguntas">
   <div class="contenedor">
-    <p class="ceja">Preguntas</p>
     <h2 id="titulo-preguntas" class="mb-24">Tres preguntas sobre {{ tipo.nombre | lower }}</h2>
     <div class="preguntas">
       {%- for q in tipo.preguntas %}
@@ -86,7 +82,6 @@ botonesCabeza: true
 </section>
 <section class="seccion fondo-blanco" aria-labelledby="titulo-otros">
   <div class="contenedor">
-    <p class="ceja">Más tipos de ayuda</p>
     <h2 id="titulo-otros">Otras ayudas con las que trabajamos</h2>
     <div class="rejilla-auto rejilla dos">
       {%- for t in tipos %}{% if t.slug != tipo.slug %}

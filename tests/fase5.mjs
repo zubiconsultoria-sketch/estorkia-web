@@ -81,5 +81,58 @@ export async function fase5({ anota, nav, sh, servir }) {
   }
   for (const f of fs.globSync("src/**/*.njk")) if (/(select|reject)attr\(/.test(fs.readFileSync(f, "utf8"))) cuentas.push(`${f}: usa selectattr`);
   anota("Tipos de ayuda: cada página cuenta solo sus convocatorias", !cuentas.length, cuentas.join(" | ") || `${tipos.length} tipos`);
+
+  /* 5. Portada nueva (28/12/2026): el puente, la barra que se aparta, el menú y los formularios cortos. */
+  {
+    const f = [], movil = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true };
+    const caja = (p, sel) => p.locator(sel).first().evaluate((e) => { const r = e.getBoundingClientRect(); return { arriba: r.top, abajo: r.bottom, alto: r.height }; });
+    // La letra de los titulares es la del kit, no la de reserva
+    let c = await nav.newContext({ viewport: { width: 1440, height: 900 } }), p = await c.newPage(); await p.goto(s.base + "/", { waitUntil: "networkidle" });
+    if (!await p.evaluate(async () => { await document.fonts.ready; const fam = getComputedStyle(document.querySelector("h1")).fontFamily.split(",")[0].replace(/"/g, ""); return [...document.fonts].some((x) => x.family.replace(/"/g, "") === fam && x.status === "loaded"); })) f.push("los titulares salen con la letra de reserva");
+    // Escritorio: la hoja cruza sola hasta el cobro y se para; con el ratón vuelve al paso que se mira
+    await p.locator("[data-cruce]").scrollIntoViewIfNeeded(); await p.locator(".cruce-escena").evaluate((e) => e.scrollIntoView({ block: "center" }));
+    await p.waitForFunction(() => document.querySelector("[data-cruce]").dataset.paso === "4", null, { timeout: 6000 }).catch(() => f.push("la hoja no llega al cobro"));
+    await p.locator('[data-cruce-paso="2"]').hover(); if (await p.locator("[data-cruce]").getAttribute("data-paso") !== "2") f.push("el ratón no mueve la hoja");
+    for (const x of await p.locator(".puente-mini path, .cruce-puente path").evaluateAll((l) => l.map((e) => getComputedStyle(e).fill))) if (x !== "none") f.push("un puente sale relleno: " + x);
+    await c.close();
+    // Móvil: la hoja avanza al bajar y retrocede al subir
+    c = await nav.newContext(movil); p = await c.newPage(); await p.goto(s.base + "/");
+    const paso = () => p.locator("[data-cruce]").getAttribute("data-paso");
+    await p.evaluate(() => document.querySelector("#como").scrollIntoView()); await p.waitForTimeout(1600); const p1 = await paso();
+    await p.evaluate(() => { const r = document.querySelector('[data-cruce-paso="4"]').getBoundingClientRect(); scrollBy(0, r.top - innerHeight * .6); }); await p.waitForTimeout(500);
+    if (Number(p1) > 2 || await paso() !== "4") f.push(`móvil: la hoja pasa de ${p1} a ${await paso()}`);
+    const esc = await caja(p, ".cruce-escena"), ult = await caja(p, '[data-cruce-paso="4"]'); if (ult.arriba < esc.abajo - 1) f.push("móvil: el puente tapa el paso que se lee");
+    // Barra fija: apartada con el botón de portada, el test o un formulario a la vista; puesta en lo demás
+    const barra = () => p.locator(".barra-movil").isVisible(), en = async (sel) => { await p.evaluate((x) => document.querySelector(x).scrollIntoView({ block: "center" }), sel); await p.waitForTimeout(600); return barra(); };
+    if (!await en("#como h2")) f.push("la barra no sale en «Cómo trabajamos»");
+    if (await en("[data-test-caja]")) f.push("la barra sale sobre el test");
+    if (await en("#estudio form")) f.push("la barra sale sobre el formulario");
+    // «Pide tu estudio» llega a los campos, y el botón de enviar cabe en una línea
+    await p.goto("about:blank"); await p.goto(s.base + "/#estudio"); await p.waitForTimeout(500);
+    if ((await caja(p, "#e-nombre")).abajo > 844) f.push("en el móvil no se llega a los campos");
+    if ((await caja(p, "#estudio button[type=submit]")).alto > 54) f.push("el botón de enviar ocupa dos líneas");
+    // Menú: dice «Cerrar» mientras está abierto
+    await p.click(".boton-menu"); if ((await p.textContent(".boton-menu")).trim() !== "Cerrar") f.push("el menú abierto no dice «Cerrar»");
+    await p.keyboard.press("Escape"); if ((await p.textContent(".boton-menu")).trim() !== "Menú") f.push("el menú cerrado no dice «Menú»");
+    // Los dos formularios cortos envían lo que ya se sabe
+    const enviados = []; await p.route("https://formspree.io/**", (r) => { enviados.push(r.request().postDataBuffer().toString("utf8")); r.fulfill({ status: 200, contentType: "application/json", body: "{}" }); });
+    const deVerdad = () => p.evaluate(() => document.querySelectorAll("form[data-simulado]").forEach((x) => x.removeAttribute("data-simulado")));
+    const rellena = async (form) => { await deVerdad(); await form.locator("[name=nombre]").fill("Prueba"); await form.locator("[name=telefono]").fill("600123456"); await form.locator("button[type=submit]").click(); await p.waitForURL("**/gracias/", { timeout: 5000 }).catch(() => f.push("no llega a /gracias/")); };
+    await p.goto(s.base + "/#test"); await p.reload();
+    for (const [n, v] of [["sector", "industria"], ["planes", "energia"], ["zona", "Álava"], ["inversion", "no-lo-se"], ["cuando", "este-anio"]]) { await p.locator(`input[name=${n}][value="${v}"]`).first().check({ force: true }); await p.click("[data-test-siguiente]"); }
+    await rellena(p.locator("form[name=estudio-test]"));
+    if (!/name="que_quieres_hacer"\r\n\r\nenergia/.test(enviados[0] || "") || !/name="formulario"\r\n\r\nestudio\r\n/.test(enviados[0] || "") || !/Industria/.test(enviados[0] || "")) f.push("el envío del test no lleva lo contestado");
+    await p.goto(s.base + "/convocatorias/");
+    const boton = p.locator("[data-encaje]:visible").first(), ayuda = await boton.getAttribute("data-encaje"), dlg = p.locator("#dialogo-encaje");
+    await boton.click(); if (await p.evaluate(() => document.activeElement.id) !== "y-nombre" || !(await dlg.textContent()).includes(ayuda)) f.push("«¿Me encaja?» no abre con la ayuda puesta");
+    await p.keyboard.press("Escape"); if (!await boton.evaluate((b) => b === document.activeElement)) f.push("«¿Me encaja?»: el foco no vuelve");
+    await boton.click(); await rellena(dlg.locator("form"));
+    if (!(enviados[1] || "").includes(ayuda)) f.push("«¿Me encaja?» no envía qué ayuda es"); if (/\?|%/.test(p.url())) f.push("datos en la dirección");
+    await c.close();
+    // Movimiento reducido: el puente entero y quieto
+    c = await nav.newContext({ ...movil, reducedMotion: "reduce" }); p = await c.newPage(); await p.goto(s.base + "/");
+    if (await p.locator(".por-cruzar,.por-entrar").count()) f.push("con movimiento reducido hay algo escondido"); await c.close();
+    anota("Portada nueva: puente animado, barra que se aparta, menú «Cerrar» y formularios cortos con lo contestado", !f.length, f.slice(0, 6).join(" | ") || `${enviados.length} envíos simulados, 390 y 1440 px`);
+  }
   s.srv.close();
 }

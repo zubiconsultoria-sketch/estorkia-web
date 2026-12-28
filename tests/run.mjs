@@ -420,7 +420,12 @@ const nav = await chromium.launch();
   if (vistas.length > 4) fallos.push(`${vistas.length} ayudas en el resultado`);
   if (!(await p.locator("[data-test-resultado]").textContent()).includes("Esto es una orientación. En el estudio te decimos qué ayudas concretas puedes pedir")) fallos.push("falta el texto de orientación");
   if (!(await p.locator("[data-test-empezado]").isVisible())) fallos.push("falta el aviso de «ya he empezado»");
-  await p.click("[data-test-ir]");
+  // El formulario está ahí mismo, con lo contestado dentro, y solo pide nombre y teléfono
+  const corto = p.locator("[data-test-resultado] form[name=estudio-test]");
+  if (!(await corto.isVisible()) || await corto.locator("input:visible, select:visible").count() !== 2) fallos.push("el resultado no pide solo nombre y teléfono");
+  if (await corto.locator("[data-que]").inputValue() !== "contratar" || !(await corto.locator("[data-test]").inputValue()).includes("Industria")) fallos.push("el formulario del resultado no lleva lo contestado");
+  await corto.locator("button[type=submit]").click();
+  if (await corto.locator(".error:not([hidden])").count() !== 2 || (await p.evaluate(() => document.activeElement.id)) !== "t-nombre") fallos.push("el formulario del resultado no avisa de los campos vacíos");
   const oculto = await p.locator("#e-que").inputValue(), resp = await p.locator('form[name=estudio] [data-test]').inputValue();
   if (!resp.includes("Industria") || !resp.includes("Vitoria-Gasteiz") || !resp.includes("Ya he empezado")) fallos.push("las respuestas no llegan al formulario: " + resp);
   if (oculto !== "contratar") fallos.push("no se preselecciona qué quieres hacer: " + oculto);
@@ -438,7 +443,7 @@ const nav = await chromium.launch();
   const tipos2 = await p.locator("[data-test-tipos] strong").allTextContents(), vistas2 = await p.locator("[data-test-ayudas] strong").count();
   if (sinAyudas === 0 && (vistas2 || !tipos2.length || !(await p.locator("[data-test-tipos] a").first().getAttribute("href")).startsWith("/tipos-de-ayuda/"))) fallos.push(`sin ayudas para lo elegido: ${vistas2} ayudas y ${tipos2.length} tipos`);
   await c.close();
-  anota("Test: ratón, teclado, volver atrás, ayudas del resultado y respuestas al formulario", !fallos.length, fallos.join(" | ") || `resultado con ${vistas.length} ayudas destacadas (${vistas.join(", ")}); sin ayudas, ${tipos2.length} tipos`);
+  anota("Test: ratón, teclado, volver atrás, ayudas del resultado y formulario ahí mismo", !fallos.length, fallos.join(" | ") || `resultado con ${vistas.length} ayudas destacadas (${vistas.join(", ")}); sin ayudas, ${tipos2.length} tipos`);
 }
 
 /* 13. Formularios: vacíos, teléfono, doble clic, fallo de red, gracias ── */

@@ -13,7 +13,6 @@ faqClave: trabajo
 {% include "cabeza.njk" %}
 <section class="seccion" aria-labelledby="titulo-pasos">
   <div class="contenedor">
-    <p class="ceja">Los cuatro pasos</p>
     <h2 id="titulo-pasos">Qué hacemos nosotros y qué haces tú</h2>
     <ol class="pasos">
       {%- for p in pasos %}
@@ -25,7 +24,6 @@ faqClave: trabajo
 <section class="seccion fondo-blanco" aria-labelledby="titulo-necesitamos">
   <div class="contenedor dos-columnas">
     <div>
-      <p class="ceja">Qué necesitamos de ti</p>
       <h2 id="titulo-necesitamos">Poca cosa, y en el momento justo</h2>
       <p class="entradilla">Te pedimos cada papel cuando hace falta, no todo de golpe. El resto lo preparamos nosotros.</p>
     </div>
@@ -50,7 +48,6 @@ faqClave: trabajo
 </section>
 <section class="seccion" aria-labelledby="titulo-tipos">
   <div class="contenedor">
-    <p class="ceja">Tipos de ayuda</p>
     <h2 id="titulo-tipos">Las ayudas con las que trabajamos</h2>
     <div class="rejilla">
       {%- for t in tipos %}
@@ -62,7 +59,6 @@ faqClave: trabajo
 <div class="contenedor puente-separador">{{ puente() }}</div>
 <section class="seccion" id="preguntas" aria-labelledby="titulo-preguntas">
   <div class="contenedor">
-    <p class="ceja">Preguntas</p>
     <h2 id="titulo-preguntas" class="mb-24">Preguntas frecuentes</h2>
     <div class="preguntas">
       {%- for q in preguntas.trabajo %}

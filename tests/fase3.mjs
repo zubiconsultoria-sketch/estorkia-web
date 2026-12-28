@@ -180,7 +180,10 @@ export async function fase3({ anota, nav, sh, OUT, servir, texto }) {
     // Recorre la portada pantalla a pantalla: como mucho un botón principal del contenido a la vista.
     for (const [ancho, alto] of [[1440, 900], [390, 844]]) {
       await p.setViewportSize({ width: ancho, height: alto }); await p.goto(`${V.base}/`);
-      if (ancho === 390 && await visibles() !== nombres.join()) fallos.push("en el móvil no salen apiladas");
+      if (ancho === 390) {
+        const f = await p.locator("[data-documento]").evaluate((d) => { const h = [...d.querySelectorAll("[data-hoja-doc]")].map((x) => x.getBoundingClientRect()); return { fila: h.every((r) => Math.abs(r.top - h[0].top) < 2), asoma: h[1].left < innerWidth - 10, desliza: d.scrollWidth > d.clientWidth, teclado: d.tabIndex === 0, pagina: document.documentElement.scrollWidth <= innerWidth }; });
+        if (await visibles() !== nombres.join() || !Object.values(f).every(Boolean)) fallos.push("en el móvil las hojas no se deslizan: " + JSON.stringify(f));
+      }
       const altoTotal = await p.evaluate(() => document.body.scrollHeight);
       for (let y = 0; y < altoTotal; y += Math.round(alto / 3)) {
         const n = await p.evaluate((y) => { scrollTo(0, y); return [...document.querySelectorAll("main .boton-coral,main .boton-principal")].filter((b) => { const r = b.getBoundingClientRect(); return b.checkVisibility() && r.top >= 60 && r.bottom <= innerHeight - 10; }).map((b) => b.textContent.trim()); }, y);

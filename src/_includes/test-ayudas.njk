@@ -68,10 +68,15 @@
         <ul class="tipos-resultado" data-test-tipos></ul>
         <p>Esto es una orientación. En el estudio te decimos qué ayudas concretas puedes pedir.</p>
         <p class="aviso" data-test-empezado hidden>Muchas ayudas hay que pedirlas antes de empezar. Cuéntanoslo cuanto antes.</p>
+        {%- if soloAnuncio %}
         <div class="test-botones">
           <button class="boton boton-borde" type="button" data-test-reiniciar>Volver a empezar</button>
-          {% if soloAnuncio %}<a class="boton boton-principal" href="#te-llamamos" data-test-ir>Te llamamos</a>{% else %}<a class="boton boton-principal" href="#estudio" data-test-ir>Pide tu estudio personalizado</a>{% endif %}
+          <a class="boton boton-principal" href="#te-llamamos" data-test-ir>Te llamamos</a>
         </div>
+        {%- else %}
+        {% set idf = "t" %}{% set corto = "test" %}{% include "form-estudio.njk" %}
+        <button class="boton boton-borde test-otra" type="button" data-test-reiniciar>Volver a empezar</button>
+        {%- endif %}
       </div>
     </div>
   {#- Ayudas destacadas para el resultado del test: solo lo necesario para elegir y enseñar hasta cuatro. #}

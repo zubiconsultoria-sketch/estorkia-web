@@ -16,7 +16,6 @@ entradilla: "Las convocatorias que hemos revisado para empresas y autónomos de 
 {%- set c = convocatorias %}
 <section class="seccion calendario" id="calendario" aria-labelledby="titulo-calendario">
   <div class="contenedor">
-    <p class="ceja">Calendario {{ calendario.anio }}</p>
     <h2 id="titulo-calendario">Calendario de subvenciones {{ calendario.anio }}</h2>
     <p class="entradilla">Pasa las hojas mes a mes: qué días abren o terminan las ayudas, cuáles se esperan y, debajo, todo lo que tienes que saber de las que están abiertas.</p>
     <div class="cal-impresion" aria-hidden="true"><img src="{{ '/assets/img/estorkia-negativo.svg' | url }}" width="150" height="52" alt=""><span>Lista actualizada el {{ calendario.generado | fecha }}</span></div>
@@ -59,7 +58,6 @@ entradilla: "Las convocatorias que hemos revisado para empresas y autónomos de 
 
 <section class="seccion tablero" id="tablero" aria-labelledby="titulo-tablero">
   <div class="contenedor">
-    <p class="ceja">Listado</p>
     <h2 id="titulo-tablero">Convocatorias destacadas</h2>
     {%- if c.destacadas.length %}
     <p class="resultado-filtros" role="status" data-resultado>{{ c.destacadas.length }} {{ "convocatoria" if c.destacadas.length == 1 else "convocatorias" }}</p>
@@ -99,7 +97,6 @@ entradilla: "Las convocatorias que hemos revisado para empresas y autónomos de 
 <section class="seccion fondo-blanco" aria-labelledby="titulo-plazo">
   <div class="contenedor dos-columnas">
     <div>
-      <p class="ceja">Antes de pedir</p>
       <h2 id="titulo-plazo">Cómo leer un plazo</h2>
       <p class="entradilla">Cada tarjeta te dice en qué punto está la convocatoria. Esto es lo que significa cada aviso.</p>
     </div>
@@ -115,7 +112,6 @@ entradilla: "Las convocatorias que hemos revisado para empresas y autónomos de 
 <section class="seccion" id="usar-calendario" aria-labelledby="titulo-usar">
   <div class="contenedor dos-columnas">
     <div>
-      <p class="ceja">Cómo usarlo</p>
       <h2 id="titulo-usar">Cómo usar el calendario de ayudas</h2>
       <p class="entradilla">Te sirve para ver qué se mueve cada mes y para llegar preparado cuando abra la ayuda que te interesa.</p>
     </div>
@@ -134,6 +130,7 @@ entradilla: "Las convocatorias que hemos revisado para empresas y autónomos de 
   </div>
 </section>
 {% include "llamada-final.njk" %}
+<dialog class="dialogo" id="dialogo-encaje" aria-labelledby="titulo-form-y">{% set idf = "y" %}{% set corto = "ayuda" %}{% include "form-estudio.njk" %}</dialog>
 <dialog class="dialogo" id="dialogo-aviso" aria-label="Avísame cuando abra"></dialog>
 <script type="module" src="{{ '/assets/js/calendario.js' | url }}"></script>
 <script type="module" src="{{ '/assets/js/tablero.js' | url }}"></script>

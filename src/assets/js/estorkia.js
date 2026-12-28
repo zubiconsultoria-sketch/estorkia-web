@@ -10,14 +10,15 @@
   const botonMenu = $(".boton-menu"), menu = $("#menu");
   if (botonMenu && menu) {
     botonMenu.hidden = false;
+    const textoMenu = $(".texto-boton", botonMenu);
     const cerrarMenu = (foco) => {
-      botonMenu.setAttribute("aria-expanded", "false"); menu.classList.remove("abierto");
+      botonMenu.setAttribute("aria-expanded", "false"); textoMenu.textContent = "Menú"; menu.classList.remove("abierto");
       document.body.classList.remove("menu-abierto"); if (foco) botonMenu.focus();
     };
     botonMenu.addEventListener("click", () => {
       const abrir = botonMenu.getAttribute("aria-expanded") !== "true";
       if (!abrir) return cerrarMenu(false);
-      botonMenu.setAttribute("aria-expanded", "true"); menu.classList.add("abierto");
+      botonMenu.setAttribute("aria-expanded", "true"); textoMenu.textContent = "Cerrar"; menu.classList.add("abierto");
       document.body.classList.add("menu-abierto");
       const primero = $("a", menu); if (primero) primero.focus();
     });
@@ -31,6 +32,17 @@
   addEventListener("focusout", () => setTimeout(() => {
     if (!document.activeElement || !document.activeElement.matches("input,select,textarea")) document.body.classList.remove("escribiendo");
   }, 50));
+
+  // Y se esconde cuando ya hay un formulario, el test o el botón de la portada a la vista: nunca dos llamadas a la vez.
+  const barra = $(".barra-movil");
+  if (barra && "IntersectionObserver" in window) {
+    const aLaVista = new Set();
+    const ojo = new IntersectionObserver((l) => {
+      l.forEach((e) => { if (e.isIntersecting) aLaVista.add(e.target); else aLaVista.delete(e.target); });
+      document.body.classList.toggle("con-llamada", aLaVista.size > 0);
+    }, { rootMargin: "-70px 0px -90px 0px" });
+    $$(".portada .botones, main form.formulario, main [data-test-caja], main [data-llego-caja]").filter((x) => !x.closest("dialog")).forEach((x) => ojo.observe(x));
+  }
 
   /* ── Portada: vídeo decorativo ──────────────────────── */
   const portada = $("[data-portada]");
@@ -78,6 +90,45 @@
       });
       calma.addEventListener("change", (e) => { if (e.matches) { video.pause(); estado("seguir"); } });
       const p = video.play(); if (p && p.catch) p.catch(() => { control.hidden = true; ponerFinal(); });
+    }
+  }
+
+  /* ── Portada: los bloques entran y el proyecto cruza el puente ─ */
+  if (!calma.matches && "IntersectionObserver" in window) {
+    const alLlegar = (x, parte, hacer) => new IntersectionObserver((l, o) => { if (l.some((e) => e.isIntersecting)) { o.disconnect(); hacer(); } }, { threshold: parte }).observe(x);
+    $$("[data-entra]").forEach((x) => { x.classList.add("por-entrar"); alLlegar(x, .15, () => x.classList.remove("por-entrar")); });
+    const cruce = $("[data-cruce]");
+    if (cruce) {
+      const hoja = $("[data-cruce-hoja]", cruce), papel = $("[data-cruce-papel]", cruce), meta = $("[data-cruce-meta]", cruce), pasos = $$("[data-cruce-paso]", cruce);
+      const estrecha = matchMedia("(max-width: 760px)");
+      let paso = 1, turno = 0, listo = false;
+      const irA = (n) => {
+        if (n === paso) return;
+        paso = n; cruce.dataset.paso = n;
+        pasos.forEach((p, i) => p.classList.toggle("activo", i === n - 1));
+        hoja.style.left = `${12.5 + 25 * (n - 1)}%`;
+        if (calma.matches) return;
+        papel.animate([{ transform: "none" }, { transform: "translateY(-46px) rotate(14deg)" }, { transform: "none" }], { duration: 750, easing: "ease-in-out" });
+        if (n === 4) meta.animate([{ transform: "none" }, { transform: "scale(1.16) rotate(-6deg)" }, { transform: "none" }], { duration: 500, delay: 600, easing: "ease-out" });
+      };
+      // En el móvil manda el dedo: el paso que se está leyendo.
+      const segunScroll = () => {
+        if (!listo || !estrecha.matches) return;
+        const raya = innerHeight * .74; irA(Math.max(1, pasos.filter((p) => p.getBoundingClientRect().top < raya).length));
+      };
+      cruce.classList.add("por-cruzar");
+      alLlegar($(".cruce-escena", cruce), .5, () => {
+        cruce.classList.remove("por-cruzar"); pasos[0].classList.add("activo");
+        setTimeout(() => {
+          hoja.classList.add("viaja"); listo = true;
+          if (estrecha.matches) return segunScroll();
+          // En el ordenador cruza una vez (menos de cinco segundos en total). Después, al pasar el ratón por un paso, va a él.
+          const seguir = () => { if (paso < 4) { irA(paso + 1); turno = setTimeout(seguir, 950); } };
+          turno = setTimeout(seguir, 300);
+        }, 1000);
+      });
+      addEventListener("scroll", segunScroll, { passive: true });
+      pasos.forEach((p, i) => p.addEventListener("pointerenter", (e) => { if (listo && e.pointerType === "mouse" && !estrecha.matches) { clearTimeout(turno); irA(i + 1); } }));
     }
   }
 
@@ -194,11 +245,12 @@
     const delTest = t ? [t.sector, t.planes && t.planes.join(", "), t.zona, t.inversion && `Inversión: ${t.inversion}`, t.cuando].filter(Boolean).join(" · ") : "";
     const deLlego = l ? `${l.que} · Empieza: ${l.cuando} · ¿Ha pagado, firmado o empezado?: ${l.hecho}` : "";
     $$("form [data-test]").forEach((c) => { c.value = delTest; });
+    $$("form [data-que]").forEach((c) => { c.value = (t && t.primerPlan) || ""; });
     $$("form [data-llego]").forEach((c) => { c.value = deLlego; });
     $$('form[data-formulario="estudio"]').forEach((f) => {
       const plan = (t && t.primerPlan) || (l && l.plan);
       const sel = $("select", f); if (sel && !sel.value && plan) sel.value = plan;
-      const aviso = $("[data-precargado]", f);
+      const aviso = $("[data-precargado]", f); if (!aviso) return; // el corto no pregunta nada que ya sepamos
       aviso.textContent = `Hemos añadido tus respuestas${t ? " del test" : ""}. Solo ${sel && !sel.value ? "falta decirnos qué quieres hacer, tu nombre y tu teléfono" : "faltan tu nombre y tu teléfono"}.`;
       aviso.hidden = false;
     });
@@ -289,6 +341,21 @@
     dialogo.addEventListener("close", () => { if (origen) origen.focus(); });
   }
 
+  /* ── «¿Me encaja esta ayuda?»: el formulario corto, con la ayuda ya puesta ─ */
+  const dialogoEncaje = $("#dialogo-encaje");
+  if (dialogoEncaje && typeof dialogoEncaje.showModal === "function") {
+    let origen = null;
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-encaje]"); if (!b) return;
+      e.preventDefault(); origen = b;
+      $("[data-encaje-nombre]", dialogoEncaje).textContent = b.dataset.encaje;
+      $("[data-encaje-ayuda]", dialogoEncaje).value = b.dataset.encaje;
+      dialogoEncaje.showModal(); $("[name=nombre]", dialogoEncaje).focus();
+    });
+    dialogoEncaje.addEventListener("click", (e) => { if (e.target.closest("[data-cerrar]") || e.target === dialogoEncaje) dialogoEncaje.close(); });
+    dialogoEncaje.addEventListener("close", () => { if (origen) origen.focus(); });
+  }
+
   /* ── «Avísame cuando abra»: un solo formulario para todas las ayudas ─ */
   const formAviso = $('form[data-formulario="avisame"]'), dialogoAviso = $("#dialogo-aviso");
   if (formAviso && dialogoAviso && typeof dialogoAviso.showModal === "function") {
@@ -318,9 +385,10 @@
   const doc = $("[data-documento]");
   if (doc) {
     const hojas = $$("[data-hoja-doc]", doc), nav = $("[data-doc-nav]", doc), ant = $("[data-doc-ant]", doc), sig = $("[data-doc-sig]", doc), num = $("[data-doc-num]", doc);
-    const ancha = matchMedia("(min-width: 761px)");
+    const ancha = matchMedia("(min-width: 761px)"); // en el móvil se pasan con el dedo
     let i = 0;
     const pintar = () => {
+      if (ancha.matches) doc.removeAttribute("tabindex"); else doc.tabIndex = 0; // el que se desliza también se mueve con las flechas
       nav.hidden = !ancha.matches; doc.classList.toggle("se-hojea", ancha.matches);
       hojas.forEach((h, j) => { h.hidden = ancha.matches && j !== i; });
       ant.disabled = i === 0; sig.disabled = i === hojas.length - 1;

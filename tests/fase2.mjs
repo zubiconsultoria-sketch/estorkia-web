@@ -292,13 +292,13 @@ export async function fase2({ anota, nav, sh, sha, OUT, servir, texto, RAIZ, bas
     }, rss);
     if (r.error || r.items !== 12 || !r.completos || !r.fechas) fallos.push(`RSS: ${JSON.stringify(r).slice(0, 120)}`);
     if (!leer("/").includes('type="application/rss+xml"')) fallos.push("RSS sin enlazar en el head");
-    // Portada: tres últimas; sin bloque si la más reciente tiene más de 45 días.
+    // Desde el 28/12/2026 las noticias no salen en la portada, pero se llega a ellas desde el menú.
     const portada = leer("/");
-    if ((portada.split('id="noticias"')[1] || "").split("</section>")[0].match(/class="noticia-fila"/g)?.length !== 3) fallos.push("portada sin las tres últimas");
-    if (sinPortada.status !== 0 || fs.readFileSync(`${TMP}/tarde/index.html`, "utf8").includes('id="noticias"')) fallos.push("con más de 45 días el bloque sigue en portada");
+    if (portada.includes('class="noticia-fila"') || !/<nav[\s\S]*?href="\/noticias\/"[\s\S]*?<\/nav>/.test(portada)) fallos.push("portada: noticias fuera y enlazadas en el menú");
+    if (sinPortada.status !== 0) fallos.push("no construye en febrero");
     if (!fs.existsSync(`${TMP}/tarde/noticias/index.html`)) fallos.push("/noticias/ debe verse siempre");
     await p.close();
-    anota("Noticias: filtro por ámbito, tarjeta pulsable, detalle, «Más noticias», NewsArticle, RSS y portada", !fallos.length, fallos.slice(0, 6).join(" | ") || `RSS con ${r.items} entradas válidas; NewsArticle con fechas iguales a las visibles`);
+    anota("Noticias: filtro por ámbito, tarjeta pulsable, detalle, «Más noticias», NewsArticle y RSS", !fallos.length, fallos.slice(0, 6).join(" | ") || `RSS con ${r.items} entradas válidas; NewsArticle con fechas iguales a las visibles`);
   }
 
   /* K. Noticia sin publicar: en ningún sitio ─────────── */

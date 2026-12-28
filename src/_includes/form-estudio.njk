@@ -1,7 +1,19 @@
 {%- from "iconos.njk" import icono -%}
 {%- set accion = ("https://formspree.io/f/" + sitio.formspree) if sitio.formspree else "https://formspree.io/f/" -%}
-<form class="formulario" name="estudio" method="POST" action="{{ accion }}" data-formulario="estudio" data-destino="{{ '/gracias/' | url }}"{% if not sitio.formspree %} data-simulado{% endif %} aria-labelledby="titulo-form-{{ idf }}">
+{#- corto: "test" (al final del test) o "ayuda" (una convocatoria concreta): solo nombre y teléfono; lo demás ya lo sabemos. -#}
+<form class="formulario{% if corto %} formulario-corto{% endif %}" name="{{ 'estudio-' + corto if corto else 'estudio' }}" method="POST" action="{{ accion }}" data-formulario="estudio" data-destino="{{ '/gracias/' | url }}"{% if not sitio.formspree %} data-simulado{% endif %} aria-labelledby="titulo-form-{{ idf }}">
+  {%- if corto == "ayuda" %}
+  <div class="cabeza-dialogo"><h2 id="titulo-form-{{ idf }}" class="h-form">¿Me encaja esta ayuda?</h2><button class="cerrar" type="button" data-cerrar aria-label="Cerrar">{{ icono("cerrar") }}</button></div>
+  <p class="m-0"><strong data-encaje-nombre></strong></p>
+  <p class="m-0">Te llamamos en 24 horas laborables y lo miramos contigo.</p>
+  <input type="hidden" name="ayuda_interes" value="" data-encaje-ayuda>
+  {%- elif corto %}
+  <h3 id="titulo-form-{{ idf }}" class="h-form">¿Lo miramos contigo?</h3>
+  <p class="m-0">Déjanos tu nombre y tu teléfono. Te llamamos en 24 horas laborables y te preparamos el estudio.</p>
+  <input type="hidden" name="que_quieres_hacer" value="" data-que>
+  {%- else %}
   <h2 id="titulo-form-{{ idf }}" class="h-form">Cuéntanos qué quieres hacer</h2>
+  {%- endif %}
   <input type="hidden" name="formulario" value="estudio">
   <input type="hidden" name="_subject" value="Estudio personalizado: nueva petición desde estorkia.com">
   <input type="hidden" name="codigo" value="" data-codigo>
@@ -9,6 +21,7 @@
   <input type="hidden" name="llego_a_tiempo" value="" data-llego>
   {%- include "origen.njk" %}
   <div class="trampa" aria-hidden="true"><label for="{{ idf }}-gotcha">No rellenes este campo</label><input type="text" id="{{ idf }}-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+  {%- if not corto %}
   <p class="precargado" data-precargado role="status" hidden></p>
   <div class="campo">
     <label for="{{ idf }}-que">¿Qué quieres hacer?</label>
@@ -24,6 +37,7 @@
     </select>
     <p class="error" id="{{ idf }}-que-error" hidden>Elige lo que más se parezca a tu proyecto. Si no lo tienes claro, elige «Todavía no lo sé».</p>
   </div>
+  {%- endif %}
   <div class="dos-campos">
     <div class="campo">
       <label for="{{ idf }}-nombre">Nombre</label>
@@ -37,7 +51,7 @@
       <p class="error" id="{{ idf }}-tel-error" hidden>Escribe un teléfono de 9 cifras que empiece por 6, 7, 8 o 9, por ejemplo 600 123 456.</p>
     </div>
   </div>
-  <button class="boton boton-principal" type="submit">Pide tu estudio personalizado {{ icono("flecha", "icono flecha") }}</button>
+  <button class="boton boton-principal" type="submit">Pide tu estudio<span class="solo-lectores"> personalizado</span> {{ icono("flecha", "icono flecha") }}</button>
   <p class="privacidad-nota">Usamos tus datos solo para preparar tu estudio y llamarte. Más información en la <a href="{{ '/privacidad/' | url }}">política de privacidad</a>.</p>
   <p class="mensaje mal" data-fallo role="alert" hidden>No hemos podido enviar tus datos. Lo que has escrito sigue aquí: vuelve a intentarlo o escríbenos a <a href="mailto:{{ sitio.correo }}">{{ sitio.correo }}</a>.</p>
 </form>

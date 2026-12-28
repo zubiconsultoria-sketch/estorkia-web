@@ -458,7 +458,8 @@ export async function fase2b({ anota, nav, sh, OUT, servir, texto, base: baseRea
   {
     const fallos = [];
     const orden = (leer("index.html").match(/<section class="[^"]*" id="[^"]+"|<section class="portada"/g) || []).map((x) => (x.match(/id="([^"]+)"/) || [, "portada"])[1]);
-    if (orden.slice(0, 3).join() !== "portada,que-hacemos,como") fallos.push("orden: " + orden.slice(0, 4).join(" → "));
+    const debe = "portada,que-hacemos,como,test,ejemplo,aqui,calendario,preguntas,estudio";
+    if (orden.join() !== debe) fallos.push("orden: " + orden.join(" → "));
     for (const ancho of [320, 360, 390, 768, 1024, 1280, 1440, 1920]) {
       const { c, p } = await nuevo(ancho, { reducedMotion: "reduce" });
       await p.goto(base + "/"); await p.evaluate(() => document.fonts.ready);
