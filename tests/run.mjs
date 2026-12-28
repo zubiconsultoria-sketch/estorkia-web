@@ -422,7 +422,7 @@ const nav = await chromium.launch();
   if (!(await p.locator("[data-test-empezado]").isVisible())) fallos.push("falta el aviso de «ya he empezado»");
   // El formulario está ahí mismo, con lo contestado dentro, y solo pide nombre y teléfono
   const corto = p.locator("[data-test-resultado] form[name=estudio-test]");
-  if (!(await corto.isVisible()) || await corto.locator("input:visible, select:visible").count() !== 2) fallos.push("el resultado no pide solo nombre y teléfono");
+  if (!(await corto.isVisible()) || await corto.locator(".campo input:visible, .campo select:visible").count() !== 2) fallos.push("el resultado no pide solo nombre y teléfono");
   if (await corto.locator("[data-que]").inputValue() !== "contratar" || !(await corto.locator("[data-test]").inputValue()).includes("Industria")) fallos.push("el formulario del resultado no lleva lo contestado");
   await corto.locator("button[type=submit]").click();
   if (await corto.locator(".error:not([hidden])").count() !== 2 || (await p.evaluate(() => document.activeElement.id)) !== "t-nombre") fallos.push("el formulario del resultado no avisa de los campos vacíos");

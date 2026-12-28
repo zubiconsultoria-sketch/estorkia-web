@@ -92,6 +92,8 @@ export async function fase5({ anota, nav, sh, servir }) {
     // Escritorio: la hoja cruza sola hasta el cobro y se para; con el ratón vuelve al paso que se mira
     await p.locator("[data-cruce]").scrollIntoViewIfNeeded(); await p.locator(".cruce-escena").evaluate((e) => e.scrollIntoView({ block: "center" }));
     await p.waitForFunction(() => document.querySelector("[data-cruce]").dataset.paso === "4", null, { timeout: 6000 }).catch(() => f.push("la hoja no llega al cobro"));
+    const montes = await p.locator(".cruce-montes").evaluate((e) => { const r = e.getBoundingClientRect(); return r.left <= 0 && r.right >= document.documentElement.clientWidth; }); if (!montes) f.push("los montes no llegan a los dos bordes");
+    const logo = await p.locator(".cabecera .logo img").evaluate((i) => ({ src: i.currentSrc, ok: i.naturalWidth >= 128 })); if (!logo.ok || !/sello-300/.test(logo.src)) f.push("la cabecera no lleva el sello");
     await p.locator('[data-cruce-paso="2"]').hover(); if (await p.locator("[data-cruce]").getAttribute("data-paso") !== "2") f.push("el ratón no mueve la hoja");
     for (const x of await p.locator(".puente-mini path, .cruce-puente path").evaluateAll((l) => l.map((e) => getComputedStyle(e).fill))) if (x !== "none") f.push("un puente sale relleno: " + x);
     await c.close();

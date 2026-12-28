@@ -30,8 +30,8 @@
 <link rel="stylesheet" href="{{ '/assets/css/tokens.css' | url }}">
 <link rel="stylesheet" href="{{ '/assets/css/fuentes.css' | url }}">
 <link rel="stylesheet" href="{{ '/assets/css/estorkia.css' | url }}">
-<link rel="icon" href="{{ '/favicon.ico' | url }}" sizes="any">
-<link rel="icon" href="{{ '/favicon.svg' | url }}" type="image/svg+xml">
+<link rel="icon" href="{{ '/favicon.ico' | url }}" sizes="48x48">
+<link rel="icon" href="{{ '/favicon.png' | url }}" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | url }}">
 <link rel="alternate" type="application/rss+xml" title="Noticias de Estorkia" href="https://estorkia.com/noticias/feed.xml">
 <link rel="manifest" href="{{ '/site.webmanifest' | url }}">
@@ -69,12 +69,12 @@
 <body class="{{ claseBody }}">
 {%- if soloAnuncio %}
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-<header class="cabecera cabecera-minima"><div class="contenedor"><span class="logo"><img src="{{ '/assets/img/estorkia-negativo.svg' | url }}" width="150" height="52" alt="Estorkia, consultoría de subvenciones"></span></div></header>
+<header class="cabecera cabecera-minima"><div class="contenedor"><span class="logo"><img src="{{ '/assets/img/sello-300.png' | url }}" width="64" height="64" alt="Estorkia, consultoría de subvenciones"></span></div></header>
 {%- elif not sinCabecera %}
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="cabecera">
   <div class="contenedor">
-    <a class="logo" href="{{ '/' | url }}" aria-label="Estorkia, ir al inicio">{% if portada %}<img src="{{ '/assets/img/estorkia-subvenciones-negativo.svg' | url }}" width="180" height="60" alt="Estorkia, consultoría de subvenciones">{% else %}<img src="{{ '/assets/img/estorkia-negativo.svg' | url }}" width="150" height="52" alt="Estorkia">{% endif %}</a>
+    <a class="logo" href="{{ '/' | url }}" aria-label="Estorkia, ir al inicio"><img src="{{ '/assets/img/sello-300.png' | url }}" width="64" height="64" alt="Estorkia, consultoría de subvenciones"></a>
     <button class="boton-menu" type="button" aria-expanded="false" aria-controls="menu" hidden><span class="barras" aria-hidden="true"><span></span><span></span><span></span></span><span class="texto-boton">Menú</span></button>
     <nav class="menu" id="menu" aria-label="Principal">
       <ul>
@@ -105,7 +105,7 @@
   <div class="contenedor">
     <div class="columnas">
       <div>
-        <a class="logo" href="{{ '/' | url }}" aria-label="Estorkia, ir al inicio"><img src="{{ '/assets/img/estorkia-negativo.svg' | url }}" width="160" height="56" alt="Estorkia" loading="lazy"></a>
+        <a class="logo" href="{{ '/' | url }}" aria-label="Estorkia, ir al inicio"><img src="{{ '/assets/img/sello-300.png' | url }}" width="120" height="120" alt="Estorkia, consultoría de subvenciones" loading="lazy"></a>
         <p>Consultoría de subvenciones en Vitoria-Gasteiz para pymes y autónomos de Álava, Bizkaia y Gipuzkoa.</p>
         <a class="boton boton-borde" href="{{ '/contacto/#te-llamamos' | url }}" data-llamada>{{ icono("telefono") }}Te llamamos</a>
       </div>
@@ -149,7 +149,6 @@
       </div>
     </div>
     <div class="cierre">
-      <img class="sello" src="{{ '/assets/img/sello-144.png' | url }}" width="64" height="64" alt="" loading="lazy">
       <ul>
         <li>© {{ entorno.anio }} Estorkia</li>
         <li><a href="{{ '/aviso-legal/' | url }}">Aviso legal</a></li>

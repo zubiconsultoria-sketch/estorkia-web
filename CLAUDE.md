@@ -35,7 +35,8 @@ Sustituyen a lo que las reglas dicen de Netlify:
   - El resultado del test lleva el formulario ahí mismo (nombre y teléfono; lo demás ya está contestado). En cada convocatoria, «¿Me encaja esta ayuda?» abre el mismo formulario corto con la ayuda puesta. Los dos llegan a Formspree como `estudio`.
   - La barra fija del móvil se esconde con el botón de la portada, el test o un formulario a la vista.
   - Letra: ocho tamaños (`--t-*` en `tokens.css`). Sin etiquetas encima de los títulos, salvo en la portada, el cartel y las tarjetas.
-  - **Letra de los titulares, por confirmar por los socios:** Lexend en lugar de Archivo ancha, porque el cliente pidió una letra más clara. Si no convence, se vuelve cambiando `--font-display` y `fuentes.css`. Las imágenes para compartir siguen con Archivo hasta que se confirme.
+  - **Letra de los titulares, por confirmar por los socios:** Lexend en lugar de Archivo ancha, porque el cliente pidió una letra más clara. Si no convence, se vuelve cambiando `--font-display`, `fuentes.css` y las tres órdenes `og-*`.
+  - **Logo y sello, decidido por el cliente:** un único dibujo, el sello redondo crema con la cigüeña negra sobre el puente (`encargos/archivos/logo-sello-2026-12-28.png`, sin fondo). Sustituye a los dos logotipos en negativo y al sello azul en toda la web. En el icono de la pestaña va solo su círculo central, porque las letras no se leen a 16 px.
 
 La web anterior (varias páginas, Python, Cloudflare/Netlify) está en la rama `web-anterior`, solo como consulta.
 

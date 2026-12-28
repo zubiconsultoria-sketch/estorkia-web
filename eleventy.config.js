@@ -10,7 +10,7 @@ const PRODUCCION = process.env.ENTORNO === "produccion";
 const ARTEFACTO = process.env.VISTA === "artefacto"; // vista previa en enlace privado de Claude
 
 export default function (eleventyConfig) {
-  for (const p of ["src/assets", "src/favicon.ico", "src/favicon.svg", "src/apple-touch-icon.png",
+  for (const p of ["src/assets", "src/favicon.ico", "src/favicon.png", "src/apple-touch-icon.png",
     "src/icon-192.png", "src/icon-512.png", "src/CNAME", "src/.nojekyll"]) {
     eleventyConfig.addPassthroughCopy(p);
   }

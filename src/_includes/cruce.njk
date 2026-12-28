@@ -7,9 +7,10 @@
     <p class="entradilla">Tú nos lo cuentas. Nosotros cruzamos contigo todo el papeleo.</p>
     <div class="cruce-cuerpo" data-cruce data-paso="1">
       <div class="cruce-escena" aria-hidden="true">
-        <svg class="cruce-montes" viewBox="0 0 1200 300" preserveAspectRatio="none" focusable="false"><path d="M-400 300V190C-250 120-120 130 0 175S250 90 400 130s200 60 330 20 260-70 470 20 300 10 400 40V300Z"/><path d="M-400 300V240C-200 190 50 250 260 205S650 235 830 200s300 45 770 10V300Z"/></svg>
+        <svg class="cruce-montes" viewBox="0 0 1200 300" preserveAspectRatio="none" focusable="false"><path d="M0 300V175C100 210 250 90 400 130s200 60 330 20 260-70 470 20V300Z"/><path d="M0 300V235C80 240 180 222 260 205S650 235 830 200s250 40 370 25V300Z"/></svg>
         <svg class="cruce-puente" viewBox="0 0 1200 300" preserveAspectRatio="none" focusable="false"><path class="pilar" d="M150 210V300M450 210V300M750 210V300M1050 210V300"/>
-          {%- for x in [150,240,330,420,510,600,690,780,870,960,1050] %}<path class="tirante" d="M{{ x }} 210V{{ (210 - (1 - ((x - 600) / 560) ** 2) * 186) | round(1) }}"/>{% endfor %}<path class="arco" d="M40 210Q600 -162 1160 210"/><path class="tablero" d="M-400 210H1600"/></svg>
+          {%- for x in [150,240,330,420,510,600,690,780,870,960,1050] %}<path class="tirante" d="M{{ x }} 210V{{ (210 - (1 - ((x - 600) / 560) ** 2) * 186) | round(1) }}"/>{% endfor %}<path class="arco" d="M40 210Q600 -162 1160 210"/></svg>
+        <span class="cruce-tablero"></span>
         {%- for p in pasos %}
         <span class="cruce-n cruce-n{{ loop.index }}">{{ loop.index }}</span>
         {%- endfor %}
