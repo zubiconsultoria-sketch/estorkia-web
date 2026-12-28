@@ -72,7 +72,7 @@ const paginas = [
   },
   {
     slug: "subvenciones-autonomos-alava", menu: "Autónomos", tipo: "inversion", necesidad: "emprender",
-    titulo: "Subvenciones para autónomos en Álava | Estorkia",
+    titulo: "Ayudas y subvenciones para autónomos en Álava | Estorkia",
     descripcion: "Qué ayudas pueden pedir los autónomos de Álava, si estás empezando o ya llevas años, y qué papeles tener a mano para no quedarte fuera.",
     h1: "Subvenciones para autónomos en Álava",
     respuesta: "Un autónomo de Álava puede pedir muchas de las mismas ayudas que una empresa pequeña, además de algunas pensadas para quien empieza. Lo que decide cuáles son tuyas es la fecha de alta, la actividad y si trabajas solo o con más gente.",
