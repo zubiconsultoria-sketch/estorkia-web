@@ -50,14 +50,13 @@ layout: base.njk
     </aside>
   </div>
 </article>
-<section class="seccion llamada-final fondo-marino" aria-labelledby="titulo-encaja">
+<section class="seccion llamada-final" aria-labelledby="titulo-encaja">
   <div class="contenedor">
     <img src="{{ '/assets/img/sello-144.png' | url }}" width="72" height="72" alt="" loading="lazy">
-    <h2 id="titulo-encaja">¿Te puede encajar? Pide tu estudio personalizado</h2>
+    <h2 id="titulo-encaja">¿Te puede <em>encajar</em>? Pide tu estudio personalizado</h2>
     <p class="entradilla">Cuéntanos qué quieres hacer y te decimos qué ayudas podrían encajar con tu empresa. Te ayudamos a crecer.</p>
     <div class="botones">
-      <a class="boton boton-coral" href="{{ '/#estudio' | url }}">Pide tu estudio personalizado</a>
-      <a class="boton boton-borde" href="{{ '/contacto/#te-llamamos' | url }}" data-llamada>{{ icono("telefono") }}Te llamamos</a>
+      <a class="boton boton-coral" href="{{ '/#estudio' | url }}">Pide tu estudio</a>
     </div>
   </div>
 </section>
@@ -65,7 +64,7 @@ layout: base.njk
 {%- if mas.length %}
 <section class="seccion" aria-labelledby="titulo-mas">
   <div class="contenedor">
-    <h2 id="titulo-mas" class="mb-24">Más noticias</h2>
+    <h2 id="titulo-mas" class="mb-24">Más <em>noticias</em></h2>
     <div class="lista-noticias">
       {%- for n in mas | batch(3) | first %}{% set nivel = "h3" %}{% set primera = false %}{% include "noticia-tarjeta.njk" %}{% endfor %}
     </div>

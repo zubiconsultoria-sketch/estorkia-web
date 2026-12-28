@@ -15,7 +15,6 @@ export default function () {
     .map((texto) => ({ texto, pendiente: /^\[.*\]$/.test(texto) }));
   return {
     empezamos: parrafos("Cómo empezamos y por qué"),
-    nombre: parrafos("De dónde viene el nombre"),
     pendiente: /^\[.*\]\s*$/m.test(md),
   };
 }

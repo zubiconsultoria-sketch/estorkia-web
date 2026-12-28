@@ -262,7 +262,7 @@ export async function fase2b({ anota, nav, sh, OUT, servir, texto, base: baseRea
     await portada.c.close();
     if (errores.length) fallos.push(errores.join(" | "));
     await c.close();
-    anota("Calendario con cero ayudas publicadas: hojas completas con hoy, «Estamos revisando las ayudas de este mes» y cartel", !fallos.length, fallos.join(" | ") || "12 hojas sin ayudas, panel con mensaje y «Te llamamos»");
+    anota("Calendario con cero ayudas publicadas: hojas completas con hoy, «Estamos revisando las ayudas de este mes» y cartel", !fallos.length, fallos.join(" | ") || "12 hojas sin ayudas, panel con mensaje y «Pide tu estudio»");
   }
 
   /* Movimiento reducido: la hoja cambia sin animación */
@@ -338,7 +338,7 @@ export async function fase2b({ anota, nav, sh, OUT, servir, texto, base: baseRea
     for (const f of fs.readdirSync(WEB, { recursive: true }).filter((x) => /\.(html|js|xml|txt)$/.test(x))) {
       const cont = leer(f); ajenas.filter((a) => cont.includes(`"${a.id}"`) || cont.includes(`-${a.id}"`)).forEach((a) => fallos.push(`${f}: aparece «${a.id}», que no es destacada`));
     }
-    if (!/<h2 id="titulo-tablero">Convocatorias destacadas<\/h2>/.test(h)) fallos.push("título del listado");
+    if (!/<h2 id="titulo-tablero">Convocatorias <em>destacadas<\/em><\/h2>/.test(h)) fallos.push("título del listado");
     const enlaces = [...h.matchAll(/href="#([^"]+)"/g)].map((x) => x[1]).filter((id) => /^(c-|conv-)/.test(id));
     const rotos = [...new Set(enlaces)].filter((id) => !h.includes(`id="${id}"`));
     if (rotos.length) fallos.push(`anclas sin destino: ${rotos.slice(0, 3).join(", ")}`);
@@ -483,11 +483,11 @@ export async function fase2b({ anota, nav, sh, OUT, servir, texto, base: baseRea
   {
     const fallos = [];
     const h = leer("convocatorias/index.html"), port = leer("index.html");
-    if (!/<h2 id="titulo-calendario">Calendario de subvenciones 2027<\/h2>/.test(h)) fallos.push("H2 del calendario");
+    if (!/<h2 id="titulo-calendario">Calendario de <em>subvenciones<\/em> 2027<\/h2>/.test(h)) fallos.push("H2 del calendario");
     if ((h.match(/<h3 id="titulo-[a-z]+" tabindex="-1"><span class="hoja-nombre">[A-Z][a-z]+<\/span> <span class="hoja-anio">2027<\/span><\/h3>/g) || []).length !== 12) fallos.push("H3 por mes");
     if ((h.match(/<table class="dias">\s*<caption/g) || []).length !== 12) fallos.push("tabla de días con título en cada mes");
     const cartel = port.split('class="cartel-calendario"')[1]?.split("</a>")[0] || "";
-    if (!/<h2 id="titulo-calendario">Calendario de subvenciones 2027<\/h2>/.test(cartel) || /<h[3-6]/.test(cartel) || !/sello-300\.png/.test(cartel)) fallos.push("portada: cartel con H2, sello y sin más encabezados");
+    if (!/<h2 id="titulo-calendario">Calendario de <em>subvenciones<\/em> 2027<\/h2>/.test(cartel) || /<h[3-6]/.test(cartel) || !/sello-300\.png/.test(cartel)) fallos.push("portada: cartel con H2, sello y sin más encabezados");
     const parrafos = h.split('id="usar-calendario"')[1].split('<h3')[0];
     const palabras = texto(parrafos.split('<div class="texto">')[1]).split(" ").length;
     if (palabras < 200 || palabras > 300) fallos.push(`texto útil de ${palabras} palabras`);

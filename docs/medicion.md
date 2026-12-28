@@ -5,7 +5,6 @@
 | Dato | Dónde |
 |---|---|
 | Solicitudes de estudio | Formspree o el correo: mensajes con el asunto «Estudio personalizado» |
-| Llamadas pedidas | Mensajes con el asunto «Te llamamos» |
 | Avisos pedidos | Mensajes con el asunto «Avísame cuando abra». **Los avisos se envían a mano** |
 | Visitas | Todavía no se miden: hay que elegir una de las dos opciones de abajo |
 
@@ -42,7 +41,7 @@ Hasta entonces la función `medir()` de la web reconoce los eventos, pero no los
 En `src/_data/sitio.json`, cuando exista la cuenta:
 
 ```json
-"google_ads": { "id": "AW-000000000", "estudio_enviado": "etiqueta-1", "te_llamamos_enviado": "etiqueta-2" }
+"google_ads": { "id": "AW-000000000", "estudio_enviado": "etiqueta-1" }
 ```
 
 Con eso aparece el aviso de cookies y cambian solas las páginas de cookies y de privacidad. Antes de activarlo, el asesor debe revisar esos dos textos, y en Google Ads hay que dejar apagadas las conversiones mejoradas.

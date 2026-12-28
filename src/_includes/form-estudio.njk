@@ -5,11 +5,11 @@
   {%- if corto == "ayuda" %}
   <div class="cabeza-dialogo"><h2 id="titulo-form-{{ idf }}" class="h-form">¿Me encaja esta ayuda?</h2><button class="cerrar" type="button" data-cerrar aria-label="Cerrar">{{ icono("cerrar") }}</button></div>
   <p class="m-0"><strong data-encaje-nombre></strong></p>
-  <p class="m-0">Te llamamos en 24 horas laborables y lo miramos contigo.</p>
+  <p class="m-0">Déjanos tu nombre y tu teléfono. Te respondemos en 24 horas laborables.</p>
   <input type="hidden" name="ayuda_interes" value="" data-encaje-ayuda>
   {%- elif corto %}
   <h3 id="titulo-form-{{ idf }}" class="h-form">¿Lo miramos contigo?</h3>
-  <p class="m-0">Déjanos tu nombre y tu teléfono. Te llamamos en 24 horas laborables y te preparamos el estudio.</p>
+  <p class="m-0">Déjanos tu nombre y tu teléfono. Te respondemos en 24 horas laborables y te preparamos el estudio.</p>
   <input type="hidden" name="que_quieres_hacer" value="" data-que>
   {%- else %}
   <h2 id="titulo-form-{{ idf }}" class="h-form">Cuéntanos qué quieres hacer</h2>
@@ -52,6 +52,6 @@
     </div>
   </div>
   <button class="boton boton-principal" type="submit">Pide tu estudio<span class="solo-lectores"> personalizado</span> {{ icono("flecha", "icono flecha") }}</button>
-  <p class="privacidad-nota">Usamos tus datos solo para preparar tu estudio y llamarte. Más información en la <a href="{{ '/privacidad/' | url }}">política de privacidad</a>.</p>
+  <p class="privacidad-nota">Usamos tus datos solo para preparar tu estudio y hablar contigo. Más información en la <a href="{{ '/privacidad/' | url }}">política de privacidad</a>.</p>
   <p class="mensaje mal" data-fallo role="alert" hidden>No hemos podido enviar tus datos. Lo que has escrito sigue aquí: vuelve a intentarlo o escríbenos a <a href="mailto:{{ sitio.correo }}">{{ sitio.correo }}</a>.</p>
 </form>

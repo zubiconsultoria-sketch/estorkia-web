@@ -14,12 +14,11 @@
       </ol>
     </nav>
     {%- endif %}
-    <h1>{{ h1 }}</h1>
+    <h1>{{ h1 | enlinea | safe }}</h1>
     {%- if entradilla %}<p class="entradilla">{{ entradilla }}</p>{% endif %}
     {%- if botonesCabeza %}
     <div class="botones">
-      <a class="boton boton-coral" href="{{ '/#estudio' | url }}">Pide tu estudio personalizado</a>
-      <a class="boton boton-borde" href="{{ '/contacto/#te-llamamos' | url }}" data-llamada>Te llamamos</a>
+      <a class="boton boton-coral" href="{{ '/#estudio' | url }}">Pide tu estudio</a>
     </div>
     {%- endif %}
   </div>

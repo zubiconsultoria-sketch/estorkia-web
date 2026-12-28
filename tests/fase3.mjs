@@ -8,7 +8,7 @@ const LOCALES = ["subvenciones-para-contratar-en-vitoria", "subvenciones-comerci
 const MENSAJES = {
   empezado: "Puede que todavía haya opciones. Depende de cada ayuda y lo miramos contigo.",
   pronto: "Espera un momento. Muchas ayudas hay que pedirlas antes de empezar.",
-  duda: "Te ayudamos a aclararlo en una llamada corta.",
+  duda: "Cuéntanoslo y te ayudamos a aclararlo.",
   tiempo: "Estás a tiempo de mirarlo. Antes de pagar o firmar, habla con nosotros.",
 };
 
@@ -54,7 +54,7 @@ export async function fase3({ anota, nav, sh, OUT, servir, texto }) {
     for (const [k, v] of [["que", "contratar"], ["cuando", "menos-un-mes"], ["hecho", "no"]]) { await p.locator(`input[name=llego_${k}][value="${v}"]`).check(); await p.locator("[data-llego-siguiente]").click(); }
     await axe(p, "/llego-a-tiempo/ con resultado", fallos);
     await p.goto(`${V.base}/contacto/`);
-    for (const f of ["estudio", "te-llamamos"]) if (!(await p.locator(`main form[name=${f}] [data-llego]`).inputValue()).startsWith("Contratar a alguien · Empieza: En menos de un mes")) fallos.push(`las respuestas no llegan a ${f}`);
+    for (const f of ["estudio"]) if (!(await p.locator(`main form[name=${f}] [data-llego]`).inputValue()).startsWith("Contratar a alguien · Empieza: En menos de un mes")) fallos.push(`las respuestas no llegan a ${f}`);
     if (await p.locator("#k-que").inputValue() !== "contratar") fallos.push("no elige «Contratar» en el formulario");
     if (new URL(p.url()).search) fallos.push("respuestas en la dirección");
     await c.close();
@@ -160,7 +160,7 @@ export async function fase3({ anota, nav, sh, OUT, servir, texto }) {
     const enlaces = await p.$$eval("a[href]", (l) => l.map((a) => a.getAttribute("href")));
     for (const e of enlaces) if (!permitidos.test(e)) fallos.push(`enlace que distrae: ${e}`);
     if (await p.locator(".menu,.barra-movil").count()) fallos.push("tiene menú o barra");
-    if (!(await p.locator("form[name=te-llamamos] [data-test]").inputValue()).startsWith("Comercio u hostelería")) fallos.push("las respuestas no llegan a «Te llamamos»");
+    if (!(await p.locator("main form[name=estudio] [data-test]").inputValue()).startsWith("Comercio u hostelería")) fallos.push("las respuestas no llegan al formulario");
     if (await p.locator(".preguntas details").count() !== 3) fallos.push("no son tres preguntas");
     await axe(p, "/estudio/", fallos); await c.close();
     anota("/estudio/: noindex, fuera del sitemap y sin enlaces que distraigan", !fallos.length, fallos.join(" | ") || `${enlaces.length} enlaces, todos internos de la página o legales`);

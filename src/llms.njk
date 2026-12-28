@@ -16,7 +16,7 @@ eleventyExcludeFromCollections: true
 - [{{ t.nombre }}](https://estorkia.com/tipos-de-ayuda/{{ t.slug }}/): {{ t.corto }}
 {%- endfor %}
 {%- for l in locales %}
-- [{{ l.h1 }}](https://estorkia.com/{{ l.slug }}/): {{ l.descripcion }}
+- [{{ l.h1 | replace("*", "") }}](https://estorkia.com/{{ l.slug }}/): {{ l.descripcion }}
 {%- endfor %}
 - [¿Llego a tiempo?](https://estorkia.com/llego-a-tiempo/): tres preguntas para saber si conviene esperar antes de pagar o firmar.
 - [Contacto](https://estorkia.com/contacto/)

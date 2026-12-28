@@ -134,9 +134,9 @@ export async function fase2({ anota, nav, sh, sha, OUT, servir, texto, RAIZ, bas
     const vacio = await p.locator("[data-vacio-total]").isVisible();
     const lista = await p.locator("[data-tablero]").count();
     const t = texto(h);
-    const ok = vacio && !lista && t.includes("Estamos revisando una a una") && t.includes("Cómo leer un plazo") && /Te llamamos/.test(t);
+    const ok = vacio && !lista && t.includes("Estamos revisando una a una") && t.includes("Cómo leer un plazo") && /Pide tu estudio/.test(t);
     await p.close();
-    anota("Cero ayudas publicadas: /convocatorias/ completa y con sentido", ok, ok ? "mensaje de revisión, «Cómo leer un plazo», estudio y «Te llamamos»" : `vacío ${vacio}, lista ${lista}`);
+    anota("Cero ayudas publicadas: /convocatorias/ completa y con sentido", ok, ok ? "mensaje de revisión, «Cómo leer un plazo», y «Pide tu estudio»" : `vacío ${vacio}, lista ${lista}`);
   }
 
   /* G. Filtros: solos, combinados, teclado, dirección y «atrás» ── */
@@ -206,7 +206,7 @@ export async function fase2({ anota, nav, sh, sha, OUT, servir, texto, RAIZ, bas
     if (/"Event"|GovernmentService/.test(JSON.stringify(ld))) fallos.push("usa Event o GovernmentService");
     for (const [tipo, nec] of [["inversion", "invertir"], ["contratacion", "contratar"], ["digitalizacion", "digitalizar"], ["energia", "energia"], ["innovacion", "innovar"]])
       if (!leer(`/tipos-de-ayuda/${tipo}/`).includes(`href="/convocatorias/?necesidad=${nec}"`)) fallos.push(`${tipo} sin enlace al tablero filtrado`);
-    if (!/<title>Convocatorias de subvenciones 2027 en Euskadi \| Estorkia<\/title>/.test(h) || !/<h1>Convocatorias de ayudas y subvenciones 2027<\/h1>/.test(h)) fallos.push("título o H1");
+    if (!/<title>Convocatorias de subvenciones 2027 en Euskadi \| Estorkia<\/title>/.test(h) || !/<h1>Convocatorias de <em>ayudas y subvenciones<\/em> 2027<\/h1>/.test(h)) fallos.push("título o H1");
     const plazo = texto(h.split('id="titulo-plazo"')[1].split("</section>")[0]).split(" ").length;
     if (plazo < 120 || plazo > 200) fallos.push(`texto «Cómo leer un plazo» de ${plazo} palabras`);
     anota("Tarjetas de convocatoria, SEO del tablero y enlaces desde cada tipo de ayuda", !fallos.length, fallos.join(" | ") || `tarjeta completa, ItemList, texto de ${plazo} palabras, 5 tipos enlazados`);
@@ -266,7 +266,7 @@ export async function fase2({ anota, nav, sh, sha, OUT, servir, texto, RAIZ, bas
       ["fecha y actualizada", /Publicada el <time datetime="2026-12-12">[\s\S]*Actualizada el <time datetime="2026-12-20">/.test(h)],
       ["foto con alt y crédito", /alt="Cigüeña sobre el puente al atardecer"/.test(h) && h.includes("Foto: Estorkia")],
       ["fuente oficial en otra pestaña", /href="https:\/\/example.org\/fuente" target="_blank" rel="noopener"/.test(h)],
-      ["cierre", h.includes("¿Te puede encajar? Pide tu estudio personalizado") && h.includes("Te llamamos")],
+      ["cierre", h.includes("¿Te puede <em>encajar</em>? Pide tu estudio personalizado") && !h.includes("Te llamamos")],
       ["tres en «Más noticias»", (await p.locator('section:has(#titulo-mas) .noticia-fila').count()) === 3],
       ["título ≤ 60", ((h.match(/<title>([^<]*)<\/title>/) || [])[1] || "").length <= 60],
       ["og 1200×630 propia", h.includes('og:image" content="https://estorkia.com/assets/img/noticias/prueba-foto-og.jpg"')],

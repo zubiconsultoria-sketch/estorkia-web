@@ -107,21 +107,19 @@
         <div class="panel-vacio" data-panel-revision{% if m.total %} hidden{% endif %}>
           <p class="h-caja">Estamos revisando las ayudas de este mes</p>
           <p>Solo publicamos una ayuda cuando la hemos comprobado en su fuente oficial. Mientras tanto, te contamos qué podría encajar con tu proyecto.</p>
-          <a class="boton boton-coral" href="{{ '/contacto/#te-llamamos' | url }}" data-llamada>{{ icono("telefono") }}Te llamamos</a>
+          <a class="boton boton-coral" href="{{ '/#estudio' | url }}">Pide tu estudio</a>
         </div>
         <div class="panel-vacio" data-panel-filtro hidden>
           <p class="h-caja">Con este filtro no hay ayudas en {{ m.slug }}</p>
           <p>Prueba con otro territorio o con otra necesidad, o mira otro mes.</p>
           <div class="botones">
             <a class="boton boton-coral" href="{{ '/convocatorias/' | url }}" data-cal-quitar>Quitar el filtro</a>
-            <a class="boton boton-claro" href="{{ '/contacto/#te-llamamos' | url }}" data-llamada>{{ icono("telefono") }}Te llamamos</a>
           </div>
         </div>
         <div class="panel-cierre" data-panel-cierre{% if not m.total %} hidden{% endif %}>
           <p class="h-caja">¿Alguna encaja contigo? Pide tu estudio personalizado</p>
           <div class="botones">
             <a class="boton boton-coral" href="{{ '/#estudio' | url }}">Pide tu estudio<span class="solo-lectores"> personalizado</span></a>
-            <a class="boton boton-claro" href="{{ '/contacto/#te-llamamos' | url }}" data-llamada>{{ icono("telefono") }}Te llamamos</a>
           </div>
         </div>
         <nav class="panel-nav" aria-label="Meses junto a {{ m.slug }}">

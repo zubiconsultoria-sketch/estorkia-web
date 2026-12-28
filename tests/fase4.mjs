@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { AxeBuilder } from "@axe-core/playwright";
 
-const ADS = { id: "AW-000000000", estudio_enviado: "etiquetaEstudio", te_llamamos_enviado: "etiquetaLlamada" };
+const ADS = { id: "AW-000000000", estudio_enviado: "etiquetaEstudio" };
 const ES_GOOGLE = /(^|\.)(google|googletagmanager|googleadservices|doubleclick|google-analytics|gstatic|googlesyndication)\./;
 
 export async function fase4({ anota, nav, sh, OUT, servir }) {
@@ -40,7 +40,6 @@ export async function fase4({ anota, nav, sh, OUT, servir }) {
   };
   const campo = (cuerpo, n) => { const m = cuerpo.match(new RegExp(`name="${n}"\\r\\n\\r\\n([^\\r]*)`)); return m ? m[1] : null; };
   const pideEstudio = async (p) => { const f = p.locator('main form[name=estudio]').first(); await f.locator("select").selectOption("contratar"); await f.locator("[name=nombre]").fill("Persona de prueba"); await f.locator("[name=telefono]").fill("600123456"); await f.locator("button[type=submit]").click(); };
-  const pideLlamada = async (p) => { const f = p.locator('main form[name="te-llamamos"]'); await f.locator("[name=nombre]").fill("Persona de prueba"); await f.locator("[name=telefono]").fill("600123456"); await f.locator("button[type=submit]").click(); };
   const nombres = (e, n) => e.filter((x) => x.evento === n);
 
   /* 1. Sin identificador: ni aviso, ni cookies, ni Google */
@@ -51,7 +50,7 @@ export async function fase4({ anota, nav, sh, OUT, servir }) {
       if (await x.p.locator("[data-cookies],[data-preferencias]").count()) fallos.push(`${r}: aviso sin identificador`);
       if (await x.p.evaluate(() => localStorage.length)) fallos.push(`${r}: guarda algo permanente`);
     }
-    await x.p.goto(S.base + "/contacto/"); await pideLlamada(x.p); await x.p.locator('main [data-confirmacion="te-llamamos"]').waitFor({ state: "visible" });
+    await x.p.goto(S.base + "/contacto/"); await pideEstudio(x.p); await x.p.waitForURL("**/gracias/");
     const cookies = await x.c.cookies(); if (cookies.length) fallos.push(`${cookies.length} cookies`); if (x.google.length) fallos.push(`${x.google.length} peticiones a Google`);
     if (/googletagmanager|gtag\/js/.test(fs.readFileSync("/tmp/estorkia-f4-copia-sin/_site/index.html", "utf8"))) fallos.push("código de Google en la página");
     fallos.push(...x.errores); await x.c.close();
@@ -68,7 +67,7 @@ export async function fase4({ anota, nav, sh, OUT, servir }) {
     if (medidas[0] !== medidas[1]) fallos.push(`Aceptar y Rechazar no son iguales: ${medidas.join(" / ")}`);
     await x.p.locator("[data-cookies-rechazar]").click(); await x.p.goto(G.base + "/contacto/", { waitUntil: "networkidle" });
     if (await x.p.locator("[data-cookies]").isVisible()) fallos.push("vuelve a preguntar tras rechazar");
-    await pideLlamada(x.p); await x.p.locator('main [data-confirmacion="te-llamamos"]').waitFor({ state: "visible" });
+    await pideEstudio(x.p); await x.p.waitForURL("**/gracias/");
     if (x.google.length || (await x.c.cookies()).length) fallos.push("algo de Google tras rechazar");
     // Cambia de idea desde el pie: acepta, y después lo retira.
     const pref = x.p.locator("[data-preferencias]"); await pref.click(); await x.p.locator("[data-cookies-aceptar]").click(); await x.p.waitForTimeout(300);
@@ -119,13 +118,13 @@ export async function fase4({ anota, nav, sh, OUT, servir }) {
     await x.p.locator("#tablero [data-avisame]").first().click(); const d = x.p.locator("#dialogo-aviso"); await d.locator("[name=email]").fill("a@example.com"); await d.locator("[name=consentimiento]").check(); await d.locator("button[type=submit]").click(); await d.locator("[data-confirmacion]").waitFor({ state: "visible" }); una("aviso_pedido");
     await x.p.goto(S.base + "/contacto/"); await x.p.locator("[data-reserva]").evaluate((a) => { a.addEventListener("click", (e) => e.preventDefault()); a.click(); a.click(); }); una("reserva_abierta");
     // Envío que falla: no se cuenta. Al funcionar, una vez.
-    x.fallar(); await pideLlamada(x.p); await x.p.locator('main form[name="te-llamamos"] [data-fallo]').waitFor({ state: "visible" }); if (nombres(x.eventos, "te_llamamos_enviado").length) fallos.push("cuenta un envío fallido");
-    x.funcionar(); await pideLlamada(x.p); await x.p.locator('main [data-confirmacion="te-llamamos"]').waitFor({ state: "visible" }); una("te_llamamos_enviado");
+    x.fallar(); await pideEstudio(x.p); await x.p.locator('main form[name="estudio"] [data-fallo]').waitFor({ state: "visible" }); if (nombres(x.eventos, "estudio_enviado").length) fallos.push("cuenta un envío fallido");
+    x.funcionar();
     await x.p.goto(S.base + "/gracias/"); if (nombres(x.eventos, "estudio_enviado").length) fallos.push("abrir /gracias/ sin enviar cuenta como envío");
     await x.p.goto(S.base + "/contacto/"); await pideEstudio(x.p); await x.p.waitForURL("**/gracias/"); await x.p.waitForTimeout(200); await x.p.reload(); await x.p.reload(); await x.p.waitForTimeout(200); una("estudio_enviado");
     const todo = JSON.stringify(x.eventos); if (/Persona|600123456|example/.test(todo)) fallos.push("datos personales en un evento");
     if (x.google.length) fallos.push("peticiones a Google"); fallos.push(...x.errores); await x.c.close();
-    anota("Eventos: los siete, una vez cada uno, sin datos personales; recargar /gracias/ no duplica", !fallos.length, fallos.join(" | ") || `${x.eventos.length} eventos`);
+    anota("Eventos: los seis, una vez cada uno, sin datos personales; recargar /gracias/ no duplica", !fallos.length, fallos.join(" | ") || `${x.eventos.length} eventos`);
   }
 
   /* 4. Origen de los contactos */
@@ -134,7 +133,7 @@ export async function fase4({ anota, nav, sh, OUT, servir }) {
     const q = new URLSearchParams({ utm_source: raro, utm_medium: largo, utm_campaign: "calendario 2027", utm_term: "%00%3Cscript%3Ealert(1)%3C/script%3E", otro: "no" });
     await x.c.route("http://otra-web.example/**", (r) => r.fulfill({ contentType: "text/html; charset=utf-8", body: `<a href="${S.base}/tipos-de-ayuda/?${q.toString().replace(/&/g, "&amp;")}">ir</a>` }));
     await x.p.goto("http://otra-web.example/pagina-privada?dato=1"); await x.p.locator("a").click(); await x.p.waitForLoadState();
-    await x.p.goto(S.base + "/contacto/?utm_source=segundo"); await pideLlamada(x.p); await x.p.locator('main [data-confirmacion="te-llamamos"]').waitFor({ state: "visible" });
+    await x.p.goto(S.base + "/contacto/?utm_source=segundo"); await pideEstudio(x.p); await x.p.waitForURL("**/gracias/");
     const e = x.enviados.at(-1), utf = (v) => v === null ? null : Buffer.from(v, "utf8").toString();
     if (campo(e, "primera_pagina") !== "/tipos-de-ayuda/") fallos.push(`primera página: ${campo(e, "primera_pagina")}`);
     if (campo(e, "procedencia") !== "otra-web.example") fallos.push(`procedencia: ${campo(e, "procedencia")}`);
@@ -143,7 +142,7 @@ export async function fase4({ anota, nav, sh, OUT, servir }) {
     if (campo(e, "utm_campaign") !== "calendario 2027") fallos.push("utm_campaign"); if (campo(e, "utm_content") !== null) fallos.push("envía campos vacíos"); if (/dato=1|pagina-privada|name="otro"/.test(e)) fallos.push("envía más de lo prometido");
     if (await x.p.locator('img[src="x"]').count()) fallos.push("el utm se ha convertido en HTML"); fallos.push(...x.errores);
     // Los cinco formularios los llevan.
-    for (const [r, f] of [["/", "estudio"], ["/contacto/", "te-llamamos"], ["/convocatorias/", "avisame"], ["/convocatorias/", "novedades"], ["/estudio/", "te-llamamos"]]) { await x.p.goto(S.base + r); if (await x.p.locator(`form[name="${f}"] [data-origen]`).first().inputValue() !== "/tipos-de-ayuda/") fallos.push(`${r} ${f}: sin origen`); }
+    for (const [r, f] of [["/", "estudio"], ["/contacto/", "estudio"], ["/convocatorias/", "avisame"], ["/convocatorias/", "novedades"], ["/estudio/", "estudio"]]) { await x.p.goto(S.base + r); if (await x.p.locator(`form[name="${f}"] [data-origen]`).first().inputValue() !== "/tipos-de-ayuda/") fallos.push(`${r} ${f}: sin origen`); }
     await x.c.close();
     anota("Origen: primera página, dominio y utm_ como texto, con 100 caracteres como mucho", !fallos.length, fallos.join(" | ") || "símbolos, etiquetas HTML y 500 caracteres probados");
   }
@@ -152,13 +151,12 @@ export async function fase4({ anota, nav, sh, OUT, servir }) {
   {
     const fallos = [], x = await abrir(), conv = () => x.google.filter((u) => u.includes("/pagead/conversion/")).map((u) => decodeURIComponent(u));
     await x.p.goto(G.base + "/contacto/"); await x.p.locator("[data-cookies-aceptar]").click(); await x.p.waitForTimeout(300);
-    x.fallar(); await pideLlamada(x.p); await x.p.locator('main form[name="te-llamamos"] [data-fallo]').waitFor({ state: "visible" }); if (conv().length) fallos.push("conversión con envío fallido");
-    x.funcionar(); await pideLlamada(x.p); await x.p.locator('main [data-confirmacion="te-llamamos"]').waitFor({ state: "visible" }); await x.p.waitForTimeout(200);
-    if (conv().length !== 1 || !conv()[0].includes("AW-000000000/etiquetaLlamada")) fallos.push(`te_llamamos: ${conv().join()}`);
+    x.fallar(); await pideEstudio(x.p); await x.p.locator('main form[name="estudio"] [data-fallo]').waitFor({ state: "visible" }); if (conv().length) fallos.push("conversión con envío fallido");
+    x.funcionar();
     await pideEstudio(x.p); await x.p.waitForURL("**/gracias/"); await x.p.waitForTimeout(300); await x.p.reload(); await x.p.waitForTimeout(300);
-    if (conv().length !== 2 || !conv()[1].includes("AW-000000000/etiquetaEstudio")) fallos.push(`estudio: ${conv().slice(1).join() || "ninguna"}`);
+    if (conv().length !== 1 || !conv()[0].includes("AW-000000000/etiquetaEstudio")) fallos.push(`estudio: ${conv().join() || "ninguna"}`);
     if (/Persona|600123456|email|phone/.test(x.google.join())) fallos.push("datos personales a Google"); fallos.push(...x.errores); await x.c.close();
-    anota("Conversiones de Google Ads: solo dos, con permiso y envío aceptado, sin datos personales", !fallos.length, fallos.join(" | ") || "estudio_enviado y te_llamamos_enviado, una vez cada una");
+    anota("Conversiones de Google Ads: solo el estudio, con permiso y envío aceptado, sin datos personales", !fallos.length, fallos.join(" | ") || "estudio_enviado, una vez aunque se recargue");
   }
   S.srv.close(); G.srv.close();
 }

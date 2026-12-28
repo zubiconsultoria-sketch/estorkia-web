@@ -19,7 +19,7 @@ botonesCabeza: true
 <section class="seccion" aria-labelledby="titulo-quien">
   <div class="contenedor dos-columnas">
     <div class="texto">
-      <h2 id="titulo-quien">¿A quién le encaja este tipo de ayuda?</h2>
+      <h2 id="titulo-quien">¿A quién <em>le encaja</em> este tipo de ayuda?</h2>
       <div class="mt-20">{% for p in tipo.paraQuien %}<p>{{ p }}</p>{% endfor %}</div>
     </div>
     <div class="caja">
@@ -29,10 +29,10 @@ botonesCabeza: true
     </div>
   </div>
 </section>
-<section class="seccion fondo-blanco" aria-labelledby="titulo-preparar">
+<section class="seccion" aria-labelledby="titulo-preparar">
   <div class="contenedor dos-columnas">
     <div>
-      <h2 id="titulo-preparar">Qué hay que tener preparado</h2>
+      <h2 id="titulo-preparar">Qué hay que <em>tener preparado</em></h2>
       <p class="entradilla">{{ tipo.cuando }}</p>
     </div>
     <div class="caja">
@@ -53,15 +53,15 @@ botonesCabeza: true
         {%- endif %}
       </div>
       <div class="botones mt-0">
-        {%- if delTipo.length %}<a class="boton boton-marino" href="{{ ('/convocatorias/?necesidad=' + tipo.necesidad) | url }}">Ver las convocatorias {{ icono("flecha", "icono flecha") }}</a>{% endif %}
-        <a class="boton {{ 'boton-borde' if delTipo.length else 'boton-marino' }}" href="{{ '/convocatorias/#calendario' | url }}">Ver el calendario de ayudas</a>
+        {%- if delTipo.length %}<a class="boton boton-principal" href="{{ ('/convocatorias/?necesidad=' + tipo.necesidad) | url }}">Ver las convocatorias {{ icono("flecha", "icono flecha") }}</a>{% endif %}
+        <a class="boton {{ 'boton-borde' if delTipo.length else 'boton-principal' }}" href="{{ '/convocatorias/#calendario' | url }}">Ver el calendario de ayudas</a>
       </div>
     </div>
   </div>
 </section>
 <section class="seccion" aria-labelledby="titulo-errores">
   <div class="contenedor">
-    <h2 id="titulo-errores" class="mb-28">Lo que hace perder una ayuda</h2>
+    <h2 id="titulo-errores" class="mb-28">Lo que hace <em>perder</em> una ayuda</h2>
     <ul class="mt-0 errores rejilla dos">
       {%- for e in tipo.errores %}
       <li><strong>{{ e[0] }}</strong><p>{{ e[1] }}</p></li>
@@ -72,7 +72,7 @@ botonesCabeza: true
 <div class="contenedor puente-separador">{{ puente() }}</div>
 <section class="seccion" aria-labelledby="titulo-preguntas">
   <div class="contenedor">
-    <h2 id="titulo-preguntas" class="mb-24">Tres preguntas sobre {{ tipo.nombre | lower }}</h2>
+    <h2 id="titulo-preguntas" class="mb-24">Tres preguntas sobre <em>{{ tipo.nombre | lower }}</em></h2>
     <div class="preguntas">
       {%- for q in tipo.preguntas %}
       <details><summary>{{ q[0] }}<span class="signo" aria-hidden="true">+</span></summary><p>{{ q[1] }}</p></details>
@@ -80,9 +80,9 @@ botonesCabeza: true
     </div>
   </div>
 </section>
-<section class="seccion fondo-blanco" aria-labelledby="titulo-otros">
+<section class="seccion" aria-labelledby="titulo-otros">
   <div class="contenedor">
-    <h2 id="titulo-otros">Otras ayudas con las que trabajamos</h2>
+    <h2 id="titulo-otros">Otras ayudas <em>con las que trabajamos</em></h2>
     <div class="rejilla-auto rejilla dos">
       {%- for t in tipos %}{% if t.slug != tipo.slug %}
       <a class="tarjeta" href="{{ ('/tipos-de-ayuda/' + t.slug + '/') | url }}"><span class="pastilla-icono">{{ icono(t.icono) }}</span><h3>{{ t.nombre }}</h3><p>{{ t.corto }}</p></a>

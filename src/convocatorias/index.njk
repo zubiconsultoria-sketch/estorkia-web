@@ -4,7 +4,7 @@ titulo: "Convocatorias de subvenciones 2027 en Euskadi | Estorkia"
 descripcion: "Convocatorias de ayudas y subvenciones 2027 para pymes y autónomos de Álava, Bizkaia y Gipuzkoa: plazos, para qué sirven y quién puede pedirlas."
 migas: [{ texto: "Convocatorias", url: "/convocatorias/" }]
 ceja: "Convocatorias"
-h1: "Convocatorias de ayudas y subvenciones 2027"
+h1: "Convocatorias de *ayudas y subvenciones* 2027"
 faqClave: calendario
 ogImagenPagina: "https://estorkia.com/assets/img/og-calendario.jpg"
 entradilla: "Las convocatorias que hemos revisado para empresas y autónomos de Euskadi, con su plazo al día. Filtra por territorio y por lo que quieres hacer."
@@ -16,7 +16,7 @@ entradilla: "Las convocatorias que hemos revisado para empresas y autónomos de 
 {%- set c = convocatorias %}
 <section class="seccion calendario" id="calendario" aria-labelledby="titulo-calendario">
   <div class="contenedor">
-    <h2 id="titulo-calendario">Calendario de subvenciones {{ calendario.anio }}</h2>
+    <h2 id="titulo-calendario">Calendario de <em>subvenciones</em> {{ calendario.anio }}</h2>
     <p class="entradilla">Pasa las hojas mes a mes: qué días abren o terminan las ayudas, cuáles se esperan y, debajo, todo lo que tienes que saber de las que están abiertas.</p>
     <div class="cal-impresion" aria-hidden="true"><img src="{{ '/assets/img/sello-144.png' | url }}" width="72" height="72" alt=""><span>Lista actualizada el {{ calendario.generado | fecha }}</span></div>
     {%- if c.destacadas.length %}
@@ -58,7 +58,7 @@ entradilla: "Las convocatorias que hemos revisado para empresas y autónomos de 
 
 <section class="seccion tablero" id="tablero" aria-labelledby="titulo-tablero">
   <div class="contenedor">
-    <h2 id="titulo-tablero">Convocatorias destacadas</h2>
+    <h2 id="titulo-tablero">Convocatorias <em>destacadas</em></h2>
     {%- if c.destacadas.length %}
     <p class="resultado-filtros" role="status" data-resultado>{{ c.destacadas.length }} {{ "convocatoria" if c.destacadas.length == 1 else "convocatorias" }}</p>
     <ol class="lista-convocatorias" data-tablero data-anio="{{ c.anio }}">
@@ -73,16 +73,14 @@ entradilla: "Las convocatorias que hemos revisado para empresas y autónomos de 
       <p>Prueba con otro territorio o con otra necesidad. O cuéntanos tu proyecto y lo miramos contigo.</p>
       <div class="botones">
         <a class="boton boton-principal" href="{{ '/convocatorias/' | url }}" data-quitar-filtros>Quitar el filtro</a>
-        <a class="boton boton-borde" href="{{ '/contacto/#te-llamamos' | url }}" data-llamada>{{ icono("telefono") }}Te llamamos</a>
       </div>
     </div>
     {%- endif %}
     <div class="sin-resultados" data-vacio-total{% if c.destacadas.length %} hidden{% endif %}>
       <p class="h-caja">Estamos revisando una a una las convocatorias de {{ c.anio }}</p>
-      <p>Solo publicamos una convocatoria cuando la hemos comprobado en su fuente oficial. Mientras terminamos, te contamos por teléfono qué ayudas podrían encajar con tu proyecto.</p>
+      <p>Solo publicamos una convocatoria cuando la hemos comprobado en su fuente oficial. Mientras terminamos, cuéntanos tu proyecto y te decimos qué ayudas podrían encajar.</p>
       <div class="botones">
-        <a class="boton boton-principal" href="{{ '/#estudio' | url }}">Pide tu estudio personalizado</a>
-        <a class="boton boton-borde" href="{{ '/contacto/#te-llamamos' | url }}" data-llamada>{{ icono("telefono") }}Te llamamos</a>
+        <a class="boton boton-principal" href="{{ '/#estudio' | url }}">Pide tu estudio</a>
       </div>
     </div>
     <p class="nota aviso-bases">{{ icono("aviso") }}Las condiciones las fija cada organismo y pueden cambiar. Comprueba siempre las bases oficiales.</p>
@@ -94,10 +92,10 @@ entradilla: "Las convocatorias que hemos revisado para empresas y autónomos de 
   <div class="contenedor form-suelto">{% set modo = "avisame" %}{% include "form-avisos.njk" %}</div>
 </section>
 {%- endif %}
-<section class="seccion fondo-blanco" aria-labelledby="titulo-plazo">
+<section class="seccion" aria-labelledby="titulo-plazo">
   <div class="contenedor dos-columnas">
     <div>
-      <h2 id="titulo-plazo">Cómo leer un plazo</h2>
+      <h2 id="titulo-plazo">Cómo leer <em>un plazo</em></h2>
       <p class="entradilla">Cada tarjeta te dice en qué punto está la convocatoria. Esto es lo que significa cada aviso.</p>
     </div>
     <div class="texto">
@@ -112,11 +110,11 @@ entradilla: "Las convocatorias que hemos revisado para empresas y autónomos de 
 <section class="seccion" id="usar-calendario" aria-labelledby="titulo-usar">
   <div class="contenedor dos-columnas">
     <div>
-      <h2 id="titulo-usar">Cómo usar el calendario de ayudas</h2>
+      <h2 id="titulo-usar">Cómo usar <em>el calendario</em> de ayudas</h2>
       <p class="entradilla">Te sirve para ver qué se mueve cada mes y para llegar preparado cuando abra la ayuda que te interesa.</p>
     </div>
     <div class="texto">
-      <p>Cada hoja es un mes de {{ calendario.anio }}. Cambia de mes con los botones que llevan el nombre del mes anterior y del siguiente. Hoy sale marcado en marino, y los días en que una ayuda abre o termina su plazo llevan su nombre. Pincha cualquier nombre y bajarás directamente a su explicación completa. Si filtras por territorio o por lo que quieres hacer, la hoja cambia a la vez.</p>
+      <p>Cada hoja es un mes de {{ calendario.anio }}. Cambia de mes con los botones que llevan el nombre del mes anterior y del siguiente. Hoy sale marcado en azul, y los días en que una ayuda abre o termina su plazo llevan su nombre. Pincha cualquier nombre y bajarás directamente a su explicación completa. Si filtras por territorio o por lo que quieres hacer, la hoja cambia a la vez.</p>
       <p>La franja <strong>Se esperan</strong> reúne las convocatorias que aún no han salido. Las colocamos en el mes en que salió la edición anterior, así que la fecha puede moverse. Debajo de la hoja tienes <strong>las ayudas abiertas ese mes</strong>: para qué sirven, quién puede pedirlas, dónde y su fuente oficial.</p>
       <p>¿Por qué mirar las previstas? Porque cuando una ayuda abre, el plazo suele ser corto y piden papeles que llevan tiempo: presupuestos, datos de la empresa o certificados de estar al corriente. En muchas, además, el proyecto no puede empezar antes de pedirla. Si sabes que algo se espera para dentro de unos meses, puedes prepararlo con calma y llegar a tiempo.</p>
       <p>Las condiciones las fija cada organismo. Antes de pedir nada, lee siempre las bases oficiales; si te surgen dudas, lo miramos contigo.</p>

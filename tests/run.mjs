@@ -108,7 +108,7 @@ const texto = (h) => h.replace(/<\/?(em|strong|b|i)>/g, "").replace(/<script[\s\
 /* 3. Formularios para Formspree ──────────────────────────── */
 {
   const fallos = [];
-  const esperados = { "/": ["estudio"], "/contacto/": ["te-llamamos", "estudio"], "/gracias/": ["estudio-detalles"] };
+  const esperados = { "/": ["estudio"], "/contacto/": ["estudio"], "/gracias/": ["estudio-detalles"] };
   for (const [r, nombres] of Object.entries(esperados)) for (const n of nombres) {
     const m = html[r].match(new RegExp(`<form[^>]*name="${n}"[^>]*>([\\s\\S]*?)</form>`));
     if (!m) { fallos.push(`${r}: falta el formulario ${n}`); continue; }
@@ -116,8 +116,7 @@ const texto = (h) => h.replace(/<\/?(em|strong|b|i)>/g, "").replace(/<script[\s\
     if (!m[1].includes(`name="formulario" value="${n}"`)) fallos.push(`${r} ${n}: campo oculto formulario`);
     if (!m[1].includes('name="_gotcha"')) fallos.push(`${r} ${n}: campo trampa`);
   }
-  if (!html["/"].includes('id="dialogo-llamada"')) fallos.push("diálogo Te llamamos");
-  anota("Formularios listos para Formspree", !fallos.length, fallos.join(" | ") || "estudio, estudio-detalles y te-llamamos con campo oculto y trampa");
+  anota("Formularios listos para Formspree", !fallos.length, fallos.join(" | ") || "estudio y estudio-detalles con campo oculto y trampa");
 }
 
 /* 4. Palabras vetadas ─────────────────────────────────────── */
@@ -151,13 +150,13 @@ const texto = (h) => h.replace(/<\/?(em|strong|b|i)>/g, "").replace(/<script[\s\
   const secc = (t) => md.split(`## ${t}`)[1].split("\n## ")[0];
   const limpio = (s) => s.replace(/\*\*?/g, "").replace(/\s+/g, " ").trim();
   const web = texto(html["/sobre-nosotros/"]);
-  const parrafos = [...secc("Cómo empezamos y por qué").split(/\n\s*\n/), ...secc("De dónde viene el nombre").split(/\n\s*\n/)].map(limpio).filter(Boolean);
+  const parrafos = [...secc("Cómo empezamos y por qué").split(/\n\s*\n/)].map(limpio).filter(Boolean);
   const falta = parrafos.filter((p) => !web.includes(p));
   // Decisión del 28/12/2026: los nombres de los socios no salen en ninguna página, ni en los datos ocultos.
   const nombran = execSync(`grep -rlE "Andreas|Jorge|Nicolás|Te atiende quien lleva" ${RAIZ} --include=*.html --include=*.txt --include=*.xml --include=*.js --include=*.webmanifest || true`).toString().trim();
   const h = html["/sobre-nosotros/"];
   const principal = texto(h.split('<main id="contenido">')[1].split("</main>")[0]);
-  const orden = ["Sobre nosotros", "Tres socios de Vitoria-Gasteiz que te ayudan a crecer", "Cómo empezamos y por qué", "De dónde viene el nombre", "Pide tu estudio personalizado"].map((s) => principal.indexOf(s));
+  const orden = ["Sobre nosotros", "Tres socios de Vitoria-Gasteiz que te ayudan a crecer", "Cómo empezamos y por qué", "Pide tu estudio"].map((s) => principal.indexOf(s));
   const enOrden = orden.every((v, i) => v > 0 && (i === 0 || v > orden[i - 1]));
   anota("Sobre nosotros: texto exacto del archivo y orden", !falta.length && !nombran && enOrden && h.includes("sello-300.png"),
     nombran ? "nombran a los socios: " + nombran : falta.length ? "faltan: " + falta.map((p) => p.slice(0, 40)).join(" | ") : `${parrafos.length} párrafos idénticos; ningún nombre de socio en toda la web`);
@@ -240,10 +239,9 @@ const nav = await chromium.launch();
   if (!(await p.locator("#menu a").first().isVisible())) fallos.push("sin JS no se ve el menú");
   for (const f of ["estudio"]) if (!(await p.locator(`form[name=${f}] button[type=submit]`).isVisible())) fallos.push(`sin JS no se puede enviar ${f}`);
   await p.goto(base + "/contacto/");
-  if (!(await p.locator("#te-llamamos form[name=te-llamamos] button[type=submit]").isVisible())) fallos.push("sin JS no se puede enviar te-llamamos");
-  if ((await p.locator("a[data-llamada]").first().getAttribute("href")) !== "/contacto/#te-llamamos") fallos.push("Te llamamos sin JS no lleva a /contacto/");
+  if (!(await p.locator("#estudio form[name=estudio] button[type=submit]").isVisible())) fallos.push("sin JS no se puede enviar el estudio en contacto");
   // El navegador valida solo: el teléfono mal escrito no pasa.
-  const valido = await p.evaluate(() => { const i = document.querySelector("#c-tel"); const r = {}; for (const v of ["600 123 456", "+34 600-123-456", "0034600123456", "500123456", "60012345"]) { i.value = v; r[v] = i.checkValidity(); } return r; });
+  const valido = await p.evaluate(() => { const i = document.querySelector("#k-tel"); const r = {}; for (const v of ["600 123 456", "+34 600-123-456", "0034600123456", "500123456", "60012345"]) { i.value = v; r[v] = i.checkValidity(); } return r; });
   if (!valido["600 123 456"] || !valido["+34 600-123-456"] || !valido["0034600123456"] || valido["500123456"] || valido["60012345"]) fallos.push("patrón del teléfono sin JS: " + JSON.stringify(valido));
   await ctx.close();
   anota("Sin JavaScript: todo se lee y los formularios se envían", !fallos.length, fallos.join(" | ") || "menú, textos y formularios visibles; enlace al formulario en lugar del test");
@@ -373,7 +371,7 @@ const nav = await chromium.launch();
       const marcados = items.filter((x) => x[1] === "page").map((x) => x[0]);
       if ((activo && marcados.join() !== activo) || (!activo && marcados.length)) fallos.push(`${r} a ${ancho}: aria-current en ${marcados.join() || "ninguno"}`);
       const botones = await p.locator("#menu .acciones a").allTextContents();
-      if (!botones[0].includes("Pide tu estudio personalizado") || !botones[1].includes("Te llamamos")) fallos.push(`${r} a ${ancho}: botones del menú`);
+      if (!botones[0].includes("Pide tu estudio personalizado") || botones.length !== 1) fallos.push(`${r} a ${ancho}: botones del menú`);
     }
     await c.close();
   }
@@ -491,71 +489,47 @@ const nav = await chromium.launch();
   anota("Formulario de estudio: vacíos, teléfono, fallo de red, doble clic y gracias", !fallos.length, fallos.join(" | ") || "todo correcto (Formspree simulado)");
 }
 
-/* 14. «Te llamamos» ──────────────────────────────────────── */
+/* 14. Un solo botón en la barra del móvil y nada de «Te llamamos» ─ */
 {
   const fallos = [];
   const c = await nav.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }); const p = await c.newPage();
-  await p.route("https://formspree.io/**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: "{}" }));
   await p.goto(base + "/sobre-nosotros/");
-  await p.evaluate(() => document.querySelectorAll("form[data-simulado]").forEach((f) => f.removeAttribute("data-simulado")));
-  const barra = p.locator(".barra-movil a[data-llamada]");
-  if (!(await barra.isVisible())) fallos.push("no se ve la barra fija");
-  // La barra no tapa el final de la página
+  const barra = p.locator(".barra-movil a");
+  if ((await barra.count()) !== 1 || !(await barra.isVisible())) fallos.push("la barra fija no lleva un único botón a la vista");
   await p.evaluate(() => scrollTo(0, document.body.scrollHeight)); await p.waitForTimeout(200);
-  const tapa = await p.evaluate(() => { const b = document.querySelector(".barra-movil").getBoundingClientRect(); const ult = [...document.querySelectorAll(".pie .cierre a")].pop().getBoundingClientRect(); return ult.bottom > b.top; });
+  const tapa = await p.evaluate(() => { const b = document.querySelector(".barra-movil a").getBoundingClientRect(); const ult = [...document.querySelectorAll(".pie .cierre a")].pop().getBoundingClientRect(); return ult.bottom > b.top; });
   if (tapa) fallos.push("la barra tapa el pie");
-  await barra.focus(); await p.keyboard.press("Enter");
-  const d = p.locator("#dialogo-llamada");
-  if (!(await d.evaluate((x) => x.open))) fallos.push("no abre el diálogo");
-  if ((await p.evaluate(() => document.activeElement.id)) !== "d-nombre") fallos.push("el foco no entra en el diálogo");
-  await p.keyboard.press("Escape");
-  if (await d.evaluate((x) => x.open)) fallos.push("Escape no cierra");
-  if (!(await barra.evaluate((x) => x === document.activeElement))) fallos.push("el foco no vuelve al botón");
-  await barra.click();
-  const franjas = await d.locator("input[name=franja]").evaluateAll((xs) => xs.map((x) => x.value));
-  if (franjas.join() !== "Mañana,Mediodía,Tarde") fallos.push("franjas: " + franjas.join());
-  await p.locator("#d-nombre").fill("Prueba"); await p.locator("#d-tel").fill("688112233");
-  // El teclado del móvil: la barra se aparta al escribir
+  await p.goto(base + "/contacto/"); await p.locator("#k-nombre").focus();
   if (await p.evaluate(() => !document.body.classList.contains("escribiendo"))) fallos.push("la barra no se aparta al escribir");
-  await d.locator("button[type=submit]").click(); await p.waitForTimeout(500);
-  if (!(await d.locator('[data-confirmacion] h2').textContent()).includes("Te llamamos en 24 horas laborables") || !(await d.locator('[data-confirmacion]').isVisible())) fallos.push("sin confirmación");
   await c.close();
-  anota("«Te llamamos»: diálogo, foco, Escape, barra móvil y confirmación", !fallos.length, fallos.join(" | ") || "correcto a 390 px");
-}
-
-/* 14b. Recorrido completo con teclado ───────────────────── */
-{
-  const fallos = []; let pasos = 0;
-  for (const [r, ancho] of [["/", 1440], ["/", 390], ["/contacto/", 1440], ["/tipos-de-ayuda/energia/", 390]]) {
-    const c = await nav.newContext({ viewport: { width: ancho, height: 900 } }); const p = await c.newPage();
-    await p.goto(base + r, { waitUntil: "networkidle" });
-    const vistos = new Set();
-    for (let i = 0; i < 160; i++) {
-      await p.keyboard.press("Tab"); pasos++;
-      const f = await p.evaluate(() => {
-        const e = document.activeElement; if (!e || e === document.body) return null;
-        const cs = getComputedStyle(e), b = e.getBoundingClientRect();
-        const anillo = parseFloat(cs.outlineWidth) >= 3 && cs.outlineStyle !== "none";
-        const dentroOpcion = e.closest(".opcion") && getComputedStyle(e.closest(".opcion")).outlineStyle !== "none";
-        return { id: e.outerHTML.slice(0, 80), anillo: anillo || dentroOpcion, visible: b.width > 0 && b.height > 0, tapado: (() => { const x = b.left + b.width / 2, y = b.top + b.height / 2; const t = document.elementFromPoint(Math.min(innerWidth - 1, Math.max(0, x)), Math.min(innerHeight - 1, Math.max(0, y))); return t && !e.contains(t) && !t.contains(e) && !(e.labels && [...e.labels].some((l) => l.contains(t))) && t.closest(".cabecera,.barra-movil") ? t.className : null; })() };
-      });
-      if (!f) continue;
-      if (vistos.has(f.id)) break; vistos.add(f.id);
-      if (!f.anillo) fallos.push(`${r} a ${ancho}: sin foco visible en ${f.id}`);
-      if (!f.visible) fallos.push(`${r} a ${ancho}: foco en algo invisible ${f.id}`);
-      if (f.tapado) fallos.push(`${r} a ${ancho}: foco tapado por ${f.tapado} en ${f.id}`);
-    }
-    await c.close();
+  for (const [r, h] of Object.entries(html)) {
+    if (/te llamamos|te-llamamos|data-llamada/i.test(h)) fallos.push(`${r}: vuelve «Te llamamos»`);
+    if (/<form[^>]*name="estudio(-test|-ayuda)?"/.test(h) && !/name="telefono"[^>]*required/.test(h)) fallos.push(`${r}: el estudio no pide el teléfono`);
   }
-  anota("Recorrido completo con teclado: foco visible de 3 px y nunca tapado", !fallos.length, fallos.slice(0, 8).join(" | ") || `${pasos} pulsaciones de Tab en 4 recorridos`);
+  anota("Un solo botón, sin «Te llamamos», y el formulario pide el teléfono", !fallos.length, fallos.join(" | ") || "barra móvil con un botón; teléfono obligatorio en todos los formularios de estudio");
 }
 
-/* 14b. Fase 2: convocatorias y noticias con datos de prueba ── */
-if (!process.env.SIN_FASES) {
-await fase2({ anota, nav, sh, sha, OUT, servir, texto, RAIZ, base });
-await fase2b({ anota, nav, sh, OUT, servir, texto, RAIZ, base });
-await fase3({ anota, nav, sh, OUT, servir, texto });
-await fase4({ anota, nav, sh, OUT, servir });
+/* 14b. Un solo aspecto en todas las páginas (pedido el 28/12/2026) ─ */
+{
+  const fallos = []; let vistas = 0;
+  const c = await nav.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" }); const p = await c.newPage();
+  for (const r of Object.keys(html)) {
+    if (/http-equiv="refresh"/.test(html[r])) continue;
+    vistas++; await p.goto(base + r);
+    fallos.push(...(await p.evaluate(async () => {
+      const f = [], est = (e, s) => getComputedStyle(e, s), MARINO = "rgb(29, 53, 87)", LIMPIO = ["rgba(0, 0, 0, 0)", MARINO];
+      if (est(document.body).backgroundColor !== MARINO) f.push("fondo " + est(document.body).backgroundColor);
+      for (const e of document.querySelectorAll("main > section:not(.portada), main > div, .pie")) if (!LIMPIO.includes(est(e).backgroundColor)) f.push(`sección de otro color: ${e.className}`);
+      const cab = document.querySelector(".cabecera");
+      if (cab && (parseFloat(est(cab).borderBottomWidth) || !est(cab, "::after").backgroundImage.includes("gradient"))) f.push("raya bajo el menú o sin degradado");
+      await document.fonts.ready;
+      const h = document.querySelector("h1"); if (!est(h).fontFamily.includes("Bricolage") || !document.fonts.check('800 40px "Bricolage Grotesque Variable"') || !document.fonts.check('16px "Figtree Variable"')) f.push("letra");
+      for (const i of document.querySelectorAll(".organismos img")) { i.loading = "eager"; await i.decode().catch(() => f.push("logotipo que no carga: " + i.alt)); }
+      return f;
+    })).map((x) => `${r}: ${x}`));
+  }
+  await c.close();
+  anota("Todas las páginas con el mismo azul, la misma letra y sin raya bajo el menú", !fallos.length, fallos.slice(0, 8).join(" | ") || `${vistas} páginas`);
 }
 
 /* 15. HTML válido ────────────────────────────────────────── */

@@ -21,17 +21,17 @@ eleventyComputed:
     {%- endfor %}
   </div>
 </section>
-<section class="seccion fondo-blanco" aria-labelledby="titulo-ayudas-local">
+<section class="seccion" aria-labelledby="titulo-ayudas-local">
   <div class="contenedor">
     {%- if local.ayudas.length %}
-    <h2 id="titulo-ayudas-local">Ayudas destacadas que podrían encajar</h2>
+    <h2 id="titulo-ayudas-local">Ayudas destacadas que <em>podrían encajar</em></h2>
     <ul class="ayudas-resultado ayudas-locales">
       {%- for a in local.ayudas %}
       <li><a href="{{ ('/convocatorias/#conv-' + a.id) | url }}"><strong>{{ a.nombre }}</strong><span>{{ a.organismo }} · {{ a.estado.texto }}</span></a></li>
       {%- endfor %}
     </ul>
     {%- else %}
-    <h2 id="titulo-ayudas-local">Qué ayudas hay ahora</h2>
+    <h2 id="titulo-ayudas-local">Qué ayudas <em>hay ahora</em></h2>
     <p class="entradilla">Estamos revisando una a una las convocatorias de {{ convocatorias.anio }}. Mientras tanto, cuéntanos tu proyecto y te decimos qué podría encajar.</p>
     {%- endif %}
     <div class="botones">
@@ -43,18 +43,18 @@ eleventyComputed:
 <section class="seccion" aria-labelledby="titulo-preparar">
   <div class="contenedor dos-columnas">
     <div>
-      <h2 id="titulo-preparar">Qué preparar</h2>
+      <h2 id="titulo-preparar">Qué <em>preparar</em></h2>
       <ul class="lista-checks mt-20">{% for c in local.preparar %}<li>{{ c }}</li>{% endfor %}</ul>
     </div>
     <div>
-      <h2>Errores habituales</h2>
+      <h2>Errores <em>habituales</em></h2>
       <dl class="errores-local">{% for e in local.errores %}<div><dt>{{ e[0] }}</dt><dd>{{ e[1] }}</dd></div>{% endfor %}</dl>
     </div>
   </div>
 </section>
-<section class="seccion fondo-blanco" aria-labelledby="titulo-preguntas">
+<section class="seccion" aria-labelledby="titulo-preguntas">
   <div class="contenedor">
-    <h2 id="titulo-preguntas" class="mb-24">Preguntas que nos hacen</h2>
+    <h2 id="titulo-preguntas" class="mb-24">Preguntas <em>que nos hacen</em></h2>
     <div class="preguntas">
       {%- for q in local.preguntas %}
       <details><summary>{{ q[0] }}<span class="signo" aria-hidden="true">+</span></summary><p>{{ q[1] }}</p></details>

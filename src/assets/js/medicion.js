@@ -9,7 +9,7 @@
   const guardarS = (k, v) => { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
 
   /* ── 1. Eventos ─────────────────────────────────────── */
-  const PERMITIDOS = { test_terminado: [], llego_a_tiempo_terminado: [], estudio_enviado: [], te_llamamos_enviado: [], aviso_pedido: [], reserva_abierta: [], calendario_mes: ["mes"] };
+  const PERMITIDOS = { test_terminado: [], llego_a_tiempo_terminado: [], estudio_enviado: [], aviso_pedido: [], reserva_abierta: [], calendario_mes: ["mes"] };
   const vistos = new Set(leerS("estorkia-medidos") || []);
   // clave: qué hace único al evento (el código de la petición, la ayuda, el mes). Se cuenta una vez por visita.
   window.medir = (evento, datos = {}, clave = "") => {
@@ -62,7 +62,7 @@
     };
     // Solo estas dos conversiones, sin importe ni datos de la persona.
     document.addEventListener("estorkia:medir", (e) => {
-      const etiqueta = { estudio_enviado: cfg.estudio_enviado, te_llamamos_enviado: cfg.te_llamamos_enviado }[e.detail.evento];
+      const etiqueta = { estudio_enviado: cfg.estudio_enviado }[e.detail.evento];
       if (cargado && etiqueta) gtag("event", "conversion", { send_to: `${cfg.id}/${etiqueta}` });
     });
     const borrarCookies = () => {

@@ -42,15 +42,42 @@
     }
   ],
   "organismos": [
-    "Gobierno Vasco",
-    "SPRI",
-    "Diputación Foral de Álava",
-    "Lanbide",
-    "Ayuntamiento de Vitoria-Gasteiz",
-    "EVE",
-    "Emakunde",
-    "CDTI",
-    "Unión Europea"
+    {
+      "nombre": "Gobierno Vasco",
+      "logo": null
+    },
+    {
+      "nombre": "SPRI",
+      "logo": null
+    },
+    {
+      "nombre": "Diputación Foral de Álava",
+      "logo": null
+    },
+    {
+      "nombre": "Lanbide",
+      "logo": null
+    },
+    {
+      "nombre": "Ayuntamiento de Vitoria-Gasteiz",
+      "logo": null
+    },
+    {
+      "nombre": "EVE",
+      "logo": null
+    },
+    {
+      "nombre": "Emakunde",
+      "logo": null
+    },
+    {
+      "nombre": "CDTI",
+      "logo": null
+    },
+    {
+      "nombre": "Unión Europea",
+      "logo": "ue.svg"
+    }
   ],
   "menu": [
     {

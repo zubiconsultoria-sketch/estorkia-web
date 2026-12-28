@@ -297,7 +297,6 @@
       delete form.dataset.enviando; boton.disabled = false; boton.removeAttribute("aria-busy");
       if (!ok) { fallo.hidden = false; return; }
       if (tipo === "estudio") { guardar("estorkia-enviado", leer("estorkia-codigo") || "1"); location.href = form.dataset.destino; return; }
-      if (tipo === "te-llamamos") medir("te_llamamos_enviado");
       if (tipo === "avisame") medir("aviso_pedido", {}, ($("[name=ayuda_codigo]", form) || {}).value);
       const conf = form.parentElement.querySelector(`[data-confirmacion="${tipo}"]`);
       form.reset(); form.hidden = true;
@@ -311,23 +310,6 @@
     const codigo = leer("estorkia-codigo");
     const bloque = detalles.closest("[data-detalles]");
     if (codigo) { $("[data-codigo]", detalles).value = codigo; bloque.hidden = false; }
-  }
-
-  /* ── «Te llamamos»: diálogo ─────────────────────────── */
-  const dialogo = $("#dialogo-llamada");
-  if (dialogo && typeof dialogo.showModal === "function") {
-    let origen = null;
-    const reiniciar = () => {
-      const f = $("form", dialogo), c = $("[data-confirmacion]", dialogo);
-      if (c && !c.hidden) { c.hidden = true; f.hidden = false; }
-    };
-    $$("[data-llamada]").forEach((a) => a.addEventListener("click", (e) => {
-      e.preventDefault(); origen = a; reiniciar();
-      dialogo.showModal();
-      const primero = $("input:not([type=hidden]):not([tabindex='-1'])", dialogo); if (primero) primero.focus();
-    }));
-    dialogo.addEventListener("click", (e) => { if (e.target.closest("[data-cerrar]") || e.target === dialogo) dialogo.close(); });
-    dialogo.addEventListener("close", () => { if (origen) origen.focus(); });
   }
 
   /* ── «¿Me encaja esta ayuda?»: el formulario corto, con la ayuda ya puesta ─ */

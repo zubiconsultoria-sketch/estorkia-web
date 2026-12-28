@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{ tituloFinalPagina }}</title>
 {%- if entorno.artefacto %}
-<meta name="claude:search" content="Vista previa privada de la web de Estorkia, consultoría de subvenciones de Vitoria-Gasteiz. Se navega por la portada con la cigüeña, el test de ayudas, las páginas de tipos de ayuda, sobre nosotros y cómo trabajamos. Diseño en marino, crema y coral.">
+<meta name="claude:search" content="Vista previa privada de la web de Estorkia, consultoría de subvenciones de Vitoria-Gasteiz. Se navega por la portada con la cigüeña, el test de ayudas, las páginas de tipos de ayuda, sobre nosotros y cómo trabajamos. Diseño en marino y coral.">
 {%- endif %}
 <meta name="description" content="{{ descripcion }}">
 {%- if page.url != "/404.html" %}
@@ -22,7 +22,7 @@
 <meta name="robots" content="{{ 'noindex,follow' if noindex else 'index,follow,max-image-preview:large' }}">
 <meta name="theme-color" content="#1d3557">
 <script>document.documentElement.classList.add("js");addEventListener("DOMContentLoaded",function(){document.documentElement.classList.add("js-cargada")});{% if portada %}(function(d){function f(){d.classList.toggle("sobre-video",scrollY<40)}f();addEventListener("scroll",f,{passive:true})})(document.documentElement);(function(d,c){if(matchMedia("(prefers-reduced-motion: reduce)").matches||(c&&(c.saveData||/(^|-)2g|3g/.test(c.effectiveType||""))))return;d.classList.add("video-espera");setTimeout(function(){var p=document.querySelector("[data-portada]");if(p&&!document.querySelector("video.listo"))p.classList.add("final")},12e3)})(document.documentElement,navigator.connection){% endif %}</script>
-<link rel="preload" href="{{ '/assets/fuentes/lexend-latin-wght-normal.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fuentes/bricolage-grotesque-latin-wght-normal.woff2' | url }}" as="font" type="font/woff2" crossorigin>
 {%- if portada %}
 <link rel="preload" as="image" href="{{ '/assets/img/hero-movil-inicio.jpg' | url }}" media="(max-width: 600px) and (prefers-reduced-motion: no-preference), (max-width: 860px) and (max-aspect-ratio: 4/5) and (prefers-reduced-motion: no-preference)" fetchpriority="high">
 <link rel="preload" as="image" href="{{ '/assets/img/hero-inicio.jpg' | url }}" media="(min-width: 861px) and (prefers-reduced-motion: no-preference), (min-width: 601px) and (min-aspect-ratio: 4/5) and (prefers-reduced-motion: no-preference)" fetchpriority="high">
@@ -84,7 +84,6 @@
       </ul>
       <div class="acciones">
         <a class="boton boton-coral" href="{{ '/#estudio' | url }}">Pide tu estudio<span class="solo-lectores"> personalizado</span></a>
-        <a class="boton boton-borde" href="{{ '/contacto/#te-llamamos' | url }}" data-llamada>{{ icono("telefono") }}Te llamamos</a>
       </div>
     </nav>
   </div>
@@ -107,7 +106,6 @@
       <div>
         <a class="logo" href="{{ '/' | url }}" aria-label="Estorkia, ir al inicio"><img src="{{ '/assets/img/sello-300.png' | url }}" width="120" height="120" alt="Estorkia, consultoría de subvenciones" loading="lazy"></a>
         <p>Consultoría de subvenciones en Vitoria-Gasteiz para pymes y autónomos de Álava, Bizkaia y Gipuzkoa.</p>
-        <a class="boton boton-borde" href="{{ '/contacto/#te-llamamos' | url }}" data-llamada>{{ icono("telefono") }}Te llamamos</a>
       </div>
       <div>
         <h2>Tipos de ayuda</h2>
@@ -160,11 +158,7 @@
 </footer>
 <div class="barra-movil">
   <a class="boton boton-coral" href="{{ '/#estudio' | url }}">Pide tu estudio</a>
-  <a class="boton boton-borde" href="{{ '/contacto/#te-llamamos' | url }}" data-llamada>Te llamamos</a>
 </div>
-<dialog class="dialogo" id="dialogo-llamada" aria-labelledby="titulo-llamada">
-  {% set idf = "d" %}{% include "form-llamada.njk" %}
-</dialog>
 {%- endif %}
 {%- if sitio.google_ads %}
 {% include "cookies-aviso.njk" %}

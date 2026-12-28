@@ -9,7 +9,7 @@ Sustituyen a lo que las reglas dicen de Netlify:
 
 - **Alojamiento: GitHub Pages**, no Netlify. Publica la rama `main` en https://estorkia.com (DNS en Cloudflare, sin proxy). Lo que entra en `main` se publica solo. No se toca `main` hasta el encargo 5 y con un «sí» explícito.
 - **Construcción:** Eleventy genera `_site/`. En producción lo construye y publica una GitHub Action (`.github/workflows/publicar.yml`); para eso, en Settings → Pages, la fuente debe ser «GitHub Actions» (se cambia al publicar el encargo 5).
-- **Formularios: Formspree**, no Netlify Forms. Un único formulario de Formspree recibe todos los envíos; el campo oculto `formulario` dice cuál es (`estudio`, `estudio-detalles`, `te-llamamos`, `avisame`). El código va en `sitio.json` (`formspree`). Mientras sea `null`, la vista previa funciona y la construcción de producción falla.
+- **Formularios: Formspree**, no Netlify Forms. Un único formulario de Formspree recibe todos los envíos; el campo oculto `formulario` dice cuál es (`estudio`, `estudio-detalles`, `avisame`, `novedades`). El código va en `sitio.json` (`formspree`). Mientras sea `null`, la vista previa funciona y la construcción de producción falla.
 - **Redirecciones:** GitHub Pages no admite 301 reales. Las direcciones antiguas son páginas mínimas con `<meta http-equiv="refresh">`, canónica a la nueva y `noindex`.
 - **Vistas previas:** enlace privado de Claude (artefacto), no Netlify. «Borradores» con `MOSTRAR_BORRADORES=1` solo en local y en la vista previa; la construcción de producción (`ENTORNO=produccion`) falla si está puesta.
 - **Reconstrucción diaria:** con una GitHub Action programada, no con Netlify.
@@ -37,8 +37,17 @@ Sustituyen a lo que las reglas dicen de Netlify:
   - El resultado del test lleva el formulario ahí mismo (nombre y teléfono; lo demás ya está contestado). En cada convocatoria, «¿Me encaja esta ayuda?» abre el mismo formulario corto con la ayuda puesta. Los dos llegan a Formspree como `estudio`.
   - La barra fija del móvil se esconde con el botón de la portada, el test o un formulario a la vista.
   - Letra: ocho tamaños (`--t-*` en `tokens.css`). Sin etiquetas encima de los títulos, salvo en la portada, el cartel y las tarjetas.
-  - **Letra de los titulares, por confirmar por los socios:** Lexend en lugar de Archivo ancha, porque el cliente pidió una letra más clara. Si no convence, se vuelve cambiando `--font-display`, `fuentes.css` y las tres órdenes `og-*`.
   - **Logo y sello, decidido por el cliente:** un único dibujo, el sello redondo crema con la cigüeña negra sobre el puente (`encargos/archivos/logo-sello-2026-12-28.png`, sin fondo). Sustituye a los dos logotipos en negativo y al sello azul en toda la web. En el icono de la pestaña va solo su círculo central, porque las letras no se leen a 16 px.
+
+- **Aspecto de toda la web, decidido por el cliente el 28/12/2026 (manda sobre el kit de marca de abajo y sobre los «bloques de color»):**
+  - **El mismo fondo en todas las páginas: azul marino** (`--bg`). Lo que destaca va en **coral**. Solo son claros los «papeles»: formularios, test, diálogos, hoja del calendario y lo que se imprime; cambian las variables en `tokens.css`, no los componentes.
+  - **Letra:** Bricolage Grotesque en titulares, Figtree en el texto y Fraunces cursiva en coral para la palabra que importa del titular (`<em>`, o `*palabra*` en los H1 que vienen de datos). Sustituye a Archivo, Lexend, Atkinson e IBM Plex Mono.
+  - **Títulos y botones en frase normal**, ya sin mayúsculas: el resalte lo dan el color y la cursiva.
+  - **Sin «Te llamamos»** en ningún sitio. Una sola llamada a la acción, «Pide tu estudio», y el teléfono sigue siendo obligatorio en el formulario.
+  - **Sin raya bajo el menú:** la cabecera se funde con la página con un degradado.
+  - **Organismos:** «Algunos de los organismos que dan las ayudas», cada uno en su ficha clara con su logotipo oficial (`src/assets/img/organismos/`, `sitio.json` → `organismos`). Sin puente. Con `logo: null` sale el nombre escrito; no se dibujan imitaciones.
+  - **«De dónde viene el nombre», quitado** de Sobre nosotros.
+  - Lo vigila `tests/run.mjs` (14 y 14b).
 
 La web anterior (varias páginas, Python, Cloudflare/Netlify) está en la rama `web-anterior`, solo como consulta.
 

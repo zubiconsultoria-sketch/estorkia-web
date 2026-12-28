@@ -1,7 +1,7 @@
 // Preguntas frecuentes. Ninguna habla de lo que paga el cliente.
 export default {
   anuncio: [
-    ["¿Qué pasa cuando me llamáis?", "Hablamos un cuarto de hora de tu empresa y de lo que quieres hacer. Después te enviamos por correo las ayudas que podrían encajar y cuándo se piden."],
+    ["¿Qué pasa después de dejar mis datos?", "Hablamos un cuarto de hora de tu empresa y de lo que quieres hacer. Después te enviamos por correo las ayudas que podrían encajar y cuándo se piden."],
     ["¿Vale para autónomos?", "Sí. Trabajamos con autónomos, pymes y empresas medianas de Álava, Bizkaia y Gipuzkoa."],
     ["¿Y si ya he empezado el proyecto?", "Depende de cada ayuda. Muchas hay que pedirlas antes de empezar, pero puede que todavía haya opciones. Cuéntanoslo y lo miramos contigo."],
   ],
@@ -11,7 +11,7 @@ export default {
     ["¿Qué preparo antes de que abra?", "Una descripción corta del proyecto, lo que vas a invertir o contratar con presupuestos si los tienes, y los datos básicos de tu empresa. Suelen pedir estar al corriente con Hacienda y la Seguridad Social. Y no empieces el proyecto antes de pedir la ayuda sin mirar las bases: en muchas no se puede. Si nos cuentas tu proyecto, lo miramos contigo."],
   ],
   portada: [
-    ["¿Qué es el estudio personalizado?", "Es un análisis de tu empresa y de tu proyecto en el que te decimos qué subvenciones podrían encajar y en qué plazos se piden. Te lo enviamos por correo después de una llamada o una visita corta."],
+    ["¿Qué es el estudio personalizado?", "Es un análisis de tu empresa y de tu proyecto en el que te decimos qué subvenciones podrían encajar y en qué plazos se piden. Te lo enviamos por correo después de hablar contigo o de una visita corta."],
     ["¿Trabajáis con autónomos?", "Sí. Trabajamos con autónomos, pymes y empresas medianas. Hay muchas ayudas pensadas para autónomos y para quien empieza."],
     ["¿Solo en Álava?", "Estamos en Vitoria-Gasteiz, pero trabajamos con empresas de Álava, Bizkaia y Gipuzkoa, y con ayudas del Gobierno Vasco, de las diputaciones, de los ayuntamientos, del Estado y de Europa."],
     ["¿Qué tipo de ayudas hay?", "Para invertir, contratar, digitalizarte, ahorrar energía, innovar o emprender. Cada convocatoria tiene sus requisitos, y por eso empezamos siempre con el estudio."],

@@ -6,7 +6,7 @@ portada: true
 claseBody: "es-portada"
 faqClave: portada
 ---
-{%- from "iconos.njk" import icono, puente -%}
+{%- from "iconos.njk" import icono -%}
 <section class="portada" aria-labelledby="titulo-portada" data-portada>
   <div class="medio" aria-hidden="true">
     <div class="pelicula">
@@ -35,8 +35,9 @@ faqClave: portada
 
 <section class="que-hacemos" id="que-hacemos" aria-labelledby="titulo-que">
   <h2 id="titulo-que" class="solo-lectores">Qué hacemos: buscamos las subvenciones que podrían encajar contigo, las pedimos por ti y te acompañamos hasta el cobro</h2>
+  <div class="contenedor">
   <ol class="que-bloques" data-entra>
-    <li class="que-bloque que-marino">
+    <li class="que-bloque">
       <span class="que-icono">{{ icono("lupa") }}</span>
       <h3>Buscamos</h3>
       <p>las subvenciones que podrían encajar con tu empresa</p>
@@ -46,20 +47,21 @@ faqClave: portada
       <h3>Pedimos</h3>
       <p>la ayuda por ti, con todos los papeles</p>
     </li>
-    <li class="que-bloque que-crema">
+    <li class="que-bloque">
       <span class="que-icono">{{ icono("sube") }}</span>
       <h3>Acompañamos</h3>
       <p>hasta el cobro de la ayuda. Te ayudamos a crecer</p>
     </li>
   </ol>
+  </div>
 </section>
 
 {% include "cruce.njk" %}
 
-<section class="seccion banda-test fondo-marino" id="test" aria-labelledby="titulo-test">
+<section class="seccion banda-test" id="test" aria-labelledby="titulo-test">
   <div class="contenedor test">
     <div>
-      <h2 id="titulo-test">¿Qué ayudas encajan contigo?</h2>
+      <h2 id="titulo-test">¿Qué ayudas <em>encajan</em> contigo?</h2>
       <p class="entradilla">Cinco preguntas, un minuto. Verás qué ayudas podrían encajar con tu proyecto y, si quieres, te preparamos el estudio.</p>
     </div>
     <div class="test-sinjs">
@@ -71,19 +73,16 @@ faqClave: portada
   </div>
 </section>
 
-<section class="seccion fondo-blanco" id="aqui" aria-labelledby="titulo-aqui">
+<section class="seccion" id="aqui" aria-labelledby="titulo-aqui">
   <div class="contenedor">
-    <div class="aqui-sello">
-      <img src="{{ '/assets/img/sello-300.png' | url }}" width="150" height="150" alt="Sello de Estorkia: la cigüeña sobre el puente" loading="lazy">
-      <div>
-        <h2 id="titulo-aqui">Trabajamos con ayudas de estos organismos</h2>
-        {{ puente("puente-mini") }}
-        <ul class="organismos" aria-labelledby="titulo-aqui">
-          {%- for o in sitio.organismos %}<li>{{ o }}</li>{% endfor %}
-        </ul>
-        <p>Estamos en Vitoria-Gasteiz, en la calle Eduardo Dato, y atendemos a pymes y autónomos de Álava, Bizkaia y Gipuzkoa: en persona, en tu empresa o por videollamada.</p>
-      </div>
-    </div>
+    <h2 id="titulo-aqui">Algunos de los organismos <em>que dan las ayudas</em></h2>
+    <p class="entradilla">Buscamos en sus convocatorias la que podría encajar con tu proyecto.</p>
+    <ul class="organismos" aria-labelledby="titulo-aqui">
+      {%- for o in sitio.organismos %}
+      <li>{% if o.logo %}<img src="{{ ('/assets/img/organismos/' + o.logo) | url }}" width="240" height="88" alt="{{ o.nombre }}" loading="lazy" decoding="async">{% else %}<strong>{{ o.nombre }}</strong>{% endif %}</li>
+      {%- endfor %}
+    </ul>
+    <p class="nota">Cada logotipo es de su organismo. Estorkia no forma parte de ninguno de ellos.</p>
   </div>
 </section>
 
@@ -91,7 +90,7 @@ faqClave: portada
 
 <section class="seccion" id="preguntas" aria-labelledby="titulo-preguntas">
   <div class="contenedor">
-    <h2 id="titulo-preguntas" class="mb-24">Lo que suelen preguntarnos</h2>
+    <h2 id="titulo-preguntas" class="mb-24">Lo que suelen <em>preguntarnos</em></h2>
     <div class="preguntas">
       {%- for q in preguntas.portada %}
       <details><summary>{{ q[0] }}<span class="signo" aria-hidden="true">+</span></summary><p>{{ q[1] }}</p></details>
@@ -103,8 +102,8 @@ faqClave: portada
 <section class="seccion estudio" id="estudio" aria-labelledby="titulo-estudio">
   <div class="contenedor">
     <div class="estudio-cabeza">
-      <h2 id="titulo-estudio">Pide tu estudio personalizado de subvenciones</h2>
-      <p class="entradilla">Tres datos y listo: te llamamos nosotros.</p>
+      <h2 id="titulo-estudio">Pide tu <em>estudio personalizado</em> de subvenciones</h2>
+      <p class="entradilla">Tres datos y listo. Del papeleo nos ocupamos nosotros.</p>
     </div>
     {% set idf = "e" %}{% set corto = false %}{% include "form-estudio.njk" %}
     {% include "despues.njk" %}

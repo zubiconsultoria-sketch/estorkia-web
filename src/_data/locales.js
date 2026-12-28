@@ -9,7 +9,7 @@ const paginas = [
     slug: "subvenciones-para-contratar-en-vitoria", menu: "Contratar en Vitoria", tipo: "contratacion", necesidad: "contratar",
     titulo: "Subvenciones para contratar en Vitoria-Gasteiz | Estorkia",
     descripcion: "Ayudas para contratar en Vitoria-Gasteiz: quién las convoca, qué miran de la persona y del contrato, y qué revisar antes de firmar el alta.",
-    h1: "Subvenciones para contratar en Vitoria-Gasteiz",
+    h1: "Subvenciones para *contratar* en Vitoria-Gasteiz",
     respuesta: "Sí, hay ayudas para contratar en Vitoria-Gasteiz. Las convocan sobre todo el Ayuntamiento, para empresas con centro de trabajo en la ciudad, y Lanbide, para toda Euskadi. Casi todas miran dos cosas: la situación de la persona el día del alta y el tipo de contrato que firmas.",
     bloques: [
       ["Dos puertas a las que llamar", [
@@ -41,7 +41,7 @@ const paginas = [
     slug: "subvenciones-comercio-hosteleria-alava", menu: "Comercio y hostelería", tipo: "digitalizacion", necesidad: "comercio",
     titulo: "Ayudas a comercio y hostelería en Álava | Estorkia",
     descripcion: "Ayudas para tiendas, bares y servicios personales de Álava: reformar el local, renovar equipos o vender por internet, y qué preparar antes.",
-    h1: "Subvenciones para comercio y hostelería en Álava",
+    h1: "Subvenciones para *comercio y hostelería* en Álava",
     respuesta: "Si tienes una tienda, un bar o un negocio a pie de calle en Álava, hay ayudas para reformar el local, cambiar el equipamiento y poner al día la caja, la web o la venta por internet. Las convocan el Gobierno Vasco, la Diputación Foral y varios ayuntamientos, y el epígrafe del IAE decide a cuáles puedes ir.",
     bloques: [
       ["Mira primero tu epígrafe", [
@@ -74,7 +74,7 @@ const paginas = [
     slug: "subvenciones-autonomos-alava", menu: "Autónomos", tipo: "inversion", necesidad: "emprender",
     titulo: "Ayudas y subvenciones para autónomos en Álava | Estorkia",
     descripcion: "Qué ayudas pueden pedir los autónomos de Álava, si estás empezando o ya llevas años, y qué papeles tener a mano para no quedarte fuera.",
-    h1: "Subvenciones para autónomos en Álava",
+    h1: "Subvenciones para *autónomos* en Álava",
     respuesta: "Un autónomo de Álava puede pedir muchas de las mismas ayudas que una empresa pequeña, además de algunas pensadas para quien empieza. Lo que decide cuáles son tuyas es la fecha de alta, la actividad y si trabajas solo o con más gente.",
     bloques: [
       ["Si acabas de darte de alta o estás a punto", [
@@ -107,7 +107,7 @@ const paginas = [
     slug: "subvenciones-industria-alava", menu: "Industria", tipo: "innovacion", necesidad: "innovar",
     titulo: "Subvenciones para la industria en Álava | Estorkia",
     descripcion: "Ayudas para talleres e industrias de Álava: maquinaria, ahorro de energía, ciberseguridad, datos e I+D. Cómo ordenar tu plan del año para pedirlas.",
-    h1: "Subvenciones para la industria en Álava",
+    h1: "Subvenciones para la *industria* en Álava",
     respuesta: "Para una industria de Álava hay ayudas durante buena parte del año: maquinaria avanzada, eficiencia energética, ciberseguridad, inteligencia artificial, I+D y salida al exterior. Las convocan SPRI, el EVE, el Gobierno Vasco y la Diputación Foral. El reto no es encontrarlas, sino decidir qué proyecto va a cada una.",
     bloques: [
       ["Un mismo proyecto, varias partes", [

@@ -1,18 +1,18 @@
 ---
 layout: base.njk
 titulo: "Sobre Estorkia: consultoría de subvenciones en Vitoria"
-descripcion: "Conoce Estorkia, la consultoría de subvenciones de Vitoria-Gasteiz que te ayuda a crecer: cómo empezamos, por qué y de dónde viene nuestro nombre."
+descripcion: "Conoce Estorkia, la consultoría de subvenciones de Vitoria-Gasteiz que ayuda a crecer a pymes y autónomos de Euskadi: cómo empezamos y por qué."
 migas: [{ texto: "Sobre nosotros", url: "/sobre-nosotros/" }]
 ceja: "Sobre nosotros"
-h1: "Tres socios de Vitoria-Gasteiz que te ayudan a crecer"
+h1: "Tres socios de Vitoria-Gasteiz que *te ayudan a crecer*"
 ---
-{%- from "iconos.njk" import puente -%}
 {% include "cabeza.njk" %}
 <script type="application/ld+json">{{ titulo | ldSobre | json | safe }}</script>
 <section class="seccion" aria-labelledby="titulo-empezamos">
-  <div class="contenedor">
+  <div class="contenedor nombre-sello">
+    <img src="{{ '/assets/img/sello-300.png' | url }}" width="260" height="260" alt="Sello de Estorkia: la cigüeña sobre el puente" class="sello-redondo">
     <div class="texto" data-texto-sobre>
-      <h2 id="titulo-empezamos">Cómo empezamos y por qué</h2>
+      <h2 id="titulo-empezamos">Cómo empezamos <em>y por qué</em></h2>
       <div class="mt-24">
       {%- for p in sobre.empezamos %}
       {%- if p.pendiente %}
@@ -23,20 +23,6 @@ h1: "Tres socios de Vitoria-Gasteiz que te ayudan a crecer"
       <p>{{ p.texto | enlinea | safe }}</p>
       {%- endif %}
       {%- endfor %}
-      </div>
-    </div>
-  </div>
-</section>
-<div class="contenedor puente-separador">{{ puente() }}</div>
-<section class="seccion" aria-labelledby="titulo-nombre">
-  <div class="contenedor">
-    <div class="nombre-sello">
-      <img src="{{ '/assets/img/sello-300.png' | url }}" width="132" height="132" alt="Sello de Estorkia: la cigüeña sobre el puente" loading="lazy" class="sello-redondo">
-      <div class="texto" data-texto-sobre>
-        <h2 id="titulo-nombre">De dónde viene el nombre</h2>
-        <div class="mt-20">
-        {%- for p in sobre.nombre %}<p>{{ p.texto | enlinea | safe }}</p>{% endfor %}
-        </div>
       </div>
     </div>
   </div>

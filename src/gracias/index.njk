@@ -1,23 +1,22 @@
 ---
 layout: base.njk
 titulo: "Hemos recibido tu petición de estudio | Estorkia"
-descripcion: "Hemos recibido tu petición de estudio personalizado. Te llamamos en 24 horas laborables. Si quieres, puedes contarnos algo más de tu proyecto."
+descripcion: "Hemos recibido tu petición de estudio personalizado. Te respondemos en 24 horas laborables. Si quieres, puedes contarnos algo más de tu proyecto."
 noindex: true
 ceja: "Petición recibida"
-h1: "Gracias. Te llamamos en 24 horas laborables."
+h1: "*Gracias.* Te respondemos en 24 horas laborables."
 entradilla: "Hemos recibido tu petición de estudio personalizado. Hablaremos un cuarto de hora y después recibirás tu estudio por correo."
 ---
 {%- from "iconos.njk" import icono -%}
 {% include "cabeza.njk" %}
 {%- if sitio.reservas %}
-<section class="seccion junta-abajo" aria-label="Reserva tu llamada"><div class="contenedor">{% include "reserva.njk" %}</div></section>
+<section class="seccion junta-abajo" aria-label="Reserva tu hora"><div class="contenedor">{% include "reserva.njk" %}</div></section>
 {%- endif %}
 <section class="seccion" data-detalles hidden aria-labelledby="titulo-form-detalles">
   <div class="contenedor dos-columnas">
     <div>
-      <p class="ceja">Si quieres, un paso más</p>
-      <h2>Cuéntanos algo más y ganamos tiempo</h2>
-      <p class="entradilla">Es opcional. Con estos datos llegamos a la llamada con tu caso ya mirado.</p>
+      <h2>Cuéntanos algo más y <em>ganamos tiempo</em></h2>
+      <p class="entradilla">Es opcional. Con estos datos hablamos contigo con el caso ya mirado.</p>
     </div>
     {%- set accion = ("https://formspree.io/f/" + sitio.formspree) if sitio.formspree else "https://formspree.io/f/" %}
     <div>
@@ -43,14 +42,14 @@ entradilla: "Hemos recibido tu petición de estudio personalizado. Hablaremos un
     </form>
     <div class="formulario confirmacion" data-confirmacion="estudio-detalles" tabindex="-1" hidden>
       <h2 class="h-form">Recibido, gracias</h2>
-      <p>Con esto llegamos a la llamada con tu caso ya mirado.</p>
+      <p>Con esto hablamos contigo con el caso ya mirado.</p>
     </div>
     </div>
   </div>
 </section>
 <section class="seccion" aria-labelledby="titulo-mientras">
   <div class="contenedor">
-    <h2 id="titulo-mientras">Mientras tanto</h2>
+    <h2 id="titulo-mientras">Mientras <em>tanto</em></h2>
     <p class="entradilla">Puedes ver qué suele cubrir cada tipo de ayuda y qué conviene tener preparado.</p>
     <div class="botones"><a class="boton boton-principal" href="{{ '/tipos-de-ayuda/' | url }}">Ver los tipos de ayuda</a><a class="boton boton-borde" href="{{ '/' | url }}">Volver al inicio</a></div>
   </div>

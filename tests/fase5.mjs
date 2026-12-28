@@ -102,7 +102,7 @@ export async function fase5({ anota, nav, sh, servir }) {
     if (!await p.locator(".cruce-meta").evaluate((e) => new Promise((s) => setTimeout(() => s(e.getBoundingClientRect().width > 100), 900)))) f.push("no sale el sello al llegar");
     const q1 = await dibujo(); await p.waitForTimeout(500); if (q1.h !== (await dibujo()).h) f.push("la escena se mueve sola");
     const logo = await p.locator(".cabecera .logo img").evaluate((i) => ({ src: i.currentSrc, ok: i.naturalWidth >= 128 })); if (!logo.ok || !/sello-300/.test(logo.src)) f.push("la cabecera no lleva el sello");
-    for (const x of await p.locator(".puente-mini path").evaluateAll((l) => l.map((e) => getComputedStyle(e).fill))) if (x !== "none") f.push("un puente sale relleno: " + x);
+    if (await p.locator(".puente-mini").count()) f.push("vuelve el puente pequeño de los organismos");
     await c.close();
     // Móvil: el puente avanza al bajar y retrocede al subir
     c = await nav.newContext(movil); p = await c.newPage(); await p.goto(s.base + "/");

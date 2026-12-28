@@ -1,40 +1,37 @@
 ---
 layout: base.njk
 titulo: "Contacto: pide tu estudio de subvenciones | Estorkia"
-descripcion: "Pide tu estudio personalizado de subvenciones o déjanos tu teléfono y te llamamos. Estorkia, consultoría de subvenciones en Vitoria-Gasteiz."
+descripcion: "Pide tu estudio personalizado de subvenciones o escríbenos. Estorkia, consultoría de subvenciones en Vitoria-Gasteiz para pymes y autónomos."
 migas: [{ texto: "Contacto", url: "/contacto/" }]
 ceja: "Contacto"
-h1: "Hablemos de tu proyecto"
-entradilla: "Pide tu estudio personalizado o déjanos tu teléfono y te llamamos. Te respondemos en 24 horas laborables."
+h1: "Hablemos de *tu proyecto*"
+entradilla: "Déjanos tres datos o escríbenos. Te respondemos en 24 horas laborables."
 ---
 {%- from "iconos.njk" import icono -%}
 {% include "cabeza.njk" %}
-<section class="seccion" aria-label="Formularios de contacto">
-  <div class="contenedor dos-columnas">
-    <div id="te-llamamos">
-      {% set idf = "c" %}{% include "form-llamada.njk" %}
-    </div>
-    <div class="pila">
-      {%- if sitio.reservas %}
-      {%- include "reserva.njk" %}
-      {%- endif %}
-      <div class="caja">
-        <h2 class="h-caja">Escríbenos</h2>
-        <p><a class="enlace" href="mailto:{{ sitio.correo }}">{{ sitio.correo }}</a></p>
-        <h2 class="h-caja mt-22">Dónde estamos</h2>
-        <p class="m-0">{{ sitio.direccion.calle }}<br>{{ sitio.direccion.cp }} {{ sitio.direccion.localidad }} ({{ sitio.direccion.provincia }})</p>
-        <p class="mt-10 nota">Trabajamos con pymes y autónomos de Álava, Bizkaia y Gipuzkoa, en persona o por videollamada.</p>
-      </div>
-    </div>
-  </div>
-</section>
-<section class="seccion estudio" id="estudio-contacto" aria-labelledby="titulo-form-k">
+<section class="seccion estudio" id="estudio" aria-labelledby="titulo-form-k">
   <div class="contenedor">
     <div class="estudio-cabeza">
-      <h2>Pide tu estudio personalizado</h2>
-      <p class="entradilla">Tres datos y listo. Te llamamos, hablamos un cuarto de hora y te enviamos las ayudas que podrían encajar.</p>
+      <h2>Pide tu <em>estudio personalizado</em></h2>
+      <p class="entradilla">Hablamos un cuarto de hora y te enviamos las ayudas que podrían encajar.</p>
     </div>
     {% set idf = "k" %}{% set corto = false %}{% include "form-estudio.njk" %}
     {% include "despues.njk" %}
+  </div>
+</section>
+<section class="seccion" aria-label="Correo y dirección">
+  <div class="contenedor dos-columnas">
+    <div class="caja">
+      <h2 class="h-caja">Escríbenos</h2>
+      <p class="m-0"><a class="enlace" href="mailto:{{ sitio.correo }}">{{ sitio.correo }}</a></p>
+    </div>
+    <div class="caja">
+      <h2 class="h-caja">Dónde estamos</h2>
+      <p class="m-0">{{ sitio.direccion.calle }}<br>{{ sitio.direccion.cp }} {{ sitio.direccion.localidad }} ({{ sitio.direccion.provincia }})</p>
+      <p class="mt-10 nota">Trabajamos con pymes y autónomos de Álava, Bizkaia y Gipuzkoa, en persona o por videollamada.</p>
+    </div>
+    {%- if sitio.reservas %}
+    {%- include "reserva.njk" %}
+    {%- endif %}
   </div>
 </section>

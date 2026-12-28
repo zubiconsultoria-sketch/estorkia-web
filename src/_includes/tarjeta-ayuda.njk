@@ -32,7 +32,7 @@
     <div><dt>Dónde</dt><dd>{{ a.municipio if a.municipio else (a.territorios | join(", ")) }}</dd></div>
   </dl>
   <div class="botones-ayuda">
-    <a class="boton boton-marino boton-encaje" href="{{ '/#estudio' | url }}" data-encaje="{{ a.nombre }}">¿Me encaja esta ayuda?<span class="solo-lectores"> «{{ a.nombre }}»</span></a>
+    <a class="boton boton-principal boton-encaje" href="{{ '/#estudio' | url }}" data-encaje="{{ a.nombre }}">¿Me encaja esta ayuda?<span class="solo-lectores"> «{{ a.nombre }}»</span></a>
   {%- if a.tipo == "prevista" %}
   <a class="boton boton-borde boton-aviso" href="#avisame" data-avisame="{{ a.id }}" data-nombre="{{ a.nombre }}">Avísame cuando abra<span class="solo-lectores"> «{{ a.nombre }}»</span></a>
   {%- endif %}
