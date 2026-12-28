@@ -20,7 +20,7 @@ entradilla: "Hemos recibido tu petición de estudio personalizado. Hablaremos un
     </div>
     {%- set accion = ("https://formspree.io/f/" + sitio.formspree) if sitio.formspree else "https://formspree.io/f/" %}
     <div>
-    <form class="formulario" name="estudio-detalles" method="POST" action="{{ accion }}" data-formulario="estudio-detalles"{% if not sitio.formspree %} data-simulado{% endif %} aria-labelledby="titulo-form-detalles">
+    <form class="formulario" name="estudio-detalles" method="POST" action="{{ accion }}" data-formulario="estudio-detalles"{% if not (sitio.formspree and entorno.envia) %} data-simulado{% endif %} aria-labelledby="titulo-form-detalles">
       <h2 id="titulo-form-detalles" class="h-form">Datos de tu empresa</h2>
       <input type="hidden" name="formulario" value="estudio-detalles">
       <input type="hidden" name="_subject" value="Estudio personalizado: más datos desde estorkia.com">

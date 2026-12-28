@@ -4,7 +4,7 @@
 {%- set accion = ("https://formspree.io/f/" + sitio.formspree) if sitio.formspree else "https://formspree.io/f/" -%}
 {%- set esAviso = modo == "avisame" -%}
 <div>
-<form class="formulario" name="{{ modo }}" method="POST" action="{{ accion }}" data-formulario="{{ modo }}"{% if not sitio.formspree %} data-simulado{% endif %} aria-labelledby="titulo-{{ modo }}">
+<form class="formulario" name="{{ modo }}" method="POST" action="{{ accion }}" data-formulario="{{ modo }}"{% if not (sitio.formspree and entorno.envia) %} data-simulado{% endif %} aria-labelledby="titulo-{{ modo }}">
   <div class="cabeza-dialogo">
     <h2 id="titulo-{{ modo }}" class="h-form">{{ "Avísame cuando abra" if esAviso else "Avisadme de las novedades" }}</h2>
     {%- if esAviso %}<button class="cerrar" type="button" data-cerrar aria-label="Cerrar" hidden>{{ icono("cerrar") }}</button>{% endif %}

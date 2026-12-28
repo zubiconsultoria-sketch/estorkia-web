@@ -44,6 +44,15 @@ fs.rmSync(RAIZ, { recursive: true, force: true });
   const claro = msg.includes("No se puede publicar todavía");
   anota("Producción se para si faltan datos", debeFallar ? (r.status !== 0 && claro) : r.status === 0,
     debeFallar ? [...new Set((msg.match(/  - .+/g) || []).map((s) => s.trim()))].join(" | ") : "sin datos pendientes");
+  if (!debeFallar) {
+    const fallos = [], destino = `action="https://formspree.io/f/${sitio.formspree}"`;
+    for (const x of ["index.html", "contacto/index.html", "estudio/index.html", "convocatorias/index.html", "gracias/index.html"]) {
+      const formularios = (d) => fs.readFileSync(path.join(d, x), "utf8").match(/<form[^>]*data-formulario[^>]*>/g) || [];
+      if (!formularios("/tmp/estorkia-prod").length || formularios("/tmp/estorkia-prod").some((f) => f.includes("data-simulado") || !f.includes(destino))) fallos.push(`${x}: en producción no envía al formulario de Estorkia`);
+      if (formularios(RAIZ).some((f) => !f.includes("data-simulado"))) fallos.push(`${x}: la vista previa enviaría de verdad`);
+    }
+    anota("Los formularios envían a Formspree solo en la web publicada", !fallos.length, fallos.join(" | ") || "5 páginas revisadas");
+  }
   const r2 = sh("npx @11ty/eleventy --output=/tmp/estorkia-prod", { ENTORNO: "produccion", MOSTRAR_BORRADORES: "1" });
   anota("Producción se para con MOSTRAR_BORRADORES", r2.status !== 0 && (r2.stdout + r2.stderr).includes("MOSTRAR_BORRADORES"));
 }

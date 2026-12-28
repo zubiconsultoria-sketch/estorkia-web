@@ -21,7 +21,7 @@ export async function fase3({ anota, nav, sh, OUT, servir, texto }) {
     fs.symlinkSync(fs.realpathSync("node_modules"), path.join(dir, "node_modules"));
     const f = path.join(dir, "src/_data/sitio.json"), s = JSON.parse(fs.readFileSync(f, "utf8"));
     cambiar(s); fs.writeFileSync(f, JSON.stringify(s));
-    const r = sh(`cd ${dir} && npx @11ty/eleventy --quiet`, { MOSTRAR_BORRADORES: "1" });
+    const r = sh(`cd ${dir} && npx @11ty/eleventy --quiet`, { MOSTRAR_BORRADORES: "1", FORMULARIOS: "reales" });
     if (r.status !== 0) throw new Error((r.stdout + r.stderr).slice(-400));
     return path.join(dir, "_site");
   };

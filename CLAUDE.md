@@ -9,7 +9,7 @@ Sustituyen a lo que las reglas dicen de Netlify:
 
 - **Alojamiento: GitHub Pages**, no Netlify. Publica la rama `main` en https://estorkia.com (DNS en Cloudflare, sin proxy). Lo que entra en `main` se publica solo. No se toca `main` hasta el encargo 5 y con un «sí» explícito.
 - **Construcción:** Eleventy genera `_site/`. En producción lo construye y publica una GitHub Action (`.github/workflows/publicar.yml`); para eso, en Settings → Pages, la fuente debe ser «GitHub Actions» (se cambia al publicar el encargo 5).
-- **Formularios: Formspree**, no Netlify Forms. Un único formulario de Formspree recibe todos los envíos; el campo oculto `formulario` dice cuál es (`estudio`, `estudio-detalles`, `avisame`, `novedades`). El código va en `sitio.json` (`formspree`). Mientras sea `null`, la vista previa funciona y la construcción de producción falla.
+- **Formularios: Formspree**, no Netlify Forms. Un único formulario de Formspree recibe todos los envíos; el campo oculto `formulario` dice cuál es (`estudio`, `estudio-detalles`, `avisame`, `novedades`). El código está en `sitio.json` (`formspree`). Solo envía de verdad la construcción de producción; en la vista previa y en las pruebas el envío es simulado.
 - **Redirecciones:** GitHub Pages no admite 301 reales. Las direcciones antiguas son páginas mínimas con `<meta http-equiv="refresh">`, canónica a la nueva y `noindex`.
 - **Vistas previas:** enlace privado de Claude (artefacto), no Netlify. «Borradores» con `MOSTRAR_BORRADORES=1` solo en local y en la vista previa; la construcción de producción (`ENTORNO=produccion`) falla si está puesta.
 - **Reconstrucción diaria:** con una GitHub Action programada, no con Netlify.

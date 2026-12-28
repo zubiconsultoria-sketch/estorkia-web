@@ -288,7 +288,7 @@
       form.dataset.enviando = "1"; boton.disabled = true; boton.setAttribute("aria-busy", "true");
       let ok = false;
       try {
-        if (form.hasAttribute("data-simulado")) { await new Promise((r) => setTimeout(r, 500)); ok = true; } // vista previa: sin código de Formspree todavía
+        if (form.hasAttribute("data-simulado")) { await new Promise((r) => setTimeout(r, 500)); ok = true; } // vista previa y pruebas: no se envía nada
         else {
           const r = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
           ok = r.ok;

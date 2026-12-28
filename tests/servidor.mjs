@@ -1,8 +1,10 @@
 // Servidor estático que se comporta como GitHub Pages: index.html en carpetas,
-// redirección a la barra final, 404.html con estado 404 y peticiones por rangos (vídeo).
+// redirección a la barra final, 404.html con estado 404 y peticiones por rangos (vídeo)
+// y texto comprimido con gzip (comprobado en estorkia.com el 28/12/2026).
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
+import zlib from "node:zlib";
 
 const TIPOS = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png",
   ".jpg": "image/jpeg", ".ico": "image/x-icon", ".woff2": "font/woff2", ".mp4": "video/mp4", ".xml": "application/xml", ".txt": "text/plain; charset=utf-8",
@@ -28,6 +30,11 @@ export function servir(raiz, puerto = 0) {
       res.writeHead(206, { "Content-Type": tipo, "Content-Range": `bytes ${ini}-${fin}/${tam}`, "Accept-Ranges": "bytes", "Content-Length": fin - ini + 1 });
       if (req.method === "HEAD") return res.end();
       return fs.createReadStream(ruta, { start: ini, end: fin }).pipe(res);
+    }
+    if (/^text\/|json|xml|svg/.test(tipo) && /\bgzip\b/.test(req.headers["accept-encoding"] || "")) {
+      const cuerpo = zlib.gzipSync(fs.readFileSync(ruta));
+      res.writeHead(200, { "Content-Type": tipo, "Content-Encoding": "gzip", "Content-Length": cuerpo.length, Vary: "Accept-Encoding" });
+      return res.end(req.method === "HEAD" ? undefined : cuerpo);
     }
     res.writeHead(200, { "Content-Type": tipo, "Content-Length": tam, "Accept-Ranges": "bytes" });
     if (req.method === "HEAD") return res.end();

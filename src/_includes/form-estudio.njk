@@ -1,7 +1,7 @@
 {%- from "iconos.njk" import icono -%}
 {%- set accion = ("https://formspree.io/f/" + sitio.formspree) if sitio.formspree else "https://formspree.io/f/" -%}
 {#- corto: "test" (al final del test): nombre, teléfono y correo. "ayuda" (una convocatoria concreta): solo nombre y teléfono. Lo demás ya lo sabemos. -#}
-<form class="formulario{% if corto %} formulario-corto{% endif %}" name="{{ 'estudio-' + corto if corto else 'estudio' }}" method="POST" action="{{ accion }}" data-formulario="estudio" data-destino="{{ '/gracias/' | url }}"{% if not sitio.formspree %} data-simulado{% endif %} aria-labelledby="titulo-form-{{ idf }}">
+<form class="formulario{% if corto %} formulario-corto{% endif %}" name="{{ 'estudio-' + corto if corto else 'estudio' }}" method="POST" action="{{ accion }}" data-formulario="estudio" data-destino="{{ '/gracias/' | url }}"{% if not (sitio.formspree and entorno.envia) %} data-simulado{% endif %} aria-labelledby="titulo-form-{{ idf }}">
   {%- if corto == "ayuda" %}
   <div class="cabeza-dialogo"><h2 id="titulo-form-{{ idf }}" class="h-form">¿Me encaja esta ayuda?</h2><button class="cerrar" type="button" data-cerrar aria-label="Cerrar">{{ icono("cerrar") }}</button></div>
   <p class="m-0"><strong data-encaje-nombre></strong></p>
