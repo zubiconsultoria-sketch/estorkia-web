@@ -98,31 +98,27 @@
     const alLlegar = (x, parte, hacer) => new IntersectionObserver((l, o) => { if (l.some((e) => e.isIntersecting)) { o.disconnect(); hacer(); } }, { threshold: parte }).observe(x);
     $$("[data-entra]").forEach((x) => { x.classList.add("por-entrar"); alLlegar(x, .15, () => x.classList.remove("por-entrar")); });
   }
+  // La escena se queda fija y los pasos van pasando por debajo: el puente avanza, y retrocede, con la página.
   const cruce = $("[data-cruce]"), lienzo = $("[data-cruce-lienzo]");
   if (cruce && !calma.matches && "IntersectionObserver" in window && window.EstorkiaPuente) {
-    const escena = $(".cruce-escena", cruce), pasos = $$("[data-cruce-paso]", cruce), pausa = $("[data-cruce-pausa]", cruce), estrecha = matchMedia("(max-width: 760px)");
-    let puente = null, empezado = false, parada = false;
+    const escena = $(".cruce-escena", cruce), pasos = $$("[data-cruce-paso]", cruce);
+    const barra = $(".barra-movil"); let puente = null, cerca = false;
     // El número, el título y el sello aparecen cuando el puente llega a cada paso.
     const alMover = (a) => { const n = Math.min(4, Math.floor(a * 4 + .08)); if (String(n) === cruce.dataset.paso) return; cruce.dataset.paso = n; pasos.forEach((p, i) => p.classList.toggle("activo", i === n - 1)); };
-    // En el móvil manda el dedo: el puente avanza con el paso que se está leyendo.
-    const segunScroll = () => {
-      if (!empezado || !estrecha.matches) return;
-      const raya = innerHeight * .74, a = pasos[0].getBoundingClientRect().top, z = pasos[3].getBoundingClientRect().top;
-      puente.objetivo(Math.min(1, Math.max(0, .25 + .75 * (raya - a) / (z - a))), 1.4);
+    const centro = (x) => { const r = x.getBoundingClientRect(); return r.top + r.height / 2; };
+    const seguir = () => {
+      if (!cerca || !puente || calma.matches) return;
+      // Un paso está «leído» cuando llega al centro del hueco que queda bajo la escena fija.
+      const raya = (parseFloat(getComputedStyle(escena).top) + escena.offsetHeight + innerHeight - (barra ? barra.offsetHeight : 0)) / 2, a = centro(pasos[0]), z = centro(pasos[3]);
+      puente.objetivo(Math.min(1.5, Math.max(-.5, .25 + .75 * (raya - a) / (z - a))));
     };
-    const montar = () => {
-      cruce.classList.add("con-escena"); puente = window.EstorkiaPuente(lienzo, { marco: escena, alMover });
-      if (!puente) { cruce.classList.remove("con-escena"); return; }
-      cruce.dataset.paso = 0; pausa.hidden = false;
-      // Solo se mueve mientras se ve; en el ordenador cruza una vez y luego sigue al ratón.
-      new IntersectionObserver((l) => { if (l[l.length - 1].isIntersecting && !calma.matches) puente.anda(); else puente.para(); }).observe(escena);
-      new IntersectionObserver((l, o) => { if (!l.some((e) => e.isIntersecting)) return; o.disconnect(); empezado = true; if (estrecha.matches) segunScroll(); else puente.objetivo(1); }, { threshold: .5 }).observe(escena);
-    };
-    new IntersectionObserver((l, o) => { if (l.some((e) => e.isIntersecting)) { o.disconnect(); montar(); } }, { rootMargin: "300px" }).observe(escena);
-    addEventListener("scroll", segunScroll, { passive: true });
-    pasos.forEach((p, i) => p.addEventListener("pointerenter", (e) => { if (empezado && e.pointerType === "mouse" && !estrecha.matches) puente.objetivo((i + 1) / 4, .55); }));
-    pausa.addEventListener("click", () => { parada = !parada; puente.pausa(parada); $("[data-cruce-pausa-texto]", pausa).textContent = parada ? "Reanudar" : "Pausar"; });
-    calma.addEventListener("change", (e) => { if (e.matches && puente) { puente.para(); puente.fija(1, 9); alMover(1); pausa.hidden = true; } });
+    new IntersectionObserver((l) => {
+      cerca = l[l.length - 1].isIntersecting; if (!cerca) return;
+      if (!puente) { cruce.classList.add("con-escena"); puente = window.EstorkiaPuente(lienzo, { marco: escena, alMover }); if (!puente) { cruce.classList.remove("con-escena"); return; } }
+      seguir();
+    }, { rootMargin: "300px" }).observe(cruce);
+    addEventListener("scroll", seguir, { passive: true }); addEventListener("resize", seguir);
+    calma.addEventListener("change", (e) => { if (e.matches && puente) { cruce.classList.remove("con-escena"); alMover(1); } });
   }
 
   /* ── Cuestionarios por pasos (el test y «¿Llego a tiempo?») ─ */

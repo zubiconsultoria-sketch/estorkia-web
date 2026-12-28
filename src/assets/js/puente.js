@@ -1,6 +1,7 @@
 // Escena de «De tu proyecto al cobro», dibujada en un lienzo 2D, sin librerías.
 // Los papeles vuelan sobre el agua y se colocan hasta formar el puente; la cigüeña lo cruza con el proyecto en el pico.
-// EstorkiaPuente(lienzo, { marco, alMover(avance) }) → { objetivo(avance, ritmo), anda(), para(), pausa(sí), fija(avance, segundos) }; avance va de 0 a 1.
+// No se mueve sola: la mueve quien baja por la página, y al parar se para.
+// EstorkiaPuente(lienzo, { marco, alMover(avance) }) → { objetivo(avance), fija(avance, segundos) }; el puente se construye entre 0 y 1.
 window.EstorkiaPuente = function (lienzo, ajustes) {
   "use strict";
   const equis = (f) => ox + f * ow; // los pasos se reparten a lo ancho de ajustes.marco
@@ -10,8 +11,8 @@ window.EstorkiaPuente = function (lienzo, ajustes) {
   let sem = 11; const azar = () => { sem = (sem * 16807) % 2147483647; return (sem - 1) / 2147483646; }, entre = (a, b) => a + azar() * (b - a);
   const tono = (a, b, t) => { const n = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), x = n(a), y = n(b); return `rgb(${x.map((v, i) => Math.round(mez(v, y[i], t))).join()})`; };
 
-  let ox = 0, ow = 0, ritmo = .27, espejo, folio, W = 0, H = 0, D = 1, U = 1, movil = false, agua = 0, tabla = 0, fondo, ciudad, piezas = [], sueltos = [], X0 = 0, X1 = 0;
-  let p = 0, meta = 0, t = 0, viva = false, quieta = false, antes = 0, id = 0;
+  let ox = 0, ow = 0, espejo, folio, W = 0, H = 0, D = 1, U = 1, movil = false, agua = 0, tabla = 0, fondo, ciudad, piezas = [], sueltos = [], X0 = 0, X1 = 0;
+  let r = null, p = 0, meta = 0, t = 0, antes = 0, id = 0;
   const nubes = Array.from({ length: 9 }, () => ({ x: azar(), y: entre(.08, .5), w: entre(.1, .24), v: entre(.002, .006), a: entre(.1, .32) }));
   const trozos = Array.from({ length: 70 }, (_, i) => ({ a: entre(-3.1, 0), r: entre(.5, 2.7), g: entre(2, 6), d: entre(0, 6), c: [C.crema, C.coral, "#ffd08a", C.cielo][i % 4] }));
   const arco = (x) => { const u = (x - (X0 + X1) / 2) / ((X1 - X0) / 2); return tabla - Math.max(0, 1 - u * u) * (tabla * (movil ? .7 : .74)); };
@@ -104,14 +105,16 @@ window.EstorkiaPuente = function (lienzo, ajustes) {
     const c = g.createLinearGradient(0, agua, 0, H); c.addColorStop(0, "rgba(29,53,87,.12)"); c.addColorStop(.6, "rgba(29,53,87,.5)"); c.addColorStop(1, C.marino); g.fillStyle = c; g.fillRect(0, agua, W, alt + 1);
     g.fillStyle = "#ffe0b0"; const sx = equis(.46); for (let i = 0; i < 13; i++) { const u = i / 13, w = (90 - u * 50) * U * (.6 + .4 * Math.sin(t * 1.7 + i * 2.1)); g.globalAlpha = .5 * (1 - u); g.beginPath(); g.roundRect(sx - w / 2 + Math.sin(t + i) * 8 * U, agua + 4 * U + u * alt * .85, w, 2 * U, U); g.fill(); } g.globalAlpha = 1;
   }
+  // El tiempo de la escena (alas, papeles, agua) también sale del avance: r sigue a la página con suavidad y luego descansa.
+  const pon = (x) => { r = x; p = corta(r); t = 4 + r * 13; };
   function cuadro(ahora) {
-    if (!viva) return; id = requestAnimationFrame(cuadro); const dt = Math.min(.05, (ahora - antes) / 1000); antes = ahora; const d = meta - p; if (quieta && Math.abs(d) < .001) return;
-    p += Math.sign(d) * Math.min(Math.abs(d), Math.max(.004, Math.min(ritmo, Math.abs(d) * 4)) * dt); if (!quieta) t += dt; dibuja(); if (d && ajustes.alMover) ajustes.alMover(p);
+    const dt = Math.min(.05, (ahora - antes) / 1000); antes = ahora; const d = meta - r;
+    if (Math.abs(d) < .0006) { pon(meta); id = 0; } else { pon(r + d * (1 - Math.exp(-dt * 8))); id = requestAnimationFrame(cuadro); }
+    dibuja(); if (ajustes.alMover) ajustes.alMover(p);
   }
   mide(); dibuja(); new ResizeObserver(() => { if (lienzo.clientWidth !== W || lienzo.clientHeight !== H) { mide(); dibuja(); } }).observe(lienzo);
   return {
-    objetivo(a, r) { meta = a; ritmo = r || .27; }, pausa(x) { quieta = x; },
-    anda() { if (!viva) { viva = true; antes = performance.now(); id = requestAnimationFrame(cuadro); } }, para() { viva = false; cancelAnimationFrame(id); },
-    fija(a, s) { p = meta = a; t = s; dibuja(); }
+    objetivo(a) { meta = a; if (r === null) { pon(a); dibuja(); if (ajustes.alMover) ajustes.alMover(p); } else if (!id && a !== r) { antes = performance.now(); id = requestAnimationFrame(cuadro); } },
+    fija(a, s) { p = a; t = s; dibuja(); }
   };
 };
