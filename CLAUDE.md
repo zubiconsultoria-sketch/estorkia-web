@@ -30,8 +30,9 @@ Sustituyen a lo que las reglas dicen de Netlify:
   - **Portada, orden:** vídeo → «Qué hacemos» (tres bloques de color: BUSCAMOS, PEDIMOS, ACOMPAÑAMOS, con muy poco texto) → «Cómo trabajamos» → franja → test → calendario → resto. «Cobras» se descartó porque promete un resultado.
 
 - **Portada nueva, 28/12/2026 (sustituye al orden del 21/12/2026):** el objetivo es que quien entra acabe dejando su teléfono.
-  - Orden: vídeo (un solo botón, al test) → «Qué hacemos» → «De tu proyecto al cobro» → test → «Esto es lo que recibes» → los tres socios → calendario → preguntas → formulario. Noticias y «¿Llego a tiempo?» solo en sus páginas.
-  - **«De tu proyecto al cobro»** (`cruce.njk`): el puente se dibuja y una hoja con el proyecto lo cruza paso a paso hasta el sello, «¡Buenas noticias!». En el ordenador cruza una vez y luego sigue al ratón; en el móvil avanza al bajar. Con movimiento reducido o sin JavaScript, quieto y entero.
+  - Orden: vídeo (un solo botón, al test) → «Qué hacemos» → «De tu proyecto al cobro» → test → los tres socios → calendario → preguntas → formulario. Noticias y «¿Llego a tiempo?» solo en sus páginas.
+  - **«Esto es lo que recibes», quitado por el cliente** el mismo día. No volver a ponerlo.
+  - **«De tu proyecto al cobro»** (`cruce.njk` y `puente.js`): escena en 2D dibujada con código, sin librerías. Los papeles vuelan sobre el agua y se colocan hasta formar el puente; la cigüeña lo cruza con el proyecto y llega al sello, «¡Buenas noticias!». El cliente vio una versión en 3D y la descartó: «para tanto no, algo chulo en 2D». En el ordenador cruza una vez y luego sigue al ratón; en el móvil avanza al bajar; tiene botón de pausa. Con movimiento reducido o sin JavaScript sale una foto fija (`puente.webp`, `puente-movil.webp`), que se rehace con `npm run puente` si cambia el dibujo.
   - El resultado del test lleva el formulario ahí mismo (nombre y teléfono; lo demás ya está contestado). En cada convocatoria, «¿Me encaja esta ayuda?» abre el mismo formulario corto con la ayuda puesta. Los dos llegan a Formspree como `estudio`.
   - La barra fija del móvil se esconde con el botón de la portada, el test o un formulario a la vista.
   - Letra: ocho tamaños (`--t-*` en `tokens.css`). Sin etiquetas encima de los títulos, salvo en la portada, el cartel y las tarjetas.

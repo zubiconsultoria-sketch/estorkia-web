@@ -89,20 +89,25 @@ export async function fase5({ anota, nav, sh, servir }) {
     // La letra de los titulares es la del kit, no la de reserva
     let c = await nav.newContext({ viewport: { width: 1440, height: 900 } }), p = await c.newPage(); await p.goto(s.base + "/", { waitUntil: "networkidle" });
     if (!await p.evaluate(async () => { await document.fonts.ready; const fam = getComputedStyle(document.querySelector("h1")).fontFamily.split(",")[0].replace(/"/g, ""); return [...document.fonts].some((x) => x.family.replace(/"/g, "") === fam && x.status === "loaded"); })) f.push("los titulares salen con la letra de reserva");
-    // Escritorio: la hoja cruza sola hasta el cobro y se para; con el ratón vuelve al paso que se mira
-    await p.locator("[data-cruce]").scrollIntoViewIfNeeded(); await p.locator(".cruce-escena").evaluate((e) => e.scrollIntoView({ block: "center" }));
-    await p.waitForFunction(() => document.querySelector("[data-cruce]").dataset.paso === "4", null, { timeout: 6000 }).catch(() => f.push("la hoja no llega al cobro"));
-    const montes = await p.locator(".cruce-montes").evaluate((e) => { const r = e.getBoundingClientRect(); return r.left <= 0 && r.right >= document.documentElement.clientWidth; }); if (!montes) f.push("los montes no llegan a los dos bordes");
+    // Escritorio: el puente se construye solo hasta el cobro; con el ratón vuelve al paso que se mira
+    await p.locator(".cruce-escena").evaluate((e) => e.scrollIntoView({ block: "center" }));
+    const espera = (n) => p.waitForFunction((x) => document.querySelector("[data-cruce]").dataset.paso === x, n, { timeout: 15000 }).then(() => true, () => false);
+    if (!await espera("4")) f.push("el puente no llega al cobro");
+    const dibujo = () => p.locator("[data-cruce-lienzo]").evaluate((e) => { const r = e.getBoundingClientRect(), d = e.getContext("2d").getImageData(0, 0, e.width, e.height).data; let h = 0, coral = 0; for (let i = 0; i < d.length; i += 4) { h = (h * 31 + d[i]) | 0; if (d[i] === 231 && d[i + 1] === 111 && d[i + 2] === 81) coral++; } return { h, coral, bordes: r.left <= 0 && r.right >= document.documentElement.clientWidth }; });
+    const d4 = await dibujo(); if (!d4.bordes) f.push("la escena no llega a los dos bordes"); if (d4.coral < 5000) f.push("no se ve el puente: " + d4.coral);
+    if (!await p.locator(".cruce-meta").evaluate((e) => new Promise((s) => setTimeout(() => s(e.getBoundingClientRect().width > 100), 900)))) f.push("no sale el sello al llegar");
+    await p.click("[data-cruce-pausa]"); await p.waitForTimeout(700); const q1 = await dibujo(); await p.waitForTimeout(300); if (q1.h !== (await dibujo()).h) f.push("«Pausar» no para la escena");
+    await p.click("[data-cruce-pausa]"); await p.waitForTimeout(300); if (q1.h === (await dibujo()).h) f.push("«Reanudar» no la mueve");
     const logo = await p.locator(".cabecera .logo img").evaluate((i) => ({ src: i.currentSrc, ok: i.naturalWidth >= 128 })); if (!logo.ok || !/sello-300/.test(logo.src)) f.push("la cabecera no lleva el sello");
-    await p.locator('[data-cruce-paso="2"]').hover(); if (await p.locator("[data-cruce]").getAttribute("data-paso") !== "2") f.push("el ratón no mueve la hoja");
-    for (const x of await p.locator(".puente-mini path, .cruce-puente path").evaluateAll((l) => l.map((e) => getComputedStyle(e).fill))) if (x !== "none") f.push("un puente sale relleno: " + x);
+    await p.locator('[data-cruce-paso="2"]').hover(); if (!await espera("2")) f.push("el ratón no mueve el puente");
+    for (const x of await p.locator(".puente-mini path").evaluateAll((l) => l.map((e) => getComputedStyle(e).fill))) if (x !== "none") f.push("un puente sale relleno: " + x);
     await c.close();
-    // Móvil: la hoja avanza al bajar y retrocede al subir
+    // Móvil: el puente avanza al bajar y retrocede al subir
     c = await nav.newContext(movil); p = await c.newPage(); await p.goto(s.base + "/");
     const paso = () => p.locator("[data-cruce]").getAttribute("data-paso");
     await p.evaluate(() => document.querySelector("#como").scrollIntoView()); await p.waitForTimeout(1600); const p1 = await paso();
-    await p.evaluate(() => { const r = document.querySelector('[data-cruce-paso="4"]').getBoundingClientRect(); scrollBy(0, r.top - innerHeight * .6); }); await p.waitForTimeout(500);
-    if (Number(p1) > 2 || await paso() !== "4") f.push(`móvil: la hoja pasa de ${p1} a ${await paso()}`);
+    await p.evaluate(() => { const r = document.querySelector('[data-cruce-paso="4"]').getBoundingClientRect(); scrollBy(0, r.top - innerHeight * .6); }); await p.waitForFunction(() => document.querySelector("[data-cruce]").dataset.paso === "4", null, { timeout: 8000 }).catch(() => {});
+    if (Number(p1) > 2 || await paso() !== "4") f.push(`móvil: el puente pasa de ${p1} a ${await paso()}`);
     const esc = await caja(p, ".cruce-escena"), ult = await caja(p, '[data-cruce-paso="4"]'); if (ult.arriba < esc.abajo - 1) f.push("móvil: el puente tapa el paso que se lee");
     // Barra fija: apartada con el botón de portada, el test o un formulario a la vista; puesta en lo demás
     const barra = () => p.locator(".barra-movil").isVisible(), en = async (sel) => { await p.evaluate((x) => document.querySelector(x).scrollIntoView({ block: "center" }), sel); await p.waitForTimeout(600); return barra(); };

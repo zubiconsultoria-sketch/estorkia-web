@@ -1,21 +1,20 @@
-{#- «De tu proyecto al cobro»: el puente se dibuja, la hoja con el proyecto lo cruza y llega al sello.
-    La escena es decorativa (aria-hidden): los cuatro pasos están en la lista. Sin JavaScript o sin movimiento, se ve fija. -#}
+{#- «De tu proyecto al cobro»: los papeles vuelan y se colocan hasta formar el puente; la cigüeña lo cruza con el proyecto y llega al sello.
+    La escena es decorativa (aria-hidden) y la dibuja puente.js en un lienzo; debajo hay una foto fija de la misma escena para cuando no hay JavaScript.
+    La foto se rehace con «npm run puente». Los cuatro pasos están en la lista. -#}
 {%- from "iconos.njk" import icono -%}
 <section class="cruce" id="como" aria-labelledby="titulo-como">
   <div class="contenedor">
     <h2 id="titulo-como">De tu proyecto al cobro</h2>
-    <p class="entradilla">Tú nos lo cuentas. Nosotros cruzamos contigo todo el papeleo.</p>
-    <div class="cruce-cuerpo" data-cruce data-paso="1">
-      <div class="cruce-escena" aria-hidden="true">
-        <svg class="cruce-montes" viewBox="0 0 1200 300" preserveAspectRatio="none" focusable="false"><path d="M0 300V175C100 210 250 90 400 130s200 60 330 20 260-70 470 20V300Z"/><path d="M0 300V235C80 240 180 222 260 205S650 235 830 200s250 40 370 25V300Z"/></svg>
-        <svg class="cruce-puente" viewBox="0 0 1200 300" preserveAspectRatio="none" focusable="false"><path class="pilar" d="M150 210V300M450 210V300M750 210V300M1050 210V300"/>
-          {%- for x in [150,240,330,420,510,600,690,780,870,960,1050] %}<path class="tirante" d="M{{ x }} 210V{{ (210 - (1 - ((x - 600) / 560) ** 2) * 186) | round(1) }}"/>{% endfor %}<path class="arco" d="M40 210Q600 -162 1160 210"/></svg>
-        <span class="cruce-tablero"></span>
+    <p class="entradilla">Tú nos lo cuentas. Nosotros ponemos en orden todo el papeleo.</p>
+    <div class="cruce-cuerpo" data-cruce data-paso="4">
+      <div class="cruce-escena">
+        <picture aria-hidden="true"><source media="(max-width: 760px)" srcset="{{ '/assets/img/puente-movil.webp' | url }}"><img class="cruce-foto" src="{{ '/assets/img/puente.webp' | url }}" width="1920" height="560" alt="" loading="lazy" decoding="async"></picture>
+        <canvas class="cruce-lienzo" data-cruce-lienzo aria-hidden="true"></canvas>
         {%- for p in pasos %}
-        <span class="cruce-n cruce-n{{ loop.index }}">{{ loop.index }}</span>
+        <span class="cruce-n cruce-n{{ loop.index }}" aria-hidden="true">{{ loop.index }}</span>
         {%- endfor %}
-        <span class="cruce-hoja" data-cruce-hoja><span class="cruce-papel" data-cruce-papel><i></i><i></i><i></i><i></i></span></span>
-        <span class="cruce-meta" data-cruce-meta><img src="{{ '/assets/img/sello-300.png' | url }}" width="120" height="120" alt="" loading="lazy"><b>¡Buenas noticias!</b></span>
+        <span class="cruce-meta" data-cruce-meta aria-hidden="true"><img src="{{ '/assets/img/sello-300.png' | url }}" width="120" height="120" alt="" loading="lazy"><b>¡Buenas noticias!</b></span>
+        <button class="control-video cruce-pausa" type="button" data-cruce-pausa hidden><span data-cruce-pausa-texto>Pausar</span><span class="solo-lectores"> la animación</span></button>
       </div>
       <ol class="cruce-pasos">
         {%- for p in pasos %}
@@ -26,3 +25,4 @@
     <p class="cruce-mas"><a class="enlace" href="{{ '/como-trabajamos/' | url }}">Ver cada paso con detalle {{ icono("flecha", "icono flecha") }}</a></p>
   </div>
 </section>
+<script src="{{ '/assets/js/puente.js' | url }}" defer></script>

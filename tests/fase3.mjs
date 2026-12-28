@@ -167,23 +167,13 @@ export async function fase3({ anota, nav, sh, OUT, servir, texto }) {
     anota("/estudio/: noindex, fuera del sitemap y sin enlaces que distraigan", !fallos.length, fallos.join(" | ") || `${enlaces.length} enlaces, todos internos de la página o legales`);
   }
 
-  /* 6. Documento de ejemplo y un solo botón principal por pantalla */
+  /* 6. Un solo botón principal por pantalla */
   {
     const fallos = []; const { c, p } = await abrir(1440); await p.goto(`${V.base}/`);
-    const hojas = p.locator("[data-hoja-doc]"), visibles = () => hojas.evaluateAll((l) => l.filter((x) => x.checkVisibility()).map((x) => x.dataset.hojaDoc).join());
-    const nombres = await hojas.evaluateAll((l) => l.map((x) => x.dataset.hojaDoc));
-    if (nombres.length !== 4 || await p.locator("[data-hoja-doc] .etiqueta-ficticio").count() !== 4) fallos.push("cuatro hojas con su etiqueta");
-    await p.locator("[data-doc-sig]").click(); if (await visibles() !== nombres[1]) fallos.push("botón siguiente");
-    await p.keyboard.press("End"); if (await visibles() !== nombres[3]) fallos.push("tecla Fin");
-    await p.keyboard.press("ArrowLeft"); if (await visibles() !== nombres[2]) fallos.push("flecha izquierda");
-    const doc = await p.locator("[data-documento]").evaluate((d) => d.textContent); if (/\d+\s?€|euros/.test(doc)) fallos.push("importes en el ejemplo");
+    if (await p.locator("#ejemplo, [data-documento]").count()) fallos.push("sigue «Esto es lo que recibes»");
     // Recorre la portada pantalla a pantalla: como mucho un botón principal del contenido a la vista.
     for (const [ancho, alto] of [[1440, 900], [390, 844]]) {
       await p.setViewportSize({ width: ancho, height: alto }); await p.goto(`${V.base}/`);
-      if (ancho === 390) {
-        const f = await p.locator("[data-documento]").evaluate((d) => { const h = [...d.querySelectorAll("[data-hoja-doc]")].map((x) => x.getBoundingClientRect()); return { fila: h.every((r) => Math.abs(r.top - h[0].top) < 2), asoma: h[1].left < innerWidth - 10, desliza: d.scrollWidth > d.clientWidth, teclado: d.tabIndex === 0, pagina: document.documentElement.scrollWidth <= innerWidth }; });
-        if (await visibles() !== nombres.join() || !Object.values(f).every(Boolean)) fallos.push("en el móvil las hojas no se deslizan: " + JSON.stringify(f));
-      }
       const altoTotal = await p.evaluate(() => document.body.scrollHeight);
       for (let y = 0; y < altoTotal; y += Math.round(alto / 3)) {
         const n = await p.evaluate((y) => { scrollTo(0, y); return [...document.querySelectorAll("main .boton-coral,main .boton-principal")].filter((b) => { const r = b.getBoundingClientRect(); return b.checkVisibility() && r.top >= 60 && r.bottom <= innerHeight - 10; }).map((b) => b.textContent.trim()); }, y);
@@ -191,7 +181,7 @@ export async function fase3({ anota, nav, sh, OUT, servir, texto }) {
       }
     }
     await c.close();
-    anota("Estudio de ejemplo con teclado y un solo botón principal por pantalla en la portada", !fallos.length, fallos.slice(0, 5).join(" | ") || "4 hojas; 1440 y 390 px");
+    anota("Un solo botón principal por pantalla en la portada", !fallos.length, fallos.slice(0, 5).join(" | ") || "1440 y 390 px");
   }
   V.srv.close(); L.srv.close();
 }

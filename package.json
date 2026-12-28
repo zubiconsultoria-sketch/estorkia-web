@@ -12,6 +12,7 @@
     "noticia": "node scripts/nueva-noticia.mjs",
     "og-noticias": "node scripts/og-noticias.mjs",
     "foto-noticia": "node scripts/foto-noticia.mjs",
+    "puente": "node scripts/puente.mjs",
     "og-estorkia": "node scripts/og-estorkia.mjs",
     "og-calendario": "node scripts/og-calendario.mjs"
   },

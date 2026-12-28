@@ -97,39 +97,32 @@
   if (!calma.matches && "IntersectionObserver" in window) {
     const alLlegar = (x, parte, hacer) => new IntersectionObserver((l, o) => { if (l.some((e) => e.isIntersecting)) { o.disconnect(); hacer(); } }, { threshold: parte }).observe(x);
     $$("[data-entra]").forEach((x) => { x.classList.add("por-entrar"); alLlegar(x, .15, () => x.classList.remove("por-entrar")); });
-    const cruce = $("[data-cruce]");
-    if (cruce) {
-      const hoja = $("[data-cruce-hoja]", cruce), papel = $("[data-cruce-papel]", cruce), meta = $("[data-cruce-meta]", cruce), pasos = $$("[data-cruce-paso]", cruce);
-      const estrecha = matchMedia("(max-width: 760px)");
-      let paso = 1, turno = 0, listo = false;
-      const irA = (n) => {
-        if (n === paso) return;
-        paso = n; cruce.dataset.paso = n;
-        pasos.forEach((p, i) => p.classList.toggle("activo", i === n - 1));
-        hoja.style.left = `${12.5 + 25 * (n - 1)}%`;
-        if (calma.matches) return;
-        papel.animate([{ transform: "none" }, { transform: "translateY(-46px) rotate(14deg)" }, { transform: "none" }], { duration: 750, easing: "ease-in-out" });
-        if (n === 4) meta.animate([{ transform: "none" }, { transform: "scale(1.16) rotate(-6deg)" }, { transform: "none" }], { duration: 500, delay: 600, easing: "ease-out" });
-      };
-      // En el móvil manda el dedo: el paso que se está leyendo.
-      const segunScroll = () => {
-        if (!listo || !estrecha.matches) return;
-        const raya = innerHeight * .74; irA(Math.max(1, pasos.filter((p) => p.getBoundingClientRect().top < raya).length));
-      };
-      cruce.classList.add("por-cruzar");
-      alLlegar($(".cruce-escena", cruce), .5, () => {
-        cruce.classList.remove("por-cruzar"); pasos[0].classList.add("activo");
-        setTimeout(() => {
-          hoja.classList.add("viaja"); listo = true;
-          if (estrecha.matches) return segunScroll();
-          // En el ordenador cruza una vez (menos de cinco segundos en total). Después, al pasar el ratón por un paso, va a él.
-          const seguir = () => { if (paso < 4) { irA(paso + 1); turno = setTimeout(seguir, 950); } };
-          turno = setTimeout(seguir, 300);
-        }, 1000);
-      });
-      addEventListener("scroll", segunScroll, { passive: true });
-      pasos.forEach((p, i) => p.addEventListener("pointerenter", (e) => { if (listo && e.pointerType === "mouse" && !estrecha.matches) { clearTimeout(turno); irA(i + 1); } }));
-    }
+  }
+  const cruce = $("[data-cruce]"), lienzo = $("[data-cruce-lienzo]");
+  if (cruce && !calma.matches && "IntersectionObserver" in window && window.EstorkiaPuente) {
+    const escena = $(".cruce-escena", cruce), pasos = $$("[data-cruce-paso]", cruce), pausa = $("[data-cruce-pausa]", cruce), estrecha = matchMedia("(max-width: 760px)");
+    let puente = null, empezado = false, parada = false;
+    // El número, el título y el sello aparecen cuando el puente llega a cada paso.
+    const alMover = (a) => { const n = Math.min(4, Math.floor(a * 4 + .08)); if (String(n) === cruce.dataset.paso) return; cruce.dataset.paso = n; pasos.forEach((p, i) => p.classList.toggle("activo", i === n - 1)); };
+    // En el móvil manda el dedo: el puente avanza con el paso que se está leyendo.
+    const segunScroll = () => {
+      if (!empezado || !estrecha.matches) return;
+      const raya = innerHeight * .74, a = pasos[0].getBoundingClientRect().top, z = pasos[3].getBoundingClientRect().top;
+      puente.objetivo(Math.min(1, Math.max(0, .25 + .75 * (raya - a) / (z - a))), 1.4);
+    };
+    const montar = () => {
+      cruce.classList.add("con-escena"); puente = window.EstorkiaPuente(lienzo, { marco: escena, alMover });
+      if (!puente) { cruce.classList.remove("con-escena"); return; }
+      cruce.dataset.paso = 0; pausa.hidden = false;
+      // Solo se mueve mientras se ve; en el ordenador cruza una vez y luego sigue al ratón.
+      new IntersectionObserver((l) => { if (l[l.length - 1].isIntersecting && !calma.matches) puente.anda(); else puente.para(); }).observe(escena);
+      new IntersectionObserver((l, o) => { if (!l.some((e) => e.isIntersecting)) return; o.disconnect(); empezado = true; if (estrecha.matches) segunScroll(); else puente.objetivo(1); }, { threshold: .5 }).observe(escena);
+    };
+    new IntersectionObserver((l, o) => { if (l.some((e) => e.isIntersecting)) { o.disconnect(); montar(); } }, { rootMargin: "300px" }).observe(escena);
+    addEventListener("scroll", segunScroll, { passive: true });
+    pasos.forEach((p, i) => p.addEventListener("pointerenter", (e) => { if (empezado && e.pointerType === "mouse" && !estrecha.matches) puente.objetivo((i + 1) / 4, .55); }));
+    pausa.addEventListener("click", () => { parada = !parada; puente.pausa(parada); $("[data-cruce-pausa-texto]", pausa).textContent = parada ? "Reanudar" : "Pausar"; });
+    calma.addEventListener("change", (e) => { if (e.matches && puente) { puente.para(); puente.fija(1, 9); alMover(1); pausa.hidden = true; } });
   }
 
   /* ── Cuestionarios por pasos (el test y «¿Llego a tiempo?») ─ */
@@ -380,29 +373,6 @@
 
   /* ── Calendario: imprimir o guardar en PDF ──────────── */
   $$("[data-imprimir]").forEach((b) => { b.hidden = false; b.addEventListener("click", () => print()); });
-
-  /* ── «Esto es lo que recibes»: documento que se hojea ─ */
-  const doc = $("[data-documento]");
-  if (doc) {
-    const hojas = $$("[data-hoja-doc]", doc), nav = $("[data-doc-nav]", doc), ant = $("[data-doc-ant]", doc), sig = $("[data-doc-sig]", doc), num = $("[data-doc-num]", doc);
-    const ancha = matchMedia("(min-width: 761px)"); // en el móvil se pasan con el dedo
-    let i = 0;
-    const pintar = () => {
-      if (ancha.matches) doc.removeAttribute("tabindex"); else doc.tabIndex = 0; // el que se desliza también se mueve con las flechas
-      nav.hidden = !ancha.matches; doc.classList.toggle("se-hojea", ancha.matches);
-      hojas.forEach((h, j) => { h.hidden = ancha.matches && j !== i; });
-      ant.disabled = i === 0; sig.disabled = i === hojas.length - 1;
-      num.textContent = `Hoja ${i + 1} de ${hojas.length}: ${hojas[i].dataset.hojaDoc}`;
-    };
-    const ir = (n) => { if (n < 0 || n >= hojas.length || n === i) return; i = n; pintar(); if (document.activeElement.disabled || document.activeElement === document.body) (i ? ant : sig).focus(); };
-    ant.addEventListener("click", () => ir(i - 1)); sig.addEventListener("click", () => ir(i + 1));
-    doc.addEventListener("keydown", (e) => {
-      if (!ancha.matches) return;
-      const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: hojas.length - 1 }[e.key];
-      if (n !== undefined) { e.preventDefault(); ir(n); }
-    });
-    ancha.addEventListener("change", pintar); pintar();
-  }
 
   /* ── Noticias: filtro por ámbito (dentro de la página) ── */
   const filtroAmbito = $("[data-filtro-ambito]"), listaNoticias = $("[data-lista-noticias]");
