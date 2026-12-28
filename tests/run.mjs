@@ -162,13 +162,16 @@ const texto = (h) => h.replace(/<\/?(em|strong|b|i)>/g, "").replace(/<script[\s\
   const parrafos = [...secc("Cómo empezamos y por qué").split(/\n\s*\n/)].map(limpio).filter(Boolean);
   const falta = parrafos.filter((p) => !web.includes(p));
   // Decisión del 28/12/2026: los nombres de los socios no salen en ninguna página, ni en los datos ocultos.
-  const nombran = execSync(`grep -rlE "Andreas|Jorge|Nicolás|Te atiende quien lleva" ${RAIZ} --include=*.html --include=*.txt --include=*.xml --include=*.js --include=*.webmanifest || true`).toString().trim();
+  const nombran = execSync(`grep -rlE "Andreas|Jorge|Nicolás|Te atiende quien lleva" ${RAIZ} --include=*.html --include=*.txt --include=*.xml --include=*.js --include=*.webmanifest || true`).toString().trim()
+    .split("\n").filter((f) => f && !/\/(aviso-legal|privacidad)\/index\.html$/.test(f)).join(" "); // el titular sí sale en los textos legales: lo exige la ley
+  const { legal } = JSON.parse(fs.readFileSync("src/_data/sitio.json", "utf8"));
+  for (const r of ["/aviso-legal/", "/privacidad/"]) if (!texto(html[r]).includes(`${legal.titular}, con NIF ${legal.nif} y domicilio en ${legal.domicilio}`) || /sociedad civil/i.test(html[r])) falta.push(`${r}: titular`);
   const h = html["/sobre-nosotros/"];
   const principal = texto(h.split('<main id="contenido">')[1].split("</main>")[0]);
   const orden = ["Sobre nosotros", "Tres socios de Vitoria-Gasteiz que te ayudan a crecer", "Cómo empezamos y por qué", "Pide tu estudio"].map((s) => principal.indexOf(s));
   const enOrden = orden.every((v, i) => v > 0 && (i === 0 || v > orden[i - 1]));
   anota("Sobre nosotros: texto exacto del archivo y orden", !falta.length && !nombran && enOrden && h.includes("sello-300.png"),
-    nombran ? "nombran a los socios: " + nombran : falta.length ? "faltan: " + falta.map((p) => p.slice(0, 40)).join(" | ") : `${parrafos.length} párrafos idénticos; ningún nombre de socio en toda la web`);
+    nombran ? "nombran a los socios: " + nombran : falta.length ? "faltan: " + falta.map((p) => p.slice(0, 40)).join(" | ") : `${parrafos.length} párrafos idénticos; ningún nombre de socio fuera de los textos legales`);
 }
 
 /* Navegador ──────────────────────────────────────────────── */
